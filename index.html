@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="이순길 님의 아침 브리핑 — 날씨·미국 증시·TV 재방송·동네 소식">
-<title>아침 브리핑 · 순길 님의 브리핑</title>
+<meta name="description" content="매일 아침 브리핑 — 날씨·미국 증시·TV 재방송·동네 소식">
+<title>아침 브리핑 · 오늘의 브리핑</title>
 <link rel="stylesheet" href="assets/site.css">
 <style>
   :root{
@@ -124,7 +124,7 @@
 <body>
 
 <nav class="site-nav">
-  <a class="brand" href="./index.html">순길 님의 브리핑</a>
+  <a class="brand" href="./index.html">오늘의 브리핑</a>
   <div class="links">
     <a class="lnk active" href="./index.html">☀️ 아침 브리핑</a>
     <a class="lnk" href="./premarket.html">📈 프리마켓</a>
@@ -327,7 +327,7 @@
     }
     if(b.updated){
       var u = String(b.updated).replace("T"," ").slice(0,16);
-      f += "브리핑 정리 "+esc(u)+" · 순길 님을 위해 피클이 준비했어요.";
+      f += "브리핑 정리 "+esc(u)+" · 피클이 자동으로 정리합니다.";
     }
     foot.innerHTML = f;
   }
