@@ -314,8 +314,12 @@
     var xLabels = [0, Math.floor(candles.length / 2), candles.length - 1].map(function (idx) {
       var x = padL + idx * step + step / 2;
       var lbl = state.iv === "1d" ? candles[idx].d.slice(5) : candles[idx].d;
+      /* 첫·마지막 라벨이 잘리지 않도록 안쪽으로 붙인다 */
+      var anchor = "middle";
+      if (idx === 0) { anchor = "start"; x = padL; }
+      else if (idx === candles.length - 1) { anchor = "end"; x = W - padR; }
       return '<text x="' + x.toFixed(1) + '" y="' + (H - 6) +
-        '" text-anchor="middle" font-size="9.5" fill="var(--muted,#6b7268)" font-family="JetBrains Mono,monospace">' +
+        '" text-anchor="' + anchor + '" font-size="9.5" fill="var(--muted,#6b7268)" font-family="JetBrains Mono,monospace">' +
         lbl + "</text>";
     }).join("");
 
