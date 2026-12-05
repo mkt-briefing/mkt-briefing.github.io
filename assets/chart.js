@@ -119,7 +119,19 @@
     return (state.iv.replace("m", "") + "분봉 (프리·애프터 포함)");
   }
 
-  /* ── 세션별 등락률 ────────────────────────────────── */
+  /* ── 세션별 등락률 ────────────────────────────────
+     봉 배열은 시간순이라 같은 세션(프리/정규/애프터)이라고 해도 날짜 경계에서 끊긴다.
+     바로 앞 봉과의 시각 간격이 주기의 몇 배를 넘으면 다른 세션으로 본다. */
+  function tmin(d) {
+    var p = String(d).split(" ");
+    var md = (p[0] || "").split("-");
+    var hm = (p[1] || "00:00").split(":");
+    return (+md[0] || 0) * 44640 + (+md[1] || 0) * 1440 + (+hm[0] || 0) * 60 + (+hm[1] || 0);
+  }
+  function sessLimit(iv) {
+    return iv === "3m" ? 12 : iv === "15m" ? 45 : 90;
+  }
+
   function sessionText(cs) {
     var last = cs[cs.length - 1];
     var out = "";
@@ -130,35 +142,43 @@
       }
       return out;
     }
-    var pEnd = -1, pStart = -1, rEnd = -1, rStart = -1, aEnd = -1, aStart = -1, k, j;
+    var limit = sessLimit(state.iv), k, j;
+    var pEnd = -1, rEnd = -1, aEnd = -1;
     for (k = cs.length - 1; k >= 0; k--) {
-      if (cs[k].s === "pre") { if (pEnd === -1) pEnd = k; pStart = k; } else if (pEnd !== -1) break;
+      if (cs[k].s === "pre") { if (pEnd === -1) pEnd = k; } else if (pEnd !== -1) break;
     }
     for (k = cs.length - 1; k >= 0; k--) {
-      if (cs[k].s === "reg") { if (rEnd === -1) rEnd = k; rStart = k; } else if (rEnd !== -1) break;
+      if (cs[k].s === "reg") { if (rEnd === -1) rEnd = k; } else if (rEnd !== -1) break;
     }
     for (k = cs.length - 1; k >= 0; k--) {
-      if (cs[k].s === "post") { if (aEnd === -1) aEnd = k; aStart = k; } else if (aEnd !== -1) break;
+      if (cs[k].s === "post") { if (aEnd === -1) aEnd = k; } else if (aEnd !== -1) break;
+    }
+    function walkBack(endIdx, sess) {
+      var start = endIdx;
+      for (var i = endIdx; i > 0; i--) {
+        if (cs[i - 1].s !== sess) break;
+        if (tmin(cs[i].d) - tmin(cs[i - 1].d) > limit) break;
+        start = i - 1;
+      }
+      return start;
+    }
+    function prevRegClose(fromIdx) {
+      for (var i = fromIdx - 1; i >= 0; i--) { if (cs[i].s === "reg" && cs[i].c) return cs[i].c; }
+      return null;
     }
     if (pEnd !== -1) {
-      var pBase = pStart > 0 ? cs[pStart - 1].c : cs[pStart].o;
-      for (j = pStart - 1; j >= 0; j--) { if (cs[j].s === "reg") { pBase = cs[j].c; break; } }
+      var pStart = walkBack(pEnd, "pre");
+      var pBase = prevRegClose(pStart) || cs[pStart].o;
       if (pBase) out += " · 프리장 " + fmtPct(((cs[pEnd].c - pBase) / pBase) * 100);
     }
     if (rEnd !== -1) {
-      /* 마지막 거래일의 정규장만 본다 (국내 종목처럼 하루 종일 reg 인 경우 여러 날이 합쳐지지 않게) */
-      var regDay = cs[rEnd].d.slice(0, 5);
-      rStart = rEnd;
-      for (k = rEnd; k >= 0; k--) {
-        if (cs[k].s === "reg" && cs[k].d.slice(0, 5) === regDay) rStart = k; else break;
-      }
-      var rBase = cs[rStart].o;
-      for (j = rStart - 1; j >= 0; j--) { if (cs[j].s === "reg") { rBase = cs[j].c; break; } }
+      var rStart = walkBack(rEnd, "reg");
+      var rBase = prevRegClose(rStart) || cs[rStart].o;
       if (rBase) out += " · 정규장 " + fmtPct(((cs[rEnd].c - rBase) / rBase) * 100);
     }
     if (aEnd !== -1) {
-      var aBase = aStart > 0 ? cs[aStart - 1].c : cs[aStart].o;
-      for (j = aStart - 1; j >= 0; j--) { if (cs[j].s === "reg") { aBase = cs[j].c; break; } }
+      var aStart = walkBack(aEnd, "post");
+      var aBase = prevRegClose(aStart) || cs[aStart].o;
       if (aBase) out += " · 애프터 " + fmtPct(((cs[aEnd].c - aBase) / aBase) * 100);
     }
     return out;
@@ -266,7 +286,11 @@
     function yV(v) { return H - padB - (v / maxV) * volH; }
 
     var legSess = el("legSess");
-    if (legSess) legSess.style.display = state.iv === "1d" ? "none" : "inline-flex";
+    if (legSess) {
+      var hasSess = false;
+      for (i = 0; i < candles.length; i++) { if (candles[i].s !== "reg") { hasSess = true; break; } }
+      legSess.style.display = (state.iv === "1d" || !hasSess) ? "none" : "inline-flex";
+    }
 
     var grid = "", bars = "", ma5 = [], ma20 = [], dayLines = "", sessBg = "", prevDay = "";
     for (i = 0; i <= 3; i++) {
