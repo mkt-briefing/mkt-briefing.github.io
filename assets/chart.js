@@ -293,10 +293,13 @@
     }
 
     var grid = "", bars = "", ma5 = [], ma20 = [], dayLines = "", sessBg = "", prevDay = "";
-    /* 눈금은 10의 자리로 떨어지는 값에만 그린다 */
+    /* 눈금은 10의 자리로 떨어지는 값에만 그린다 (1·2·5·10 배수) */
     var span = rangeP;
-    var mag = Math.pow(10, Math.floor(Math.log10(Math.max(span / 3, 1e-9))));
-    var stepP = Math.ceil((span / 3) / mag) * mag;
+    var rawStep = span / 4.5;
+    var mag = Math.pow(10, Math.floor(Math.log10(Math.max(rawStep, 1e-9))));
+    var norm = rawStep / mag;
+    var mult = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
+    var stepP = mult * mag;
     if (!isFinite(stepP) || stepP <= 0) stepP = span || 1;
     var gStart = Math.ceil(minP / stepP - 1e-9) * stepP;
     for (var gv = gStart; gv <= maxP + stepP * 0.001 && gv <= gStart + stepP * 10; gv += stepP) {
