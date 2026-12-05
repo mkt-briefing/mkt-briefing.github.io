@@ -13,12 +13,12 @@
 
   /* 지수·한글 이름 → TradingView 심볼 / 대체 링크 */
   var SPECIAL = {
-    "다우": { tv: "DJ:DJI", yahoo: "^DJI" },
-    "다우존스": { tv: "DJ:DJI", yahoo: "^DJI" },
-    "S&P 500": { tv: "SP:SPX", yahoo: "^GSPC" },
-    "S&P500": { tv: "SP:SPX", yahoo: "^GSPC" },
-    "나스닥": { tv: "NASDAQ:IXIC", yahoo: "^IXIC" },
-    "나스닥 종합": { tv: "NASDAQ:IXIC", yahoo: "^IXIC" },
+    "다우": { tv: "TVC:DJI", yahoo: "^DJI" },
+    "다우존스": { tv: "TVC:DJI", yahoo: "^DJI" },
+    "S&P 500": { tv: "TVC:SPX", yahoo: "^GSPC" },
+    "S&P500": { tv: "TVC:SPX", yahoo: "^GSPC" },
+    "나스닥": { tv: "TVC:IXIC", yahoo: "^IXIC" },
+    "나스닥 종합": { tv: "TVC:IXIC", yahoo: "^IXIC" },
     "러셀 2000": { tv: "TVC:RUT", yahoo: "^RUT" },
     "필라 반도체": { tv: "TVC:SOX", yahoo: "^SOX" },
     "필라델피아 반도체": { tv: "TVC:SOX", yahoo: "^SOX" },
@@ -26,8 +26,8 @@
     "코스닥": { tv: "KRX:KOSDAQ", yahoo: "^KQ11" },
     "비트코인": { tv: "BITSTAMP:BTCUSD", yahoo: "BTC-USD" },
     "BTC": { tv: "BITSTAMP:BTCUSD", yahoo: "BTC-USD" },
-    "WTI": { tv: "NYMEX:CL1!", yahoo: "CL=F" },
-    "금": { tv: "COMEX:GC1!", yahoo: "GC=F" },
+    "WTI": { tv: "TVC:USOIL", yahoo: "CL=F" },
+    "금": { tv: "TVC:GOLD", yahoo: "GC=F" },
     "미 10년물": { tv: "TVC:US10Y", yahoo: "^TNX" }
   };
 
