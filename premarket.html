@@ -128,7 +128,7 @@
 </div>
 
 <footer class="site-foot">
-  프리마켓 등락률은 발표 시점의 공개 시세이며, 종목을 누르면 TradingView 차트가 열립니다.<br>© skilee67
+  프리마켓 등락률은 발표 시점의 공개 시세이며, 종목을 누르면 프리·정규·애프터장이 구분된 캔들 차트가 열립니다.<br>© skilee67
 </footer>
 
 <div class="modal-bg" id="chartModal" aria-hidden="true">
@@ -145,15 +145,28 @@
       <button class="m-tab" data-iv="3m">3분봉</button>
       <button class="m-tab" data-iv="15m">15분봉</button>
       <button class="m-tab" data-iv="30m">30분봉</button>
-      <span class="m-ihint">TradingView</span>
+      <span class="m-zoom">
+        <button class="m-zbtn" id="zCross" title="십자가 추적">십자</button>
+        <button class="m-zbtn" id="zOut" title="축소">－</button>
+        <button class="m-zbtn" id="zIn" title="확대">＋</button>
+        <button class="m-zbtn" id="zEnd" title="최근">최근</button>
+      </span>
     </div>
-    <div class="tv-wrap"><div id="tvChart"></div></div>
+    <div class="m-ohlc" id="mOhlc">캔들을 누르면 날짜별 시·고·저·종가가 표시됩니다.</div>
+    <div class="m-legend">
+      <span><i class="sw" style="background:#e03e36"></i>양봉</span>
+      <span><i class="sw" style="background:#2563eb"></i>음봉</span>
+      <span><i class="sw" style="background:#f59e0b"></i>5일선</span>
+      <span><i class="sw" style="background:#8b5cf6"></i>20일선</span>
+      <span id="legSess" style="display:none;gap:8px"><span><i class="sw" style="background:rgba(245,158,11,.28)"></i>프리</span><span><i class="sw" style="background:rgba(139,92,246,.28)"></i>애프터</span></span>
+    </div>
+    <div id="mBody"></div>
     <div class="m-links" id="mLinks"></div>
     <p class="m-note" id="mNote"></p>
   </div>
 </div>
 
-<script src="assets/chart.js?v=3"></script>
+<script src="assets/chart.js?v=4"></script>
 <script>
 (function(){
   /*FALLBACK_START*/
