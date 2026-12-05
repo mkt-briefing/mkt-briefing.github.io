@@ -295,7 +295,7 @@
     var grid = "", bars = "", ma5 = [], ma20 = [], dayLines = "", sessBg = "", prevDay = "";
     /* 눈금은 10의 자리로 떨어지는 값에만 그린다 (1·2·5·10 배수) */
     var span = rangeP;
-    var rawStep = span / 4.5;
+    var rawStep = span / 6;
     var mag = Math.pow(10, Math.floor(Math.log10(Math.max(rawStep, 1e-9))));
     var norm = rawStep / mag;
     var mult = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
