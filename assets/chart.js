@@ -146,6 +146,12 @@
       if (pBase) out += " · 프리장 " + fmtPct(((cs[pEnd].c - pBase) / pBase) * 100);
     }
     if (rEnd !== -1) {
+      /* 마지막 거래일의 정규장만 본다 (국내 종목처럼 하루 종일 reg 인 경우 여러 날이 합쳐지지 않게) */
+      var regDay = cs[rEnd].d.slice(0, 5);
+      rStart = rEnd;
+      for (k = rEnd; k >= 0; k--) {
+        if (cs[k].s === "reg" && cs[k].d.slice(0, 5) === regDay) rStart = k; else break;
+      }
       var rBase = cs[rStart].o;
       for (j = rStart - 1; j >= 0; j--) { if (cs[j].s === "reg") { rBase = cs[j].c; break; } }
       if (rBase) out += " · 정규장 " + fmtPct(((cs[rEnd].c - rBase) / rBase) * 100);
