@@ -117,10 +117,14 @@
 
   /* 국내 종목: 무료 위젯 시세가 없어 네이버 금융 차트 이미지를 시도하고, 실패하면 링크 안내 */
   function drawKr(info) {
+    var head = '<b>' + esc(state.name || info.display) + '</b><br>' +
+      '무료 TradingView 위젯은 국내(KRX) 종목 시세를 제공하지 않아요.';
+    if (state.iv !== "1d") {
+      msgBox(head + '<br>선택하신 <b>' + esc(IVLABEL[state.iv]) + '</b> 차트는 아래 <b>네이버 금융</b>에서 확인해 주세요.');
+      return;
+    }
     msgBox(
-      '<b>' + esc(state.name || info.display) + '</b><br>' +
-      '무료 TradingView 위젯은 국내(KRX) 종목 시세를 제공하지 않아요.<br>' +
-      '아래 <b>네이버 금융</b>에서 일봉·분봉을 바로 확인하실 수 있습니다.' +
+      head + '<br>아래는 네이버 금융 <b>일봉</b> 차트입니다. 분봉은 네이버 금융에서 보실 수 있어요.' +
       '<div style="margin-top:12px">' +
       '<img alt="네이버 금융 일봉 차트" style="max-width:100%;border-radius:10px" ' +
       'src="https://ssl.pstatic.net/imgfinance/chart/item/area/day/' + encodeURIComponent(info.display) + '.png" ' +
