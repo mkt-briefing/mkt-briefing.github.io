@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="미국 증시 캘린더 — FOMC·물가 지표·주요 실적·휴장/만기 (한국시간)">
+<title>미국 증시 캘린더 · 순길 님의 브리핑</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/calendar.css">
+<style>
+  /* 미국 캘린더 색 */
+  :root{
+    --fed:#d9383a; --fed-bg:#fdecec;
+    --macro:#1d6feb; --macro-bg:#eaf2ff;
+    --earn:#1b8a4b; --earn-bg:#e8f6ee;
+    --hol:#6b5ce7; --hol-bg:#f0eeff;
+    --accent:#1e6bff; --accent-soft:#eaf2ff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --fed:#ff7b7b; --fed-bg:#381d20;
+      --macro:#6ea8ff; --macro-bg:#1c2b45;
+      --earn:#65cf91; --earn-bg:#193224;
+      --hol:#a99eff; --hol-bg:#272242;
+      --accent:#5b95ff; --accent-soft:#17253d;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="./index.html">순길 님의 브리핑</a>
+  <div class="links">
+    <a class="lnk" href="./index.html">☀️ 아침 브리핑</a>
+    <a class="lnk" href="./premarket.html">📈 프리마켓</a>
+    <a class="lnk active" href="./us-calendar.html">🇺🇸 미국 캘린더</a>
+    <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
+    <a class="lnk" href="./policy-calendar.html">🏛️ 정상·정책</a>
+  </div>
+</nav>
+
+<div class="wrap" id="app"></div>
+
+<footer class="site-foot">
+  일정·시각은 한국시간(KST) 기준이며 공개된 발표 일정을 정리한 것입니다. 사정에 따라 변경될 수 있습니다.<br>© skilee67
+</footer>
+
+<script src="assets/calendar.js"></script>
+<script>
+CalendarPage.init({
+  dataUrl: "data/us-calendar.json",
+  cats: [
+    { key: "fed", label: "FOMC·연준" },
+    { key: "macro", label: "물가·지표" },
+    { key: "earn", label: "주요 실적" },
+    { key: "hol", label: "휴장·만기" }
+  ],
+  fallback: { label: "미국 증시 캘린더", title: "미국 증시 캘린더", year: 2026, month: 12, today: 1, events: [] }
+});
+</script>
+</body>
+</html>

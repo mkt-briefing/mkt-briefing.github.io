@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="미국 프리마켓 상승 종목 테마 정리 — 평일 저녁 7시 자동 갱신">
+<title>미국 프리마켓 상승 테마 · 순길 님의 브리핑</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  :root{
+    --bg:#f3f5f8; --card:#ffffff; --ink:#111827; --muted:#64748b;
+    --line:#e2e8f0; --accent:#0f766e; --accent-soft:#e6f4f1;
+    --up:#0d9448; --up-bg:#e8f7ee; --chip:#f1f5f9;
+    --kr-bg:#eef2ff; --kr-ink:#3730a3;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117; --card:#161b22; --ink:#f0f6fc; --muted:#8b949e;
+      --line:#262c36; --accent:#2dd4bf; --accent-soft:#132a27;
+      --up:#3fb950; --up-bg:#132b1c; --chip:#21262d;
+      --kr-bg:#1e2440; --kr-ink:#a5b4fc;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  .wrap{
+    max-width:860px; margin:0 auto;
+    padding:18px 16px 24px;
+  }
+  header.pagehead{
+    display:flex; flex-wrap:wrap; justify-content:space-between;
+    align-items:flex-end; gap:10px; padding-bottom:14px;
+    border-bottom:1px solid var(--line); margin-bottom:14px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); padding:4px 10px; border-radius:999px;
+  }
+  .dotlive{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  h1{margin:8px 0 2px; font-size:24px; letter-spacing:-.02em}
+  .sub{margin:0; font-size:13px; color:var(--muted)}
+  .tabs{
+    display:flex; gap:8px; overflow-x:auto; padding-bottom:6px;
+    margin-bottom:14px; scrollbar-width:none; min-width:0;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    border:1px solid var(--line); background:var(--card); color:var(--muted);
+    padding:7px 13px; border-radius:999px; font-size:13px; font-weight:600;
+    white-space:nowrap; cursor:pointer; font-family:inherit;
+  }
+  .tab.active{background:var(--accent); color:#fff; border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .tab.active{color:#08110f} }
+  .summary{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:14px 16px; margin-bottom:14px; font-size:13.5px;
+  }
+  .summary strong{color:var(--accent)}
+  .grid{display:grid; gap:14px}
+  @media (min-width:700px){ .grid{grid-template-columns:1fr 1fr} }
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px;
+  }
+  .card-head{display:flex; justify-content:space-between; align-items:flex-start; gap:8px}
+  .theme-title{margin:0; font-size:16px; font-weight:700; letter-spacing:-.01em}
+  .theme-badge{
+    font-size:11.5px; font-weight:700; color:var(--up);
+    background:var(--up-bg); padding:3px 8px; border-radius:8px; white-space:nowrap;
+  }
+  .catalyst{margin:0; font-size:13px; color:var(--muted)}
+  .stocks{display:grid; gap:8px}
+  .stock{background:var(--chip); border-radius:12px; padding:10px 12px; cursor:pointer}
+  .stock:active{transform:scale(.995)}
+  .stock-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+  .ticker-wrap{display:flex; align-items:baseline; gap:6px; min-width:0}
+  .ticker{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:13.5px; font-weight:700; color:var(--ink)}
+  .cname{font-size:13px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .chart-hint{font-size:11px; color:var(--accent); font-weight:600; margin-left:4px; white-space:nowrap}
+  .price-wrap{text-align:right; white-space:nowrap}
+  .pct{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:13.5px; font-weight:700; color:var(--up)}
+  .price{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12px; color:var(--muted); margin-left:5px}
+  .reason{margin:4px 0 0; font-size:12.5px; color:var(--ink); opacity:.9}
+  .kr-box{
+    margin-top:auto; padding-top:10px; border-top:1px dashed var(--line);
+    font-size:12px; color:var(--muted);
+  }
+  .kr-tag{
+    display:inline-block; background:var(--kr-bg); color:var(--kr-ink);
+    font-weight:600; padding:2px 7px; border-radius:6px; margin-right:6px;
+  }
+  .pagefoot{margin-top:16px; font-size:12px; color:var(--muted); text-align:center}
+  .empty-msg{font-size:14px; color:var(--muted); text-align:center; padding:30px 0}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="./index.html">순길 님의 브리핑</a>
+  <div class="links">
+    <a class="lnk" href="./index.html">☀️ 아침 브리핑</a>
+    <a class="lnk active" href="./premarket.html">📈 프리마켓</a>
+    <a class="lnk" href="./us-calendar.html">🇺🇸 미국 캘린더</a>
+    <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
+    <a class="lnk" href="./policy-calendar.html">🏛️ 정상·정책</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="pagehead">
+    <div>
+      <span class="eyebrow"><span class="dotlive"></span><span id="status">불러오는 중</span></span>
+      <h1>미국 프리마켓 상승 테마</h1>
+      <p class="sub" id="asof"></p>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="summary" id="summary"></div>
+  <main class="grid" id="grid"></main>
+  <p class="pagefoot" id="foot"></p>
+</div>
+
+<footer class="site-foot">
+  프리마켓 등락률은 발표 시점의 공개 시세이며, 종목을 누르면 TradingView 차트가 열립니다.<br>© skilee67
+</footer>
+
+<div class="modal-bg" id="chartModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head">
+      <div>
+        <h3 class="m-title" id="mTitle"></h3>
+        <p class="m-sub" id="mSub"></p>
+      </div>
+      <button class="m-close" id="mClose" aria-label="닫기">×</button>
+    </div>
+    <div class="m-tabs">
+      <button class="m-tab active" data-iv="1d">일봉</button>
+      <button class="m-tab" data-iv="3m">3분봉</button>
+      <button class="m-tab" data-iv="15m">15분봉</button>
+      <button class="m-tab" data-iv="30m">30분봉</button>
+      <span class="m-ihint">TradingView</span>
+    </div>
+    <div class="tv-wrap"><div id="tvChart"></div></div>
+    <div class="m-links" id="mLinks"></div>
+    <p class="m-note" id="mNote"></p>
+  </div>
+</div>
+
+<script src="assets/chart.js"></script>
+<script>
+(function(){
+  /*FALLBACK_START*/
+  var PREMARKET_DATA = {"status":"주말 · 직전 거래일(12/4) 기준","asof":"2026-12-04(금) 정규장 마감 기준 · 첫 프리마켓 자동 갱신: 12/7(월) 19:00","summary":"평일 저녁 7시마다 미국 프리마켓에서 크게 오르는 종목을 테마별로 정리해 올립니다. 현재는 화면 구성 확인을 위해 직전 거래일(12/4 금) 강세 테마를 담아 두었습니다.","foot":"평일 19:00(KST) 자동 업데이트 · 미국 증시 휴장일 제외","themes":[{"id":"security","name":"사이버보안 · 네트워크","badge":"주도 테마","catalyst":"미 NSA·백악관의 양자내성암호(PQC) 전환 가속 권고(2027~2030 교체 일정) 영향","stocks":[{"ticker":"FTNT","name":"포티넷","price":"$155.80","pct":"+8.31%","reason":"방화벽·네트워크 보안 장비 교체 수혜 기대"},{"ticker":"AKAM","name":"아카마이","price":"$109.40","pct":"+7.28%","reason":"웹·보안 인프라 전환 수요 부각"},{"ticker":"NET","name":"클라우드플레어","price":"$384.01","pct":"+2.77%","reason":"보안 클라우드 네트워크 강세"},{"ticker":"PANW","name":"팔로알토 네트웍스","price":"$466.61","pct":"+1.02%","reason":"엔터프라이즈 보안 동반 상승"}],"kr":"엑스게이트(+22.6%), 한국정보인증(+29.9%), 한컴위드(+22.0%), 파수(+18.4%)"},{"id":"semi","name":"반도체 (일부 강세)","badge":"개별 강세","catalyst":"필라델피아 반도체지수(-6.40%) 급락 속에서도 낸드·메모리 일부 종목만 반등","stocks":[{"ticker":"SNDK","name":"샌디스크","price":"$102.46","pct":"+1.32%","reason":"반도체 섹터 전반 약세 속 차별화 상승"}],"kr":"삼성전자 · SK하이닉스(ADR -5.77% 영향 주시)"},{"id":"defensive","name":"방어주 · 통신","badge":"경기 방어","catalyst":"11월 고용 감소(-6,000명)와 기술주 변동성 확대 속 안전자산·배당주 선호","stocks":[{"ticker":"VZ","name":"버라이즌","price":"강보합","pct":"+상승","reason":"고배당 통신 방어주 매수세 유입"},{"ticker":"PG","name":"프록터앤드갬블","price":"강보합","pct":"+상승","reason":"필수소비재 방어 성격 부각"}],"kr":"KT(+0.8%) 등 국내 통신·배당주"}]};
+  /*FALLBACK_END*/
+
+  var state = { data: PREMARKET_DATA, active: "all" };
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+
+  function render(){
+    var d = state.data || {};
+    document.getElementById("status").textContent = d.status || "업데이트 대기";
+    document.getElementById("asof").textContent = d.asof || "";
+    document.getElementById("summary").innerHTML = d.summary ? "<strong>안내</strong> · " + esc(d.summary) : "";
+    document.getElementById("foot").textContent = d.foot || "";
+
+    var themes = d.themes || [];
+    var tabsEl = document.getElementById("tabs");
+    var allTabs = [{id:"all", name:"전체 테마"}].concat(themes);
+    tabsEl.innerHTML = allTabs.map(function(t){
+      return '<button class="tab '+(state.active===t.id?"active":"")+'" data-id="'+esc(t.id)+'">'+esc(t.name)+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(tabsEl.querySelectorAll(".tab"), function(btn){
+      btn.addEventListener("click", function(){ state.active = btn.getAttribute("data-id"); render(); });
+    });
+
+    var visible = state.active === "all" ? themes : themes.filter(function(t){ return t.id === state.active; });
+    var gridEl = document.getElementById("grid");
+    if(!visible.length){
+      gridEl.innerHTML = '<p class="empty-msg">표시할 테마가 아직 없어요.</p>';
+      return;
+    }
+    gridEl.innerHTML = visible.map(function(t){
+      var stocks = (t.stocks||[]).map(function(s){
+        return '<div class="stock" data-ticker="'+esc(s.ticker)+'" data-name="'+esc(s.name)+'">' +
+          '<div class="stock-top"><div class="ticker-wrap">' +
+            '<span class="ticker">'+esc(s.ticker)+'</span>' +
+            '<span class="cname">'+esc(s.name)+'</span>' +
+            '<span class="chart-hint">차트 ▾</span></div>' +
+          '<div class="price-wrap"><span class="pct">'+esc(s.pct)+'</span>' +
+          '<span class="price">'+esc(s.price)+'</span></div></div>' +
+          '<p class="reason">'+esc(s.reason)+'</p></div>';
+      }).join("");
+      return '<section class="card"><div class="card-head"><h2 class="theme-title">'+esc(t.name)+'</h2>' +
+        (t.badge?'<span class="theme-badge">'+esc(t.badge)+'</span>':'') + '</div>' +
+        (t.catalyst?'<p class="catalyst">'+esc(t.catalyst)+'</p>':'') +
+        '<div class="stocks">'+stocks+'</div>' +
+        (t.kr?'<div class="kr-box"><span class="kr-tag">관련 국내주</span>'+esc(t.kr)+'</div>':'') +
+        '</section>';
+    }).join("");
+  }
+
+  render();
+  fetch("data/premarket.json", {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("no"); return r.json(); })
+    .then(function(d){
+      if(d && (d.themes||[]).length){ state.data = d; render(); }
+    })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

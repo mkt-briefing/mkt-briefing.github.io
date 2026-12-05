@@ -1,0 +1,23 @@
+{
+  "label": "2026년 12월 · 매달 말일 자동 갱신",
+  "title": "미국 증시 캘린더",
+  "year": 2026,
+  "month": 12,
+  "today": 5,
+  "events": [
+    { "day": 9, "wd": "수", "time": "새벽 06:00 이후", "cat": "earn", "catLabel": "실적", "short": "SNPS·LULU", "title": "시놉시스(SNPS) · 룰루레몬(LULU) 실적", "note": "정규장 마감 후 실적 발표" },
+    { "day": 10, "wd": "목", "time": "새벽 04:00", "cat": "fed", "catLabel": "FOMC", "short": "FOMC 금리", "title": "FOMC 금리 결정 · 점도표 · 기자회견", "note": "새벽 4시 성명·점도표 발표, 4시 30분 의장 기자회견 (0.25%p 인상 확률 94%대)" },
+    { "day": 10, "wd": "목", "time": "새벽 06:00 이후", "cat": "earn", "catLabel": "실적", "short": "AVGO·ADBE", "title": "브로드컴(AVGO) · 어도비(ADBE) 실적", "note": "AI 반도체 핵심주 브로드컴 실적 발표" },
+    { "day": 10, "wd": "목", "time": "밤 22:30", "cat": "macro", "catLabel": "물가", "short": "11월 CPI", "title": "미국 11월 소비자물가지수 (CPI)", "note": "인플레이션 둔화 여부 확인 (미 노동통계국)" },
+    { "day": 11, "wd": "금", "time": "새벽 06:00 이후", "cat": "earn", "catLabel": "실적", "short": "COST", "title": "코스트코(COST) 실적", "note": "미국 소비 체감 확인" },
+    { "day": 15, "wd": "화", "time": "새벽 06:00 이후", "cat": "earn", "catLabel": "실적", "short": "ORCL", "title": "오라클(ORCL) 실적", "note": "AI 클라우드 수주·오픈AI 관련 가이던스 주목" },
+    { "day": 15, "wd": "화", "time": "밤 22:30", "cat": "macro", "catLabel": "물가", "short": "11월 PPI", "title": "미국 11월 생산자물가지수 (PPI)", "note": "도매 물가 및 PCE 선행 지표" },
+    { "day": 16, "wd": "수", "time": "밤 22:30", "cat": "macro", "catLabel": "지표", "short": "소매판매", "title": "미국 11월 소매판매", "note": "블랙프라이데이·연말 소비 강도 확인" },
+    { "day": 18, "wd": "금", "time": "새벽 06:00 이후", "cat": "earn", "catLabel": "실적", "short": "MU·NKE", "title": "마이크론(MU) · 나이키(NKE) 실적", "note": "메모리 반도체 업황·HBM 전망 핵심" },
+    { "day": 18, "wd": "금", "time": "밤 23:30~", "cat": "hol", "catLabel": "만기", "short": "네마녀의날", "title": "미국 선물·옵션 동시 만기일 (네 마녀의 날)", "note": "정규장 장중·마감 변동성 확대 주의" },
+    { "day": 23, "wd": "수", "time": "밤 22:30", "cat": "macro", "catLabel": "물가", "short": "11월 PCE", "title": "미국 11월 PCE 물가지수 · 3분기 GDP 확정치", "note": "연준이 가장 중시하는 물가 지표" },
+    { "day": 25, "wd": "금", "time": "새벽 03:00 마감", "cat": "hol", "catLabel": "조기", "short": "조기마감", "title": "크리스마스 이브 조기 마감", "note": "새벽 3시에 정규장 조기 종료" },
+    { "day": 25, "wd": "금", "time": "밤 휴장", "cat": "hol", "catLabel": "휴장", "short": "성탄 휴장", "title": "크리스마스 휴장", "note": "12/25 밤 미국 증시 휴장" },
+    { "day": 31, "wd": "목", "time": "새벽 04:00", "cat": "fed", "catLabel": "연준", "short": "의사록", "title": "12월 FOMC 의사록 공개", "note": "내년 금리 경로에 대한 위원들 내부 논의 확인" }
+  ]
+}

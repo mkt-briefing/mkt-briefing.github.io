@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="이순길 님의 아침 브리핑 — 날씨·미국 증시·TV 재방송·동네 소식">
+<title>아침 브리핑 · 순길 님의 브리핑</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  :root{
+    --bg:#f4f6f2; --card:#ffffff; --ink:#1a1d19; --muted:#6b7268;
+    --line:#e3e7df; --accent:#4c9a3f; --accent-soft:#eaf4e6;
+    --up:#1d7f3f; --down:#c0392b; --chip:#f2f5ee;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141715; --card:#1d211e; --ink:#eef2ec; --muted:#9aa39a;
+      --line:#2b302c; --accent:#7fc46e; --accent-soft:#22301f;
+      --up:#6ec98a; --down:#f0776a; --chip:#242a26;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .wrap{
+    max-width:720px; margin:0 auto;
+    padding:20px 18px 22px;
+  }
+  header{padding:2px 2px 16px}
+  .date{margin:0;font-size:14px;color:var(--muted);letter-spacing:.01em}
+  h1{margin:4px 0 2px;font-size:26px;letter-spacing:-.02em}
+  .place{margin:0;font-size:13px;color:var(--muted)}
+  main{display:grid;gap:14px}
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:18px; padding:16px 16px 18px;
+  }
+  .card h2{
+    margin:0 0 12px; font-size:13px; font-weight:600; color:var(--accent);
+    letter-spacing:.04em; text-transform:uppercase;
+  }
+  .now{display:flex; align-items:flex-end; gap:12px}
+  .temp{font-size:44px; font-weight:700; letter-spacing:-.03em; line-height:1}
+  .temp small{font-size:16px;font-weight:500;color:var(--muted);margin-left:2px}
+  .cond{font-size:16px;font-weight:600;padding-bottom:4px}
+  .cond span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    background:var(--chip); border-radius:10px; padding:8px 11px;
+    font-size:13px; color:var(--muted); min-width:0;
+  }
+  .chip b{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-top:1px}
+  .days{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  .day{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:var(--muted)}
+  .day b{color:var(--ink);font-weight:600}
+  .idx{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px}
+  .idx div.idx-item{background:var(--chip);border-radius:11px;padding:9px 11px;cursor:pointer}
+  .idx div.idx-item:active{background:var(--accent-soft)}
+  .idx .k{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .idx .chint{font-size:10.5px;color:var(--accent);font-weight:600;white-space:nowrap}
+  .idx .v{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .idx .c{font-size:12px;font-weight:600}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+  .themes{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:10px}
+  .theme{background:var(--chip);border-radius:12px;padding:10px 12px}
+  .theme-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+  .theme-name{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .theme-range{font-size:12px;font-weight:700;white-space:nowrap}
+  .theme-desc{font-size:12px;color:var(--muted);margin:0 0 6px}
+  .trows{display:grid;gap:3px}
+  .trow{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 6px;border-radius:7px;cursor:pointer;gap:8px}
+  .trow:hover,.trow:active{background:var(--accent-soft)}
+  .trow .tk{color:var(--ink)}
+  .trow .chint{font-size:11px;color:var(--accent);margin-left:5px;font-weight:600;white-space:nowrap}
+  .trow .tc{font-weight:600;white-space:nowrap}
+  ul.points{margin:12px 0 0;padding:0;list-style:none}
+  ul.points li{
+    position:relative;padding-left:12px;font-size:13.5px;color:var(--ink);
+    margin:7px 0;line-height:1.55;
+  }
+  ul.points li:before{
+    content:"";position:absolute;left:0;top:9px;width:4px;height:4px;
+    border-radius:50%;background:var(--accent);
+  }
+  .tvrow{
+    display:flex;align-items:baseline;gap:9px;padding:9px 0;
+    border-top:1px solid var(--line);font-size:14px;
+  }
+  .tvrow:first-of-type{border-top:0;padding-top:2px}
+  .tvrow .ch{font-weight:600;min-width:92px}
+  .tvrow .num{font-size:12px;color:var(--muted);background:var(--chip);border-radius:7px;padding:2px 6px}
+  .tvrow .t{font-weight:700;letter-spacing:-.01em}
+  .tvrow .ep{font-size:12px;color:var(--muted);margin-left:auto;text-align:right}
+  .tvrow .kt{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+  .note{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .loc h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+  .loc .when{font-size:13px;color:var(--accent);font-weight:600;margin:0 0 8px}
+  .loc p{margin:0;font-size:13.5px;line-height:1.65}
+  .loc a{color:var(--accent);font-size:13px;word-break:break-all}
+  .empty{font-size:14px;color:var(--muted);text-align:center;padding:22px 0}
+  footer#foot{padding:0 2px;font-size:11.5px;color:var(--muted);line-height:1.8}
+  footer#foot a{color:var(--muted)}
+  .quick{
+    display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .quick a{
+    font-size:12.5px;font-weight:600;text-decoration:none;color:var(--accent);
+    background:var(--accent-soft);padding:7px 12px;border-radius:10px;
+  }
+  @media (min-width:820px){
+    .wrap{max-width:1000px;padding:26px 28px 26px}
+    h1{font-size:30px}
+    main{grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    .card.weather,.card.wide{grid-column:1 / -1}
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="./index.html">순길 님의 브리핑</a>
+  <div class="links">
+    <a class="lnk active" href="./index.html">☀️ 아침 브리핑</a>
+    <a class="lnk" href="./premarket.html">📈 프리마켓</a>
+    <a class="lnk" href="./us-calendar.html">🇺🇸 미국 캘린더</a>
+    <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
+    <a class="lnk" href="./policy-calendar.html">🏛️ 정상·정책</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <p class="date" id="date"></p>
+    <h1>아침 브리핑</h1>
+    <p class="place" id="place">검단사거리 · 인천 검단구</p>
+  </header>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+
+<footer class="site-foot" id="sitefoot"></footer>
+
+<div class="modal-bg" id="chartModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head">
+      <div>
+        <h3 class="m-title" id="mTitle"></h3>
+        <p class="m-sub" id="mSub"></p>
+      </div>
+      <button class="m-close" id="mClose" aria-label="닫기">×</button>
+    </div>
+    <div class="m-tabs">
+      <button class="m-tab active" data-iv="1d">일봉</button>
+      <button class="m-tab" data-iv="3m">3분봉</button>
+      <button class="m-tab" data-iv="15m">15분봉</button>
+      <button class="m-tab" data-iv="30m">30분봉</button>
+      <span class="m-ihint">TradingView</span>
+    </div>
+    <div class="tv-wrap"><div id="tvChart"></div></div>
+    <div class="m-links" id="mLinks"></div>
+    <p class="m-note" id="mNote"></p>
+  </div>
+</div>
+
+<script src="assets/chart.js"></script>
+<script>
+(function(){
+  var COND = {Clear:"맑음","Mostly Clear":"대체로 맑음","Partly Cloudy":"구름 조금","Mostly Cloudy":"구름 많음",
+    Cloudy:"흐림",Overcast:"흐림",Rain:"비","Heavy Rain":"폭우",Drizzle:"이슬비","Light Rain":"약한 비",
+    Showers:"소나기",Snow:"눈","Heavy Snow":"폭설",Fog:"안개",Haze:"연무",Thunderstorms:"뇌우"};
+  var WD = {Mon:"월",Tue:"화",Wed:"수",Thu:"목",Fri:"금",Sat:"토",Sun:"일"};
+
+  /*FALLBACK_START*/
+  var FALLBACK_BRIEFING = {"date":"2026-12-05","updated":"2026-12-05T16:20:00+09:00","weather":{"observed":"2026-12-05 16:16","now":{"time":"2026-12-05T16:16","temp":9,"condition":"Heavy Rain","feels":5,"humidity":89},"today":{"low":6,"high":10,"precip":100},"air":{"pm10":{"value":25,"grade_1h":"좋음"},"pm25":{"value":15,"grade_1h":"좋음"}},"next":[{"weekday":"Sun","condition":"Drizzle","low":9,"high":13,"precip":92},{"weekday":"Mon","condition":"Rain","low":7,"high":11,"precip":98},{"weekday":"Tue","condition":"Rain","low":5,"high":9,"precip":96},{"weekday":"Wed","condition":"Rain","low":5,"high":7,"precip":92}],"attribution":"[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)","air_attribution":"[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"},"market":{"items":[{"label":"다우","value":"50,760.79","change":"-0.77%","tone":"down"},{"label":"S&P 500","value":"7,297.07","change":"-1.47%","tone":"down"},{"label":"나스닥","value":"24,186.78","change":"-2.37%","tone":"down"},{"label":"필라 반도체","value":"9,362.48","change":"-6.40%","tone":"down"}],"themes":[{"name":"🛡️ 사이버보안 · 네트워크","summary":"+1.0 ~ +8.3%","tone":"up","desc":"NSA 양자내성암호(PQC) 전환 권고 흐름 지속","stocks":[{"name":"포티넷 (FTNT)","change":"+8.31%","tone":"up"},{"name":"아카마이 (AKAM)","change":"+7.28%","tone":"up"},{"name":"클라우드플레어 (NET)","change":"+2.77%","tone":"up"},{"name":"팔로알토 (PANW)","change":"+1.02%","tone":"up"},{"name":"크라우드스트라이크 (CRWD)","change":"-1.59%","tone":"down"}]},{"name":"🇰🇷 국내 보안 · PQC 관련주 (12/4 종가)","summary":"테마 강세","tone":"up","desc":"방화벽·인증·보안칩·광전송 장비","stocks":[{"name":"한국정보인증 (053300)","change":"+29.9%","tone":"up"},{"name":"엑스게이트 (356680)","change":"+22.6%","tone":"up"},{"name":"파수 (150900)","change":"+18.4%","tone":"up"},{"name":"코위버 (056360)","change":"+15.5%","tone":"up"},{"name":"아이씨티케이 (456010)","change":"-6.4%","tone":"down"}]},{"name":"💊 방어주 · 통신 · 소비재","summary":"+1.5 ~ +5.9%","tone":"up","desc":"기술주 이탈 자금 유입 · 러셀2000 +0.2%","stocks":[{"name":"울타뷰티 (ULTA)","change":"+5.88%","tone":"up"},{"name":"버라이즌 (VZ)","change":"+2.15%","tone":"up"},{"name":"암젠 (AMGN)","change":"+1.64%","tone":"up"},{"name":"존슨앤드존슨 (JNJ)","change":"+1.48%","tone":"up"}]},{"name":"💾 반도체","summary":"SOX -6.40%","tone":"down","desc":"샌디스크만 상승 · 메모리·파운드리·AI칩 동반 약세","stocks":[{"name":"샌디스크 (SNDK)","change":"+1.32%","tone":"up"},{"name":"마이크론 (MU)","change":"-4.47%","tone":"down"},{"name":"TSMC (TSM)","change":"-4.69%","tone":"down"},{"name":"SK하이닉스 ADR (SKHY)","change":"-5.77%","tone":"down"},{"name":"필라델피아 반도체 (SOX)","change":"-6.40%","tone":"down"},{"name":"엔비디아 (NVDA)","change":"-7.81%","tone":"down"},{"name":"브로드컴 (AVGO)","change":"-7.82%","tone":"down"},{"name":"AMD","change":"-8.01%","tone":"down"}]},{"name":"🤖 AI · 클라우드","summary":"-3.7 ~ -12.0%","tone":"down","desc":"오픈AI 4분기 매출 목표 미달 보도 여파","stocks":[{"name":"코어위브","ticker":"CRWV","change":"-12.0%","tone":"down"},{"name":"오라클 (ORCL)","change":"-9.53%","tone":"down"},{"name":"마이크로소프트 (MSFT)","change":"-3.66%","tone":"down"}]},{"name":"₿ 비트코인 · 가상자산","summary":"-9.2%","tone":"down","desc":"BTC 4만 9천 달러 선 붕괴 · ETF 순유출","stocks":[{"name":"스트래티지 (MSTR)","change":"-9.24%","tone":"down"}]}],"points":["오픈AI 4분기 매출이 내부 목표보다 약 20% 미달한다는 보도(WSJ)와 엔비디아 10-Q 분기보고서 제출 지연 보도(Semafor)가 겹치며 AI·반도체가 동반 급락했어요(엔비디아 -7.81%, 브로드컴 -7.82%, AMD -8.01%, 오라클 -9.53%).","미 NSA가 AI를 이용한 암호 해독 위험과 양자내성암호(PQC) 전환을 권고한 여파로 보안·네트워크주는 강세였고, 통신·필수소비재·헬스케어 등 방어주와 중소형주(러셀2000 +0.2%)로 자금이 옮겨 갔어요.","어젯밤(22:30 KST) 발표된 미국 11월 비농업 고용은 -6,000명으로 예상(+8.6만)을 크게 밑돌며 7월 이후 4개월 만에 감소했고, 실업률은 4.0%(전월 4.1%)로 내려왔어요.","고용은 약한데 다음 주 12/8~9 FOMC에서 기준금리 0.25%p 인상 확률이 94%대로 반영되면서 위험자산에 부담이 커졌어요. 다음 주 12/9엔 브로드컴(AVGO) 실적 발표도 예정돼 있습니다.","비트코인은 4만 9천 달러 선이 무너지며 $48,692(-5.17%)까지 밀렸고 현물 ETF에서도 하루 7.1억 달러가 순유출됐어요. 10년물 국채금리는 5.03%(-5bp), WTI 유가는 $83.19(-1.39%), 금값은 $3,807.20(+0.96%)입니다.","어제(12/4) 코스피도 같은 AI·반도체 충격과 외국인 순매도(-1조 3,379억)로 5,241.55(-5.01%)까지 빠지며 매도 사이드카가 발동됐어요."],"note":"12/4 미국 정규장 최종 마감 기준 수치입니다."},"tv":{"items":[{"channel":"MBC every1","number":"29번","time":"08:49","episode":"676회","kt":"09:00"},{"channel":"MBC 드라마넷","number":"31번","time":"10:19","episode":"676회","kt":"10:20"},{"channel":"MBC every1","number":"29번","time":"11:57","episode":"676회","kt":"12:00"},{"channel":"MBC 드라마넷","number":"31번","time":"13:30","episode":"676회","kt":"13:30"},{"channel":"MBC every1","number":"29번","time":"15:20","episode":"676회","kt":"15:20"},{"channel":"MBC 드라마넷","number":"31번","time":"16:39","episode":"676회","kt":"16:40"},{"channel":"MBC (스페셜)","number":"11번","time":"16:40","episode":"회차 미표기","kt":"16:40"},{"channel":"MBC every1","number":"29번","time":"19:02","episode":"676회","kt":"18:50"},{"channel":"MBC 드라마넷","number":"31번","time":"19:45","episode":"676회","kt":"19:50"},{"channel":"MBC every1","number":"29번","time":"23:02","episode":"676회","kt":"22:40"}],"note":"《나 혼자 산다》 최신 676회(12/4 본방, '피곤아 물렀거라~') 재방송이고, 방송사 공식 편성표(iMBC)를 1차 기준으로 정리했어요. KT 지니TV 안내표(EPG)는 당일 변경 반영이 늦거나 10~22분 차이가 날 수 있으니 리모컨 [편성표]로 한 번 더 확인하시고, 앞 프로그램 길이에 따라 5~10분 일찍 시작하거나 밀릴 수 있어요."},"local":{"title":"꿈의 오케스트라 인천 서해 제2회 정기연주회 「꿈틀꿈틀」","when":"2026-12-05(토) 15:00 · 전석 무료","place":"서해구문화회관 대공연장 (인천 서해구 서달로 190, 가정동) · 문의 032-510-6074","desc":"서해구 아동·청소년 단원 50여 명이 로시니·차이콥스키·크리스마스 페스티벌 등을 연주하는 무료 실내 공연이에요. 사전예매 필수 여부와 잔여석은 전화로 확인하시는 편이 확실합니다."}};
+  /*FALLBACK_END*/
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+  function cond(c){ return COND[c] || c || ""; }
+  function mdLink(s){
+    if(!s) return "";
+    var m = String(s).match(/^\[(.+?)\]\((.+?)\)$/);
+    if(m) return '<a href="'+esc(m[2])+'" target="_blank" rel="noopener">'+m[1]+"</a>";
+    return esc(s);
+  }
+  function fd(d){
+    if(!d) return "";
+    var p = String(d).split("-");
+    return Number(p[0])+"년 "+Number(p[1])+"월 "+Number(p[2])+"일";
+  }
+  function tickerOf(st){
+    if(st.ticker) return st.ticker;
+    var m = String(st.name||"").match(/\(([A-Za-z0-9.^]{1,12})\)/);
+    if(m) return m[1];
+    var raw = String(st.name||"").trim();
+    if(/^[A-Z.]{1,6}$/.test(raw)) return raw;
+    return "";
+  }
+
+  var main = document.getElementById("main");
+  var foot = document.getElementById("foot");
+
+  function render(b){
+    var html = "";
+
+    var dt = b.date || "";
+    var wd = "";
+    if(dt){
+      var dObj = new Date(dt+"T12:00:00");
+      var names = ["일","월","화","수","목","금","토"];
+      wd = " " + names[dObj.getDay()] + "요일";
+    }
+    document.getElementById("date").textContent = dt ? fd(dt)+wd : "";
+
+    var w = b.weather;
+    if(w){
+      var t = w.today || {}, n = w.now || {}, air = w.air || {};
+      var pm10 = air.pm10 || {}, pm25 = air.pm25 || {};
+      html += '<section class="card weather"><h2>검단사거리 날씨</h2>';
+      html += '<div class="now"><div class="temp">'+esc(n.temp)+'<small>°C</small></div>';
+      html += '<div class="cond">'+esc(cond(n.condition))+'<span>체감 '+esc(n.feels)+'°C · 습도 '+esc(n.humidity)+'%</span></div></div>';
+      html += '<div class="chips">';
+      html += '<div class="chip">오늘 최저/최고<b>'+esc(t.low)+'° / '+esc(t.high)+'°</b></div>';
+      html += '<div class="chip">강수확률<b>'+esc(t.precip)+'%</b></div>';
+      if(pm10.grade_1h) html += '<div class="chip">미세먼지 PM10<b>'+esc(pm10.grade_1h)+' '+esc(pm10.value)+'</b></div>';
+      if(pm25.grade_1h) html += '<div class="chip">초미세먼지 PM2.5<b>'+esc(pm25.grade_1h)+' '+esc(pm25.value)+'</b></div>';
+      html += '</div>';
+      if(w.next && w.next.length){
+        html += '<div class="days">';
+        w.next.forEach(function(x){
+          html += '<div class="day"><span>'+(WD[x.weekday]||"")+'요일 '+esc(cond(x.condition))+'</span><span><b>'+esc(x.low)+'° / '+esc(x.high)+'°</b> · 비 '+esc(x.precip)+'%</span></div>';
+        });
+        html += '</div>';
+      }
+      html += '</section>';
+    }
+
+    var m = b.market;
+    if(m){
+      html += '<section class="card"><h2>미국 증시</h2>';
+      if(m.items && m.items.length){
+        html += '<div class="idx">';
+        m.items.forEach(function(i){
+          var cls = i.tone === "up" ? "up" : (i.tone === "down" ? "down" : "flat");
+          html += '<div class="idx-item" data-ticker="'+esc(i.label)+'" data-name="'+esc(i.label)+'"><div class="k"><span>'+esc(i.label)+'</span><span class="chint">차트 ▾</span></div><div class="v">'+esc(i.value)+'</div><div class="c '+cls+'">'+esc(i.change)+'</div></div>';
+        });
+        html += '</div>';
+      }
+      if(m.themes && m.themes.length){
+        html += '<div class="themes">';
+        m.themes.forEach(function(th){
+          var rcls = th.tone === "up" ? "up" : (th.tone === "down" ? "down" : "flat");
+          html += '<div class="theme"><div class="theme-head"><span class="theme-name">'+esc(th.name)+'</span>';
+          if(th.summary) html += '<span class="theme-range '+rcls+'">'+esc(th.summary)+'</span>';
+          html += '</div>';
+          if(th.desc) html += '<p class="theme-desc">'+esc(th.desc)+'</p>';
+          if(th.stocks && th.stocks.length){
+            html += '<div class="trows">';
+            th.stocks.forEach(function(st){
+              var scls = st.tone === "up" ? "up" : (st.tone === "down" ? "down" : "flat");
+              var tk = tickerOf(st);
+              html += '<div class="trow"'+(tk?' data-ticker="'+esc(tk)+'" data-name="'+esc(st.name)+'"':'')+'>';
+              html += '<span class="tk">'+esc(st.name)+(tk?'<span class="chint">▾</span>':'')+'</span>';
+              html += '<span class="tc '+scls+'">'+esc(st.change)+'</span></div>';
+            });
+            html += '</div>';
+          }
+          html += '</div>';
+        });
+        html += '</div>';
+      }
+      if(m.points && m.points.length){
+        html += '<ul class="points">';
+        m.points.forEach(function(p){ html += '<li>'+esc(p)+'</li>'; });
+        html += '</ul>';
+      }
+      if(m.note) html += '<p class="note">'+esc(m.note)+'</p>';
+      html += '</section>';
+    }
+
+    var tv = b.tv;
+    if(tv && tv.items && tv.items.length){
+      html += '<section class="card"><h2>오늘 TV 재방송</h2>';
+      tv.items.forEach(function(i){
+        html += '<div class="tvrow"><span class="ch">'+esc(i.channel)+'</span>';
+        if(i.number) html += '<span class="num">'+esc(i.number)+'</span>';
+        html += '<span class="t">'+esc(i.time)+'</span>';
+        html += '<span class="ep">'+esc(i.episode||"")+(i.kt?'<span class="kt">KT 화면 '+esc(i.kt)+'</span>':"")+'</span></div>';
+      });
+      if(tv.note) html += '<p class="note">'+esc(tv.note)+'</p>';
+      html += '</section>';
+    }
+
+    var lo = b.local;
+    if(lo && lo.title){
+      html += '<section class="card wide loc"><h2>검단 생활 소식</h2>';
+      html += '<h3>'+esc(lo.title)+'</h3>';
+      if(lo.when) html += '<p class="when">'+esc(lo.when)+'</p>';
+      if(lo.desc) html += '<p>'+esc(lo.desc)+'</p>';
+      if(lo.place) html += '<p class="note">'+esc(lo.place)+'</p>';
+      if(lo.link) html += '<p><a href="'+esc(lo.link)+'" target="_blank" rel="noopener">자세히 보기</a></p>';
+      html += '</section>';
+    }
+
+    html += '<section class="card wide"><h2>바로 가기</h2><div class="quick" style="margin:0;padding:0;border:0">' +
+      '<a href="./premarket.html">📈 미국 프리마켓 상승 테마</a>' +
+      '<a href="./us-calendar.html">🇺🇸 미국 증시 캘린더</a>' +
+      '<a href="./kr-calendar.html">🇰🇷 한국 증시 캘린더</a>' +
+      '<a href="./policy-calendar.html">🏛️ 정상·정책 캘린더</a></div></section>';
+
+    if(!w && !m && !tv && !lo){
+      html = '<section class="card"><p class="empty">오늘 브리핑을 준비하고 있어요.<br>조금 뒤에 다시 열어 봐 주세요.</p></section>';
+    }
+    main.innerHTML = html;
+
+    var f = "";
+    if(w && w.attribution){
+      f += "날씨 "+mdLink(w.attribution);
+      if(w.air_attribution) f += " · 대기질 "+mdLink(w.air_attribution);
+      if(w.observed) f += " · 관측 "+esc(String(w.observed).slice(5,16));
+      f += "<br>";
+    }
+    if(b.updated){
+      var u = String(b.updated).replace("T"," ").slice(0,16);
+      f += "브리핑 정리 "+esc(u)+" · 순길 님을 위해 피클이 준비했어요.";
+    }
+    foot.innerHTML = f;
+  }
+
+  var sf = document.getElementById("sitefoot");
+  sf.innerHTML = "미국 증시 수치는 정규장 마감 기준이며, 차트는 TradingView 무료 위젯으로 표시됩니다. " +
+    "공개된 정보만 담는 페이지입니다.<br>© skilee67";
+
+  render(FALLBACK_BRIEFING);
+  fetch("data/briefing.json", {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("no"); return r.json(); })
+    .then(function(d){ if(d && d.date) render(d); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

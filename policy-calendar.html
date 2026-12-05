@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="정상·정책 캘린더 — G20·정상외교, 대통령 순방, 관세·통상 일정 (한국시간)">
+<title>정상 · 정책 캘린더 · 순길 님의 브리핑</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/calendar.css">
+<style>
+  /* 정상·정책 캘린더 색 */
+  :root{
+    --summit:#7c3aed; --summit-bg:#f2ecff;
+    --kr:#1d6feb; --kr-bg:#eaf2ff;
+    --us:#d9383a; --us-bg:#fdecec;
+    --trade:#b45309; --trade-bg:#fef3c7;
+    --accent:#7c3aed; --accent-soft:#f2ecff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --summit:#b794ff; --summit-bg:#2a2042;
+      --kr:#6ea8ff; --kr-bg:#1c2b45;
+      --us:#ff7b7b; --us-bg:#381d20;
+      --trade:#fbbf24; --trade-bg:#362912;
+      --accent:#b794ff; --accent-soft:#2a2042;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="./index.html">순길 님의 브리핑</a>
+  <div class="links">
+    <a class="lnk" href="./index.html">☀️ 아침 브리핑</a>
+    <a class="lnk" href="./premarket.html">📈 프리마켓</a>
+    <a class="lnk" href="./us-calendar.html">🇺🇸 미국 캘린더</a>
+    <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
+    <a class="lnk active" href="./policy-calendar.html">🏛️ 정상·정책</a>
+  </div>
+</nav>
+
+<div class="wrap" id="app"></div>
+
+<footer class="site-foot">
+  공식 발표된 순방·정상회의·백악관/청와대·통상 일정을 정리한 페이지입니다. 매주 일요일 저녁에 다음 주 일정을 새로 채웁니다.<br>© skilee67
+</footer>
+
+<script src="assets/calendar.js"></script>
+<script>
+CalendarPage.init({
+  dataUrl: "data/policy-calendar.json",
+  cats: [
+    { key: "summit", label: "G20·정상외교" },
+    { key: "kr", label: "이재명 대통령" },
+    { key: "us", label: "트럼프 대통령" },
+    { key: "trade", label: "관세·통상" }
+  ],
+  notice: "※ 공식 발표된 순방·정상회의·백악관/청와대·통상 일정 기준입니다. 매주 일요일 저녁에 다음 주 상세 일정을 새로 채워 드려요.",
+  fallback: { label: "정상 · 정책 캘린더", title: "정상 · 정책 캘린더", year: 2026, month: 12, today: 1, events: [], weeks: [] }
+});
+</script>
+</body>
+</html>

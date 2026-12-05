@@ -1,0 +1,110 @@
+/* 순길 님의 브리핑 — 공통 스타일 (내비게이션 · 차트 모달)
+   각 페이지의 고유 색은 페이지 안에서 :root 변수로 정의하고,
+   여기서는 --accent/--card/--line/--ink/--muted/--chip 를 그대로 씁니다. */
+
+/* ── 상단 내비게이션 ─────────────────────────────── */
+.site-nav{
+  position:sticky; top:0; z-index:60;
+  display:flex; align-items:center; gap:8px;
+  padding:7px 10px;
+  background:rgba(250,251,248,.9);
+  -webkit-backdrop-filter:saturate(1.7) blur(12px);
+  backdrop-filter:saturate(1.7) blur(12px);
+  border-bottom:1px solid #e4e8e0;
+  overflow-x:auto; overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav .brand{
+  flex:0 0 auto;
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+  color:#3f7f34; text-decoration:none; white-space:nowrap;
+  padding:4px 10px 4px 2px; margin-right:2px;
+  border-right:1px solid #e0e4dc;
+}
+.site-nav .links{display:flex; gap:3px; flex:0 0 auto}
+.site-nav a.lnk{
+  display:inline-flex; align-items:center; gap:4px;
+  white-space:nowrap; text-decoration:none;
+  font-size:12.5px; font-weight:600; line-height:1;
+  color:#5b6259; padding:7px 10px; border-radius:999px;
+  transition:background .15s, color .15s;
+}
+.site-nav a.lnk:hover{background:#eef1ea}
+.site-nav a.lnk.active{background:#e7f3e2; color:#2c6725}
+@media (prefers-color-scheme: dark){
+  .site-nav{background:rgba(17,20,18,.9); border-bottom-color:#2a302b}
+  .site-nav .brand{color:#8fd07c; border-right-color:#2a302b}
+  .site-nav a.lnk{color:#9aa39a}
+  .site-nav a.lnk:hover{background:#202620}
+  .site-nav a.lnk.active{background:#22301f; color:#a5e08f}
+}
+
+/* ── 차트 모달 ──────────────────────────────────── */
+.modal-bg{
+  position:fixed; inset:0; background:rgba(0,0,0,.55);
+  display:none; align-items:flex-end; justify-content:center;
+  z-index:120; padding:10px;
+}
+@media (min-width:640px){ .modal-bg{align-items:center} }
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--card,#fff); color:var(--ink,#111);
+  border:1px solid var(--line,#e3e7df); border-radius:20px;
+  width:100%; max-width:620px;
+  padding:14px 14px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 22px 54px rgba(0,0,0,.3);
+}
+.m-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.m-title{margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em}
+.m-sub{margin:3px 0 0; font-size:12.5px; color:var(--muted,#6b7268); line-height:1.4}
+.m-close{
+  flex:0 0 auto; border:1px solid var(--line,#e3e7df); background:var(--chip,#f2f5ee);
+  color:var(--ink,#111); border-radius:999px; width:30px; height:30px;
+  font-size:16px; line-height:1; cursor:pointer; font-family:inherit;
+}
+.m-tabs{display:flex; gap:6px; margin:12px 0 8px; flex-wrap:wrap; align-items:center}
+.m-tab{
+  border:1px solid var(--line,#e3e7df); background:var(--chip,#f2f5ee);
+  color:var(--muted,#6b7268); padding:5px 11px; border-radius:999px;
+  font-size:12px; font-weight:700; cursor:pointer; font-family:inherit;
+}
+.m-tab.active{background:var(--accent,#0f766e); color:#fff; border-color:var(--accent,#0f766e)}
+@media (prefers-color-scheme: dark){
+  .m-tab.active{color:#0b1210}
+}
+.m-ihint{margin-left:auto; font-size:11px; color:var(--muted,#6b7268)}
+.tv-wrap{
+  position:relative; height:330px; border-radius:14px; overflow:hidden;
+  background:var(--chip,#f2f5ee); border:1px solid var(--line,#e3e7df);
+}
+@media (min-width:640px){ .tv-wrap{height:400px} }
+.tv-wrap > div{width:100%; height:100%}
+.tv-msg{
+  padding:34px 14px; text-align:center; font-size:13px; color:var(--muted,#6b7268);
+  line-height:1.6;
+}
+.m-links{
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;
+}
+.m-links a{
+  font-size:12px; font-weight:600; text-decoration:none;
+  color:var(--accent,#0f766e); background:color-mix(in srgb, var(--accent,#0f766e) 12%, transparent);
+  padding:6px 10px; border-radius:9px;
+  border:1px solid color-mix(in srgb, var(--accent,#0f766e) 22%, transparent);
+}
+.m-note{margin:8px 0 0; font-size:11.5px; color:var(--muted,#6b7268); line-height:1.5}
+
+/* ── 페이지 하단 공통 푸터 ───────────────────────── */
+.site-foot{
+  max-width:760px; margin:0 auto; padding:6px 18px calc(30px + env(safe-area-inset-bottom));
+  font-size:11.5px; line-height:1.8; color:#8a9187;
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+.site-foot a{color:#8a9187}
+@media (prefers-color-scheme: dark){
+  .site-foot{color:#7f877e}
+  .site-foot a{color:#7f877e}
+}
