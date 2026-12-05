@@ -298,7 +298,10 @@ def main():
         print("차트 대상 종목이 없습니다.")
         return 0
 
-    # 국내 코드는 시장(.KS/.KQ)부터 확정
+    old_index = load_json(os.path.join(OUT_DIR, "index.json")) or {}
+    old_tickers = old_index.get("tickers") or {}
+
+    # 국내 코드는 시장(.KS/.KQ)부터 확정 — 네트워크가 막히면 지난 발행 때 쓴 심볼을 그대로 승계
     for display, info in targets.items():
         code = info.get("kr_code")
         if code and not info.get("symbol"):
@@ -307,6 +310,9 @@ def main():
             except Exception as e:  # noqa: BLE001
                 log(f"  ! {code} 시장 판별 실패: {e}")
                 sym = None
+            if not sym:
+                prev = old_tickers.get(display) or {}
+                sym = prev.get("symbol")
             if sym:
                 info["symbol"] = sym
                 log(f"  · {code} → {sym}")
@@ -338,7 +344,6 @@ def main():
                 print(f"  … {done}/{len(tasks)}")
 
     # index.json — 이전 파일 메타와 합쳐서 실패한 항목도 계속 열리게 한다
-    old_index = load_json(os.path.join(OUT_DIR, "index.json")) or {}
     old_charts = old_index.get("charts") or {}
     charts = dict(old_charts)
     for (sym, iv), res in results.items():
