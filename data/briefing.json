@@ -1,29 +1,89 @@
 {
-  "date": "2026-12-05",
-  "updated": "2026-12-05T16:20:00+09:00",
+  "date": "2026-12-06",
+  "updated": "2026-12-06T05:12:00+09:00",
   "weather": {
-    "observed": "2026-12-05 16:16",
-    "now": { "time": "2026-12-05T16:16", "temp": 9, "condition": "Heavy Rain", "feels": 5, "humidity": 89 },
-    "today": { "low": 6, "high": 10, "precip": 100 },
+    "observed": "2026-12-06 05:08",
+    "now": {
+      "time": "2026-12-06T05:08",
+      "temp": 9,
+      "condition": "Cloudy",
+      "feels": 6,
+      "humidity": 85
+    },
+    "today": {
+      "low": 9,
+      "high": 12,
+      "precip": 92
+    },
     "air": {
-      "pm10": { "value": 25, "grade_1h": "좋음" },
-      "pm25": { "value": 15, "grade_1h": "좋음" }
+      "pm10": {
+        "value": 4,
+        "grade_1h": "좋음"
+      },
+      "pm25": {
+        "value": 2,
+        "grade_1h": "좋음"
+      }
     },
     "next": [
-      { "weekday": "Sun", "condition": "Drizzle", "low": 9, "high": 13, "precip": 92 },
-      { "weekday": "Mon", "condition": "Rain", "low": 7, "high": 11, "precip": 98 },
-      { "weekday": "Tue", "condition": "Rain", "low": 5, "high": 9, "precip": 96 },
-      { "weekday": "Wed", "condition": "Rain", "low": 5, "high": 7, "precip": 92 }
+      {
+        "weekday": "Mon",
+        "condition": "Rain",
+        "low": 6,
+        "high": 11,
+        "precip": 95
+      },
+      {
+        "weekday": "Tue",
+        "condition": "Drizzle",
+        "low": 5,
+        "high": 8,
+        "precip": 94
+      },
+      {
+        "weekday": "Wed",
+        "condition": "Drizzle",
+        "low": 4,
+        "high": 7,
+        "precip": 92
+      },
+      {
+        "weekday": "Thu",
+        "condition": "Drizzle",
+        "low": 3,
+        "high": 7,
+        "precip": 85
+      }
     ],
     "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
     "air_attribution": "[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"
   },
   "market": {
     "items": [
-      { "label": "다우", "value": "50,760.79", "change": "-0.77%", "tone": "down" },
-      { "label": "S&P 500", "value": "7,297.07", "change": "-1.47%", "tone": "down" },
-      { "label": "나스닥", "value": "24,186.78", "change": "-2.37%", "tone": "down" },
-      { "label": "필라 반도체", "value": "9,362.48", "change": "-6.40%", "tone": "down" }
+      {
+        "label": "다우",
+        "value": "50,760.79",
+        "change": "-0.77%",
+        "tone": "down"
+      },
+      {
+        "label": "S&P 500",
+        "value": "7,297.07",
+        "change": "-1.47%",
+        "tone": "down"
+      },
+      {
+        "label": "나스닥",
+        "value": "24,186.78",
+        "change": "-2.37%",
+        "tone": "down"
+      },
+      {
+        "label": "필라 반도체",
+        "value": "9,362.48",
+        "change": "-6.40%",
+        "tone": "down"
+      }
     ],
     "themes": [
       {
@@ -32,11 +92,31 @@
         "tone": "up",
         "desc": "NSA 양자내성암호(PQC) 전환 권고 흐름 지속",
         "stocks": [
-          { "name": "포티넷 (FTNT)", "change": "+8.31%", "tone": "up" },
-          { "name": "아카마이 (AKAM)", "change": "+7.28%", "tone": "up" },
-          { "name": "클라우드플레어 (NET)", "change": "+2.77%", "tone": "up" },
-          { "name": "팔로알토 (PANW)", "change": "+1.02%", "tone": "up" },
-          { "name": "크라우드스트라이크 (CRWD)", "change": "-1.59%", "tone": "down" }
+          {
+            "name": "포티넷 (FTNT)",
+            "change": "+8.31%",
+            "tone": "up"
+          },
+          {
+            "name": "아카마이 (AKAM)",
+            "change": "+7.28%",
+            "tone": "up"
+          },
+          {
+            "name": "클라우드플레어 (NET)",
+            "change": "+2.77%",
+            "tone": "up"
+          },
+          {
+            "name": "팔로알토 (PANW)",
+            "change": "+1.02%",
+            "tone": "up"
+          },
+          {
+            "name": "크라우드스트라이크 (CRWD)",
+            "change": "-1.59%",
+            "tone": "down"
+          }
         ]
       },
       {
@@ -45,11 +125,31 @@
         "tone": "up",
         "desc": "방화벽·인증·보안칩·광전송 장비",
         "stocks": [
-          { "name": "한국정보인증 (053300)", "change": "+29.9%", "tone": "up" },
-          { "name": "엑스게이트 (356680)", "change": "+22.6%", "tone": "up" },
-          { "name": "파수 (150900)", "change": "+18.4%", "tone": "up" },
-          { "name": "코위버 (056360)", "change": "+15.5%", "tone": "up" },
-          { "name": "아이씨티케이 (456010)", "change": "-6.4%", "tone": "down" }
+          {
+            "name": "한국정보인증 (053300)",
+            "change": "+29.9%",
+            "tone": "up"
+          },
+          {
+            "name": "엑스게이트 (356680)",
+            "change": "+22.6%",
+            "tone": "up"
+          },
+          {
+            "name": "파수 (150900)",
+            "change": "+18.4%",
+            "tone": "up"
+          },
+          {
+            "name": "코위버 (056360)",
+            "change": "+15.5%",
+            "tone": "up"
+          },
+          {
+            "name": "아이씨티케이 (456010)",
+            "change": "-6.4%",
+            "tone": "down"
+          }
         ]
       },
       {
@@ -58,10 +158,26 @@
         "tone": "up",
         "desc": "기술주 이탈 자금 유입 · 러셀2000 +0.2%",
         "stocks": [
-          { "name": "울타뷰티 (ULTA)", "change": "+5.88%", "tone": "up" },
-          { "name": "버라이즌 (VZ)", "change": "+2.15%", "tone": "up" },
-          { "name": "암젠 (AMGN)", "change": "+1.64%", "tone": "up" },
-          { "name": "존슨앤드존슨 (JNJ)", "change": "+1.48%", "tone": "up" }
+          {
+            "name": "울타뷰티 (ULTA)",
+            "change": "+5.88%",
+            "tone": "up"
+          },
+          {
+            "name": "버라이즌 (VZ)",
+            "change": "+2.15%",
+            "tone": "up"
+          },
+          {
+            "name": "암젠 (AMGN)",
+            "change": "+1.64%",
+            "tone": "up"
+          },
+          {
+            "name": "존슨앤드존슨 (JNJ)",
+            "change": "+1.48%",
+            "tone": "up"
+          }
         ]
       },
       {
@@ -70,14 +186,46 @@
         "tone": "down",
         "desc": "샌디스크만 상승 · 메모리·파운드리·AI칩 동반 약세",
         "stocks": [
-          { "name": "샌디스크 (SNDK)", "change": "+1.32%", "tone": "up" },
-          { "name": "마이크론 (MU)", "change": "-4.47%", "tone": "down" },
-          { "name": "TSMC (TSM)", "change": "-4.69%", "tone": "down" },
-          { "name": "SK하이닉스 ADR (SKHY)", "change": "-5.77%", "tone": "down" },
-          { "name": "필라델피아 반도체 (SOX)", "change": "-6.40%", "tone": "down" },
-          { "name": "엔비디아 (NVDA)", "change": "-7.81%", "tone": "down" },
-          { "name": "브로드컴 (AVGO)", "change": "-7.82%", "tone": "down" },
-          { "name": "AMD", "change": "-8.01%", "tone": "down" }
+          {
+            "name": "샌디스크 (SNDK)",
+            "change": "+1.32%",
+            "tone": "up"
+          },
+          {
+            "name": "마이크론 (MU)",
+            "change": "-4.47%",
+            "tone": "down"
+          },
+          {
+            "name": "TSMC (TSM)",
+            "change": "-4.69%",
+            "tone": "down"
+          },
+          {
+            "name": "SK하이닉스 ADR (SKHY)",
+            "change": "-5.77%",
+            "tone": "down"
+          },
+          {
+            "name": "필라델피아 반도체 (SOX)",
+            "change": "-6.40%",
+            "tone": "down"
+          },
+          {
+            "name": "엔비디아 (NVDA)",
+            "change": "-7.81%",
+            "tone": "down"
+          },
+          {
+            "name": "브로드컴 (AVGO)",
+            "change": "-7.82%",
+            "tone": "down"
+          },
+          {
+            "name": "AMD",
+            "change": "-8.01%",
+            "tone": "down"
+          }
         ]
       },
       {
@@ -86,9 +234,21 @@
         "tone": "down",
         "desc": "오픈AI 4분기 매출 목표 미달 보도 여파",
         "stocks": [
-          { "name": "코어위브", "ticker": "CRWV", "change": "-12.0%", "tone": "down" },
-          { "name": "오라클 (ORCL)", "change": "-9.53%", "tone": "down" },
-          { "name": "마이크로소프트 (MSFT)", "change": "-3.66%", "tone": "down" }
+          {
+            "name": "코어위브",
+            "change": "-12.0%",
+            "tone": "down"
+          },
+          {
+            "name": "오라클 (ORCL)",
+            "change": "-9.53%",
+            "tone": "down"
+          },
+          {
+            "name": "마이크로소프트 (MSFT)",
+            "change": "-3.66%",
+            "tone": "down"
+          }
         ]
       },
       {
@@ -97,39 +257,32 @@
         "tone": "down",
         "desc": "BTC 4만 9천 달러 선 붕괴 · ETF 순유출",
         "stocks": [
-          { "name": "스트래티지 (MSTR)", "change": "-9.24%", "tone": "down" }
+          {
+            "name": "스트래티지 (MSTR)",
+            "change": "-9.24%",
+            "tone": "down"
+          }
         ]
       }
     ],
     "points": [
-      "오픈AI 4분기 매출이 내부 목표보다 약 20% 미달한다는 보도(WSJ)와 엔비디아 10-Q 분기보고서 제출 지연 보도(Semafor)가 겹치며 AI·반도체가 동반 급락했어요(엔비디아 -7.81%, 브로드컴 -7.82%, AMD -8.01%, 오라클 -9.53%).",
-      "미 NSA가 AI를 이용한 암호 해독 위험과 양자내성암호(PQC) 전환을 권고한 여파로 보안·네트워크주는 강세였고, 통신·필수소비재·헬스케어 등 방어주와 중소형주(러셀2000 +0.2%)로 자금이 옮겨 갔어요.",
-      "어젯밤(22:30 KST) 발표된 미국 11월 비농업 고용은 -6,000명으로 예상(+8.6만)을 크게 밑돌며 7월 이후 4개월 만에 감소했고, 실업률은 4.0%(전월 4.1%)로 내려왔어요.",
-      "고용은 약한데 다음 주 12/8~9 FOMC에서 기준금리 0.25%p 인상 확률이 94%대로 반영되면서 위험자산에 부담이 커졌어요. 다음 주 12/9엔 브로드컴(AVGO) 실적 발표도 예정돼 있습니다.",
-      "비트코인은 4만 9천 달러 선이 무너지며 $48,692(-5.17%)까지 밀렸고 현물 ETF에서도 하루 7.1억 달러가 순유출됐어요. 10년물 국채금리는 5.03%(-5bp), WTI 유가는 $83.19(-1.39%), 금값은 $3,807.20(+0.96%)입니다.",
-      "어제(12/4) 코스피도 같은 AI·반도체 충격과 외국인 순매도(-1조 3,379억)로 5,241.55(-5.01%)까지 빠지며 매도 사이드카가 발동됐어요."
+      "주말 사이 가장 큰 변수는 엔비디아입니다. 12/4 제출 지연(NT 10-Q) 공시에서 내부회계관리(ICFR)의 중대한 취약점과 이해관계 신고 누락이 드러났고, 법무부 소환장(증인 신분)과 대만 통제품 선적 재검토 사실도 명시됐습니다. 10-Q 제출 시한은 12/9(미)입니다.",
+      "정치권에서는 트럼프 대통령이 황 CEO에 대해 '범죄 혐의가 없다'며 의회 청문회 중단을 촉구해 옹호했지만, 미 상원 국방수권법(NDAA)에는 반도체 수출통제 3법이 탑재돼 12/11 셧다운 시한 전 처리 여부가 남아 있습니다.",
+      "트럼프 대통령은 레이건 국방포럼 연설에서 미국 내 공장을 짓지 않으면 업종별 100~300% 관세를 부과하겠다며 한국·중국·일본 등을 거론했고, TSMC의 애리조나 1,000억 달러 추가 투자도 언급했습니다.",
+      "가상자산은 NSA의 AI 암호 해독 경고와 위험회피가 겹치며 비트코인이 한때 $40,906까지 급락했다가, OpenAI·앤트로픽의 공동성명 이후 소폭 반등해 현재 약 $43,524(업비트 약 5,989만 원) 선에서 움직이고 있습니다.",
+      "중동에서는 후티 반군의 사우디 파라산 항구 공격과 아람코 본사 위협, 러시아의 키이우 탄도미사일 공격이 이어져 월요일 개장 시 유가·방산·위험자산 변동성에 영향을 줄 수 있습니다.",
+      "다음 주 핵심 일정(한국시간): 12/9 엔비디아 10-Q 시한 · 12/10 04:00 FOMC 결정(25bp 인상 확률 94~95%) · 12/10 15:20 한국 선물·옵션 동시만기 · 12/10 22:30 미국 11월 CPI · 12/11 미 정부 셧다운 시한."
     ],
-    "note": "12/4 미국 정규장 최종 마감 기준 수치입니다."
+    "note": "주말 휴장 중 · 12/4 미국 정규장 최종 마감 기준(주말 주요 이슈 아래 정리)"
   },
   "tv": {
-    "items": [
-      { "channel": "MBC every1", "number": "29번", "time": "08:49", "episode": "676회", "kt": "09:00" },
-      { "channel": "MBC 드라마넷", "number": "31번", "time": "10:19", "episode": "676회", "kt": "10:20" },
-      { "channel": "MBC every1", "number": "29번", "time": "11:57", "episode": "676회", "kt": "12:00" },
-      { "channel": "MBC 드라마넷", "number": "31번", "time": "13:30", "episode": "676회", "kt": "13:30" },
-      { "channel": "MBC every1", "number": "29번", "time": "15:20", "episode": "676회", "kt": "15:20" },
-      { "channel": "MBC 드라마넷", "number": "31번", "time": "16:39", "episode": "676회", "kt": "16:40" },
-      { "channel": "MBC (스페셜)", "number": "11번", "time": "16:40", "episode": "회차 미표기", "kt": "16:40" },
-      { "channel": "MBC every1", "number": "29번", "time": "19:02", "episode": "676회", "kt": "18:50" },
-      { "channel": "MBC 드라마넷", "number": "31번", "time": "19:45", "episode": "676회", "kt": "19:50" },
-      { "channel": "MBC every1", "number": "29번", "time": "23:02", "episode": "676회", "kt": "22:40" }
-    ],
-    "note": "《나 혼자 산다》 최신 676회(12/4 본방, '피곤아 물렀거라~') 재방송이고, 방송사 공식 편성표(iMBC)를 1차 기준으로 정리했어요. KT 지니TV 안내표(EPG)는 당일 변경 반영이 늦거나 10~22분 차이가 날 수 있으니 리모컨 [편성표]로 한 번 더 확인하시고, 앞 프로그램 길이에 따라 5~10분 일찍 시작하거나 밀릴 수 있어요."
+    "items": [],
+    "note": "일요일은 지정하신 예능(화·목·금·토) 재방송 안내 요일이 아니에요. 다음 안내는 화요일 《전지적 참견 시점》입니다."
   },
   "local": {
-    "title": "꿈의 오케스트라 인천 서해 제2회 정기연주회 「꿈틀꿈틀」",
-    "when": "2026-12-05(토) 15:00 · 전석 무료",
-    "place": "서해구문화회관 대공연장 (인천 서해구 서달로 190, 가정동) · 문의 032-510-6074",
-    "desc": "서해구 아동·청소년 단원 50여 명이 로시니·차이콥스키·크리스마스 페스티벌 등을 연주하는 무료 실내 공연이에요. 사전예매 필수 여부와 잔여석은 전화로 확인하시는 편이 확실합니다."
+    "title": "THE SKY184 크리스마스 주간 「Lighting the sky」 듀엣 버스킹 · LED 풍선",
+    "when": "2026-12-06(일) 14:00~18:00 (버스킹 17:00 · 점등 16:00~20:00) · 현장 자유 참여(관람 무료)",
+    "place": "THE SKY184 라운지 2층 전시실 및 홍보관 (인천 서해구 로봇랜드로 127-85) · 문의 032-577-1129",
+    "desc": "사전 신청 없이 현장에서 자유롭게 관람할 수 있어요. 왕길역·신검단 로열파크씨티 불꽃놀이·토토로파티나 드림파크 야생화단지 겨울 신규 공지는 아직 없습니다."
   }
 }
