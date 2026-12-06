@@ -233,6 +233,13 @@ def collect():
             if tk:
                 add(tk, st.get("name") or tk)
 
+    # 국내 테마 브리핑 — 6자리 코드 + 시장 접미사(.KS/.KQ)를 그대로 티커로 쓴다
+    kr_theme = load_json(os.path.join(DATA_DIR, "kr-theme.json")) or {}
+    for st in kr_theme.get("stocks") or []:
+        tk = (st.get("symbol") or st.get("code") or "").strip()
+        if tk:
+            add(tk, st.get("name") or tk)
+
     for display, info in targets.items():
         key = display.strip()
         up = key.upper()

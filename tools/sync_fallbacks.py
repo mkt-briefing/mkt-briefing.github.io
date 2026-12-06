@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TARGETS = [
     ("data/briefing.json", "index.html", "FALLBACK_BRIEFING"),
     ("data/premarket.json", "premarket.html", "PREMARKET_DATA"),
+    ("data/kr-theme.json", "kr-theme.html", "KR_THEME_DATA"),
 ]
 
 BLOCK = re.compile(r"/\*FALLBACK_START\*/.*?/\*FALLBACK_END\*/", re.S)

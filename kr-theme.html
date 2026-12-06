@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="전일 미국에서 가장 강했던 1위 테마로 보는 우리나라 관련주 — 매일 아침 7시 갱신">
+<title>국내 테마 브리핑 · 오늘의 브리핑</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  :root{
+    --bg:#f6f5ef; --card:#ffffff; --ink:#15171c; --muted:#6c7080;
+    --line:#e4e2d9; --chip:#f2f1ea;
+    --up:#d62b2b; --down:#1f5fd0;
+    --accent:#232e6e; --accent-soft:#eceefb;
+    --board:#161c31; --board-2:#232a49; --board-ink:#f3f6ff; --board-muted:#a5aecd;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1015; --card:#161a21; --ink:#eef1f7; --muted:#98a0b3;
+      --line:#272c37; --chip:#1c212a;
+      --up:#ff6f6f; --down:#71aaff;
+      --accent:#a3b8ff; --accent-soft:#1a2031;
+      --board:#151b2e; --board-2:#1f2742; --board-ink:#eff3ff; --board-muted:#96a1c4;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px 24px}
+  header{padding:2px 2px 14px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700;
+    color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:999px;
+    letter-spacing:.02em;
+  }
+  h1{margin:10px 0 4px; font-size:24px; line-height:1.28; letter-spacing:-.02em; font-weight:800}
+  h1 em{font-style:normal; color:var(--up)}
+  .asof{margin:0; font-size:12.5px; color:var(--muted); line-height:1.5}
+
+  .hero{
+    position:relative; overflow:hidden; border-radius:20px; padding:18px 18px 16px;
+    background:radial-gradient(120% 150% at 88% -20%, var(--board-2) 0%, var(--board) 62%);
+    color:var(--board-ink); box-shadow:0 10px 26px rgba(16,20,38,.18);
+  }
+  .hero .ghost{
+    position:absolute; right:-6px; top:-34px; font-family:"Do Hyeon",Pretendard,sans-serif;
+    font-size:150px; line-height:1; color:rgba(255,255,255,.06); pointer-events:none; user-select:none;
+  }
+  .hero-top{display:flex; align-items:center; gap:8px; position:relative}
+  .rankbadge{font-size:11px; font-weight:800; letter-spacing:.04em; color:#151c33; background:#ffd76a; padding:2px 8px; border-radius:6px}
+  .hero-kicker{font-size:11.5px; font-weight:600; color:var(--board-muted); letter-spacing:.02em}
+  .theme{margin:10px 0 2px; font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; font-size:27px; line-height:1.2; letter-spacing:-.01em; position:relative}
+  .theme-range{margin:0; font-family:"JetBrains Mono",Pretendard,monospace; font-size:14px; font-weight:700; color:#ff8f8f; letter-spacing:-.01em}
+  .theme-desc{margin:8px 0 0; font-size:12.5px; line-height:1.6; color:#d5dbf0; position:relative}
+  .leaders{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; position:relative}
+  .lc{display:inline-flex; align-items:baseline; gap:5px; font-size:11.5px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.09); padding:4px 8px; border-radius:8px; color:#e8ecfb; min-width:0}
+  .lc b{font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:700}
+  .lc b.u{color:#ff9c9c} .lc b.d{color:#8dbcff}
+  .lc span{color:var(--board-muted); font-size:11px}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:15px 16px 16px; margin-top:12px}
+  .card h3{margin:0 0 9px; font-size:12px; font-weight:700; color:var(--accent); letter-spacing:.06em; text-transform:uppercase}
+  .why-list{margin:0; padding:0; list-style:none; display:grid; gap:7px}
+  .why-list li{position:relative; padding-left:11px; font-size:13px; line-height:1.6}
+  .why-list li:before{content:""; position:absolute; left:0; top:9px; width:4px; height:4px; border-radius:50%; background:var(--accent); opacity:.55}
+  .why-list strong{font-weight:700}
+
+  .board{margin-top:14px}
+  .board-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px 6px}
+  .board-head h3{margin:0; font-size:15px; font-weight:800; letter-spacing:-.01em}
+  .board-head .cnt{font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; color:var(--muted); margin-left:4px}
+  .sort{font-size:11.5px; font-weight:600; color:var(--muted)}
+  .legend{display:flex; gap:10px; padding:0 2px 8px; font-size:11px; font-weight:700}
+  .legend .up{color:var(--up)} .legend .down{color:var(--down)}
+  .legend .hint{margin-left:auto; font-weight:500; color:var(--muted)}
+
+  .rows{background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden}
+  .row{
+    display:grid; grid-template-columns:24px 1fr; gap:9px; width:100%;
+    padding:13px 14px 13px 12px; text-align:left; background:none; border:0;
+    border-top:1px solid var(--line); font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .row:first-child{border-top:0}
+  .row:active{background:var(--accent-soft)}
+  .rk{font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:700; color:var(--muted); padding-top:3px; text-align:right}
+  .row.top .rk{color:var(--accent)}
+  .r-main{min-width:0}
+  .r-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .nm{font-size:15.5px; font-weight:800; letter-spacing:-.01em}
+  .code{font-family:"JetBrains Mono",monospace; font-size:10.5px; font-weight:700; color:var(--muted); background:var(--chip); padding:1px 5px; border-radius:5px; margin-left:6px}
+  .pct{font-family:"JetBrains Mono",monospace; font-size:17px; font-weight:800; letter-spacing:-.03em; white-space:nowrap}
+  .pct.up{color:var(--up)} .pct.down{color:var(--down)} .pct.flat{color:var(--muted)}
+  .r-sub{display:flex; align-items:baseline; gap:6px; margin-top:1px}
+  .px{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--muted); font-weight:600}
+  .mkt{font-size:11px; color:var(--muted)}
+  .chart-hint{font-size:10.5px; color:var(--accent); font-weight:700; margin-left:auto; white-space:nowrap}
+  .rail{display:block; height:3px; border-radius:2px; background:var(--chip); margin:8px 0 7px; overflow:hidden}
+  .rail i{display:block; height:100%; border-radius:2px}
+  .rail i.up{background:var(--up)} .rail i.down{background:var(--down)} .rail i.flat{background:var(--muted)}
+  .reason{margin:0; font-size:12.5px; line-height:1.55; color:var(--ink); opacity:.82; display:block}
+
+  .foot{margin-top:14px; padding:0 4px; font-size:11.5px; color:var(--muted); line-height:1.75}
+  .foot .next{display:inline-block; color:var(--accent); font-weight:700}
+
+  @media (min-width:820px){
+    .wrap{max-width:1040px; padding:26px 28px 32px}
+    h1{font-size:30px}
+    .asof{font-size:14px}
+    .grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:16px; align-items:start; margin-top:12px}
+    .grid2 .card{margin-top:0}
+    .board{margin-top:0}
+    .theme{font-size:31px}
+    .theme-desc{font-size:13.5px}
+    .why-list li{font-size:14.5px; line-height:1.7}
+    .nm{font-size:17px}
+    .pct{font-size:19px}
+    .px{font-size:13.5px}
+    .reason{font-size:14px; line-height:1.6}
+    .row{padding:15px 18px 15px 14px}
+    .board-head h3{font-size:17px}
+    .foot{font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="./index.html">오늘의 브리핑</a>
+  <div class="links">
+    <a class="lnk" href="./index.html">☀️ 아침 브리핑</a>
+    <a class="lnk" href="./premarket.html">📈 프리마켓</a>
+    <a class="lnk active" href="./kr-theme.html">🛡️ 국내테마</a>
+    <a class="lnk" href="./us-calendar.html">🇺🇸 미국 캘린더</a>
+    <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
+    <a class="lnk" href="./policy-calendar.html">🏛️ 정상·정책</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">🇰🇷 국내 테마 브리핑</span>
+    <h1>전일 미국 <em>1위 테마</em>로 보는<br>우리나라 관련주</h1>
+    <p class="asof" id="asof"></p>
+  </header>
+
+  <section class="hero" id="hero"></section>
+
+  <div class="grid2">
+    <section class="card">
+      <h3>왜 오늘 이 테마?</h3>
+      <ul class="why-list" id="why"></ul>
+    </section>
+
+    <section class="board">
+      <div class="board-head">
+        <h3>국내 관련주<span class="cnt" id="cnt"></span></h3>
+        <span class="sort">등락률 높은 순 ↓</span>
+      </div>
+      <div class="legend">
+        <span class="up">▲ 상승</span>
+        <span class="down">▼ 하락</span>
+        <span class="hint">종목을 누르면 차트</span>
+      </div>
+      <div class="rows" id="rows"></div>
+    </section>
+  </div>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<footer class="site-foot">
+  등락률은 직전 한국 정규장 종가 기준이며, 미국 테마 등락률은 직전 미국 정규장 종가입니다.
+  공개된 정보만 담는 페이지입니다.<br>© skilee67
+</footer>
+
+<div class="modal-bg" id="chartModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head">
+      <div>
+        <h3 class="m-title" id="mTitle"></h3>
+        <p class="m-sub" id="mSub"></p>
+      </div>
+      <button class="m-close" id="mClose" aria-label="닫기">×</button>
+    </div>
+    <div class="m-tabs">
+      <button class="m-tab active" data-iv="1d">일봉</button>
+      <button class="m-tab" data-iv="3m">3분봉</button>
+      <button class="m-tab" data-iv="15m">15분봉</button>
+      <button class="m-tab" data-iv="30m">30분봉</button>
+      <span class="m-zoom">
+        <button class="m-zbtn" id="zCross" title="십자가 추적">십자</button>
+        <button class="m-zbtn" id="zOut" title="축소">－</button>
+        <button class="m-zbtn" id="zIn" title="확대">＋</button>
+        <button class="m-zbtn" id="zEnd" title="최근">최근</button>
+      </span>
+    </div>
+    <div class="m-ohlc" id="mOhlc">캔들을 누르면 날짜별 시·고·저·종가가 표시됩니다.</div>
+    <div class="m-legend">
+      <span><i class="sw" style="background:#e03e36"></i>양봉</span>
+      <span><i class="sw" style="background:#2563eb"></i>음봉</span>
+      <span><i class="sw" style="background:#f59e0b"></i>5일선</span>
+      <span><i class="sw" style="background:#8b5cf6"></i>20일선</span>
+      <span id="legSess" style="display:none;gap:8px"><span><i class="sw" style="background:rgba(245,158,11,.28)"></i>프리</span><span><i class="sw" style="background:rgba(139,92,246,.28)"></i>애프터</span></span>
+    </div>
+    <div id="mBody"></div>
+    <div class="m-links" id="mLinks"></div>
+    <p class="m-note" id="mNote"></p>
+  </div>
+</div>
+
+<script src="assets/chart.js?v=10"></script>
+<script>
+(function(){
+  /*FALLBACK_START*/
+  var KR_THEME_DATA = {"date":"2026-12-07","updated":"2026-12-07T07:52:00+09:00","us_date":"2026-12-04","kr_date":"2026-12-04","theme":{"rank":1,"name":"🛡️ 사이버보안 · 네트워크","summary":"+1.0 ~ +20.0%","desc":"NSA·CISA 양자내성암호(PQC) 전환 권고에 보안 예산 확대 기대 · 센티널원 실적 서프라이즈(+20.00%)","leaders":[{"name":"센티널원","ticker":"S","change":"+20.00%"},{"name":"포티넷","ticker":"FTNT","change":"+8.31%"},{"name":"아카마이","ticker":"AKAM","change":"+7.28%"},{"name":"클라우드플레어","ticker":"NET","change":"+2.77%"},{"name":"팔로알토","ticker":"PANW","change":"+1.02%"},{"name":"크라우드스트라이크","ticker":"CRWD","change":"-1.59%"}]},"why":["12/4(금) 미국 정규장 6개 테마 가운데 상승 폭이 가장 컸던 건 **사이버보안 · 네트워크**입니다. 센티널원이 실적 서프라이즈로 **+20.00%**, 포티넷 **+8.31%**, 아카마이 **+7.28%**가 뒤를 받쳤습니다.","재료는 미국 NSA·CISA의 **양자내성암호(PQC) 전환 권고** — 보안 예산 확대 기대가 붙으면서 네트워크·인증 장비주로 매수세가 몰렸습니다.","같은 날 국내는 코스피 **-5.01%**, 코스닥 **-5.92%** 급락장이었는데도 보안주에는 자금이 들어왔습니다. 한국정보인증 **+29.94%**, 엑스게이트 **+22.63%**, 한컴위드 **+22.03%** — 지수와 정반대 흐름입니다.","오늘 **09:00 국내 개장**에서 이 흐름이 이어지는지(인증·네트워크 보안으로 수급 지속), 하루 만에 차익실현이 나오는지가 관전 포인트입니다."],"stocks":[{"rank":1,"code":"053300","market":"코스닥","symbol":"053300.KQ","name":"한국정보인증","close":8420,"change":"+29.94%","pct":29.94,"reason":"공공·금융 인증서(PKI) 1위. PQC 전환 권고가 인증서 재발급 수요로 가장 직접 이어지는 국내 대표 수혜주입니다."},{"rank":2,"code":"356680","market":"코스닥","symbol":"356680.KQ","name":"엑스게이트","close":31700,"change":"+22.63%","pct":22.63,"reason":"VPN·네트워크 보안 장비 전문. PQC 대응 VPN과 접속 통제 수요가 미국 네트워크 보안 강세와 같은 방향입니다."},{"rank":3,"code":"054920","market":"코스닥","symbol":"054920.KQ","name":"한컴위드","close":5900,"change":"+22.03%","pct":22.03,"reason":"인증·PKI(옛 한컴시큐어)와 DID 사업. 공공 보안 예산 확대와 PQC 인증 전환 기대가 겹치는 종목입니다."},{"rank":4,"code":"150900","market":"코스닥","symbol":"150900.KQ","name":"파수","close":10090,"change":"+18.43%","pct":18.43,"reason":"문서보안·DRM에서 데이터 중심 보안으로. 포티넷·팔로알토가 끌어올린 기업 보안 예산 확대 기대에 동행했습니다."},{"rank":5,"code":"056360","market":"코스닥","symbol":"056360.KQ","name":"코위버","close":7820,"change":"+15.51%","pct":15.51,"reason":"광전송·통신 네트워크 장비. 아카마이·클라우드플레어로 대표되는 네트워크 인프라 강세와 맞물린 국내 장비주입니다."},{"rank":6,"code":"263860","market":"코스닥","symbol":"263860.KQ","name":"지니언스","close":54400,"change":"+9.79%","pct":9.79,"reason":"NAC(네트워크 접근제어) 국내 1위. 경계 안쪽까지 검증하는 제로트러스트 수요가 미국 테마와 직결됩니다."},{"rank":7,"code":"041460","market":"코스닥","symbol":"041460.KQ","name":"한국전자인증","close":3700,"change":"+9.14%","pct":9.14,"reason":"공동인증서·PKI 전문. 인증체계가 PQC로 갈아탈 때 인증서 발급·검증 수요가 늘어나는 구조입니다."},{"rank":8,"code":"203650","market":"코스닥","symbol":"203650.KQ","name":"드림시큐리티","close":3600,"change":"+4.05%","pct":4.05,"reason":"인증·PKI·생체인증. 장중 4,200원(+21.4%)까지 올랐다가 3,600원으로 밀렸습니다."},{"rank":9,"code":"131090","market":"코스닥","symbol":"131090.KQ","name":"시큐브","close":4095,"change":"+1.24%","pct":1.24,"reason":"서버 접근제어·개인정보 암호화. 암호 모듈을 PQC로 교체하는 수요와 연결됩니다."},{"rank":10,"code":"042510","market":"코스닥","symbol":"042510.KQ","name":"라온시큐어","close":20900,"change":"+0.97%","pct":0.97,"reason":"패스키·FIDO 인증. 장중 25,500원(+23.2%)까지 급등했지만 차익실현에 강보합으로 마감했습니다."},{"rank":11,"code":"158430","market":"코스닥","symbol":"158430.KQ","name":"아톤","close":7060,"change":"+0.14%","pct":0.14,"reason":"PASS 인증·핀테크 보안. 인증 테마에 묶여 장중 8,300원(+17.7%)까지 올랐다가 보합으로 돌아왔습니다."},{"rank":12,"code":"067920","market":"코스닥","symbol":"067920.KQ","name":"이글루","close":7450,"change":"-3.12%","pct":-3.12,"reason":"SIEM·보안관제. 테마 동반 상승에도 차익 매물에 밀려 하락 마감했습니다."},{"rank":13,"code":"053800","market":"코스닥","symbol":"053800.KQ","name":"안랩","close":166400,"change":"-3.82%","pct":-3.82,"reason":"국내 백신·엔드포인트 1위. 장중 203,000원(+17.3%)까지 치솟은 뒤 166,400원으로 밀린 변동성 종목입니다."}],"note":"등락률은 12/4(금) 한국 정규장 종가 기준, 전일(12/3) 종가 대비입니다. 시세는 야후 파이낸스, 종목을 누르면 일봉·3분·15분·30분봉 캔들 차트가 열립니다.","next":"매일 07:00 갱신"};
+  /*FALLBACK_END*/
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+  function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>"); }
+  function comma(n){ return Number(n).toLocaleString("en-US"); }
+  function fd(d){
+    if(!d) return "";
+    var p=String(d).split("-");
+    var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+    var wd=["일","월","화","수","목","금","토"][dt.getDay()];
+    return Number(p[0])+"년 "+Number(p[1])+"월 "+Number(p[2])+"일("+wd+")";
+  }
+  function shortDate(d){
+    if(!d) return "";
+    var p=String(d).split("-");
+    var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+    var wd=["일","월","화","수","목","금","토"][dt.getDay()];
+    return Number(p[1])+"/"+Number(p[2])+"("+wd+")";
+  }
+  function clsOf(v){ return v>0?"up":(v<0?"down":"flat"); }
+
+  function render(d){
+    if(!d || !d.stocks || !d.stocks.length) return;
+    var th = d.theme || {};
+    var stocks = d.stocks.slice().sort(function(a,b){ return (b.pct||0)-(a.pct||0); });
+    var maxAbs = 1;
+    stocks.forEach(function(s){ maxAbs = Math.max(maxAbs, Math.abs(s.pct||0)); });
+
+    document.getElementById("asof").textContent =
+      fd(d.date) + " · 미국 " + shortDate(d.us_date) + " 정규장 · 한국 " + shortDate(d.kr_date) + " 정규장 종가";
+
+    var lds = (th.leaders||[]).map(function(l){
+      var v = Number(String(l.change||"").replace(/[+%]/g,"")) || 0;
+      return '<span class="lc"><span>'+esc(l.name)+'</span><b class="'+clsOf(v)+'">'+esc(l.change)+'</b></span>';
+    }).join("");
+    document.getElementById("hero").innerHTML =
+      '<span class="ghost">'+esc(th.rank||1)+'</span>' +
+      '<div class="hero-top"><span class="rankbadge">US '+(th.rank||1)+'위</span>' +
+      '<span class="hero-kicker">전일 미국 정규장 최강 테마</span></div>' +
+      '<h2 class="theme">'+esc(th.name)+'</h2>' +
+      '<p class="theme-range">'+esc(th.summary)+'</p>' +
+      (th.desc?'<p class="theme-desc">'+esc(th.desc)+'</p>':'') +
+      (lds?'<div class="leaders">'+lds+'</div>':'');
+
+    document.getElementById("why").innerHTML = (d.why||[]).map(function(w){ return '<li>'+rich(w)+'</li>'; }).join("");
+    document.getElementById("cnt").textContent = stocks.length;
+
+    document.getElementById("rows").innerHTML = stocks.map(function(s,i){
+      var v = Number(s.pct||0), c = clsOf(v);
+      var w = Math.max(4, Math.min(100, Math.round(Math.abs(v)/maxAbs*100)));
+      return '<div class="row'+(i<3?' top':'')+'" data-ticker="'+esc(s.symbol||s.code)+'" data-name="'+esc(s.name)+'">' +
+        '<span class="rk">'+(i+1)+'</span>' +
+        '<span class="r-main">' +
+          '<span class="r-top"><span><span class="nm">'+esc(s.name)+'</span>' +
+            '<span class="code">'+esc(s.code)+'</span></span>' +
+            '<span class="pct '+c+'">'+esc(s.change)+'</span></span>' +
+          '<span class="r-sub"><span class="px">'+comma(s.close)+'원</span>' +
+            '<span class="mkt">'+esc(s.market||"코스닥")+'</span>' +
+            '<span class="chart-hint">차트 ▾</span></span>' +
+          '<span class="rail"><i class="'+c+'" style="width:'+w+'%"></i></span>' +
+          '<span class="reason">'+esc(s.reason)+'</span>' +
+        '</span></div>';
+    }).join("");
+
+    document.getElementById("foot").innerHTML =
+      (d.note?esc(d.note)+"<br>":"") +
+      "브리핑 정리 " + esc(String(d.updated||"").replace("T"," ").slice(0,16)) +
+      " · 피클이 자동으로 정리합니다. " +
+      (d.next?'<span class="next">'+esc(d.next)+'</span>':"");
+  }
+
+  render(KR_THEME_DATA);
+  fetch("data/kr-theme.json", {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("no"); return r.json(); })
+    .then(function(d){ render(d); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
