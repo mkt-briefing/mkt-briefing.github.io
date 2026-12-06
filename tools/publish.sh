@@ -11,7 +11,8 @@ if ! python3 tools/fetch_charts.py; then
   echo "⚠️  차트 시세 생성 실패 — 기존 data/charts 파일을 그대로 씁니다."
 fi
 
-# 2) data/*.json → 각 페이지 내장 fallback 동기화
+# 2) 종목별 미니 추세선(스파크라인)용 최근 종가 채우기 → data/*.json → 페이지 fallback 동기화
+python3 tools/build_sparks.py
 python3 tools/sync_fallbacks.py
 
 # 3) JSON 유효성 검사 (깨진 파일을 올리지 않도록)

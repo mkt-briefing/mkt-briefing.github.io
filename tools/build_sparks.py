@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""data/kr-theme.json 의 각 종목에 최근 종가 배열(spark)을 채웁니다.
+
+행마다 그리는 미니 추세선(스파크라인)용으로, 최근 25거래일 일봉 종가만 담습니다.
+차트 캐시(data/charts/{SYMBOL}_1d.json)가 있으면 그것을 쓰고, 없으면 야후에서 받습니다.
+
+사용:
+    python3 tools/build_sparks.py [json 경로 ...]   # 기본: data/kr-theme.json
+"""
+
+import datetime
+import json
+import os
+import re
+import sys
+
+import requests
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHARTS = os.path.join(ROOT, "data", "charts")
+DAYS = 25
+UA = {"User-Agent": "Mozilla/5.0 (compatible; skilee67.github.io spark builder)"}
+
+
+def safe_key(sym):
+    return re.sub(r"[^A-Za-z0-9._-]", "_", sym).strip("_") or "X"
+
+
+def load(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def closes_from_cache(sym):
+    path = os.path.join(CHARTS, f"{safe_key(sym)}_1d.json")
+    d = load(path) or {}
+    cs = [c.get("c") for c in d.get("candles") or [] if c.get("c")]
+    return cs[-DAYS:] if len(cs) >= 5 else None
+
+
+def closes_from_yahoo(sym):
+    try:
+        r = requests.get(
+            f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}",
+            params={"range": "3mo", "interval": "1d"},
+            headers=UA,
+            timeout=10,
+        )
+        res = (r.json().get("chart") or {}).get("result") or []
+        if not res:
+            return None
+        q = (res[0].get("indicators") or {}).get("quote", [{}])[0]
+        cs = [round(x, 2) for x in (q.get("close") or []) if x]
+        return cs[-DAYS:] if len(cs) >= 5 else None
+    except Exception:
+        return None
+
+
+def main(paths):
+    if not paths:
+        paths = [os.path.join(ROOT, "data", "kr-theme.json")]
+    total_fill = 0
+    for path in paths:
+        data = load(path)
+        if not data:
+            print(f"건너뜀: {path} 읽기 실패")
+            continue
+        filled = 0
+        for st in data.get("stocks") or []:
+            sym = (st.get("symbol") or "").strip()
+            if not sym:
+                code = (st.get("code") or "").strip()
+                if re.fullmatch(r"\d{6}", code):
+                    sym = code + ".KQ"
+                else:
+                    continue
+            cs = closes_from_cache(sym) or closes_from_yahoo(sym)
+            if cs:
+                st["spark"] = cs
+                filled += 1
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        total_fill += filled
+        print(f"스파크 {filled}/{len(data.get('stocks') or [])}종목 · {path}")
+    return 0 if total_fill else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
