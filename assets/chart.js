@@ -6,8 +6,8 @@
  * (data/charts/index.json → data/charts/{SYMBOL}_{interval}.json)를 읽어 그립니다.
  *
  * - 일봉 / 3분봉 / 15분봉 / 30분봉, 한국시간 표시
- * - 프리장(연한 노랑)·애프터장(연한 보라) 배경 음영, 일별 세로선, 프리/애프터 범례
- * - 일봉은 전일 대비, 분봉은 프리장·정규장·애프터 등락률
+ * - 야간장(하늘색)·프리장(연한 노랑)·애프터장(연한 보라) 배경 음영, 일별 세로선, 야간/프리/애프터 범례
+ * - 일봉은 전일 대비, 분봉은 야간장·프리장·정규장·애프터 등락률
  * - 십자 추적(버튼 또는 0.22초 길게 누르기), 드래그 이동, 핀치·휠·＋/－ 확대축소, 최근
  *
  * 사용법: 페이지 어디든 <div data-ticker="NVDA" data-name="엔비디아"> 처럼
@@ -117,11 +117,11 @@
   function ivLabel() {
     if (state.iv === "1d") return "일봉";
     var kr = ((state.meta && state.meta.currency) || "USD") !== "USD";
-    return (state.iv.replace("m", "") + "분봉") + (kr ? "" : " (프리·애프터 포함)");
+    return (state.iv.replace("m", "") + "분봉") + (kr ? "" : " (야간·프리·애프터 포함)");
   }
 
   /* ── 세션별 등락률 ────────────────────────────────
-     봉 배열은 시간순이라 같은 세션(프리/정규/애프터)이라고 해도 날짜 경계에서 끊긴다.
+     봉 배열은 시간순이라 같은 세션(야간/프리/정규/애프터)이라고 해도 날짜 경계에서 끊긴다.
      바로 앞 봉과의 시각 간격이 주기의 몇 배를 넘으면 다른 세션으로 본다. */
   function tmin(d) {
     var p = String(d).split(" ");
@@ -147,7 +147,10 @@
        분봉에서는 등락률을 적지 않는다 (일봉 탭의 전일 대비가 공식 값). */
     if (((state.meta && state.meta.currency) || "USD") !== "USD") return "";
     var limit = sessLimit(state.iv), k, j;
-    var pEnd = -1, rEnd = -1, aEnd = -1;
+    var nEnd = -1, pEnd = -1, rEnd = -1, aEnd = -1;
+    for (k = cs.length - 1; k >= 0; k--) {
+      if (cs[k].s === "night") { if (nEnd === -1) nEnd = k; } else if (nEnd !== -1) break;
+    }
     for (k = cs.length - 1; k >= 0; k--) {
       if (cs[k].s === "pre") { if (pEnd === -1) pEnd = k; } else if (pEnd !== -1) break;
     }
@@ -169,6 +172,11 @@
     function prevRegClose(fromIdx) {
       for (var i = fromIdx - 1; i >= 0; i--) { if (cs[i].s === "reg" && cs[i].c) return cs[i].c; }
       return null;
+    }
+    if (nEnd !== -1) {
+      var nStart = walkBack(nEnd, "night");
+      var nBase = prevRegClose(nStart) || cs[nStart].o;
+      if (nBase) out += " · 야간 " + fmtPct(((cs[nEnd].c - nBase) / nBase) * 100);
     }
     if (pEnd !== -1) {
       var pStart = walkBack(pEnd, "pre");
@@ -320,7 +328,10 @@
       var up = c.c >= c.o;
       var col = up ? "#e03e36" : "#2563eb";
       if (state.iv !== "1d") {
-        if (c.s === "pre") {
+        if (c.s === "night") {
+        sessBg += '<rect x="' + (padL + idx * step).toFixed(1) + '" y="' + padT + '" width="' +
+          step.toFixed(2) + '" height="' + (H - padT - padB) + '" fill="rgba(14,165,233,0.10)"/>';
+      } else if (c.s === "pre") {
           sessBg += '<rect x="' + (padL + idx * step).toFixed(1) + '" y="' + padT + '" width="' +
             step.toFixed(2) + '" height="' + (H - padT - padB) + '" fill="rgba(245,158,11,0.12)"/>';
         } else if (c.s === "post") {
@@ -420,7 +431,7 @@
       crossTag.setAttribute("y", (cy + 3).toFixed(1));
       crossTag.textContent = txt;
       crossTag.setAttribute("visibility", "visible");
-      var st = state.iv !== "1d" ? (c.s === "pre" ? "[프리] " : c.s === "post" ? "[애프터] " : "[정규] ") : "";
+      var st = state.iv !== "1d" ? (c.s === "night" ? "[야간] " : c.s === "pre" ? "[프리] " : c.s === "post" ? "[애프터] " : "[정규] ") : "";
       ohlcEl.textContent = st + c.d + " | 시 " + fmtP(c.o) + " · 고 " + fmtP(c.h) +
         " · 저 " + fmtP(c.l) + " · 종 " + fmtP(c.c) + (state.iv === "1d" ? "" : " " + currency);
     }
@@ -491,7 +502,7 @@
     var note = el("mNote");
     if (note) {
       note.textContent = "차트는 야후 파이낸스 시세를 한국시간으로 그립니다. " +
-        "프리장은 연한 노랑, 애프터장은 연한 보라 바탕이고, 캔들을 0.22초 이상 누르거나 십자 버튼을 누르면 " +
+        "야간장은 하늘색, 프리장은 연한 노랑, 애프터장은 연한 보라 바탕이고, 캔들을 0.22초 이상 누르거나 십자 버튼을 누르면 " +
         "가로·세로 십자선과 시·고·저·종가가 표시됩니다.";
     }
     syncTabs();

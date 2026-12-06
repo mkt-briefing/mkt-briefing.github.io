@@ -68,6 +68,43 @@ try:
 except Exception:  # pragma: no cover
     NY_TZ = datetime.timezone(datetime.timedelta(hours=-5))
 
+
+def overnight_periods(meta):
+    """야후 meta.tradingPeriods 에 야간('overnight') 구간이 오면 평탄화해 돌려준다."""
+    tp = (meta or {}).get("tradingPeriods") or {}
+    if not isinstance(tp, dict):
+        return []
+    out = []
+    for p in tp.get("overnight") or []:
+        if isinstance(p, list):
+            out.extend(x for x in p if isinstance(x, dict))
+        elif isinstance(p, dict):
+            out.append(p)
+    return out
+
+
+def classify_session(ts, overnight=None):
+    """봉 시각(에폭)을 미국 동부시간 세션으로 나눈다.
+
+    night 21:00~03:59 · pre 04:00~09:29 · reg 09:30~15:59 · post 16:00~20:59
+    (21:00부터는 다음 날 야간장이므로 post 는 20:59 까지)
+    """
+    for p in overnight or ():
+        try:
+            if p["start"] <= ts < p["end"]:
+                return "night"
+        except Exception:
+            continue
+    et = datetime.datetime.fromtimestamp(ts, tz=NY_TZ)
+    hm = et.hour * 60 + et.minute
+    if hm >= 21 * 60 or hm < 4 * 60:
+        return "night"
+    if hm < 9 * 60 + 30:
+        return "pre"
+    if hm < 16 * 60:
+        return "reg"
+    return "post"
+
 VERBOSE = "--verbose" in sys.argv
 
 
@@ -119,6 +156,7 @@ def fetch_yahoo_candles(sym, interval):
     closes = q.get("close") or []
     vols = q.get("volume") or []
     currency = meta.get("currency", "USD")
+    overnight = overnight_periods(meta)
 
     raw_bars = []
     for i, ts in enumerate(ts_list):
@@ -152,12 +190,7 @@ def fetch_yahoo_candles(sym, interval):
         dt = datetime.datetime.fromtimestamp(ts, tz=KST).strftime(fmt)
         sess = "reg"
         if interval != "1d" and currency == "USD":
-            et = datetime.datetime.fromtimestamp(ts, tz=NY_TZ)
-            hm = et.hour * 60 + et.minute
-            if hm < 9 * 60 + 30:
-                sess = "pre"
-            elif hm > 16 * 60:      # 16:00 봉은 정규장 마감(동시호가) 체결로 본다
-                sess = "post"
+            sess = classify_session(ts, overnight)
         candles.append({
             "d": dt,
             "s": sess,
