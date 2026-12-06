@@ -355,7 +355,7 @@
     var scls = signCls(st.change, st.tone);
     var tk = tickerOf(st);
     return '<div class="trow"' + (tk ? ' data-ticker="' + esc(tk) + '" data-name="' + esc(st.name) + '"' : '') + '>' +
-      '<span class="tk">' + esc(st.name) + (tk ? '<span class="chint">▾</span>' : '') + '</span>' +
+      '<span class="tk">' + esc(st.name) + (tk ? '<span class="chint">차트 ▾</span>' : '') + '</span>' +
       '<span class="tc ' + scls + '">' + esc(st.change) + '</span></div>';
   }
 
