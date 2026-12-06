@@ -116,7 +116,8 @@
 
   function ivLabel() {
     if (state.iv === "1d") return "일봉";
-    return (state.iv.replace("m", "") + "분봉 (프리·애프터 포함)");
+    var kr = ((state.meta && state.meta.currency) || "USD") !== "USD";
+    return (state.iv.replace("m", "") + "분봉") + (kr ? "" : " (프리·애프터 포함)");
   }
 
   /* ── 세션별 등락률 ────────────────────────────────
@@ -142,16 +143,9 @@
       }
       return out;
     }
-    /* 국내 종목(KRW)은 프리·애프터장이 없으니 분봉에서도 '전일 대비'로만 적는다 */
-    if (((state.meta && state.meta.currency) || "USD") !== "USD") {
-      var lastDay = String(last.d).slice(0, 5);
-      for (var q = cs.length - 1; q >= 0; q--) {
-        if (String(cs[q].d).slice(0, 5) !== lastDay && cs[q].c) {
-          return " · 전일 대비 " + fmtPct(((last.c - cs[q].c) / cs[q].c) * 100);
-        }
-      }
-      return "";
-    }
+    /* 국내 종목(KRW)은 프리·애프터장이 없고, 야후 분봉의 마지막 봉이 종가를 따로 담아
+       분봉에서는 등락률을 적지 않는다 (일봉 탭의 전일 대비가 공식 값). */
+    if (((state.meta && state.meta.currency) || "USD") !== "USD") return "";
     var limit = sessLimit(state.iv), k, j;
     var pEnd = -1, rEnd = -1, aEnd = -1;
     for (k = cs.length - 1; k >= 0; k--) {
