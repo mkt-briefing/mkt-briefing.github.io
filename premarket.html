@@ -269,14 +269,14 @@
         var x = tx(t);
         var isLabel = ((t + 32400) % step) === 0 || t === firstTick;
         ticks += '<line x1="' + x.toFixed(1) + '" y1="' + (plotTop + plotH) + '" x2="' + x.toFixed(1) +
-          '" y2="' + (axisY - 1) + '" stroke="var(--muted)" stroke-width="1" opacity="' + (isLabel ? ".5" : ".22") + '"/>';
+          '" y2="' + (axisY - 1) + '" stroke="var(--muted)" stroke-width="1" opacity="' + (isLabel ? ".5" : ".3") + '"/>';
         if(isLabel){
           var anchor = "middle", lx = x;
           if(x < 14){ anchor = "start"; lx = padX; }
           else if(x > W - 14){ anchor = "end"; lx = W - padX; }
           if(lastX < -9000 || (lx - lastX) >= 40){
             labels += '<text x="' + lx.toFixed(1) + '" y="' + (axisY + 9) + '" text-anchor="' + anchor +
-              '" font-size="8.5" fill="var(--muted)" font-family="JetBrains Mono,Pretendard,monospace">' + kstHM(t) + '</text>';
+              '" font-size="' + (W >= 420 ? "9.5" : "8.5") + '" fill="var(--muted)" font-family="JetBrains Mono,Pretendard,monospace">' + kstHM(t) + '</text>';
             lastX = lx;
           }
         }
