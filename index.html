@@ -73,6 +73,8 @@
   .theme-range{font-size:12px;font-weight:700;white-space:nowrap}
   .theme-desc{font-size:12px;color:var(--muted);margin:0 0 6px}
   .trows{display:grid;gap:3px}
+  .kr-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:8px 0 2px;padding-top:7px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:var(--muted)}
+  .kr-head .theme-range{font-size:11.5px}
   .trow{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 6px;border-radius:7px;cursor:pointer;gap:8px}
   .trow:hover,.trow:active{background:var(--accent-soft)}
   .trow .tk{color:var(--ink)}
@@ -137,6 +139,7 @@
     .theme-desc{font-size:14px;margin-bottom:8px}
     .trow{font-size:15px;padding:6px 8px}
     .trow .chint{font-size:12.5px}
+    .kr-head{font-size:13px;margin-top:10px}
     ul.points li{font-size:16.5px;line-height:1.75;margin:10px 0;padding-left:15px}
     ul.points li:before{top:12px;width:5px;height:5px}
     .tvrow{font-size:16px;padding:11px 0}
@@ -263,15 +266,100 @@
     var v = chgVal(st && st.change);
     return v === null ? -Infinity : v;
   }
+  function sortStocks(list){
+    return (list || []).slice().sort(function(a, z){ return stockKey(z) - stockKey(a); });
+  }
+  function isKrStock(st){
+    var n = String((st && st.name) || "");
+    return /\(\d{6}\)/.test(n) || /\.(KS|KQ)\)?$/.test(n.trim());
+  }
+  function isKrTheme(th){
+    if(!th) return false;
+    if((th.kr && th.kr.length) || (th.stocks_kr && th.stocks_kr.length)) return false;
+    var ss = th.stocks || [];
+    var name = String(th.name || "");
+    if(!ss.length) return /국내|한국|🇰🇷/.test(name) && /관련주/.test(name);
+    var k = 0;
+    ss.forEach(function(st){ if(isKrStock(st)) k++; });
+    return k === ss.length;
+  }
   function themeKey(th){
     var a = numsOf(th && th.summary);
     if(a.length) return Math.max.apply(null, a);
     var best = null;
     ((th && th.stocks) || []).forEach(function(st){
+      if(isKrStock(st)) return;
       var v = chgVal(st.change);
       if(v !== null && (best === null || v > best)) best = v;
     });
     return best === null ? -Infinity : best;
+  }
+  // 테마 이름 짜깁기로 '국내 관련주' 블록을 알맞은 미국 테마에 붙임
+  function nameKey(s){
+    return String(s == null ? "" : s)
+      .replace(/국내|한국|관련주|종목|종가|테마|증시/g, " ")
+      .replace(/[^가-힣A-Za-z]/g, " ")
+      .toLowerCase();
+  }
+  function grams(s){
+    var t = nameKey(s).replace(/\s+/g, ""), out = {}, i;
+    for(i = 0; i < t.length - 1; i++) out[t.substr(i, 2)] = 1;
+    return out;
+  }
+  function similarity(a, b){
+    var A = grams(a), B = grams(b), n = 0, k;
+    for(k in A) if(B.hasOwnProperty(k)) n++;
+    return n;
+  }
+  function buildThemes(list){
+    var all = list || [], us = [], krOnly = [], out = [], orphans = [];
+    all.forEach(function(th, idx){
+      if(isKrTheme(th)) krOnly.push({th: th, idx: idx});
+      else us.push({th: th, idx: idx});
+    });
+    if(!us.length){
+      return all.map(function(th){ return {th: th, kr: []}; });
+    }
+    out = us.map(function(x){ return {th: x.th, kr: []}; });
+    krOnly.forEach(function(k){
+      var best = null, bestScore = 0;
+      us.forEach(function(x){
+        var sc = similarity(k.th.name, x.th.name);
+        if(sc > bestScore){ bestScore = sc; best = x; }
+        else if(sc === bestScore && sc > 0 && best && Math.abs(x.idx - k.idx) < Math.abs(best.idx - k.idx)){ best = x; }
+      });
+      if(best){
+        out.forEach(function(o){ if(o.th === best.th) o.kr.push(k.th); });
+      } else {
+        orphans.push(k);
+      }
+    });
+    out.sort(function(a, z){ return themeKey(z.th) - themeKey(a.th); });
+    orphans.forEach(function(x){ out.push({th: x.th, kr: []}); });
+    return out;
+  }
+  function krGroups(blk, th){
+    var groups = [];
+    (blk.kr || []).forEach(function(k){
+      var par = String(k.name || "").match(/\(([^)]+)\)/);
+      groups.push({
+        note: par ? " (" + par[1] + ")" : "",
+        desc: k.desc || "",
+        range: numsOf(k.summary).length ? k.summary : "",
+        rangeCls: signCls(k.summary, k.tone),
+        stocks: k.stocks || []
+      });
+    });
+    var extra = th.kr || th.stocks_kr || [];
+    if(extra.length) groups.push({note: "", desc: "", range: "", rangeCls: "flat", stocks: extra});
+    return groups;
+  }
+  function stockRowHtml(st){
+    var scls = signCls(st.change, st.tone);
+    var tk = tickerOf(st);
+    return '<div class="trow"' + (tk ? ' data-ticker="' + esc(tk) + '" data-name="' + esc(st.name) + '"' : '') + '>' +
+      '<span class="tk">' + esc(st.name) + (tk ? '<span class="chint">▾</span>' : '') + '</span>' +
+      '<span class="tc ' + scls + '">' + esc(st.change) + '</span></div>';
   }
 
   function render(b){
@@ -299,23 +387,23 @@
       }
       if(m.themes && m.themes.length){
         html += '<div class="themes">';
-        m.themes.slice().sort(function(a, z){ return themeKey(z) - themeKey(a); }).forEach(function(th){
+        buildThemes(m.themes).forEach(function(blk){
+          var th = blk.th;
           var rcls = signCls(th.summary, th.tone);
           html += '<div class="theme"><div class="theme-head"><span class="theme-name">'+esc(th.name)+'</span>';
           if(th.summary) html += '<span class="theme-range '+rcls+'">'+esc(th.summary)+'</span>';
           html += '</div>';
           if(th.desc) html += '<p class="theme-desc">'+esc(th.desc)+'</p>';
           if(th.stocks && th.stocks.length){
-            html += '<div class="trows">';
-            th.stocks.slice().sort(function(a, z){ return stockKey(z) - stockKey(a); }).forEach(function(st){
-              var scls = signCls(st.change, st.tone);
-              var tk = tickerOf(st);
-              html += '<div class="trow"'+(tk?' data-ticker="'+esc(tk)+'" data-name="'+esc(st.name)+'"':'')+'>';
-              html += '<span class="tk">'+esc(st.name)+(tk?'<span class="chint">▾</span>':'')+'</span>';
-              html += '<span class="tc '+scls+'">'+esc(st.change)+'</span></div>';
-            });
-            html += '</div>';
+            html += '<div class="trows">' + sortStocks(th.stocks).map(stockRowHtml).join("") + '</div>';
           }
+          krGroups(blk, th).forEach(function(g){
+            html += '<div class="kr-head"><span>🇰🇷 우리나라 관련주'+g.note+'</span>';
+            if(g.range) html += '<span class="theme-range '+g.rangeCls+'">'+esc(g.range)+'</span>';
+            html += '</div>';
+            if(g.desc) html += '<p class="theme-desc">'+esc(g.desc)+'</p>';
+            html += '<div class="trows">' + sortStocks(g.stocks).map(stockRowHtml).join("") + '</div>';
+          });
           html += '</div>';
         });
         html += '</div>';
