@@ -123,3 +123,19 @@
   .site-foot{color:#7f877e}
   .site-foot a{color:#7f877e}
 }
+
+/* ── PC(820px+) 가독성 · 네이버/다음 뉴스 크기 ───────── */
+@media (min-width:820px){
+  .site-nav{padding:10px 24px; gap:12px}
+  .site-nav .brand{font-size:15px; padding:5px 14px 5px 4px}
+  .site-nav a.lnk{font-size:14.5px; padding:8px 14px}
+  .site-foot{max-width:1040px; padding:8px 28px 38px; font-size:13px}
+  .modal{max-width:740px; padding:20px 22px 22px}
+  .m-title{font-size:20px}
+  .m-sub{font-size:14.5px}
+  .m-tab{font-size:14px; padding:6px 14px}
+  .m-zbtn{font-size:13.5px; padding:5px 11px}
+  .m-ohlc{font-size:13.5px; padding:9px 12px}
+  .m-legend{font-size:13px}
+  .m-note{font-size:13px}
+}
