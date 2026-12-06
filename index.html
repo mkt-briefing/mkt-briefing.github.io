@@ -157,6 +157,7 @@
   <a class="brand" href="./index.html">오늘의 브리핑</a>
   <div class="links">
     <a class="lnk active" href="./index.html">☀️ 아침 브리핑</a>
+    <a class="lnk" href="./life.html">🌤️ 날씨·TV·행사</a>
     <a class="lnk" href="./premarket.html">📈 프리마켓</a>
     <a class="lnk" href="./us-calendar.html">🇺🇸 미국 캘린더</a>
     <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
@@ -168,7 +169,7 @@
   <header>
     <p class="date" id="date"></p>
     <h1>아침 브리핑</h1>
-    <p class="place" id="place">검단사거리 · 인천 검단구</p>
+    <p class="place" id="place">미국 증시 · 테마별 요약 · 국내 관련주</p>
   </header>
   <main id="main"></main>
   <footer id="foot"></footer>
@@ -260,32 +261,9 @@
     }
     document.getElementById("date").textContent = dt ? fd(dt)+wd : "";
 
-    var w = b.weather;
-    if(w){
-      var t = w.today || {}, n = w.now || {}, air = w.air || {};
-      var pm10 = air.pm10 || {}, pm25 = air.pm25 || {};
-      html += '<section class="card weather"><h2>검단사거리 날씨</h2>';
-      html += '<div class="now"><div class="temp">'+esc(n.temp)+'<small>°C</small></div>';
-      html += '<div class="cond">'+esc(cond(n.condition))+'<span>체감 '+esc(n.feels)+'°C · 습도 '+esc(n.humidity)+'%</span></div></div>';
-      html += '<div class="chips">';
-      html += '<div class="chip">오늘 최저/최고<b>'+esc(t.low)+'° / '+esc(t.high)+'°</b></div>';
-      html += '<div class="chip">강수확률<b>'+esc(t.precip)+'%</b></div>';
-      if(pm10.grade_1h) html += '<div class="chip">미세먼지 PM10<b>'+esc(pm10.grade_1h)+' '+esc(pm10.value)+'</b></div>';
-      if(pm25.grade_1h) html += '<div class="chip">초미세먼지 PM2.5<b>'+esc(pm25.grade_1h)+' '+esc(pm25.value)+'</b></div>';
-      html += '</div>';
-      if(w.next && w.next.length){
-        html += '<div class="days">';
-        w.next.forEach(function(x){
-          html += '<div class="day"><span>'+(WD[x.weekday]||"")+'요일 '+esc(cond(x.condition))+'</span><span><b>'+esc(x.low)+'° / '+esc(x.high)+'°</b> · 비 '+esc(x.precip)+'%</span></div>';
-        });
-        html += '</div>';
-      }
-      html += '</section>';
-    }
-
     var m = b.market;
     if(m){
-      html += '<section class="card"><h2>미국 증시</h2>';
+      html += '<section class="card wide"><h2>미국 증시</h2>';
       if(m.items && m.items.length){
         html += '<div class="idx">';
         m.items.forEach(function(i){
@@ -326,48 +304,19 @@
       html += '</section>';
     }
 
-    var tv = b.tv;
-    if(tv && tv.items && tv.items.length){
-      html += '<section class="card"><h2>오늘 TV 재방송</h2>';
-      tv.items.forEach(function(i){
-        html += '<div class="tvrow"><span class="ch">'+esc(i.channel)+'</span>';
-        if(i.number) html += '<span class="num">'+esc(i.number)+'</span>';
-        html += '<span class="t">'+esc(i.time)+'</span>';
-        html += '<span class="ep">'+esc(i.episode||"")+(i.kt?'<span class="kt">KT 화면 '+esc(i.kt)+'</span>':"")+'</span></div>';
-      });
-      if(tv.note) html += '<p class="note">'+esc(tv.note)+'</p>';
-      html += '</section>';
-    }
-
-    var lo = b.local;
-    if(lo && lo.title){
-      html += '<section class="card wide loc"><h2>검단 생활 소식</h2>';
-      html += '<h3>'+esc(lo.title)+'</h3>';
-      if(lo.when) html += '<p class="when">'+esc(lo.when)+'</p>';
-      if(lo.desc) html += '<p>'+esc(lo.desc)+'</p>';
-      if(lo.place) html += '<p class="note">'+esc(lo.place)+'</p>';
-      if(lo.link) html += '<p><a href="'+esc(lo.link)+'" target="_blank" rel="noopener">자세히 보기</a></p>';
-      html += '</section>';
-    }
-
     html += '<section class="card wide"><h2>바로 가기</h2><div class="quick" style="margin:0;padding:0;border:0">' +
+      '<a href="./life.html">🌤️ 날씨 · TV · 지역행사</a>' +
       '<a href="./premarket.html">📈 미국 프리마켓 상승 테마</a>' +
       '<a href="./us-calendar.html">🇺🇸 미국 증시 캘린더</a>' +
       '<a href="./kr-calendar.html">🇰🇷 한국 증시 캘린더</a>' +
       '<a href="./policy-calendar.html">🏛️ 정상·정책 캘린더</a></div></section>';
 
-    if(!w && !m && !tv && !lo){
-      html = '<section class="card"><p class="empty">오늘 브리핑을 준비하고 있어요.<br>조금 뒤에 다시 열어 봐 주세요.</p></section>';
+    if(!m){
+      html = '<section class="card wide"><p class="empty">오늘 증시 브리핑을 준비하고 있어요.<br>조금 뒤에 다시 열어 봐 주세요.</p></section>';
     }
     main.innerHTML = html;
 
     var f = "";
-    if(w && w.attribution){
-      f += "날씨 "+mdLink(w.attribution);
-      if(w.air_attribution) f += " · 대기질 "+mdLink(w.air_attribution);
-      if(w.observed) f += " · 관측 "+esc(String(w.observed).slice(5,16));
-      f += "<br>";
-    }
     if(b.updated){
       var u = String(b.updated).replace("T"," ").slice(0,16);
       f += "브리핑 정리 "+esc(u)+" · 피클이 자동으로 정리합니다.";

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-06",
+  "updated": "2026-12-06T09:10:00+09:00",
+  "weather": {
+    "observed": "2026-12-06 05:08",
+    "now": { "time": "2026-12-06T05:08", "temp": 9, "condition": "Cloudy", "feels": 6, "humidity": 85 },
+    "today": { "low": 9, "high": 12, "precip": 92 },
+    "air": {
+      "pm10": { "value": 4, "grade_1h": "좋음" },
+      "pm25": { "value": 2, "grade_1h": "좋음" }
+    },
+    "next": [
+      { "weekday": "Mon", "condition": "Rain", "low": 6, "high": 11, "precip": 95 },
+      { "weekday": "Tue", "condition": "Drizzle", "low": 5, "high": 8, "precip": 94 },
+      { "weekday": "Wed", "condition": "Drizzle", "low": 4, "high": 7, "precip": 92 }
+    ],
+    "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
+    "air_attribution": "[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"
+  },
+  "tv": {
+    "items": [],
+    "note": "일요일은 지정하신 예능(화·목·금·토) 재방송 안내 요일이 아니에요. 다음 안내는 화요일 《전지적 참견 시점》입니다."
+  },
+  "local": {
+    "title": "THE SKY184 크리스마스 주간 「Lighting the sky」 듀엣 버스킹 · LED 풍선",
+    "when": "2026-12-06(일) 14:00~18:00 (버스킹 17:00 · 점등 16:00~20:00) · 현장 자유 참여(관람 무료)",
+    "place": "THE SKY184 라운지 2층 전시실 및 홍보관 (인천 서해구 로봇랜드로 127-85) · 문의 032-577-1129",
+    "desc": "사전 신청 없이 현장에서 자유롭게 관람할 수 있어요. 왕길역·신검단 로열파크씨티 불꽃놀이·토토로파티나 드림파크 야생화단지 겨울 신규 공지는 아직 없습니다."
+  }
+}
