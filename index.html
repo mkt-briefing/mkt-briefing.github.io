@@ -73,8 +73,6 @@
   .theme-range{font-size:12px;font-weight:700;white-space:nowrap}
   .theme-desc{font-size:12px;color:var(--muted);margin:0 0 6px}
   .trows{display:grid;gap:3px}
-  .kr-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:8px 0 2px;padding-top:7px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:var(--muted)}
-  .kr-head .theme-range{font-size:11.5px}
   .trow{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 6px;border-radius:7px;cursor:pointer;gap:8px}
   .trow:hover,.trow:active{background:var(--accent-soft)}
   .trow .tk{color:var(--ink)}
@@ -139,7 +137,6 @@
     .theme-desc{font-size:14px;margin-bottom:8px}
     .trow{font-size:15px;padding:6px 8px}
     .trow .chint{font-size:12.5px}
-    .kr-head{font-size:13px;margin-top:10px}
     ul.points li{font-size:16.5px;line-height:1.75;margin:10px 0;padding-left:15px}
     ul.points li:before{top:12px;width:5px;height:5px}
     .tvrow{font-size:16px;padding:11px 0}
@@ -171,7 +168,7 @@
   <header>
     <p class="date" id="date"></p>
     <h1>아침 브리핑</h1>
-    <p class="place" id="place">미국 증시 · 테마별 요약 · 국내 관련주</p>
+    <p class="place" id="place">미국 증시 · 테마별 요약</p>
   </header>
   <main id="main"></main>
   <footer id="foot"></footer>
@@ -223,7 +220,7 @@
   var WD = {Mon:"월",Tue:"화",Wed:"수",Thu:"목",Fri:"금",Sat:"토",Sun:"일"};
 
   /*FALLBACK_START*/
-  var FALLBACK_BRIEFING = {"date":"2026-12-07","updated":"2026-12-07T06:56:00+09:00","market":{"items":[{"label":"다우","value":"50,760.79","change":"-0.77%","tone":"down"},{"label":"S&P 500","value":"7,297.07","change":"-1.47%","tone":"down"},{"label":"나스닥","value":"24,186.78","change":"-2.37%","tone":"down"},{"label":"필라 반도체","value":"9,362.48","change":"-6.40%","tone":"down"},{"label":"코스피","value":"5,241.55","change":"-5.01%","tone":"down"}],"themes":[{"name":"🛡️ 사이버보안 · 네트워크","summary":"+1.0 ~ +20.0%","tone":"up","desc":"NSA·CISA 양자내성암호(PQC) 전환 권고에 보안 예산 확대 기대 · 센티널원 실적 서프라이즈(+20%)","stocks":[{"name":"센티널원 (S)","change":"+20.00%","tone":"up"},{"name":"포티넷 (FTNT)","change":"+8.31%","tone":"up"},{"name":"아카마이 (AKAM)","change":"+7.28%","tone":"up"},{"name":"클라우드플레어 (NET)","change":"+2.77%","tone":"up"},{"name":"팔로알토 (PANW)","change":"+1.02%","tone":"up"},{"name":"크라우드스트라이크 (CRWD)","change":"-1.59%","tone":"down"}],"kr":[{"name":"한국정보인증 (053300)","change":"+29.94%","tone":"up"},{"name":"엑스게이트 (356680)","change":"+22.63%","tone":"up"},{"name":"한컴위드 (054920)","change":"+22.03%","tone":"up"},{"name":"파수AI (150900)","change":"+18.43%","tone":"up"},{"name":"코위버 (056360)","change":"+15.51%","tone":"up"},{"name":"지니언스 (263860)","change":"+13.42%","tone":"up"},{"name":"드림시큐리티 (203650)","change":"+4.05%","tone":"up"}]},{"name":"🛒 방어주 · 소비 · 통신","summary":"+1.5 ~ +5.9%","tone":"up","desc":"기술주 이탈 자금이 경기방어·소비재로 · S&P 11개 업종 중 6개 하락, IT -3.8%","stocks":[{"name":"울타뷰티 (ULTA)","change":"+5.88%","tone":"up"},{"name":"포드 (F)","change":"+5.83%","tone":"up"},{"name":"쿠퍼 (COO)","change":"+5.68%","tone":"up"},{"name":"SBA커뮤니케이션 (SBAC)","change":"+4.58%","tone":"up"},{"name":"뉴코어 (NUE)","change":"+4.28%","tone":"up"},{"name":"버라이즌 (VZ)","change":"+2.15%","tone":"up"},{"name":"암젠 (AMGN)","change":"+1.64%","tone":"up"},{"name":"존슨앤드존슨 (JNJ)","change":"+1.48%","tone":"up"}],"kr":[{"name":"KT&G (033780)","change":"+1.01%","tone":"up"},{"name":"삼성바이오로직스 (207940)","change":"+0.46%","tone":"up"},{"name":"KB금융 (105560)","change":"-0.80%","tone":"down"},{"name":"신한지주 (055550)","change":"-0.80%","tone":"down"},{"name":"SK텔레콤 (017670)","change":"-1.27%","tone":"down"}]},{"name":"🤖 AI · 클라우드","summary":"-3.7 ~ -12.2%","tone":"down","desc":"오픈AI 4분기 매출 목표 20% 미달 · 앤트로픽은 나스닥100 조기 편입(12/21)으로 홀로 강세","stocks":[{"name":"앤트로픽 (ANT)","change":"+4.10%","tone":"up"},{"name":"마이크로소프트 (MSFT)","change":"-3.66%","tone":"down"},{"name":"오라클 (ORCL)","change":"-9.44%","tone":"down"},{"name":"네비우스 (NBIS)","change":"-11.49%","tone":"down"},{"name":"코어위브 (CRWV)","change":"-12.23%","tone":"down"}],"kr":[{"name":"카카오 (035720)","change":"-4.09%","tone":"down"},{"name":"NAVER (035420)","change":"-4.36%","tone":"down"},{"name":"LG씨엔에스 (064400)","change":"-6.40%","tone":"down"}]},{"name":"₿ 비트코인 · 가상자산","summary":"-6.2 ~ -9.2%","tone":"down","desc":"BTC 주중 4만1천달러까지 급락 후 주말 4만6,600달러 반등 · 현물 ETF 12거래일 연속 유출","stocks":[{"name":"코인베이스 (COIN)","change":"-6.22%","tone":"down"},{"name":"스트래티지 (MSTR)","change":"-9.24%","tone":"down"}],"kr":[{"name":"쿠콘 (294570)","change":"-13.88%","tone":"down"},{"name":"우리기술투자 (041190)","change":"-13.50%","tone":"down"},{"name":"헥토파이낸셜 (234340)","change":"-9.10%","tone":"down"},{"name":"카카오페이 (377300)","change":"-7.97%","tone":"down"},{"name":"한화투자증권 (003530)","change":"-7.29%","tone":"down"},{"name":"갤럭시아머니트리 (094480)","change":"-5.92%","tone":"down"}]},{"name":"💾 반도체","summary":"SOX -6.40%","tone":"down","desc":"엔비디아 10-Q 지연 · 키옥시아 미국 상장 추진에 메모리·파운드리·AI칩 동반 급락","stocks":[{"name":"샌디스크 (SNDK)","change":"+1.33%","tone":"up"},{"name":"마이크론 (MU)","change":"-4.47%","tone":"down"},{"name":"TSMC (TSM)","change":"-4.69%","tone":"down"},{"name":"SK하이닉스 ADR (SKHY)","change":"-5.77%","tone":"down"},{"name":"필라델피아 반도체 (SOX)","change":"-6.40%","tone":"down"},{"name":"인텔 (INTC)","change":"-7.22%","tone":"down"},{"name":"엔비디아 (NVDA)","change":"-7.81%","tone":"down"},{"name":"브로드컴 (AVGO)","change":"-7.82%","tone":"down"},{"name":"AMD","change":"-8.01%","tone":"down"},{"name":"ARM","change":"-10.15%","tone":"down"}],"kr":[{"name":"삼성전자 (005930)","change":"-6.07%","tone":"down"},{"name":"SK하이닉스 (000660)","change":"-6.28%","tone":"down"},{"name":"SK스퀘어 (402340)","change":"-6.82%","tone":"down"},{"name":"삼성전기 (009150)","change":"-8.96%","tone":"down"}]},{"name":"⚛️ 양자컴퓨팅","summary":"-9.3 ~ -11.3%","tone":"down","desc":"PQC 전환 수혜 기대에도 이틀 급등분 차익실현 · 국내는 라닉스·한국정보인증 상한가로 역행","stocks":[{"name":"퀀텀컴퓨팅 (QUBT)","change":"-9.34%","tone":"down"},{"name":"아이온큐 (IONQ)","change":"-10.54%","tone":"down"},{"name":"디웨이브 (QBTS)","change":"-10.62%","tone":"down"},{"name":"리게티 (RGTI)","change":"-11.26%","tone":"down"}],"kr":[{"name":"라닉스 (317120)","change":"+29.99%","tone":"up"},{"name":"우리넷 (115440)","change":"+1.61%","tone":"up"},{"name":"우리로 (046970)","change":"-7.55%","tone":"down"},{"name":"아이씨티케이 (456010)","change":"-13.05%","tone":"down"}]}],"points":["주말의 핵심은 엔비디아입니다. 12/4 장 마감 뒤(한국시간 12/5 오전 6시 45분) 제출한 지연 신고서(NT 10-Q)에 내부회계관리(ICFR) 중대 취약점 2건이 담겼습니다. ‘경영진이 톤 앳 더 톱(tone at the top)을 세우지 못했고, 이해충돌 관계 신고와 내부 제보 상향이 제대로 이뤄지지 않았다’는 내용입니다. 회사는 2026 회계연도 10-K의 내부통제 결론과 PwC 감사의견, 올해 1·2분기 공시통제 결론까지 더는 신뢰할 수 없다고 밝혔습니다(과거 재무제표 숫자 자체의 오류는 없다고 선을 그음). 대만 통제품목 출하 재검토, 의회 청문회 이후 공시 재검토도 함께 적었습니다. 10-Q 새 기한은 12/9(미) = 한국시간 12/10 오전 7시 30분입니다.","이 신고서 내용은 12/4 정규장에 아직 반영되지 않았습니다. 12/4 엔비디아 -7.81%는 세마포의 제출 지연 보도와 오픈AI 매출 미달 보도가 만든 낙폭이고, 신고서 자체에 대한 첫 정규장 반응은 오늘 밤(12/7 미 정규장)에 나옵니다. 주말 24시간 선물시장에서는 엔비디아가 140달러 안팎(12/4 종가 138.81달러 대비 +1% 내외), 나스닥100이 +0.4% 수준으로 반등해 월요일 개장은 반발 매수로 출발할 가능성이 있습니다.","정치권은 젠슨 황 청문회를 계기로 대중 강경 쪽으로 돌아섰습니다. WSJ(12/5)는 여야가 국방수권법(NDAA)에 ①적대국 AI 반도체 수출 제한 ②반도체 위치 추적 의무화 ③네덜란드·일본 등 동맹국의 대중 장비 수출통제 강화를 담는 방안을 초당적으로 추진 중이라고 전했습니다. 백악관이 청문회 전 황 CEO 변호인단에 ‘신중 발언’ 지침을 보낸 사실(폴리티코), 황 CEO가 H200 중국 수출 대가로 트럼프 대통령과 50%→15%→최종 25% 수수료를 흥정했다는 비공개 청문회 녹취록(253페이지)도 공개됐습니다. 트럼프 대통령은 12/4 ‘그가 없으면 엔비디아도 없다(베이브 루스)’며 재차 옹호했고, 법무부는 황 CEO가 법을 위반했다고 보지 않는다는 입장입니다. 다만 황 CEO는 12/10 미 하원 정보위원회 비공개 청문회에 또 출석하고, 예측시장의 사임 확률은 33~50%로 올라와 있습니다.","연준은 12/10 04:00(한국시간) 올해 마지막 FOMC를 엽니다. 트럼프 대통령은 일요일(12/6) 트루스소셜에 전부 대문자로 ‘미국 금리는 너무 높다, 연준 잘못’, ‘소폭이 아니라 대폭 인하가 필요하다, 시간이 없다’고 올렸지만, 금리선물은 인상 확률 100%(25bp 95.6%, 50bp 4.4%)를 반영하고 있습니다. 핵심은 점도표와 케빈 워시 의장 기자회견으로, 시장은 11월 고용 -6,000명 이후 내년 추가 인상 횟수가 2회로 줄었는지를 봅니다.","미 연방정부 자금은 12/11(미) 밤 11시 59분 = 한국시간 12/12(토) 오후 2시에 끊깁니다. 주말까지 법안 텍스트는 나오지 않았고, 상원은 월요일 복귀해 H.R.2913 절차표결(월요일 오후 5시 30분 ET = 한국시간 12/8 오전 7시 30분)을 시작합니다. 쟁점은 이란전쟁 예산으로, 민주당의 ‘공세 작전 자금 차단·방어용 탄약만 허용’ 요구에 공화당 일부가 수용 쪽으로 움직였습니다. NDAA·농업법·FAA 긴급자금을 함께 실을지는 아직 미정입니다.","중동은 주말 사이 더 거칠어졌습니다. 후티가 사우디 파라산섬 발전소와 리야드 파이살리아 타워를 공격했고(사상자 없음), 미 중부사령부는 오만만에서 대이란 봉쇄를 뚫으려던 앙골라 국적 유조선 포가스호를 정밀타격으로 멈춰 세웠습니다. 이란 아락치 외무장관은 ‘호르무즈 재개방은 미국에 달렸다’고 말했습니다. 유가(12/4 WTI 83달러대)·방산·해운 변동성 요인입니다.","비트코인은 12/5 장중 4만 810달러(2024년 1월 이후 최저)까지 밀린 뒤 주말 반등해 12/7 오전 5시 현재 4만 6,600달러(+8%), 이더리움 1,449달러(+10%)입니다. 반등은 숏 포지션 정리 성격이고, 현물 ETF는 12거래일 연속 유출(하루 7억 1,200만 달러, 누적 약 50억 달러)로 수급은 여전히 약합니다. 트럼프 미디어가 비트코인 담보 대출에 추가증거금 요구를 받았다는 보도(로이터), 이더리움 재단과 비탈릭 부테린의 암호 취약 경고도 이어졌습니다. 금은 온스당 3,800달러 부근으로 실물자산 선호가 살아 있습니다.","국내는 12/4 코스피 5,241.55(-5.01%), 코스닥 711.39(-5.92%)로 양 시장에 매도 사이드카가 걸렸습니다. 삼성전자 -6.07%(18만8,800원), SK하이닉스 -6.28%(125만3,000원), 외국인 1조100억원 순매도였습니다. 다만 코스피200 야간선물은 +1.57%(826.30)로 반등 마감했고 원/달러는 1,318~1,322원, 주말 24시간 선물에서 SK하이닉스 ADR 환산 +3.5%·삼성전자 +3% 수준으로 오늘 반발 매수가 예상됩니다. 증안펀드 1조원 납입은 끝났지만 반등 5거래일 동안 공매도 잔고는 1조원 늘었습니다.","오늘의 포인트입니다. 09:00 국내 개장 — 삼성전자·SK하이닉스가 시초가 갭업 뒤 밀리지 않는지, 외국인이 현물·선물 모두 순매수로 돌아서는지가 관건입니다. 11:00부터 나스닥·NYSE 등 미국 5개 거래소가 23시간 거래로 바뀌어 국내 장중에도 미국 정규장 주문이 가능해집니다(수급 공백·야간 변동성 유의, 야간에는 ±20% 가격밴드 적용). 23:30 미국 정규장이 열리면 엔비디아·슈퍼마이크로의 신고서 첫 반응과 브로드컴 실적 대기 심리를 봅니다.","📅 오늘의 캘린더 리마인드 — 미국 증시·한국 증시·정상정책 세 캘린더에 오늘(12/7) 등록된 일정은 없습니다. 이번 주는 12/9 시놉시스·룰루레몬 실적과 중국 11월 물가, 12/10 04:00 FOMC(점도표·워시 회견), 12/10 06:00 이후 브로드컴·어도비 실적, 12/10 07:30 엔비디아 10-Q 기한, 12/10 15:20 한국 선물·옵션 동시만기, 12/10 22:30 미국 11월 CPI(헤드라인 3.7% 전망), 12/12 14:00 셧다운 시한이 몰려 있습니다. 12/17에는 러트닉 상무장관 청문회가 예정됐습니다."],"note":"주말 휴장(12/5~6) · 12/4(금) 미국 정규장 마감 기준 · 테마·국내 종목 등락률은 12/4 종가, 주말 뉴스는 아래 상세에 반영"}};
+  var FALLBACK_BRIEFING = {"date":"2026-12-07","updated":"2026-12-07T06:56:00+09:00","market":{"items":[{"label":"다우","value":"50,760.79","change":"-0.77%","tone":"down"},{"label":"S&P 500","value":"7,297.07","change":"-1.47%","tone":"down"},{"label":"나스닥","value":"24,186.78","change":"-2.37%","tone":"down"},{"label":"필라 반도체","value":"9,362.48","change":"-6.40%","tone":"down"},{"label":"코스피","value":"5,241.55","change":"-5.01%","tone":"down"}],"themes":[{"name":"🛡️ 사이버보안 · 네트워크","summary":"+1.0 ~ +20.0%","tone":"up","desc":"NSA·CISA 양자내성암호(PQC) 전환 권고에 보안 예산 확대 기대 · 센티널원 실적 서프라이즈(+20%)","stocks":[{"name":"센티널원 (S)","change":"+20.00%","tone":"up"},{"name":"포티넷 (FTNT)","change":"+8.31%","tone":"up"},{"name":"아카마이 (AKAM)","change":"+7.28%","tone":"up"},{"name":"클라우드플레어 (NET)","change":"+2.77%","tone":"up"},{"name":"팔로알토 (PANW)","change":"+1.02%","tone":"up"},{"name":"크라우드스트라이크 (CRWD)","change":"-1.59%","tone":"down"}]},{"name":"🛒 방어주 · 소비 · 통신","summary":"+1.5 ~ +5.9%","tone":"up","desc":"기술주 이탈 자금이 경기방어·소비재로 · S&P 11개 업종 중 6개 하락, IT -3.8%","stocks":[{"name":"울타뷰티 (ULTA)","change":"+5.88%","tone":"up"},{"name":"포드 (F)","change":"+5.83%","tone":"up"},{"name":"쿠퍼 (COO)","change":"+5.68%","tone":"up"},{"name":"SBA커뮤니케이션 (SBAC)","change":"+4.58%","tone":"up"},{"name":"뉴코어 (NUE)","change":"+4.28%","tone":"up"},{"name":"버라이즌 (VZ)","change":"+2.15%","tone":"up"},{"name":"암젠 (AMGN)","change":"+1.64%","tone":"up"},{"name":"존슨앤드존슨 (JNJ)","change":"+1.48%","tone":"up"}]},{"name":"🤖 AI · 클라우드","summary":"-3.7 ~ -12.2%","tone":"down","desc":"오픈AI 4분기 매출 목표 20% 미달 · 앤트로픽은 나스닥100 조기 편입(12/21)으로 홀로 강세","stocks":[{"name":"앤트로픽 (ANT)","change":"+4.10%","tone":"up"},{"name":"마이크로소프트 (MSFT)","change":"-3.66%","tone":"down"},{"name":"오라클 (ORCL)","change":"-9.44%","tone":"down"},{"name":"네비우스 (NBIS)","change":"-11.49%","tone":"down"},{"name":"코어위브 (CRWV)","change":"-12.23%","tone":"down"}]},{"name":"₿ 비트코인 · 가상자산","summary":"-6.2 ~ -9.2%","tone":"down","desc":"BTC 주중 4만1천달러까지 급락 후 주말 4만6,600달러 반등 · 현물 ETF 12거래일 연속 유출","stocks":[{"name":"코인베이스 (COIN)","change":"-6.22%","tone":"down"},{"name":"스트래티지 (MSTR)","change":"-9.24%","tone":"down"}]},{"name":"💾 반도체","summary":"SOX -6.40%","tone":"down","desc":"엔비디아 10-Q 지연 · 키옥시아 미국 상장 추진에 메모리·파운드리·AI칩 동반 급락","stocks":[{"name":"샌디스크 (SNDK)","change":"+1.33%","tone":"up"},{"name":"마이크론 (MU)","change":"-4.47%","tone":"down"},{"name":"TSMC (TSM)","change":"-4.69%","tone":"down"},{"name":"SK하이닉스 ADR (SKHY)","change":"-5.77%","tone":"down"},{"name":"필라델피아 반도체 (SOX)","change":"-6.40%","tone":"down"},{"name":"인텔 (INTC)","change":"-7.22%","tone":"down"},{"name":"엔비디아 (NVDA)","change":"-7.81%","tone":"down"},{"name":"브로드컴 (AVGO)","change":"-7.82%","tone":"down"},{"name":"AMD","change":"-8.01%","tone":"down"},{"name":"ARM","change":"-10.15%","tone":"down"}]},{"name":"⚛️ 양자컴퓨팅","summary":"-9.3 ~ -11.3%","tone":"down","desc":"PQC 전환 수혜 기대에도 이틀 급등분 차익실현","stocks":[{"name":"퀀텀컴퓨팅 (QUBT)","change":"-9.34%","tone":"down"},{"name":"아이온큐 (IONQ)","change":"-10.54%","tone":"down"},{"name":"디웨이브 (QBTS)","change":"-10.62%","tone":"down"},{"name":"리게티 (RGTI)","change":"-11.26%","tone":"down"}]}],"points":["주말의 핵심은 엔비디아입니다. 12/4 장 마감 뒤(한국시간 12/5 오전 6시 45분) 제출한 지연 신고서(NT 10-Q)에 내부회계관리(ICFR) 중대 취약점 2건이 담겼습니다. ‘경영진이 톤 앳 더 톱(tone at the top)을 세우지 못했고, 이해충돌 관계 신고와 내부 제보 상향이 제대로 이뤄지지 않았다’는 내용입니다. 회사는 2026 회계연도 10-K의 내부통제 결론과 PwC 감사의견, 올해 1·2분기 공시통제 결론까지 더는 신뢰할 수 없다고 밝혔습니다(과거 재무제표 숫자 자체의 오류는 없다고 선을 그음). 대만 통제품목 출하 재검토, 의회 청문회 이후 공시 재검토도 함께 적었습니다. 10-Q 새 기한은 12/9(미) = 한국시간 12/10 오전 7시 30분입니다.","이 신고서 내용은 12/4 정규장에 아직 반영되지 않았습니다. 12/4 엔비디아 -7.81%는 세마포의 제출 지연 보도와 오픈AI 매출 미달 보도가 만든 낙폭이고, 신고서 자체에 대한 첫 정규장 반응은 오늘 밤(12/7 미 정규장)에 나옵니다. 주말 24시간 선물시장에서는 엔비디아가 140달러 안팎(12/4 종가 138.81달러 대비 +1% 내외), 나스닥100이 +0.4% 수준으로 반등해 월요일 개장은 반발 매수로 출발할 가능성이 있습니다.","정치권은 젠슨 황 청문회를 계기로 대중 강경 쪽으로 돌아섰습니다. WSJ(12/5)는 여야가 국방수권법(NDAA)에 ①적대국 AI 반도체 수출 제한 ②반도체 위치 추적 의무화 ③네덜란드·일본 등 동맹국의 대중 장비 수출통제 강화를 담는 방안을 초당적으로 추진 중이라고 전했습니다. 백악관이 청문회 전 황 CEO 변호인단에 ‘신중 발언’ 지침을 보낸 사실(폴리티코), 황 CEO가 H200 중국 수출 대가로 트럼프 대통령과 50%→15%→최종 25% 수수료를 흥정했다는 비공개 청문회 녹취록(253페이지)도 공개됐습니다. 트럼프 대통령은 12/4 ‘그가 없으면 엔비디아도 없다(베이브 루스)’며 재차 옹호했고, 법무부는 황 CEO가 법을 위반했다고 보지 않는다는 입장입니다. 다만 황 CEO는 12/10 미 하원 정보위원회 비공개 청문회에 또 출석하고, 예측시장의 사임 확률은 33~50%로 올라와 있습니다.","연준은 12/10 04:00(한국시간) 올해 마지막 FOMC를 엽니다. 트럼프 대통령은 일요일(12/6) 트루스소셜에 전부 대문자로 ‘미국 금리는 너무 높다, 연준 잘못’, ‘소폭이 아니라 대폭 인하가 필요하다, 시간이 없다’고 올렸지만, 금리선물은 인상 확률 100%(25bp 95.6%, 50bp 4.4%)를 반영하고 있습니다. 핵심은 점도표와 케빈 워시 의장 기자회견으로, 시장은 11월 고용 -6,000명 이후 내년 추가 인상 횟수가 2회로 줄었는지를 봅니다.","미 연방정부 자금은 12/11(미) 밤 11시 59분 = 한국시간 12/12(토) 오후 2시에 끊깁니다. 주말까지 법안 텍스트는 나오지 않았고, 상원은 월요일 복귀해 H.R.2913 절차표결(월요일 오후 5시 30분 ET = 한국시간 12/8 오전 7시 30분)을 시작합니다. 쟁점은 이란전쟁 예산으로, 민주당의 ‘공세 작전 자금 차단·방어용 탄약만 허용’ 요구에 공화당 일부가 수용 쪽으로 움직였습니다. NDAA·농업법·FAA 긴급자금을 함께 실을지는 아직 미정입니다.","중동은 주말 사이 더 거칠어졌습니다. 후티가 사우디 파라산섬 발전소와 리야드 파이살리아 타워를 공격했고(사상자 없음), 미 중부사령부는 오만만에서 대이란 봉쇄를 뚫으려던 앙골라 국적 유조선 포가스호를 정밀타격으로 멈춰 세웠습니다. 이란 아락치 외무장관은 ‘호르무즈 재개방은 미국에 달렸다’고 말했습니다. 유가(12/4 WTI 83달러대)·방산·해운 변동성 요인입니다.","비트코인은 12/5 장중 4만 810달러(2024년 1월 이후 최저)까지 밀린 뒤 주말 반등해 12/7 오전 5시 현재 4만 6,600달러(+8%), 이더리움 1,449달러(+10%)입니다. 반등은 숏 포지션 정리 성격이고, 현물 ETF는 12거래일 연속 유출(하루 7억 1,200만 달러, 누적 약 50억 달러)로 수급은 여전히 약합니다. 트럼프 미디어가 비트코인 담보 대출에 추가증거금 요구를 받았다는 보도(로이터), 이더리움 재단과 비탈릭 부테린의 암호 취약 경고도 이어졌습니다. 금은 온스당 3,800달러 부근으로 실물자산 선호가 살아 있습니다.","국내는 12/4 코스피 5,241.55(-5.01%), 코스닥 711.39(-5.92%)로 양 시장에 매도 사이드카가 걸렸습니다. 삼성전자 -6.07%(18만8,800원), SK하이닉스 -6.28%(125만3,000원), 외국인 1조100억원 순매도였습니다. 다만 코스피200 야간선물은 +1.57%(826.30)로 반등 마감했고 원/달러는 1,318~1,322원, 주말 24시간 선물에서 SK하이닉스 ADR 환산 +3.5%·삼성전자 +3% 수준으로 오늘 반발 매수가 예상됩니다. 증안펀드 1조원 납입은 끝났지만 반등 5거래일 동안 공매도 잔고는 1조원 늘었습니다.","오늘의 포인트입니다. 09:00 국내 개장 — 삼성전자·SK하이닉스가 시초가 갭업 뒤 밀리지 않는지, 외국인이 현물·선물 모두 순매수로 돌아서는지가 관건입니다. 11:00부터 나스닥·NYSE 등 미국 5개 거래소가 23시간 거래로 바뀌어 국내 장중에도 미국 정규장 주문이 가능해집니다(수급 공백·야간 변동성 유의, 야간에는 ±20% 가격밴드 적용). 23:30 미국 정규장이 열리면 엔비디아·슈퍼마이크로의 신고서 첫 반응과 브로드컴 실적 대기 심리를 봅니다.","📅 오늘의 캘린더 리마인드 — 미국 증시·한국 증시·정상정책 세 캘린더에 오늘(12/7) 등록된 일정은 없습니다. 이번 주는 12/9 시놉시스·룰루레몬 실적과 중국 11월 물가, 12/10 04:00 FOMC(점도표·워시 회견), 12/10 06:00 이후 브로드컴·어도비 실적, 12/10 07:30 엔비디아 10-Q 기한, 12/10 15:20 한국 선물·옵션 동시만기, 12/10 22:30 미국 11월 CPI(헤드라인 3.7% 전망), 12/12 14:00 셧다운 시한이 몰려 있습니다. 12/17에는 러트닉 상무장관 청문회가 예정됐습니다."],"note":"주말 휴장(12/5~6) · 12/4(금) 미국 정규장 마감 기준 · 테마·종목 등락률은 12/4 종가, 주말 뉴스는 아래 상세에 반영"}};
   /*FALLBACK_END*/
 
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
@@ -273,16 +270,6 @@
     var n = String((st && st.name) || "");
     return /\(\d{6}\)/.test(n) || /\.(KS|KQ)\)?$/.test(n.trim());
   }
-  function isKrTheme(th){
-    if(!th) return false;
-    if((th.kr && th.kr.length) || (th.stocks_kr && th.stocks_kr.length)) return false;
-    var ss = th.stocks || [];
-    var name = String(th.name || "");
-    if(!ss.length) return /국내|한국|🇰🇷/.test(name) && /관련주/.test(name);
-    var k = 0;
-    ss.forEach(function(st){ if(isKrStock(st)) k++; });
-    return k === ss.length;
-  }
   function themeKey(th){
     var a = numsOf(th && th.summary);
     if(a.length) return Math.max.apply(null, a);
@@ -294,65 +281,13 @@
     });
     return best === null ? -Infinity : best;
   }
-  // 테마 이름 짜깁기로 '국내 관련주' 블록을 알맞은 미국 테마에 붙임
-  function nameKey(s){
-    return String(s == null ? "" : s)
-      .replace(/국내|한국|관련주|종목|종가|테마|증시/g, " ")
-      .replace(/[^가-힣A-Za-z]/g, " ")
-      .toLowerCase();
-  }
-  function grams(s){
-    var t = nameKey(s).replace(/\s+/g, ""), out = {}, i;
-    for(i = 0; i < t.length - 1; i++) out[t.substr(i, 2)] = 1;
-    return out;
-  }
-  function similarity(a, b){
-    var A = grams(a), B = grams(b), n = 0, k;
-    for(k in A) if(B.hasOwnProperty(k)) n++;
-    return n;
-  }
+  // 미국 테마만 등락률 내림차순으로 — 가장 강했던 테마가 맨 위
   function buildThemes(list){
-    var all = list || [], us = [], krOnly = [], out = [], orphans = [];
-    all.forEach(function(th, idx){
-      if(isKrTheme(th)) krOnly.push({th: th, idx: idx});
-      else us.push({th: th, idx: idx});
-    });
-    if(!us.length){
-      return all.map(function(th){ return {th: th, kr: []}; });
-    }
-    out = us.map(function(x){ return {th: x.th, kr: []}; });
-    krOnly.forEach(function(k){
-      var best = null, bestScore = 0;
-      us.forEach(function(x){
-        var sc = similarity(k.th.name, x.th.name);
-        if(sc > bestScore){ bestScore = sc; best = x; }
-        else if(sc === bestScore && sc > 0 && best && Math.abs(x.idx - k.idx) < Math.abs(best.idx - k.idx)){ best = x; }
-      });
-      if(best){
-        out.forEach(function(o){ if(o.th === best.th) o.kr.push(k.th); });
-      } else {
-        orphans.push(k);
-      }
-    });
-    out.sort(function(a, z){ return themeKey(z.th) - themeKey(a.th); });
-    orphans.forEach(function(x){ out.push({th: x.th, kr: []}); });
-    return out;
+    return (list || []).slice().sort(function(a, z){ return themeKey(z) - themeKey(a); });
   }
-  function krGroups(blk, th){
-    var groups = [];
-    (blk.kr || []).forEach(function(k){
-      var par = String(k.name || "").match(/\(([^)]+)\)/);
-      groups.push({
-        note: par ? " (" + par[1] + ")" : "",
-        desc: k.desc || "",
-        range: numsOf(k.summary).length ? k.summary : "",
-        rangeCls: signCls(k.summary, k.tone),
-        stocks: k.stocks || []
-      });
-    });
-    var extra = th.kr || th.stocks_kr || [];
-    if(extra.length) groups.push({note: "", desc: "", range: "", rangeCls: "flat", stocks: extra});
-    return groups;
+  // 국내 종목(6자리 코드·.KS/.KQ)은 표에 내보내지 않음
+  function usStocks(list){
+    return (list || []).filter(function(st){ return !isKrStock(st); });
   }
   function stockRowHtml(st){
     var scls = signCls(st.change, st.tone);
@@ -387,23 +322,16 @@
       }
       if(m.themes && m.themes.length){
         html += '<div class="themes">';
-        buildThemes(m.themes).forEach(function(blk){
-          var th = blk.th;
+        buildThemes(m.themes).forEach(function(th){
           var rcls = signCls(th.summary, th.tone);
           html += '<div class="theme"><div class="theme-head"><span class="theme-name">'+esc(th.name)+'</span>';
           if(th.summary) html += '<span class="theme-range '+rcls+'">'+esc(th.summary)+'</span>';
           html += '</div>';
           if(th.desc) html += '<p class="theme-desc">'+esc(th.desc)+'</p>';
-          if(th.stocks && th.stocks.length){
-            html += '<div class="trows">' + sortStocks(th.stocks).map(stockRowHtml).join("") + '</div>';
+          var us = usStocks(th.stocks);
+          if(us.length){
+            html += '<div class="trows">' + sortStocks(us).map(stockRowHtml).join("") + '</div>';
           }
-          krGroups(blk, th).forEach(function(g){
-            html += '<div class="kr-head"><span>🇰🇷 우리나라 관련주'+g.note+'</span>';
-            if(g.range) html += '<span class="theme-range '+g.rangeCls+'">'+esc(g.range)+'</span>';
-            html += '</div>';
-            if(g.desc) html += '<p class="theme-desc">'+esc(g.desc)+'</p>';
-            html += '<div class="trows">' + sortStocks(g.stocks).map(stockRowHtml).join("") + '</div>';
-          });
           html += '</div>';
         });
         html += '</div>';
