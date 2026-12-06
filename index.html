@@ -10,13 +10,13 @@
   :root{
     --bg:#f4f6f2; --card:#ffffff; --ink:#1a1d19; --muted:#6b7268;
     --line:#e3e7df; --accent:#4c9a3f; --accent-soft:#eaf4e6;
-    --up:#1d7f3f; --down:#c0392b; --chip:#f2f5ee;
+    --up:#dc2626; --down:#2563eb; --chip:#f2f5ee; /* 한국식: 상승 빨강 · 하락 파랑 */
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#141715; --card:#1d211e; --ink:#eef2ec; --muted:#9aa39a;
       --line:#2b302c; --accent:#7fc46e; --accent-soft:#22301f;
-      --up:#6ec98a; --down:#f0776a; --chip:#242a26;
+      --up:#f87171; --down:#6cb2ff; --chip:#242a26;
     }
   }
   *{box-sizing:border-box}
@@ -248,6 +248,32 @@
   var main = document.getElementById("main");
   var foot = document.getElementById("foot");
 
+  // 등박률 숫자 뽑기 · 부호로 색 결정 · 높은 순 정렬 (한국식: 상승 빨강 · 하락 파랑)
+  function numsOf(s){
+    var mm = String(s==null?"":s).replace(/[−–]/g,"-").match(/-?\d+(?:\.\d+)?/g);
+    return mm ? mm.map(Number) : [];
+  }
+  function chgVal(s){ var a = numsOf(s); return a.length ? a[0] : null; }
+  function signCls(s, tone){
+    var v = chgVal(s);
+    if(v === null) return tone === "up" ? "up" : (tone === "down" ? "down" : "flat");
+    return v > 0 ? "up" : (v < 0 ? "down" : "flat");
+  }
+  function stockKey(st){
+    var v = chgVal(st && st.change);
+    return v === null ? -Infinity : v;
+  }
+  function themeKey(th){
+    var a = numsOf(th && th.summary);
+    if(a.length) return Math.max.apply(null, a);
+    var best = null;
+    ((th && th.stocks) || []).forEach(function(st){
+      var v = chgVal(st.change);
+      if(v !== null && (best === null || v > best)) best = v;
+    });
+    return best === null ? -Infinity : best;
+  }
+
   function render(b){
     var html = "";
 
@@ -266,23 +292,23 @@
       if(m.items && m.items.length){
         html += '<div class="idx">';
         m.items.forEach(function(i){
-          var cls = i.tone === "up" ? "up" : (i.tone === "down" ? "down" : "flat");
+          var cls = signCls(i.change, i.tone);
           html += '<div class="idx-item" data-ticker="'+esc(i.label)+'" data-name="'+esc(i.label)+'"><div class="k"><span>'+esc(i.label)+'</span><span class="chint">차트 ▾</span></div><div class="v">'+esc(i.value)+'</div><div class="c '+cls+'">'+esc(i.change)+'</div></div>';
         });
         html += '</div>';
       }
       if(m.themes && m.themes.length){
         html += '<div class="themes">';
-        m.themes.forEach(function(th){
-          var rcls = th.tone === "up" ? "up" : (th.tone === "down" ? "down" : "flat");
+        m.themes.slice().sort(function(a, z){ return themeKey(z) - themeKey(a); }).forEach(function(th){
+          var rcls = signCls(th.summary, th.tone);
           html += '<div class="theme"><div class="theme-head"><span class="theme-name">'+esc(th.name)+'</span>';
           if(th.summary) html += '<span class="theme-range '+rcls+'">'+esc(th.summary)+'</span>';
           html += '</div>';
           if(th.desc) html += '<p class="theme-desc">'+esc(th.desc)+'</p>';
           if(th.stocks && th.stocks.length){
             html += '<div class="trows">';
-            th.stocks.forEach(function(st){
-              var scls = st.tone === "up" ? "up" : (st.tone === "down" ? "down" : "flat");
+            th.stocks.slice().sort(function(a, z){ return stockKey(z) - stockKey(a); }).forEach(function(st){
+              var scls = signCls(st.change, st.tone);
               var tk = tickerOf(st);
               html += '<div class="trow"'+(tk?' data-ticker="'+esc(tk)+'" data-name="'+esc(st.name)+'"':'')+'>';
               html += '<span class="tk">'+esc(st.name)+(tk?'<span class="chint">▾</span>':'')+'</span>';
