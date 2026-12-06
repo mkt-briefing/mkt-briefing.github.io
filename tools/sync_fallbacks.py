@@ -16,7 +16,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 TARGETS = [
     ("data/briefing.json", "index.html", "FALLBACK_BRIEFING"),
-    ("data/life.json", "life.html", "FALLBACK_LIFE"),
     ("data/premarket.json", "premarket.html", "PREMARKET_DATA"),
 ]
 
