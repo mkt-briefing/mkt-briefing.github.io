@@ -11,13 +11,8 @@ if ! python3 tools/fetch_charts.py; then
   echo "⚠️  차트 시세 생성 실패 — 기존 data/charts 파일을 그대로 씁니다."
 fi
 
-# 2) 종목별 미니 추세선(스파크라인)
-#    · data/kr-theme.json 종목별 최근 종가 (국내 테마 페이지)
+# 2) 종목별 미니 추세선(스파크라인) — data/kr-theme.json 종목별 최근 종가 (국내 테마 페이지)
 python3 tools/build_sparks.py
-#    · data/sparks.json 당일 장중 흐름 (아침 브리핑 · 프리마켓 페이지) — 실패하면 기존 파일 유지
-if ! python3 tools/build_sparklines.py; then
-  echo "⚠️  당일 흐름 스파크라인 생성 실패 — 기존 data/sparks.json 을 그대로 씁니다."
-fi
 
 # 3) data/*.json → 각 페이지 내장 fallback 동기화
 python3 tools/sync_fallbacks.py
