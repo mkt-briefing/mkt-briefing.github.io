@@ -353,17 +353,40 @@
       if (m20 !== null) ma20.push(x.toFixed(1) + "," + yP(m20).toFixed(1));
     });
 
-    var xLabels = [0, Math.floor(candles.length / 2), candles.length - 1].map(function (idx) {
-      var x = padL + idx * step + step / 2;
-      var lbl = state.iv === "1d" ? candles[idx].d.slice(5) : candles[idx].d;
-      /* 첫·마지막 라벨이 잘리지 않도록 안쪽으로 붙인다 */
-      var anchor = "middle";
-      if (idx === 0) { anchor = "start"; x = padL; }
-      else if (idx === candles.length - 1) { anchor = "end"; x = W - padR; }
-      return '<text x="' + x.toFixed(1) + '" y="' + (H - 6) +
-        '" text-anchor="' + anchor + '" font-size="9.5" fill="var(--muted,#6b7268)" font-family="JetBrains Mono,monospace">' +
-        lbl + "</text>";
-    }).join("");
+    var xLabels = "";
+    if (state.iv === "1d") {
+      xLabels = [0, Math.floor(candles.length / 2), candles.length - 1].map(function (idx) {
+        var x = padL + idx * step + step / 2;
+        var lbl = candles[idx].d.slice(5);
+        /* 첫·마지막 라벨이 잘리지 않도록 안쪽으로 붙인다 */
+        var anchor = "middle";
+        if (idx === 0) { anchor = "start"; x = padL; }
+        else if (idx === candles.length - 1) { anchor = "end"; x = W - padR; }
+        return '<text x="' + x.toFixed(1) + '" y="' + (H - 6) +
+          '" text-anchor="' + anchor + '" font-size="9.5" fill="var(--muted,#6b7268)" font-family="JetBrains Mono,monospace">' +
+          lbl + "</text>";
+      }).join("");
+    } else {
+      /* 분봉: 30분마다 눈금, 정시(00분)에 한국시간 라벨 — 겹치면 건너뛴다 */
+      var tickMarks = "", tickLabs = "", lastLx = -1e9;
+      for (var ci = 0; ci < candles.length; ci++) {
+        var hm = String(candles[ci].d).match(/(\d{2}):(\d{2})$/);
+        if (!hm) continue;
+        var hh = +hm[1], mi = +hm[2];
+        if (mi % 30 !== 0) continue;
+        var cx = padL + ci * step + step / 2, hourMark = (mi === 0);
+        tickMarks += '<line x1="' + cx.toFixed(1) + '" y1="' + (H - padB) + '" x2="' + cx.toFixed(1) +
+          '" y2="' + (H - padB + 3) + '" stroke="var(--muted,#6b7268)" stroke-width="1" opacity="' +
+          (hourMark ? ".55" : ".28") + '"/>';
+        if (hourMark && (cx - lastLx) >= 34 && cx > padL + 8 && cx < W - padR - 6) {
+          tickLabs += '<text x="' + cx.toFixed(1) + '" y="' + (H - 6) +
+            '" text-anchor="middle" font-size="9.5" fill="var(--muted,#6b7268)" font-family="JetBrains Mono,monospace">' +
+            (hh < 10 ? "0" : "") + hh + ":00" + "</text>";
+          lastLx = cx;
+        }
+      }
+      xLabels = tickMarks + tickLabs;
+    }
 
     el("mBody").innerHTML = '<svg class="m-chart" viewBox="0 0 ' + W + ' ' + H + '" id="candleSvg" role="img" aria-label="캔들 차트">' +
       sessBg + grid + dayLines + bars +

@@ -72,12 +72,18 @@
   .theme-name{font-size:13.5px;font-weight:700;color:var(--ink)}
   .theme-range{font-size:12px;font-weight:700;white-space:nowrap}
   .theme-desc{font-size:12px;color:var(--muted);margin:0 0 6px}
-  .trows{display:grid;gap:3px}
-  .trow{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 6px;border-radius:7px;cursor:pointer;gap:8px}
+  .trows{display:grid;gap:2px}
+  .trow{display:block;font-size:12.5px;padding:5px 6px 6px;border-radius:8px;cursor:pointer}
   .trow:hover,.trow:active{background:var(--accent-soft)}
-  .trow .tk{color:var(--ink)}
+  .trow-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .trow .tk{color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .trow .chint{font-size:11px;color:var(--accent);margin-left:5px;font-weight:600;white-space:nowrap}
-  .trow .tc{font-weight:600;white-space:nowrap}
+  .trow .tc{font-weight:600;white-space:nowrap;flex:none}
+  /* 스파크라인 — 종목명·등락률 아래 한 줄 전체 폭, 당일 장중 흐름 + KST 시간축 */
+  .spk{display:block;width:100%;min-height:34px;margin-top:1px;opacity:.95}
+  .spk.up{color:var(--up)} .spk.down{color:var(--down)} .spk.flat{color:var(--muted)}
+  .spark{display:block;width:100%;height:auto;overflow:visible}
+  .spark-note{margin:9px 0 1px;font-size:11px;color:var(--muted);letter-spacing:.01em}
   ul.points{margin:12px 0 0;padding:0;list-style:none}
   ul.points li{
     position:relative;padding-left:12px;font-size:13.5px;color:var(--ink);
@@ -154,8 +160,10 @@
     .theme-name{font-size:16px}
     .theme-range{font-size:14px}
     .theme-desc{font-size:14px;margin-bottom:8px}
-    .trow{font-size:15px;padding:6px 8px}
+    .trow{font-size:15px;padding:7px 8px 8px}
     .trow .chint{font-size:12.5px}
+    .spk{min-height:38px}
+    .spark-note{font-size:12px}
     ul.points li{font-size:16.5px;line-height:1.75;margin:10px 0;padding-left:15px}
     ul.points li:before{top:12px;width:5px;height:5px}
     .pt-title{font-size:16.5px}
@@ -236,7 +244,7 @@
   </div>
 </div>
 
-<script src="assets/chart.js?v=10"></script>
+<script src="assets/chart.js?v=11"></script>
 <script>
 (function(){
   var COND = {Clear:"맑음","Mostly Clear":"대체로 맑음","Partly Cloudy":"구름 조금","Mostly Cloudy":"구름 많음",
@@ -310,6 +318,104 @@
   var main = document.getElementById("main");
   var foot = document.getElementById("foot");
 
+  // ── 스파크라인: 당일 장중 흐름(프리→정규→애프터) + 한국시간 30분 눈금 ──
+  function kstHM(sec){
+    var d = new Date((sec + 32400) * 1000);
+    var h = d.getUTCHours(), m = d.getUTCMinutes();
+    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+  }
+  function sparkSvg(vals, meta, W){
+    if(!vals || vals.length < 2) return "";
+    W = Math.max(160, Math.round(W || 300));
+    var n = vals.length, H = 36, padX = 1;
+    var plotTop = 2, plotH = 18, axisY = plotTop + plotH + 3;
+    var plotW = W - padX * 2;
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    var span = (max - min) || 1, i;
+    function yOf(v){ return plotTop + plotH * (1 - (v - min) / span); }
+    var pts = [];
+    for(i = 0; i < n; i++) pts.push((padX + plotW * i / (n - 1)).toFixed(1) + "," + yOf(vals[i]).toFixed(1));
+    var t0 = meta && meta.t0, t1 = meta && meta.t1;
+    var ticks = "", labels = "";
+    if(t0 && t1 && t1 > t0){
+      var tspan = t1 - t0;
+      function tx(t){ return padX + plotW * (t - t0) / tspan; }
+      var steps = [1800, 3600, 7200, 10800, 14400], step = steps[steps.length - 1];
+      for(var k = 0; k < steps.length; k++){
+        if(plotW * steps[k] / tspan >= 46){ step = steps[k]; break; }
+      }
+      var t = Math.ceil((t0 + 32400) / 1800) * 1800 - 32400;
+      var firstTick = t, lastX = -9999;
+      for(; t <= t1; t += 1800){
+        var x = tx(t);
+        var isLabel = ((t + 32400) % step) === 0 || t === firstTick;
+        ticks += '<line x1="' + x.toFixed(1) + '" y1="' + (plotTop + plotH) + '" x2="' + x.toFixed(1) +
+          '" y2="' + (axisY - 1) + '" stroke="var(--muted)" stroke-width="1" opacity="' + (isLabel ? ".5" : ".22") + '"/>';
+        if(isLabel){
+          var anchor = "middle", lx = x;
+          if(x < 14){ anchor = "start"; lx = padX; }
+          else if(x > W - 14){ anchor = "end"; lx = W - padX; }
+          if(lastX < -9000 || (lx - lastX) >= 40){
+            labels += '<text x="' + lx.toFixed(1) + '" y="' + (axisY + 9) + '" text-anchor="' + anchor +
+              '" font-size="8.5" fill="var(--muted)" font-family="JetBrains Mono,Pretendard,monospace">' +
+              kstHM(t) + '</text>';
+            lastX = lx;
+          }
+        }
+      }
+    }
+    var lastPt = pts[n - 1].split(",");
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true">' +
+      '<line x1="' + padX + '" y1="' + yOf(vals[0]).toFixed(1) + '" x2="' + (W - padX) + '" y2="' + yOf(vals[0]).toFixed(1) +
+        '" stroke="currentColor" stroke-width="1" stroke-dasharray="2,2" opacity=".2"/>' +
+      ticks +
+      '<polyline fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" points="' + pts.join(" ") + '"/>' +
+      '<circle cx="' + lastPt[0] + '" cy="' + lastPt[1] + '" r="1.8" fill="currentColor"/>' +
+      labels +
+      '</svg>';
+  }
+
+  var sparkData = null, sparkPromise = null;
+  function paintSpark(h){
+    if(!h._vals) return;
+    h.innerHTML = sparkSvg(h._vals, h._meta, h.clientWidth || h.offsetWidth || 300);
+  }
+  function loadSparks(){
+    var holders = main.querySelectorAll("[data-spark]");
+    if(!holders.length) return;
+    function fill(d){
+      if(!d || !d.sparks) return;
+      Array.prototype.forEach.call(holders, function(h){
+        var t = h.getAttribute("data-spark");
+        var vals = d.sparks[t] || d.sparks[String(t).toUpperCase()];
+        if(!vals || vals.length < 2) return;
+        h._vals = vals;
+        h._meta = (d.meta && (d.meta[t] || d.meta[String(t).toUpperCase()])) || null;
+        paintSpark(h);
+        var a = vals[0], z = vals[vals.length - 1], pct = a ? ((z - a) / a) * 100 : 0;
+        var mm = h._meta || {};
+        var span = (mm.t0 && mm.t1) ? " · KST " + kstHM(mm.t0) + "~" + kstHM(mm.t1) : "";
+        h.title = (mm.day ? mm.day + " " : "") + (mm.label || "당일 흐름") + span +
+          " · 시작 대비 " + (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+      });
+    }
+    if(sparkData){ fill(sparkData); return; }
+    if(!sparkPromise){
+      sparkPromise = fetch("data/sparks.json", {cache: "no-store"})
+        .then(function(r){ if(!r.ok) throw new Error("no"); return r.json(); })
+        .then(function(d){ sparkData = d; return d; })
+        .catch(function(){ return null; });
+    }
+    sparkPromise.then(fill);
+  }
+  var sparkResizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(sparkResizeTimer);
+    sparkResizeTimer = setTimeout(function(){
+      Array.prototype.forEach.call(main.querySelectorAll("[data-spark]"), paintSpark);
+    }, 200);
+  });
+
   // 등박률 숫자 뽑기 · 부호로 색 결정 · 높은 순 정렬 (한국식: 상승 빨강 · 하락 파랑)
   function numsOf(s){
     var mm = String(s==null?"":s).replace(/[−–]/g,"-").match(/-?\d+(?:\.\d+)?/g);
@@ -355,8 +461,9 @@
     var scls = signCls(st.change, st.tone);
     var tk = tickerOf(st);
     return '<div class="trow"' + (tk ? ' data-ticker="' + esc(tk) + '" data-name="' + esc(st.name) + '"' : '') + '>' +
-      '<span class="tk">' + esc(st.name) + (tk ? '<span class="chint">▾</span>' : '') + '</span>' +
-      '<span class="tc ' + scls + '">' + esc(st.change) + '</span></div>';
+      '<div class="trow-head"><span class="tk">' + esc(st.name) + (tk ? '<span class="chint">차트 ▾</span>' : '') + '</span>' +
+      '<span class="tc ' + scls + '">' + esc(st.change) + '</span></div>' +
+      '<span class="spk ' + scls + '"' + (tk ? ' data-spark="' + esc(tk) + '"' : '') + '></span></div>';
   }
 
   function render(b){
@@ -384,6 +491,7 @@
       }
       if(m.themes && m.themes.length){
         html += '<div class="themes">';
+        html += '<p class="spark-note">종목별 선은 당일 프리마켓 → 정규장 → 애프터마켓 흐름(15분봉) · 눈금은 한국시간(KST)</p>';
         buildThemes(m.themes).forEach(function(th){
           var rcls = signCls(th.summary, th.tone);
           html += '<div class="theme"><div class="theme-head"><span class="theme-name">'+esc(th.name)+'</span>';
@@ -421,6 +529,7 @@
       f += "브리핑 정리 "+esc(u)+" · 피클이 자동으로 정리합니다.";
     }
     foot.innerHTML = f;
+    loadSparks();
   }
 
   var sf = document.getElementById("sitefoot");
