@@ -414,12 +414,13 @@
     .catch(function(){});
 
   /* ── 화면 새로고침 (캐시 무력화 후 data/nxt-theme.json 다시 읽기) ── */
-  var reloadedAt = null;
+  var reloadedAt = null, reloadNote = "";
   function stampReload(){
     var r = document.getElementById("rmsg");
     if(!r) return;
     var base = DATA && DATA.updated ? String(DATA.updated).replace("T"," ").slice(5,16) : "-";
-    r.textContent = "· 자료 기준 "+base+(reloadedAt ? (" · 화면에 다시 불러온 시각 "+reloadedAt) : "");
+    r.textContent = (reloadNote ? reloadNote+" · " : "") + "자료 기준 "+base +
+      (reloadedAt ? (" · 화면에 다시 불러온 시각 "+reloadedAt) : "");
   }
   function reloadNow(){
     var btn = document.getElementById("btnReload");
@@ -427,6 +428,7 @@
     var prev = DATA && DATA.updated;
     btn.disabled = true;
     btn.innerHTML = '<span class="sp">◌</span> 불러오는 중…';
+    reloadNote = "";
     msg.textContent = "";
     fetch("data/nxt-theme.json?t=" + Date.now(), {cache:"no-store"})
       .then(function(r){ if(!r.ok) throw new Error("no"); return r.json(); })
@@ -435,11 +437,11 @@
         DATA = d;
         reloadedAt = new Date().toTimeString().slice(0,5);
         render();
-        msg.textContent = (prev && d.updated === prev)
-          ? "· 이미 최신 자료예요 (다음 자동 갱신 평일 10:30·15:00)"
-          : "· 새 자료를 불러왔어요";
+        reloadNote = (prev && d.updated === prev)
+          ? "이미 최신 자료예요 (다음 자동 갱신 평일 10:30·15:00)"
+          : "새 자료를 불러왔어요";
       })
-      .catch(function(){ msg.textContent = "· 지금은 새 자료를 받지 못했어요. 잠시 뒤 다시 눌러 주세요"; })
+      .catch(function(){ reloadNote = "지금은 새 자료를 받지 못했어요. 잠시 뒤 다시 눌러 주세요"; })
       .then(function(){
         btn.disabled = false;
         btn.innerHTML = "🔄 화면 새로고침";

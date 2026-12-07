@@ -567,20 +567,20 @@
   }
 
   /* ── 화면 새로고침 (캐시 무력화 후 data/laggard.json 다시 읽기) ── */
-  var loadedAt = null;
+  var loadedAt = null, lastNote = "";
   function stamp(){
     var r = document.getElementById("rmsg");
     if(!r) return;
     var base = DATA && DATA.updated ? String(DATA.updated).replace("T"," ").slice(5,16) : "-";
-    r.textContent = loadedAt
-      ? "· 자료 기준 "+base+" · 화면에 다시 불러온 시각 "+loadedAt
-      : "· 자료 기준 "+base;
+    r.textContent = (lastNote ? lastNote+" · " : "") + "자료 기준 "+base +
+      (loadedAt ? (" · 화면에 다시 불러온 시각 "+loadedAt) : "");
   }
   function reload(){
     var btn = document.getElementById("btnReload");
     var rmsg = document.getElementById("rmsg");
     btn.disabled = true;
     btn.innerHTML = '<span class="sp">◌</span> 불러오는 중…';
+    lastNote = "";
     rmsg.textContent = "";
     var prev = DATA && DATA.updated;
     fetch("data/laggard.json?t=" + Date.now(), {cache:"no-store"})
@@ -590,12 +590,12 @@
         DATA = d;
         loadedAt = new Date().toTimeString().slice(0,5);
         renderAll();
-        rmsg.textContent = (prev && d.updated === prev)
-          ? "· 이미 최신 자료예요 (다음 자동 갱신 평일 09:20)"
-          : "· 새 자료를 불러왔어요";
+        lastNote = (prev && d.updated === prev)
+          ? "이미 최신 자료예요 (다음 자동 갱신 평일 09:20)"
+          : "새 자료를 불러왔어요";
       })
       .catch(function(){
-        rmsg.textContent = "· 지금은 새 자료를 받지 못했어요. 잠시 뒤 다시 눌러 주세요";
+        lastNote = "지금은 새 자료를 받지 못했어요. 잠시 뒤 다시 눌러 주세요";
       })
       .then(function(){
         btn.disabled = false;
