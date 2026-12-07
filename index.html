@@ -139,7 +139,7 @@
   .theme.rank1{border-top-color:var(--gold); box-shadow:0 10px 26px rgba(156,112,21,.15)}
   .th-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px}
   .rank{display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:800; letter-spacing:.02em; color:var(--gold); background:var(--gold-bg); border:1px solid var(--gold-line); padding:2px 7px; border-radius:5px; white-space:nowrap}
-  .rank-ph{display:block; width:0; height:1px}
+  .rank-n{display:inline-flex; align-items:center; justify-content:center; min-width:26px; font-family:"JetBrains Mono",monospace; font-size:10px; font-weight:800; letter-spacing:.01em; color:var(--muted); background:var(--chip); padding:2px 6px; border-radius:5px; white-space:nowrap}
   .theme-range{font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:800; letter-spacing:-.02em; padding:2px 9px; border-radius:999px; white-space:nowrap}
   .theme-range.up{background:var(--up-bg); color:var(--up)}
   .theme-range.down{background:var(--down-bg); color:var(--down)}
@@ -233,6 +233,7 @@
     .theme-grid{column-count:2; column-gap:16px}
     .theme{padding:15px 16px 14px; margin-bottom:16px; border-radius:17px}
     .rank{font-size:11px; padding:3px 8px}
+    .rank-n{font-size:11px; padding:3px 7px}
     .theme-range{font-size:13.5px}
     .theme-name{font-size:17.5px; margin-bottom:5px}
     .th-ico{font-size:18px}
@@ -242,7 +243,7 @@
     .trow .tc{font-size:13.5px; min-width:70px; padding:2px 8px}
     .trow .chev{font-size:10px; width:16px}
     .theme-jump{font-size:14px; padding:10px 13px}
-    .point-grid{grid-template-columns:1fr 1fr; gap:16px; align-content:start}
+    .point-grid{grid-template-columns:1fr 1fr; gap:16px; align-content:start; align-items:start}
     .point{padding:16px 18px 16px; border-radius:17px}
     .p-num{font-size:11.5px; padding:3px 6px}
     .pt-badge{font-size:17px}
@@ -461,7 +462,7 @@
     var rcls = signCls(th.summary, th.tone);
     var nm = splitThemeName(th.name);
     var h = '<article class="theme'+(ti===0?' rank1':'')+'">';
-    h += '<div class="th-top">' + (ti===0 ? '<span class="rank">🥇 1위 강세</span>' : '<span class="rank-ph"></span>');
+    h += '<div class="th-top">' + (ti===0 ? '<span class="rank">🥇 1위 강세</span>' : '<span class="rank-n">'+(ti+1)+'위</span>');
     if(th.summary) h += '<span class="theme-range '+rcls+'">'+esc(th.summary)+'</span>';
     h += '</div>';
     h += '<h3 class="theme-name">' + (nm.icon ? '<span class="th-ico">'+esc(nm.icon)+'</span>' : '') +
