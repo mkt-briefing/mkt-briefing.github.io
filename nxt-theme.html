@@ -277,7 +277,7 @@
       return '<span class="sg'+(g.live?' on':'')+'" style="left:'+(g.from*100).toFixed(2)+'%;width:'+((g.to-g.from)*100).toFixed(2)+'%"></span>';
     }).join("");
     var labs = s.segments.map(function(g){
-      var c = (((g.from + g.to) / 2) * 100).toFixed(2);
+      var c = Math.max(12, Math.min(88, ((g.from + g.to) / 2) * 100)).toFixed(2);
       return '<span class="sg2'+(g.live?' on':'')+'" style="left:'+c+'%">'+esc(g.label)+'</span>';
     }).join("");
     var mins = s.minsAway, until = mins>=60 ? (Math.floor(mins/60)+"시간 "+(mins%60)+"분") : (mins+"분");
@@ -288,11 +288,11 @@
         '<span class="b-clock">'+esc(s.clock)+'<small>KST</small></span>'+
       '</div>'+
       '<div class="tl"><div class="tl-track">'+segs+(s.open?'<i class="mk" style="left:'+(s.pos*100).toFixed(2)+'%"></i>':'')+
-      '</div><div class="tl-lab"><span class="e">08:00</span>'+labs+'<span class="e r">20:00</span></div></div>'+
+      '</div><div class="tl-lab">'+labs+'</div></div>'+
       '<div class="b-bottom">'+
         '<div><b>'+esc(s.nextLabel)+'</b> '+esc(s.nextTime)+' <span class="dim">('+until+' 뒤)</span>'+
           (s.nextLabel==="프리마켓 개장"?'<br><span class="dim">NXT 대상 종목만 먼저 거래</span>':'')+'</div>'+
-        '<div class="b-nxt">NXT <b>'+comma(n.total)+'</b>종목<br>거래가능 <b>'+comma(n.tradable)+'</b></div>'+
+        '<div class="b-nxt">NXT <b>'+comma(n.total)+'</b>종목<br>거래가능 <b>'+comma(n.tradable)+'</b><br><span class="dim">08:00–20:00</span></div>'+
       '</div>';
   }
 
