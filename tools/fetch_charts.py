@@ -47,6 +47,15 @@ INDEX_MAP = {
     "필라 반도체": "^SOX",
     "필라델피아 반도체": "^SOX",
     "SOX": "^SOX",
+    "유로스톡스50": "^STOXX50E",
+    "유로스톡스 50": "^STOXX50E",
+    "유로 스톡스 50": "^STOXX50E",
+    "유로스탁스50": "^STOXX50E",
+    "닛케이225": "^N225",
+    "닛케이 225": "^N225",
+    "닛케이": "^N225",
+    "상해종합": "000001.SS",
+    "상하이종합": "000001.SS",
     "나스닥100 선물": "NQ=F",
     "나스닥100선물": "NQ=F",
     "나스닥 100 선물": "NQ=F",
@@ -197,9 +206,12 @@ def fetch_yahoo_candles(sym, interval):
     currency = meta.get("currency", "USD")
     overnight = overnight_periods(meta)
 
-    # 야후는 국내 지수의 마지막 일봉 종가를 비워 두는 때가 있다(값은 meta.regularMarketPrice에 있음).
+    # 야후는 국내·아시아 지수의 마지막 일봉 종가를 비워 두는 때가 있다(값은 meta.regularMarketPrice에 있음).
     # 그 바가 이미 끝난 거래일이면 그 값으로 종가를 채워 마지막 봉이 통째로 사라지지 않게 한다.
-    kr_symbol = sym.startswith("^KS") or sym.startswith("^KQ") or sym.endswith(".KS") or sym.endswith(".KQ")
+    kr_symbol = (
+        sym.startswith("^KS") or sym.startswith("^KQ") or sym.endswith(".KS") or sym.endswith(".KQ")
+        or sym in ("^N225", "000001.SS")   # 닛케이·상해종합도 마지막 일봉 종가를 비워 두는 때가 있다
+    )
     meta_price = meta.get("regularMarketPrice")
     now_kst = datetime.datetime.now(KST)
     today_kst = now_kst.date()
