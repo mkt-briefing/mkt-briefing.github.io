@@ -102,6 +102,10 @@
   .btn-reload .sp{display:inline-block; animation:spin2 .9s linear infinite}
   @keyframes spin2{to{transform:rotate(360deg)}}
   @media (prefers-color-scheme: dark){ .btn-reload{color:#06201c} }
+  @media (max-width:520px){
+    .reload{flex-wrap:wrap}
+    .btn-reload{width:100%; justify-content:center}
+  }
 
   .timing{display:flex; gap:6px; align-items:center; margin:12px 2px 0; font-size:11.5px; color:var(--muted); flex-wrap:wrap}
   .timing b{color:var(--ink)}

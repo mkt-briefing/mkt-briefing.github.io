@@ -110,6 +110,10 @@
   .btn-reload[disabled]{opacity:.6; cursor:default}
   .btn-reload .sp{display:inline-block; animation:spin .9s linear infinite}
   @media (prefers-color-scheme: dark){ .btn-reload{color:#06201c} }
+  @media (max-width:520px){
+    .reload{flex-wrap:wrap}
+    .btn-reload{width:100%; justify-content:center}
+  }
   .rmsg{font-weight:700}
 
   /* ── 검색 ─────────────────────────────────────── */
