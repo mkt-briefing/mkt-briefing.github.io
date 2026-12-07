@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="지금 강한 테마 안에서 넥스트레이드(NXT) 매매체결대상 종목만 추린 보드 — 10:30·15:00 자동 갱신">
+<title>NXT 강세 테마 · 오늘의 브리핑</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  :root{
+    --bg:#f5f4ee; --card:#ffffff; --ink:#14181d; --muted:#6d7480;
+    --line:#e4e1d6; --chip:#f1efe6; --chip-ink:#5d6470;
+    --up:#d32b2b; --down:#1f5fd0;
+    --nxt:#0b8a5a; --nxt-soft:#e7f5ee; --nxt-line:#bfe3d1;
+    --warn:#a8650a; --warn-soft:#fdf4e4; --warn-line:#efd9ac;
+    --accent:var(--nxt);
+    --board:#0e1a16; --board-2:#1a352c; --board-ink:#eff7f2; --board-muted:#9cb5a9;
+    --lime:#c8f169; --lime-ink:#15220f;
+    --shadow:0 10px 26px rgba(14,26,22,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0e0d; --card:#151a18; --ink:#edf2ef; --muted:#94a09a;
+      --line:#252c29; --chip:#1c2220; --chip-ink:#a7b2ac;
+      --up:#ff6f6f; --down:#71aaff;
+      --nxt:#45d493; --nxt-soft:#13241c; --nxt-line:#1e3a2d;
+      --warn:#f0b356; --warn-soft:#2a2114; --warn-line:#3d3018;
+      --accent:var(--nxt);
+      --board:#0d1a16; --board-2:#183128; --board-ink:#eff7f2; --board-muted:#95aea1;
+      --lime:#c8f169; --lime-ink:#14200e;
+      --shadow:0 10px 26px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  button{font:inherit; color:inherit}
+  .wrap{max-width:760px; margin:0 auto; padding:18px 14px 26px}
+  header.top{padding:2px 4px 12px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800;
+    color:var(--lime-ink); background:var(--lime); padding:4px 10px; border-radius:999px;
+  }
+  h1{margin:11px 0 6px; font-size:23px; line-height:1.3; letter-spacing:-.02em; font-weight:800}
+  h1 em{font-style:normal; color:var(--nxt)}
+  .asof{margin:0; font-size:12.5px; color:var(--muted)}
+  .hint{margin:6px 0 0; font-size:12px; color:var(--muted); line-height:1.55}
+  .hint b{color:var(--ink); font-weight:700}
+
+  .board{
+    position:relative; overflow:hidden; border-radius:18px; padding:14px 15px 13px;
+    background:radial-gradient(125% 160% at 90% -30%, var(--board-2) 0%, var(--board) 60%);
+    color:var(--board-ink); box-shadow:var(--shadow);
+  }
+  .b-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .live{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:800}
+  .live i{width:8px; height:8px; border-radius:50%; background:var(--lime); display:inline-block; box-shadow:0 0 0 0 rgba(200,241,105,.7); animation:pulse 2.2s infinite}
+  .live.off i{background:var(--board-muted); animation:none; box-shadow:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,241,105,.55)}70%{box-shadow:0 0 0 9px rgba(200,241,105,0)}100%{box-shadow:0 0 0 0 rgba(200,241,105,0)}}
+  .b-clock{font-family:"JetBrains Mono",monospace; font-size:22px; font-weight:800; letter-spacing:-.02em; line-height:1}
+  .b-clock small{font-size:11px; font-weight:700; color:var(--board-muted); margin-left:4px}
+  .tl{margin:13px 0 0}
+  .tl-track{position:relative; height:10px; border-radius:6px; background:rgba(255,255,255,.09); overflow:hidden}
+  .tl-track .sg{position:absolute; top:0; bottom:0; background:rgba(255,255,255,.22)}
+  .tl-track .sg.on{background:var(--lime); opacity:.85}
+  .tl-track .mk{position:absolute; top:-4px; width:3px; height:18px; border-radius:2px; background:#fff; box-shadow:0 0 0 2px rgba(14,26,22,.75); transform:translateX(-1.5px)}
+  .tl-lab{display:flex; justify-content:space-between; margin-top:5px; font-size:10.5px; color:var(--board-muted); font-family:"JetBrains Mono",monospace}
+  .tl-lab span.on{color:var(--lime); font-weight:700}
+  .b-bottom{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:11px; padding-top:10px; border-top:1px solid rgba(255,255,255,.09); font-size:11.5px; color:var(--board-muted); line-height:1.5}
+  .b-bottom b{color:var(--board-ink); font-weight:700}
+  .b-bottom .dim{opacity:.72}
+  .b-nxt{text-align:right; white-space:nowrap; font-family:"JetBrains Mono",monospace}
+  .b-nxt b{color:var(--lime)}
+
+  .callout{
+    display:flex; gap:8px; align-items:flex-start; margin:12px 0 0; padding:10px 12px;
+    border:1px solid var(--nxt-line); background:var(--nxt-soft); border-radius:12px;
+    font-size:12px; line-height:1.6; color:var(--nxt); font-weight:700;
+  }
+  .callout span{flex:1}
+
+  .timing{display:flex; gap:6px; align-items:center; margin:12px 2px 0; font-size:11.5px; color:var(--muted); flex-wrap:wrap}
+  .timing b{color:var(--ink)}
+
+  .themes{margin-top:12px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; margin-top:12px; overflow:hidden}
+  .card:first-child{margin-top:0}
+  .c-head{display:grid; grid-template-columns:26px 1fr auto; gap:9px; align-items:center; padding:13px 14px 0}
+  .rank{width:26px; height:26px; border-radius:8px; background:var(--chip); color:var(--chip-ink); display:flex; align-items:center; justify-content:center; font-family:"JetBrains Mono",monospace; font-size:12.5px; font-weight:800}
+  .card.r1 .rank{background:var(--lime); color:var(--lime-ink)}
+  .c-title{min-width:0}
+  .c-title h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.25; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .c-meta{margin:2px 0 0; font-size:11.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:5px; align-items:center}
+  .c-meta .sep{opacity:.4}
+  .c-meta .nxtc{color:var(--nxt); font-weight:800}
+  .c-meta .nxtc.zero{color:var(--muted); font-weight:700}
+  .c-pct{font-family:"JetBrains Mono",monospace; font-size:19px; font-weight:800; letter-spacing:-.03em; white-space:nowrap}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+  .c-desc{margin:8px 14px 0; font-size:12px; color:var(--muted); line-height:1.6}
+
+  .leaders{display:flex; flex-wrap:wrap; gap:5px; padding:10px 14px 0; align-items:center}
+  .ld-lab{font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.04em; margin-right:1px}
+  .ld{display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); background:var(--chip); border-radius:9px; padding:4px 8px; font-size:11.5px; font-weight:700; text-decoration:none; color:inherit; max-width:100%}
+  .ld:active{background:var(--card)}
+  .ld .nm2{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:7.6em}
+  .ld b{font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:800}
+  .tag{font-size:9.5px; font-weight:800; padding:1px 4px; border-radius:4px; white-space:nowrap}
+  .tag.on{background:var(--nxt-soft); color:var(--nxt); border:1px solid var(--nxt-line)}
+  .tag.no{background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-line)}
+  .tag.off{background:transparent; color:var(--muted); border:1px solid var(--line)}
+
+  .rows{padding:9px 0 2px}
+  .row{display:block; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--line); padding:9px 14px; text-decoration:none; color:inherit; cursor:pointer}
+  .rows .row:first-child{border-top:0}
+  .row:active{background:var(--chip)}
+  .r1line{display:flex; align-items:baseline; gap:7px}
+  .r1line .nm{font-size:14.5px; font-weight:800; letter-spacing:-.01em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .r1line .code{font-family:"JetBrains Mono",monospace; font-size:10px; font-weight:700; color:var(--muted)}
+  .r1line .pct{margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:15.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+  .r2line{display:flex; align-items:baseline; gap:7px; margin-top:2px; font-size:11.5px; color:var(--muted)}
+  .r2line .px{font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--ink); opacity:.8}
+  .r2line .bar2{flex:1; height:3px; border-radius:2px; background:var(--chip); overflow:hidden; min-width:24px; max-width:88px; margin-left:auto}
+  .r2line .bar2 i{display:block; height:100%; border-radius:2px}
+  .r2line .bar2 i.up{background:var(--up)} .r2line .bar2 i.down{background:var(--down)} .r2line .bar2 i.flat{background:var(--muted)}
+  .r3line{display:flex; align-items:center; gap:6px; margin-top:4px; font-size:11.5px; flex-wrap:wrap}
+  .nxtb{font-size:9.5px; font-weight:800; letter-spacing:.04em; color:var(--nxt); background:var(--nxt-soft); border:1px solid var(--nxt-line); border-radius:4px; padding:1px 4px}
+  .r3line .np{font-family:"JetBrains Mono",monospace; font-weight:700; font-size:11.5px; color:var(--ink); opacity:.85}
+  .r3line .nr{font-family:"JetBrains Mono",monospace; font-weight:800; font-size:11.5px}
+  .r3line .nv{color:var(--muted); margin-left:auto; white-space:nowrap; font-size:11px}
+  .row.hidden{display:none}
+  .card.open .row.hidden{display:block}
+  .more{display:block; width:100%; border:0; border-top:1px solid var(--line); background:none; color:var(--nxt); font-size:12.5px; font-weight:800; padding:9px 14px; cursor:pointer; text-align:center}
+  .more:active{background:var(--chip)}
+  .warnline{display:flex; gap:6px; align-items:flex-start; margin:0 14px 11px; padding:7px 10px; background:var(--warn-soft); border:1px solid var(--warn-line); border-radius:10px; font-size:11.5px; line-height:1.55; color:var(--warn); font-weight:700}
+  .warnline .wn{flex:1; min-width:0}
+  .nonxt{margin:0 14px 12px; padding:7px 10px; border-radius:10px; background:var(--chip); font-size:11.5px; color:var(--muted); line-height:1.55}
+
+  .foot{margin-top:16px; padding:0 4px; font-size:11px; color:var(--muted); line-height:1.75}
+  .foot .src{display:block}
+  .foot b{color:var(--ink); font-weight:700}
+  .empty{margin:14px 0 0; padding:18px 14px; border:1px dashed var(--line); border-radius:14px; color:var(--muted); font-size:13px; text-align:center; line-height:1.7}
+
+  @media (min-width:900px){
+    .wrap{max-width:1060px; padding:24px 26px 34px}
+    h1{font-size:29px}
+    .themes{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:start}
+    .card{margin-top:0}
+    .c-title h2{font-size:19px}
+    .c-pct{font-size:21px}
+    .r1line .nm{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="./index.html">오늘의 브리핑</a>
+  <div class="links">
+    <a class="lnk" href="./index.html">☀️ 아침 브리핑</a>
+    <a class="lnk" href="./kr-theme.html">🛡️ 국내테마</a>
+    <a class="lnk active" href="./nxt-theme.html">⚡ NXT 테마</a>
+    <a class="lnk" href="./premarket.html">📈 프리마켓</a>
+    <a class="lnk" href="./us-calendar.html">🇺🇸 미국 캘린더</a>
+    <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
+    <a class="lnk" href="./policy-calendar.html">🏛️ 정상·정책</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">⚡ NXT 강세 테마</span>
+    <h1>지금 강한 테마,<br><em>다음 08:00</em> NXT에서 먼저</h1>
+    <p class="asof" id="asof"></p>
+    <p class="hint">NXT 프리마켓은 <b>08:00</b>에 열리고, NXT 매매체결대상 종목만 거래됩니다. 강한 테마 안에서 <b>NXT로 거래되는 종목</b>만 추렸습니다.</p>
+  </header>
+
+  <section class="board" id="board"></section>
+
+  <div class="callout"><span>🔄 <b>실시간 재조회</b>와 <b>테마 검색</b>(보안·로봇·반도체·전력…)은 미니앱 「⚡ NXT 강세 테마」에서 바로 됩니다. 이 페이지는 10:30·15:00 자동 갱신본입니다.</span></div>
+
+  <div class="timing" id="timing"></div>
+
+  <section class="themes" id="themes"></section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<footer class="site-foot">
+  네이버 증권 테마·시세와 넥스트레이드(NXT) 매매체결대상 공개 자료로 만든 참고용 화면입니다. 투자 권유가 아닙니다.<br>© skilee67
+</footer>
+
+<script>
+(function(){
+  /*FALLBACK_START*/
+  var NXT_THEME_DATA = {"date":"2026-12-07","updated":"2026-12-07T12:13:17+09:00","session":{"state":"main","label":"메인마켓","open":true,"weekday":0,"clock":"12:13","date":"2026-12-07","next_at":"2026-12-07T15:40:00+09:00","next_label":"애프터마켓 개장","next_in_min":206,"timeline":{"pos":0.3518,"segments":[{"label":"프리","from":0.0,"to":0.06944444444444445,"live":false},{"label":"메인","from":0.08402777777777778,"to":0.6111111111111112,"live":true},{"label":"애프터","from":0.6388888888888888,"to":1.0,"live":false}]}},"nxt":{"total":602,"tradable":601,"blocked":1,"quote_time":"1213","agg_date":"20261207","fetched_at":"2026-12-07T12:13:14+09:00","stale":false,"error":""},"themes":[{"rank":1,"no":55,"name":"보안주(정보)","pct":10.44,"count":52,"rise":47,"fall":4,"steady":1,"desc":"컴퓨터 또는 네트워크상 정보의 훼손, 변조, 유출 등을 방지하기 위한 보안제품 및 서비스를 제공하는 업체들. 안티바이러스, 안티스팸 등의 S/W업체와 방화벽(firewall), 침입탐지시스템(IDS), 가상사설망(VPN) 등의 H/W업체로 분류할 수 있음. 주로 IT경기와 밀접한 관련을 갖고 있지만, 디도스(DDoS) 공격 등과 같은 보안 사고에 의해서도 관련주들의 주가가 일시적으로 영향…","nxt_count":3,"leaders":[{"code":"170790","name":"파이오링크","pct":30.0,"nxt":false,"nok":false,"why":""},{"code":"053300","name":"한국정보인증","pct":29.93,"nxt":false,"nok":false,"why":""},{"code":"290270","name":"휴네시온","pct":29.88,"nxt":false,"nok":false,"why":""}],"rows":[{"code":"032190","name":"다우데이타","market":"KOSDAQ","price":18110,"pct":8.9,"value":1570000000,"nxt":true,"nok":true,"np":18010,"nr":8.3,"nv":846055700},{"code":"012750","name":"에스원","market":"KOSPI","price":110600,"pct":4.34,"value":8313000000,"nxt":true,"nok":true,"np":110600,"nr":4.34,"nv":1035525600},{"code":"079940","name":"가비아","market":"KOSDAQ","price":49650,"pct":0.61,"value":256000000,"nxt":true,"nok":true,"np":49450,"nr":0.2,"nv":117961100}],"blocked":[{"code":"053800","name":"안랩","why":"투자경고/위험"}]},{"rank":2,"no":342,"name":"핀테크(FinTech)","pct":7.23,"count":33,"rise":29,"fall":3,"steady":1,"desc":"핀테크(FinTech)란 금융을 뜻하는 파이낸셜(financial)과 기술(technique)의 합성어로 금융?IT 융합형 산업을 뜻함. 인터넷과 모바일 환경 발달로 각종 금융서비스가 IT기술과 접목해 빠르게 발전하고 있음. 특히, 과거 단순한 송금 한계를 벗어나 모바일 결제, 대출, 자산관리, 크라우드펀딩 등으로 영역을 확대. 한편, 핀테크 발달에 따라 정보 보안 관련기술도 중요성이 부…","nxt_count":7,"leaders":[{"code":"053300","name":"한국정보인증","pct":29.93,"nxt":false,"nok":false,"why":""},{"code":"041460","name":"한국전자인증","pct":23.65,"nxt":false,"nok":false,"why":""},{"code":"067920","name":"이글루","pct":22.55,"nxt":false,"nok":false,"why":""}],"rows":[{"code":"052400","name":"코나아이","market":"KOSDAQ","price":26550,"pct":10.4,"value":14120000000,"nxt":true,"nok":true,"np":26600,"nr":10.6,"nv":63181437200},{"code":"034730","name":"SK","market":"KOSPI","price":604000,"pct":9.03,"value":71682000000,"nxt":true,"nok":true,"np":597000,"nr":7.76,"nv":17410290000},{"code":"377300","name":"카카오페이","market":"KOSPI","price":34550,"pct":3.13,"value":3065000000,"nxt":true,"nok":true,"np":34600,"nr":3.28,"nv":2480024000},{"code":"030200","name":"KT","market":"KOSPI","price":45400,"pct":2.37,"value":15443000000,"nxt":true,"nok":true,"np":45450,"nr":2.48,"nv":5182194475},{"code":"035600","name":"KG이니시스","market":"KOSDAQ","price":9210,"pct":2.33,"value":517000000,"nxt":true,"nok":true,"np":9210,"nr":2.33,"nv":497391390},{"code":"079940","name":"가비아","market":"KOSDAQ","price":49650,"pct":0.61,"value":256000000,"nxt":true,"nok":true,"np":49450,"nr":0.2,"nv":117961100},{"code":"035420","name":"NAVER","market":"KOSPI","price":162800,"pct":0.37,"value":50440000000,"nxt":true,"nok":true,"np":162700,"nr":0.31,"nv":22753324650}],"blocked":[]},{"rank":3,"no":593,"name":"귀금속(금/은)","pct":6.78,"count":4,"rise":4,"fall":0,"steady":0,"desc":"비철금속 중에서 금, 은 등 주요 귀금속을 제조하거나 판매, 유통하는 기업군. 금(Gold)은 대표적인 안전자산으로 인식되고 있으며 금가격은 인플레이션과 달러가치 변동에 따라 큰 영향을 받는 경향이 있음. 은(Silver)은 전통적으로는는 화폐, 장신구, 식기 등에 사용되었으며, 오늘날에는 전기·전자, 화학, 의료 산업 등의 산업용 재료로도 다양하게 활용되고 있음.","nxt_count":3,"leaders":[{"code":"010130","name":"고려아연","pct":13.41,"nxt":true,"nok":true,"why":""},{"code":"000670","name":"영풍","pct":6.99,"nxt":true,"nok":true,"why":""},{"code":"124500","name":"아이티센글로벌","pct":3.8,"nxt":true,"nok":true,"why":""}],"rows":[{"code":"010130","name":"고려아연","market":"KOSPI","price":1015000,"pct":13.41,"value":33186000000,"nxt":true,"nok":true,"np":1016000,"nr":13.52,"nv":16328022500},{"code":"000670","name":"영풍","market":"KOSPI","price":29100,"pct":6.99,"value":790000000,"nxt":true,"nok":true,"np":28950,"nr":6.43,"nv":319594600},{"code":"124500","name":"아이티센글로벌","market":"KOSDAQ","price":21850,"pct":3.8,"value":3166000000,"nxt":true,"nok":true,"np":21850,"nr":3.8,"nv":8965202750}],"blocked":[]},{"rank":4,"no":387,"name":"블록체인","pct":6.73,"count":23,"rise":21,"fall":2,"steady":0,"desc":"블록체인이란 계약 및 금융 거래에 대한 정보를 중앙기관 없이 P2P 네트워크에 분산하여 참가자가 공동으로 기록 및 관리하는 기술을 뜻함. 제3자를 거치지 않기 때문에 수수료 및 관리 비용을 절감할 수 있으며, 정보의 공동 소유로 데이터의 임의 조작이 어려워 보안성이 높다는 장점이 있음. 비트코인 등 대부분의 가상화폐들이 이 기술에 바탕을 두고 있으며, 공공서비스, 물류서비스 등 다양한 산…","nxt_count":9,"leaders":[{"code":"041460","name":"한국전자인증","pct":23.65,"nxt":false,"nok":false,"why":""},{"code":"192250","name":"케이사인","pct":15.36,"nxt":false,"nok":false,"why":""},{"code":"054920","name":"한컴위드","pct":13.05,"nxt":false,"nok":false,"why":""}],"rows":[{"code":"018260","name":"삼성에스디에스","market":"KOSPI","price":266500,"pct":11.97,"value":248832000000,"nxt":true,"nok":true,"np":266000,"nr":11.76,"nv":172545713250},{"code":"286940","name":"롯데이노베이트","market":"KOSPI","price":19530,"pct":11.6,"value":1592000000,"nxt":true,"nok":true,"np":19250,"nr":10.0,"nv":687581860},{"code":"034730","name":"SK","market":"KOSPI","price":604000,"pct":9.03,"value":71682000000,"nxt":true,"nok":true,"np":597000,"nr":7.76,"nv":17410290000},{"code":"003550","name":"LG","market":"KOSPI","price":104300,"pct":8.31,"value":28536000000,"nxt":true,"nok":true,"np":103600,"nr":7.58,"nv":3653647200},{"code":"017670","name":"SK텔레콤","market":"KOSPI","price":73450,"pct":4.63,"value":62132000000,"nxt":true,"nok":true,"np":73600,"nr":4.84,"nv":37555221400},{"code":"124500","name":"아이티센글로벌","market":"KOSDAQ","price":21850,"pct":3.8,"value":3166000000,"nxt":true,"nok":true,"np":21850,"nr":3.8,"nv":8965202750},{"code":"030200","name":"KT","market":"KOSPI","price":45400,"pct":2.37,"value":15443000000,"nxt":true,"nok":true,"np":45450,"nr":2.48,"nv":5182194475},{"code":"035420","name":"NAVER","market":"KOSPI","price":162800,"pct":0.37,"value":50440000000,"nxt":true,"nok":true,"np":162700,"nr":0.31,"nv":22753324650},{"code":"112040","name":"위메이드","market":"KOSDAQ","price":14380,"pct":-0.83,"value":793000000,"nxt":true,"nok":true,"np":14450,"nr":-0.34,"nv":183668690}],"blocked":[]},{"rank":5,"no":426,"name":"양자암호/양자컴퓨팅","pct":6.38,"count":27,"rise":24,"fall":3,"steady":0,"desc":"양자암호는 양자 역학의 원리를 응용하여 만든 보안성이 우수한 암호 체계. 양자컴퓨팅, 양자통신, 양자센서, 양자보안 등이 양자 기술을 활용. 양자컴퓨팅은 양자역학의 기본 원리를 활용해 기존의 컴퓨터가 처리하기 어려운 복잡한 계산을 효율적으로 수행하는 컴퓨팅 기술이며, 양자통신은 양자의 특성·중첩성을 이용하여 송·수신자간 원거리통신 시 비밀키를 안전하게 전송할 수있는 암호통신기술로 도청과…","nxt_count":3,"leaders":[{"code":"053300","name":"한국정보인증","pct":29.93,"nxt":false,"nok":false,"why":""},{"code":"158430","name":"아톤","pct":21.53,"nxt":false,"nok":false,"why":""},{"code":"115500","name":"케이씨에스","pct":15.92,"nxt":false,"nok":false,"why":""}],"rows":[{"code":"032640","name":"LG유플러스","market":"KOSPI","price":15600,"pct":5.83,"value":12670000000,"nxt":true,"nok":true,"np":15750,"nr":6.85,"nv":5055639510},{"code":"017670","name":"SK텔레콤","market":"KOSPI","price":73450,"pct":4.63,"value":62132000000,"nxt":true,"nok":true,"np":73600,"nr":4.84,"nv":37555221400},{"code":"030200","name":"KT","market":"KOSPI","price":45400,"pct":2.37,"value":15443000000,"nxt":true,"nok":true,"np":45450,"nr":2.48,"nv":5182194475}],"blocked":[]},{"rank":6,"no":435,"name":"재택근무/스마트워크","pct":6.29,"count":15,"rise":15,"fall":0,"steady":0,"desc":"시간과 장소에 얽매이지 않고 언제 어디서나 일할 수 있는 체제. 근로자가 사업장이 아니라 본인의 집이나 그 주변에서 스마트폰, 컴퓨터 등 정보 통신 기기를 활용하여 공간의 제약 없이 근무를 하는 근로형태. 관련 기술은 크게 인프라 기술과 보안관리 기술, 운영관리 기술, 시스템 관리 기술로 나뉠 수 있으며, 텔레프레즌스, 웹 컨퍼런싱, 협업 도구, 모바일 오피스, 업무용 앱 등의 구현을 위…","nxt_count":1,"leaders":[{"code":"290270","name":"휴네시온","pct":29.88,"nxt":false,"nok":false,"why":""},{"code":"041020","name":"폴라리스오피스","pct":15.81,"nxt":false,"nok":false,"why":""},{"code":"038680","name":"에스넷","pct":12.94,"nxt":false,"nok":false,"why":""}],"rows":[{"code":"181710","name":"NHN","market":"KOSPI","price":64400,"pct":1.26,"value":5187000000,"nxt":true,"nok":true,"np":64500,"nr":1.42,"nv":3220594000}],"blocked":[]}],"summary":{"theme_count":6,"nxt_hits":26,"top_name":"보안주(정보)","top_pct":10.44},"note":"테마·시세는 네이버 증권, NXT 매매체결대상·NXT 시세는 넥스트레이드 공식 자료입니다. NXT 프리마켓은 08:00에 열리고 NXT 대상 종목만 거래됩니다.","elapsed":0.02,"source":"scheduled"};
+  /*FALLBACK_END*/
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+  function comma(n){ return Number(n||0).toLocaleString("en-US"); }
+  function pctTxt(v){ return (v>0?"+":"")+Number(v||0).toFixed(2)+"%"; }
+  function clsOf(v){ return v>0?"up":(v<0?"down":"flat"); }
+  function eok(v){
+    v = Number(v||0);
+    if(!v) return "—";
+    if(v >= 1000000000000) return (v/1000000000000).toFixed(1).replace(/\.0$/,"")+"조";
+    var e = Math.round(v/100000000);
+    if(e >= 10000) return Math.round(e/1000).toLocaleString("en-US")+"천억";
+    return comma(e)+"억";
+  }
+  function won(v){ return comma(Math.round(Number(v||0)))+"원"; }
+  function naverUrl(code){ return "https://finance.naver.com/item/main.naver?code="+encodeURIComponent(code||""); }
+  function pad(n){ return (n<10?"0":"")+n; }
+
+  /* ── 지금이 NXT 어느 구간인지 (기기 시간대와 무관하게 KST 로) ── */
+  var PRE=8*3600, PREEND=8*3600+50*60, MSTART=9*3600+30, MEND=15*3600+20*60, ASTART=15*3600+40*60, AEND=20*3600;
+  function secTxt(sec){ return pad(Math.floor(sec/3600))+':'+pad(Math.floor((sec%3600)/60)); }
+  function nextWeekdayOpen(k){
+    var d = new Date(k.getFullYear(), k.getMonth(), k.getDate());
+    for(var i=0;i<8;i++){
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+      if(d.getDay()!==0 && d.getDay()!==6) return d;
+    }
+    return d;
+  }
+  function sessionNow(){
+    var now = new Date();
+    var k = new Date(now.getTime() + now.getTimezoneOffset()*60000 + 9*3600000);
+    var wd = k.getDay();                       // 0=일
+    var sec = k.getHours()*3600 + k.getMinutes()*60 + k.getSeconds();
+    var label, open=true;
+    if(wd===0||wd===6){ label="주말 휴장"; open=false; }
+    else if(sec < PRE) { label="개장 전"; open=false; }
+    else if(sec < PREEND){ label="프리마켓"; }
+    else if(sec < MSTART){ label="시가 단일가"; open=false; }
+    else if(sec < MEND){ label="메인마켓"; }
+    else if(sec < ASTART){ label="종가 단일가"; open=false; }
+    else if(sec < AEND){ label="애프터마켓"; }
+    else { label="마감"; open=false; }
+
+    var nextLabel, nextSec, minsAway;
+    if(wd>=1 && wd<=5 && sec < AEND){
+      if(sec < PRE){ nextLabel="프리마켓 개장"; nextSec=PRE; }
+      else if(sec < MSTART){ nextLabel="메인마켓 개장"; nextSec=MSTART; }
+      else if(sec < MEND){ nextLabel="애프터마켓 개장"; nextSec=ASTART; }
+      else if(sec < ASTART){ nextLabel="애프터마켓 개장"; nextSec=ASTART; }
+      else { nextLabel="애프터마켓 마감"; nextSec=AEND; }
+      minsAway = Math.round((nextSec - sec)/60);
+    }else{
+      nextLabel="프리마켓 개장"; nextSec=PRE;
+      var nd = nextWeekdayOpen(k);
+      minsAway = Math.round((nd.getTime()+PRE*1000 - k.getTime())/60000);
+    }
+
+    var pos = Math.max(0, Math.min(1, (sec-PRE)/(AEND-PRE)));
+    var segs = [
+      {label:"프리", from:0, to:(PREEND-PRE)/(AEND-PRE), live:label==="프리마켓"},
+      {label:"메인", from:(MSTART-PRE)/(AEND-PRE), to:(MEND-PRE)/(AEND-PRE), live:label==="메인마켓"},
+      {label:"애프터", from:(ASTART-PRE)/(AEND-PRE), to:1, live:label==="애프터마켓"}
+    ];
+    return {label:label, open:open, clock:pad(k.getHours())+":"+pad(k.getMinutes()),
+            nextLabel:nextLabel, nextTime:secTxt(nextSec), minsAway:Math.max(0,Math.round(minsAway)),
+            pos:pos, segments:segs};
+  }
+
+  function renderBoard(){
+    var s = sessionNow(), n = DATA.nxt || {}, el = document.getElementById("board");
+    var segs = s.segments.map(function(g){
+      return '<span class="sg'+(g.live?' on':'')+'" style="left:'+(g.from*100).toFixed(2)+'%;width:'+((g.to-g.from)*100).toFixed(2)+'%"></span>';
+    }).join("");
+    var labs = s.segments.map(function(g){ return '<span class="'+(g.live?'on':'')+'">'+esc(g.label)+'</span>'; }).join("");
+    var mins = s.minsAway, until = mins>=60 ? (Math.floor(mins/60)+"시간 "+(mins%60)+"분") : (mins+"분");
+
+    el.innerHTML =
+      '<div class="b-top">'+
+        '<span class="live'+(s.open?'':' off')+'"><i></i>NXT '+(s.open?'거래 중 · ':'')+esc(s.label)+'</span>'+
+        '<span class="b-clock">'+esc(s.clock)+'<small>KST</small></span>'+
+      '</div>'+
+      '<div class="tl"><div class="tl-track">'+segs+(s.open?'<i class="mk" style="left:'+(s.pos*100).toFixed(2)+'%"></i>':'')+
+      '</div><div class="tl-lab"><span>08:00</span>'+labs+'<span>20:00</span></div></div>'+
+      '<div class="b-bottom">'+
+        '<div><b>'+esc(s.nextLabel)+'</b> '+esc(s.nextTime)+' <span class="dim">('+until+' 뒤)</span>'+
+          (s.nextLabel==="프리마켓 개장"?'<br><span class="dim">NXT 대상 종목만 먼저 거래</span>':'')+'</div>'+
+        '<div class="b-nxt">NXT <b>'+comma(n.total)+'</b>종목<br>거래가능 <b>'+comma(n.tradable)+'</b></div>'+
+      '</div>';
+  }
+
+  function rowHtml(r, i, maxAbs){
+    var v = Number(r.pct||0), c = clsOf(v);
+    var w = Math.max(3, Math.min(100, Math.round(Math.abs(v)/maxAbs*100)));
+    var nxt = '';
+    if(r.nok){
+      nxt = '<i class="nxtb">NXT</i>'+
+        (r.np ? '<span class="np">'+comma(r.np)+'</span>' : '')+
+        (typeof r.nr === "number" ? '<span class="nr '+clsOf(r.nr)+'">'+pctTxt(r.nr)+'</span>' : '')+
+        (r.nv ? '<span class="nv">NXT '+eok(r.nv)+'</span>' : '');
+    }
+    return '<a class="row'+(i>=6?' hidden':'')+'" href="'+naverUrl(r.code)+'" target="_blank" rel="noopener">'+
+      '<span class="r1line"><span class="nm">'+esc(r.name)+'</span><span class="code">'+esc(r.code)+'</span>'+
+        '<span class="pct '+c+'">'+pctTxt(v)+'</span></span>'+
+      '<span class="r2line"><span class="px">'+won(r.price)+'</span><span>거래 '+eok(r.value)+'</span>'+
+        '<span class="bar2"><i class="'+c+'" style="width:'+w+'%"></i></span></span>'+
+      (nxt?'<span class="r3line">'+nxt+'</span>':'')+
+    '</a>';
+  }
+
+  function leaderHtml(l){
+    var v = Number(l.pct||0);
+    var tag = l.nxt ? (l.nok ? '<i class="tag on">NXT</i>' : '<i class="tag no">NXT불가</i>') : '<i class="tag off">미대상</i>';
+    return '<a class="ld" href="'+naverUrl(l.code)+'" target="_blank" rel="noopener">'+
+      '<span class="nm2">'+esc(l.name)+'</span><b class="'+clsOf(v)+'">'+pctTxt(v)+'</b>'+tag+'</a>';
+  }
+
+  function cardHtml(t){
+    var rows = (t.rows||[]).slice().sort(function(a,b){ return (b.pct||0)-(a.pct||0); });
+    var maxAbs = 1;
+    rows.forEach(function(r){ maxAbs = Math.max(maxAbs, Math.abs(r.pct||0)); });
+    var c = clsOf(t.pct), nxtCount = t.nxt_count||0;
+    var leaders = (t.leaders||[]).map(leaderHtml).join("");
+    var body;
+    if(rows.length){
+      body = '<div class="rows">'+rows.map(function(r,i){ return rowHtml(r,i,maxAbs); }).join("")+'</div>';
+      if(rows.length > 6){
+        body += '<button class="more" data-more="1">NXT 종목 '+rows.length+'개 모두 보기 ▾</button>';
+      }
+    }else{
+      body = '<p class="nonxt">이 테마 구성 종목 중 NXT 매매체결대상이 없습니다.</p>';
+    }
+    var blocked = (t.blocked||[]).length
+      ? '<div class="warnline"><span>⚠️</span><span class="wn">'+
+          (t.blocked||[]).map(function(b){ return esc(b.name)+' — '+esc(b.why||"거래불가")+'로 NXT 거래 불가'; }).join('<br>')+
+        '</span></div>' : '';
+
+    return '<article class="card'+(t.rank===1?' r1':'')+'">'+
+      '<div class="c-head"><span class="rank">'+(t.rank||"—")+'</span>'+
+        '<div class="c-title"><h2>'+esc(t.name)+'</h2>'+
+          '<p class="c-meta"><span>상승 '+comma(t.rise)+' · 하락 '+comma(t.fall)+'</span><span class="sep">·</span>'+
+            '<span>'+comma(t.count)+'종목</span><span class="sep">·</span>'+
+            '<span class="nxtc'+(nxtCount?'':' zero')+'">NXT '+nxtCount+'</span></p></div>'+
+        '<span class="c-pct '+c+'">'+pctTxt(t.pct)+'</span></div>'+
+      (t.desc ? '<p class="c-desc">'+esc(t.desc)+'</p>' : '')+
+      (leaders ? '<div class="leaders"><span class="ld-lab">본주</span>'+leaders+'</div>' : '')+
+      body + blocked + '</article>';
+  }
+
+  function render(){
+    var list = DATA.themes||[];
+    document.getElementById("asof").textContent =
+      (DATA.date ? DATA.date.replace(/-/g,".") : "") + " 기준 · 강세 테마 "+list.length+"개 · NXT 종목 "+((DATA.summary||{}).nxt_hits||0)+"개";
+    document.getElementById("themes").innerHTML = list.length ? list.map(cardHtml).join("")
+      : '<p class="empty">아직 데이터가 없어요. 다음 자동 갱신(10:30·15:00) 뒤에 채워집니다.</p>';
+    var n = DATA.nxt||{};
+    renderBoard();
+    document.getElementById("timing").innerHTML =
+      '<span>자동 갱신 <b>평일 10:30 · 15:00</b></span><span>·</span><span>정리 '+
+      esc(String(DATA.updated||"").replace("T"," ").slice(0,16))+'</span>';
+    document.getElementById("foot").innerHTML =
+      '<span class="src">'+(DATA.note?esc(DATA.note):"NXT 매매체결대상·시세는 넥스트레이드 공식 자료, 테마·시세는 네이버 증권입니다.")+'</span>'+
+      '<span class="src">NXT 매매체결대상 '+comma(n.total)+'종목 중 거래가능 '+comma(n.tradable)+(n.blocked?(' · 거래불가 '+comma(n.blocked)):'')+'</span>'+
+      '<span class="src">종목을 누르면 네이버 금융으로 이동합니다. 테마 강도는 네이버 금융 테마 등락률 순위입니다.</span>';
+  }
+
+  document.getElementById("themes").addEventListener("click", function(e){
+    var more = e.target.closest ? e.target.closest("[data-more]") : null;
+    if(!more) return;
+    e.preventDefault();
+    var card = more.closest(".card");
+    var open = card.classList.toggle("open");
+    more.textContent = open ? "접기 ▴" : ("NXT 종목 "+(card.querySelectorAll(".rows .row").length)+"개 모두 보기 ▾");
+  });
+
+  var DATA = NXT_THEME_DATA;
+  render();
+  setInterval(renderBoard, 30000);
+
+  fetch("data/nxt-theme.json", {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("no"); return r.json(); })
+    .then(function(d){ if(d && (d.themes||[]).length){ DATA = d; render(); } })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
