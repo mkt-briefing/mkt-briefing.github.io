@@ -288,17 +288,6 @@ def collect():
         if tk:
             add(tk, st.get("name") or tk)
 
-    # 장초반 후발주 포착 — 대장주·후발주·편승 주의 종목도 눌러서 차트를 연다
-    laggard = load_json(os.path.join(DATA_DIR, "laggard.json")) or {}
-    for ltheme in laggard.get("themes") or []:
-        for lkey in ("leaders", "laggards", "cautions"):
-            for st in ltheme.get(lkey) or []:
-                code = str(st.get("code") or "").strip()
-                if not re.fullmatch(r"[0-9A-Z]{6}", code):
-                    continue
-                suffix = ".KS" if str(st.get("market") or "").upper() == "KOSPI" else ".KQ"
-                add(code + suffix, st.get("name") or code)
-
     for display, info in targets.items():
         key = display.strip()
         up = key.upper()
