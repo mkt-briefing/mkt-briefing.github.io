@@ -35,7 +35,7 @@
     background:radial-gradient(1100px 380px at 50% -200px, rgba(43,53,115,.09), transparent 70%), var(--bg);
     color:var(--ink);
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased; line-height:1.5;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
   }
   @media (prefers-color-scheme: dark){
     body{background:radial-gradient(1100px 380px at 50% -200px, rgba(120,140,255,.10), transparent 70%), var(--bg)}
@@ -50,7 +50,7 @@
   }
   .eyebrow{
     display:inline-flex; align-items:center; gap:5px;
-    font-size:11.5px; font-weight:700; letter-spacing:.02em;
+    font-size:calc(13px * var(--fs,1)); font-weight:700; letter-spacing:.02em;
     color:var(--accent); background:var(--accent-soft);
     padding:4px 10px; border-radius:999px; border:1px solid var(--accent-line);
   }
@@ -58,14 +58,14 @@
     margin:9px 0 3px; font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400;
     font-size:30px; line-height:1.08; letter-spacing:-.01em;
   }
-  .asof{margin:0; font-size:12.5px; color:var(--muted)}
+  .asof{margin:0; font-size:calc(15px * var(--fs,1)); color:var(--muted)}
   .stamp{
     flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end;
     padding:0 11px 1px 0; border-right:3px solid var(--accent); line-height:1;
   }
   .stamp b{font-family:"JetBrains Mono",monospace; font-size:38px; font-weight:800; letter-spacing:-.05em}
-  .stamp .st-w{font-size:11px; font-weight:700; color:var(--muted); margin-top:5px}
-  .stamp .st-m{font-family:"JetBrains Mono",monospace; font-size:10px; font-weight:700; letter-spacing:.12em; color:var(--muted); margin-top:3px}
+  .stamp .st-w{font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--muted); margin-top:5px}
+  .stamp .st-m{font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); font-weight:700; letter-spacing:.12em; color:var(--muted); margin-top:3px}
 
   /* ── 마켓 계기판 (네이비 보드) ───────────────────── */
   .board{
@@ -75,12 +75,12 @@
     color:var(--navy-ink);
     box-shadow:0 16px 36px rgba(14,18,40,.22);
   }
-  .board-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:1px 4px 10px}
+  .board-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; padding:1px 4px 10px}
   .bh-l{display:flex; align-items:center; gap:8px; min-width:0}
   .bh-l .dot{flex:none; width:7px; height:7px; border-radius:50%; background:#e8c766; box-shadow:0 0 0 3px rgba(232,199,102,.16)}
-  .bh-t{font-size:13px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
-  .bh-en{font-family:"JetBrains Mono",monospace; font-size:10px; font-weight:700; letter-spacing:.14em; color:var(--navy-muted); white-space:nowrap}
-  .bh-r{font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--navy-muted); white-space:nowrap}
+  .bh-t{font-size:calc(16px * var(--fs,1)); font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+  .bh-en{font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); font-weight:700; letter-spacing:.14em; color:var(--navy-muted); white-space:nowrap}
+  .bh-r{font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); color:var(--navy-muted); white-space:nowrap}
 
   .idx{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
   .idx-item{
@@ -89,11 +89,11 @@
     transition:transform .12s ease, box-shadow .12s ease;
   }
   .idx-item:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(9,12,26,.16)}
-  .idx .k{display:flex; align-items:center; justify-content:space-between; gap:5px; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap}
+  .idx .k{display:flex; align-items:center; justify-content:space-between; gap:5px; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--muted); white-space:nowrap}
   .idx .k > span:first-child{overflow:hidden; text-overflow:ellipsis}
   .idx .chev{flex:none; font-size:8px; opacity:.55}
-  .idx .v{font-family:"JetBrains Mono",monospace; font-size:20px; font-weight:800; letter-spacing:-.035em; line-height:1.1; margin:4px 0 6px; font-variant-numeric:tabular-nums}
-  .idx .c{display:inline-flex; align-items:center; gap:3px; padding:2px 8px 2px 6px; border-radius:999px; font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:800; letter-spacing:-.02em}
+  .idx .v{font-family:"JetBrains Mono",monospace; font-size:calc(21.5px * var(--fs,1)); font-weight:800; letter-spacing:-.035em; line-height:1.1; margin:4px 0 6px; font-variant-numeric:tabular-nums}
+  .idx .c{display:inline-flex; align-items:center; gap:3px; padding:2px 8px 2px 6px; border-radius:999px; font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); font-weight:800; letter-spacing:-.02em}
   .idx .c .tri{font-size:8px; line-height:1}
   .idx .c.up{background:var(--up-bg); color:var(--up)}
   .idx .c.down{background:var(--down-bg); color:var(--down)}
@@ -102,9 +102,9 @@
   .idx-item:last-child{grid-column:span 2; display:flex; align-items:center; gap:9px; padding:9px 11px}
   .idx-item:last-child .k{flex:1 1 auto; min-width:0}
   .idx-item:last-child .chev{display:none}
-  .idx-item:last-child .v{margin:0; font-size:18px}
+  .idx-item:last-child .v{margin:0; font-size:calc(19.5px * var(--fs,1))}
   .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
-  .livehint{margin:9px 2px 0; font-size:11px; line-height:1.6; color:var(--muted)}
+  .livehint{margin:9px 2px 0; font-size:calc(13px * var(--fs,1)); line-height:1.6; color:var(--muted)}
   .livehint b{color:var(--accent); font-weight:700}
 
   .board-sum{
@@ -112,22 +112,22 @@
     margin-top:9px; padding:9px 11px; border-radius:11px;
     background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.10);
   }
-  .bs-lead{font-size:10.5px; font-weight:800; letter-spacing:.02em; color:#1a1f36; background:linear-gradient(180deg,#ffe6a1,#f3c94f); padding:3px 8px; border-radius:5px; white-space:nowrap}
-  .bs-name{font-size:13.5px; font-weight:800; letter-spacing:-.01em; min-width:0}
-  .bs-pill{font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:800; letter-spacing:-.02em; padding:2px 8px; border-radius:999px; white-space:nowrap}
+  .bs-lead{font-size:calc(13px * var(--fs,1)); font-weight:800; letter-spacing:.02em; color:#1a1f36; background:linear-gradient(180deg,#ffe6a1,#f3c94f); padding:3px 8px; border-radius:5px; white-space:nowrap}
+  .bs-name{font-size:calc(16.5px * var(--fs,1)); font-weight:800; letter-spacing:-.01em; min-width:0}
+  .bs-pill{font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; padding:2px 8px; border-radius:999px; white-space:nowrap}
   .bs-pill.up{background:rgba(255,120,120,.18); color:#ffabab}
   .bs-pill.down{background:rgba(120,165,255,.18); color:#95beff}
   .bs-pill.flat{background:rgba(255,255,255,.12); color:var(--navy-muted)}
-  .bs-weak{display:inline-flex; align-items:center; gap:5px; font-size:11px; color:var(--navy-muted); min-width:0}
-  .bs-weak .bs-k{font-size:9.5px; font-weight:800; letter-spacing:.04em; padding:2px 5px; border-radius:4px; background:rgba(255,255,255,.10); color:var(--navy-muted)}
+  .bs-weak{display:inline-flex; align-items:center; gap:5px; font-size:calc(13px * var(--fs,1)); color:var(--navy-muted); min-width:0}
+  .bs-weak .bs-k{font-size:calc(13px * var(--fs,1)); font-weight:800; letter-spacing:.04em; padding:2px 5px; border-radius:4px; background:rgba(255,255,255,.10); color:var(--navy-muted)}
   .bs-weak b{font-family:"JetBrains Mono",monospace; font-weight:800; letter-spacing:-.02em}
 
   /* ── 섹션 머리 ──────────────────────────────── */
   .sec{margin-top:20px}
-  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:0 2px 8px; margin-bottom:13px; border-bottom:1px solid var(--line)}
-  .sec-head h2{display:flex; align-items:center; gap:8px; margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+  .sec-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 10px; padding:0 2px 8px; margin-bottom:13px; border-bottom:1px solid var(--line)}
+  .sec-head h2{display:flex; align-items:center; gap:8px; margin:0; font-size:calc(19.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; white-space:normal; min-width:0}
   .sec-head h2:before{content:""; width:4px; height:15px; border-radius:2px; background:var(--accent)}
-  .sec-hint{font-size:11px; font-weight:600; color:var(--muted); text-align:right; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .sec-hint{font-size:calc(13px * var(--fs,1)); font-weight:600; color:var(--muted); text-align:right; min-width:0; max-width:100%; margin-left:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 
   /* ── 테마 카드 ─────────────────────────────── */
   .theme-grid{display:block}
@@ -138,21 +138,21 @@
   }
   .theme.rank1{border-top-color:var(--gold); box-shadow:0 10px 26px rgba(156,112,21,.15)}
   .th-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px}
-  .rank{display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:800; letter-spacing:.02em; color:var(--gold); background:var(--gold-bg); border:1px solid var(--gold-line); padding:2px 7px; border-radius:5px; white-space:nowrap}
-  .rank-n{display:inline-flex; align-items:center; justify-content:center; min-width:26px; font-family:"JetBrains Mono",monospace; font-size:10px; font-weight:800; letter-spacing:.01em; color:var(--muted); background:var(--chip); padding:2px 6px; border-radius:5px; white-space:nowrap}
-  .theme-range{font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:800; letter-spacing:-.02em; padding:2px 9px; border-radius:999px; white-space:nowrap}
+  .rank{display:inline-flex; align-items:center; gap:4px; font-size:calc(13px * var(--fs,1)); font-weight:800; letter-spacing:.02em; color:var(--gold); background:var(--gold-bg); border:1px solid var(--gold-line); padding:2px 7px; border-radius:5px; white-space:nowrap}
+  .rank-n{display:inline-flex; align-items:center; justify-content:center; min-width:26px; font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); font-weight:800; letter-spacing:.01em; color:var(--muted); background:var(--chip); padding:2px 6px; border-radius:5px; white-space:nowrap}
+  .theme-range{font-family:"JetBrains Mono",monospace; font-size:calc(14.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; padding:2px 9px; border-radius:999px; white-space:nowrap}
   .theme-range.up{background:var(--up-bg); color:var(--up)}
   .theme-range.down{background:var(--down-bg); color:var(--down)}
   .theme-range.flat{background:var(--chip); color:var(--muted)}
-  .theme-name{display:flex; align-items:baseline; gap:6px; margin:0 0 3px; font-size:15.5px; font-weight:800; letter-spacing:-.02em; line-height:1.32}
-  .th-ico{flex:none; font-size:16px; line-height:1.2}
-  .theme-desc{margin:0 0 8px; font-size:12.5px; line-height:1.55; color:var(--muted)}
+  .theme-name{display:flex; align-items:baseline; gap:6px; margin:0 0 3px; font-size:calc(19px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; line-height:1.32}
+  .th-ico{flex:none; font-size:calc(19.5px * var(--fs,1)); line-height:1.2}
+  .theme-desc{margin:0 0 8px; font-size:calc(15px * var(--fs,1)); line-height:1.55; color:var(--muted)}
   .trows{display:grid; border-top:1px solid var(--line); padding-top:4px}
-  .trow{display:flex; align-items:center; gap:7px; padding:4px 5px; border-radius:7px; cursor:pointer; font-size:12.5px; min-width:0}
+  .trow{display:flex; align-items:center; gap:7px; padding:4px 5px; border-radius:7px; cursor:pointer; font-size:calc(15px * var(--fs,1)); min-width:0}
   .trow:hover{background:var(--accent-soft)}
   .trow .tk{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; color:var(--ink)}
-  .trow .tkr{font-family:"JetBrains Mono",monospace; font-size:10px; font-weight:700; color:var(--muted); background:var(--chip); padding:1px 5px; border-radius:4px; margin-left:4px}
-  .trow .tc{flex:none; min-width:62px; text-align:right; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:800; letter-spacing:-.02em; padding:2px 6px; border-radius:5px}
+  .trow .tkr{font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--muted); background:var(--chip); padding:1px 5px; border-radius:4px; margin-left:4px}
+  .trow .tc{flex:none; min-width:62px; text-align:right; font-family:"JetBrains Mono",monospace; font-size:calc(14.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; padding:2px 6px; border-radius:5px}
   .trow .tc.up{color:var(--up); background:var(--up-bg)}
   .trow .tc.down{color:var(--down); background:var(--down-bg)}
   .trow .tc.flat{color:var(--muted); background:var(--chip)}
@@ -161,9 +161,9 @@
     display:flex; align-items:center; justify-content:space-between; gap:8px;
     margin-top:9px; padding:9px 11px; border-radius:9px;
     background:var(--accent-soft); border:1px solid var(--accent-line);
-    color:var(--accent); font-size:12.5px; font-weight:800; text-decoration:none;
+    color:var(--accent); font-size:calc(15px * var(--fs,1)); font-weight:800; text-decoration:none;
   }
-  .theme-jump .arw{font-size:14px; line-height:1}
+  .theme-jump .arw{font-size:calc(17px * var(--fs,1)); line-height:1}
   .theme-jump:active{filter:brightness(.98)}
 
   /* ── 상세 시황 카드 ──────────────────────────── */
@@ -173,29 +173,29 @@
     padding:13px 14px 13px; box-shadow:var(--shadow); min-width:0;
   }
   .p-head{display:flex; align-items:flex-start; gap:7px; margin-bottom:9px; padding-bottom:9px; border-bottom:1px solid var(--line)}
-  .p-num{flex:none; font-family:"JetBrains Mono",monospace; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--accent); background:var(--accent-soft); padding:3px 5px; border-radius:4px; line-height:1.15; margin-top:1px}
-  .pt-badge{flex:none; font-size:15px; line-height:1.25}
-  .pt-title{flex:1 1 auto; margin:0; font-size:14.5px; font-weight:800; letter-spacing:-.015em; line-height:1.4; min-width:0}
+  .p-num{flex:none; font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); font-weight:800; letter-spacing:.04em; color:var(--accent); background:var(--accent-soft); padding:3px 5px; border-radius:4px; line-height:1.15; margin-top:1px}
+  .pt-badge{flex:none; font-size:calc(18.5px * var(--fs,1)); line-height:1.25}
+  .pt-title{flex:1 1 auto; margin:0; font-size:calc(17.5px * var(--fs,1)); font-weight:800; letter-spacing:-.015em; line-height:1.4; min-width:0}
   .pt-lines{display:grid; gap:5px; margin:0; padding:0; list-style:none}
-  .pt-lines li{position:relative; padding-left:11px; font-size:13px; line-height:1.62}
+  .pt-lines li{position:relative; padding-left:11px; font-size:calc(16px * var(--fs,1)); line-height:1.62}
   .pt-lines li:before{content:""; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%; background:var(--accent); opacity:.45}
   .pt-lines strong{font-weight:700}
-  .pt-text{margin:5px 0 0; font-size:13px; line-height:1.62}
-  .note{margin:13px 0 0; padding-top:11px; border-top:1px solid var(--line); font-size:11.5px; line-height:1.65; color:var(--muted)}
+  .pt-text{margin:5px 0 0; font-size:calc(16px * var(--fs,1)); line-height:1.62}
+  .note{margin:13px 0 0; padding-top:11px; border-top:1px solid var(--line); font-size:calc(13px * var(--fs,1)); line-height:1.65; color:var(--muted)}
 
   /* ── 바로 가기 ──────────────────────────────── */
   .quick-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
   .quick-grid a{
     display:flex; align-items:center; gap:7px; padding:10px 11px; border-radius:11px;
     background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
-    text-decoration:none; color:var(--ink); font-size:12px; font-weight:700; min-width:0;
+    text-decoration:none; color:var(--ink); font-size:calc(14.5px * var(--fs,1)); font-weight:700; min-width:0;
   }
   .quick-grid a:hover{background:var(--accent-soft); border-color:var(--accent-line)}
-  .quick-grid a i{flex:none; font-style:normal; font-size:14px}
+  .quick-grid a i{flex:none; font-style:normal; font-size:calc(17px * var(--fs,1))}
   .quick-grid a span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 
-  .empty{font-size:14px; color:var(--muted); text-align:center; padding:26px 0}
-  footer#foot{padding:0 2px; font-size:11.5px; color:var(--muted); line-height:1.8}
+  .empty{font-size:calc(17px * var(--fs,1)); color:var(--muted); text-align:center; padding:26px 0}
+  footer#foot{padding:0 2px; font-size:calc(13px * var(--fs,1)); color:var(--muted); line-height:1.8}
 
   /* ── PC ────────────────────────────────────── */
   @media (min-width:560px){
@@ -205,63 +205,65 @@
   @media (min-width:820px){
     .wrap{max-width:1180px; padding:26px 30px 30px}
     h1{font-size:38px}
-    .eyebrow{font-size:12.5px; padding:5px 12px}
-    .asof{font-size:14px}
+    .eyebrow{font-size:calc(15px * var(--fs,1)); padding:5px 12px}
+    .asof{font-size:calc(17px * var(--fs,1))}
     .stamp b{font-size:46px}
-    .stamp .st-w{font-size:12px} .stamp .st-m{font-size:11px}
+    .stamp .st-w{font-size:calc(14.5px * var(--fs,1))} .stamp .st-m{font-size:calc(13px * var(--fs,1))}
     .board{padding:17px 19px 15px; border-radius:22px}
-    .bh-t{font-size:15px} .bh-en{font-size:11px} .bh-r{font-size:12.5px}
+    .bh-t{font-size:calc(18.5px * var(--fs,1))} .bh-en{font-size:calc(13px * var(--fs,1))} .bh-r{font-size:calc(15px * var(--fs,1))}
     .idx{grid-template-columns:repeat(7,minmax(0,1fr)); gap:9px}
     .idx-item{padding:10px 11px 11px; border-radius:13px}
-    .idx .k{font-size:11.5px; gap:4px}
-    .idx .v{font-size:21px; margin:5px 0 7px}
-    .idx .c{font-size:12px; padding:2px 8px 2px 6px; gap:2px}
+    .idx .k{font-size:calc(13px * var(--fs,1)); gap:4px}
+    .idx .v{font-size:calc(22.5px * var(--fs,1)); margin:5px 0 7px}
+    .idx .c{font-size:calc(14.5px * var(--fs,1)); padding:2px 8px 2px 6px; gap:2px}
     .idx-item:last-child{grid-column:auto; display:block; padding:10px 11px 11px}
     .idx-item:last-child .k{display:flex; justify-content:space-between}
     .idx-item:last-child .chev{display:inline}
-    .idx-item:last-child .v{margin:5px 0 7px; font-size:21px}
-    .livehint{font-size:12.5px; margin-top:11px}
+    .idx-item:last-child .v{margin:5px 0 7px; font-size:calc(22.5px * var(--fs,1))}
+    .livehint{font-size:calc(15px * var(--fs,1)); margin-top:11px}
     .board-sum{margin-top:11px; padding:10px 13px; gap:9px 11px}
-    .bs-lead{font-size:11.5px}
-    .bs-name{font-size:15.5px}
-    .bs-pill{font-size:13px}
-    .bs-weak{font-size:12px; margin-left:auto}
+    .bs-lead{font-size:calc(13px * var(--fs,1))}
+    .bs-name{font-size:calc(19px * var(--fs,1))}
+    .bs-pill{font-size:calc(16px * var(--fs,1))}
+    .bs-weak{font-size:calc(14.5px * var(--fs,1)); margin-left:auto}
     .sec{margin-top:26px}
-    .sec-head h2{font-size:21px}
+    .sec-head h2{font-size:calc(22.5px * var(--fs,1))}
     .sec-head h2:before{height:18px}
-    .sec-hint{font-size:12.5px}
+    .sec-hint{font-size:calc(15px * var(--fs,1))}
     .theme-grid{column-count:2; column-gap:16px}
     .theme{padding:15px 16px 14px; margin-bottom:16px; border-radius:17px}
-    .rank{font-size:11px; padding:3px 8px}
-    .rank-n{font-size:11px; padding:3px 7px}
-    .theme-range{font-size:13.5px}
-    .theme-name{font-size:17.5px; margin-bottom:5px}
-    .th-ico{font-size:18px}
-    .theme-desc{font-size:14px; line-height:1.6; margin-bottom:10px}
-    .trow{font-size:14.5px; padding:5px 7px; gap:8px}
-    .trow .tkr{font-size:11px}
-    .trow .tc{font-size:13.5px; min-width:70px; padding:2px 8px}
+    .rank{font-size:calc(13px * var(--fs,1)); padding:3px 8px}
+    .rank-n{font-size:calc(13px * var(--fs,1)); padding:3px 7px}
+    .theme-range{font-size:calc(16.5px * var(--fs,1))}
+    .theme-name{font-size:calc(20px * var(--fs,1)); margin-bottom:5px}
+    .th-ico{font-size:calc(19.5px * var(--fs,1))}
+    .theme-desc{font-size:calc(17px * var(--fs,1)); line-height:1.6; margin-bottom:10px}
+    .trow{font-size:calc(17.5px * var(--fs,1)); padding:5px 7px; gap:8px}
+    .trow .tkr{font-size:calc(13px * var(--fs,1))}
+    .trow .tc{font-size:calc(16.5px * var(--fs,1)); min-width:70px; padding:2px 8px}
     .trow .chev{font-size:10px; width:16px}
-    .theme-jump{font-size:14px; padding:10px 13px}
+    .theme-jump{font-size:calc(17px * var(--fs,1)); padding:10px 13px}
     .point-grid{grid-template-columns:1fr 1fr; gap:16px; align-content:start; align-items:start}
     .point{padding:16px 18px 16px; border-radius:17px}
-    .p-num{font-size:11.5px; padding:3px 6px}
-    .pt-badge{font-size:17px}
-    .pt-title{font-size:17px}
+    .p-num{font-size:calc(13px * var(--fs,1)); padding:3px 6px}
+    .pt-badge{font-size:calc(19.5px * var(--fs,1))}
+    .pt-title{font-size:calc(19.5px * var(--fs,1))}
     .pt-lines{gap:7px}
-    .pt-lines li{font-size:15px; line-height:1.72; padding-left:13px}
+    .pt-lines li{font-size:calc(18.5px * var(--fs,1)); line-height:1.72; padding-left:13px}
     .pt-lines li:before{top:10px; width:5px; height:5px}
-    .pt-text{font-size:15px; line-height:1.72}
-    .note{font-size:13px; line-height:1.7; margin-top:16px; padding-top:13px}
+    .pt-text{font-size:calc(18.5px * var(--fs,1)); line-height:1.72}
+    .note{font-size:calc(16px * var(--fs,1)); line-height:1.7; margin-top:16px; padding-top:13px}
     .quick-grid{grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
-    .quick-grid a{font-size:13.5px; padding:12px 13px}
-    .quick-grid a i{font-size:16px}
-    footer#foot{font-size:13px}
+    .quick-grid a{font-size:calc(16.5px * var(--fs,1)); padding:12px 13px}
+    .quick-grid a i{font-size:calc(19.5px * var(--fs,1))}
+    footer#foot{font-size:calc(16px * var(--fs,1))}
   }
   @media (max-width:430px){
     .stamp{display:none}
   }
 </style>
+<script>try{var _fs=localStorage.getItem("sk_fs_level");if(_fs==="l"||_fs==="x")document.documentElement.setAttribute("data-fs",_fs);}catch(e){}</script>
+<script src="assets/fs.js?v=20261208"></script>
 </head>
 <body>
 
@@ -275,6 +277,8 @@
     <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
     <a class="lnk" href="./policy-calendar.html">🏛️ 정상·정책</a>
   </div>
+
+  <div class="fs-ctrl" role="group" aria-label="글자 크기"><button type="button" data-fs="n" title="보통 크기" aria-pressed="false">가</button><button type="button" data-fs="l" title="크게" aria-pressed="false">가</button><button type="button" data-fs="x" title="아주 크게" aria-pressed="false">가</button></div>
 </nav>
 
 <div class="wrap">

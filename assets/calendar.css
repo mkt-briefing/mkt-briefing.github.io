@@ -39,22 +39,22 @@ html,body{margin:0;padding:0}
 body{
   background:var(--bg); color:var(--ink);
   font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased; line-height:1.45;
+  -webkit-font-smoothing:antialiased; line-height:1.6;
 }
 .wrap{
   max-width:760px; margin:0 auto;
   padding:16px 14px 22px;
 }
 header.cal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:2px 4px 14px}
-.eyebrow{margin:0;font-size:12px;color:var(--muted)}
-header.cal-head h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
-.tz{font-size:11.5px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.eyebrow{margin:0;font-size:calc(14.5px * var(--fs,1));color:var(--muted)}
+header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-spacing:-.02em}
+.tz{font-size:calc(13px * var(--fs,1));color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
 
 .card{
   background:var(--card); border:1px solid var(--line);
   border-radius:18px; padding:14px 12px 16px; margin-bottom:12px;
 }
-.legend{display:flex;flex-wrap:wrap;gap:8px 12px;padding:0 4px 10px;font-size:11.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;padding:0 4px 10px;font-size:calc(13px * var(--fs,1));color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .dot.cat-fed{background:var(--fed)} .dot.cat-bok{background:var(--bok)}
@@ -63,7 +63,7 @@ header.cal-head h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
 .dot.cat-summit{background:var(--summit)} .dot.cat-kr{background:var(--kr)}
 .dot.cat-us{background:var(--us)} .dot.cat-trade{background:var(--trade)}
 
-.dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px;font-weight:600;color:var(--muted);padding-bottom:6px}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:calc(13px * var(--fs,1));font-weight:600;color:var(--muted);padding-bottom:6px}
 .dow div:first-child{color:var(--fed)}
 .dow div:last-child{color:var(--macro)}
 
@@ -78,14 +78,14 @@ header.cal-head h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
 .cell.empty{background:transparent;cursor:default}
 .cell.past{opacity:.52}
 .cell.selected{border-color:var(--today);background:var(--card);box-shadow:0 0 0 1px var(--today)}
-.dnum{font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.dnum{font-size:calc(14.5px * var(--fs,1));font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .cell.sun .dnum{color:var(--fed)}
 .cell.sat .dnum{color:var(--macro)}
-.today-pill{font-size:9.5px;font-weight:700;color:#fff;background:var(--today);border-radius:999px;padding:1px 5px}
+.today-pill{font-size:calc(13px * var(--fs,1));font-weight:700;color:#fff;background:var(--today);border-radius:999px;padding:1px 5px}
 
 .tags{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tag{
-  font-size:10px; font-weight:700; line-height:1.2;
+  font-size:calc(13px * var(--fs,1)); font-weight:700; line-height:1.2;
   padding:2px 4px; border-radius:5px;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
@@ -101,15 +101,15 @@ header.cal-head h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
 .tag.cat-trade{background:var(--trade-bg);color:var(--trade)}
 
 .sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding:0 2px}
-.sec-head h2{margin:0;font-size:15px;font-weight:700}
+.sec-head h2{margin:0;font-size:calc(18.5px * var(--fs,1));font-weight:700}
 .clear-btn{
   border:0; background:var(--chip); color:var(--muted); font:inherit;
-  font-size:12px; padding:4px 10px; border-radius:999px; cursor:pointer;
+  font-size:calc(14.5px * var(--fs,1)); padding:4px 10px; border-radius:999px; cursor:pointer;
 }
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .fbtn{
   border:1px solid var(--line); background:var(--card); color:var(--muted);
-  font:inherit; font-size:12px; font-weight:600; padding:5px 11px;
+  font:inherit; font-size:calc(14.5px * var(--fs,1)); font-weight:600; padding:5px 11px;
   border-radius:999px; cursor:pointer;
 }
 .fbtn.active{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -117,7 +117,7 @@ header.cal-head h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
 .ev{display:flex; gap:10px; padding:10px 4px; border-top:1px solid var(--line); align-items:flex-start}
 .ev:first-of-type{border-top:0;padding-top:2px}
 .ev-badge{
-  font-size:11px; font-weight:700; padding:3px 7px; border-radius:7px;
+  font-size:calc(13px * var(--fs,1)); font-weight:700; padding:3px 7px; border-radius:7px;
   white-space:nowrap; margin-top:1px;
 }
 .ev-badge.cat-fed{background:var(--fed-bg);color:var(--fed)}
@@ -131,12 +131,12 @@ header.cal-head h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
 .ev-badge.cat-us{background:var(--us-bg);color:var(--us)}
 .ev-badge.cat-trade{background:var(--trade-bg);color:var(--trade)}
 .ev-body{flex:1;min-width:0}
-.ev-title{font-size:14px;font-weight:700}
-.ev-meta{font-size:12px;color:var(--muted);margin-top:2px}
-.ev-note{font-size:12.5px;color:var(--ink);margin-top:4px;opacity:.9}
-.ev-impact{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:var(--muted);background:var(--chip);padding:2px 7px;border-radius:6px}
-.empty-msg{font-size:13px;color:var(--muted);padding:12px 4px}
-.notice{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55;padding:0 2px}
+.ev-title{font-size:calc(17px * var(--fs,1));font-weight:700}
+.ev-meta{font-size:calc(14.5px * var(--fs,1));color:var(--muted);margin-top:2px}
+.ev-note{font-size:calc(15px * var(--fs,1));color:var(--ink);margin-top:4px;opacity:.9}
+.ev-impact{display:inline-block;margin-top:4px;font-size:calc(13px * var(--fs,1));font-weight:600;color:var(--muted);background:var(--chip);padding:2px 7px;border-radius:6px}
+.empty-msg{font-size:calc(16px * var(--fs,1));color:var(--muted);padding:12px 4px}
+.notice{font-size:calc(14.5px * var(--fs,1));color:var(--muted);margin-top:10px;line-height:1.55;padding:0 2px}
 
 /* 주간 뷰 */
 .mode-bar{
@@ -145,51 +145,51 @@ header.cal-head h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
 }
 .mbtn{
   border:0; background:transparent; color:var(--muted); font:inherit;
-  font-size:13px; font-weight:700; padding:8px; border-radius:9px; cursor:pointer;
+  font-size:calc(16px * var(--fs,1)); font-weight:700; padding:8px; border-radius:9px; cursor:pointer;
 }
 .mbtn.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .week-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 .wbtn{
   border:1px solid var(--line); background:var(--chip); color:var(--ink);
-  font:inherit; font-size:12.5px; font-weight:700; padding:6px 12px;
+  font:inherit; font-size:calc(15px * var(--fs,1)); font-weight:700; padding:6px 12px;
   border-radius:10px; cursor:pointer;
 }
 .wbtn:disabled{opacity:.35;cursor:default}
-.week-title{font-size:15px;font-weight:700;text-align:center}
+.week-title{font-size:calc(18.5px * var(--fs,1));font-weight:700;text-align:center}
 .wday{border-top:1px solid var(--line); padding:10px 4px}
 .wday:first-of-type{border-top:0;padding-top:2px}
 .wday-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.wday-date{font-size:13.5px;font-weight:700}
+.wday-date{font-size:calc(16.5px * var(--fs,1));font-weight:700}
 .wday-date.sun{color:var(--fed)} .wday-date.sat{color:var(--macro)}
-.wday-empty{font-size:12.5px;color:var(--muted);padding-left:2px}
+.wday-empty{font-size:calc(15px * var(--fs,1));color:var(--muted);padding-left:2px}
 
 @media (min-width:820px){
   .wrap{max-width:1080px;padding:24px 28px 32px}
   .layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
-  .eyebrow{font-size:14px}
+  .eyebrow{font-size:calc(17px * var(--fs,1))}
   header.cal-head h1{font-size:28px}
-  .tz{font-size:13.5px;padding:5px 13px}
+  .tz{font-size:calc(16.5px * var(--fs,1));padding:5px 13px}
   .card{padding:18px 18px 20px}
-  .legend{font-size:13.5px;gap:10px 14px}
-  .dow{font-size:13.5px;padding-bottom:8px}
+  .legend{font-size:calc(16.5px * var(--fs,1));gap:10px 14px}
+  .dow{font-size:calc(16.5px * var(--fs,1));padding-bottom:8px}
   .cell{min-height:92px;padding:8px 7px;gap:4px}
-  .dnum{font-size:14px}
-  .today-pill{font-size:11px;padding:2px 6px}
-  .tag{font-size:12.5px;padding:3px 6px}
-  .sec-head h2{font-size:18px}
-  .clear-btn,.fbtn{font-size:13.5px;padding:6px 13px}
+  .dnum{font-size:calc(17px * var(--fs,1))}
+  .today-pill{font-size:calc(13px * var(--fs,1));padding:2px 6px}
+  .tag{font-size:calc(15px * var(--fs,1));padding:3px 6px}
+  .sec-head h2{font-size:calc(19.5px * var(--fs,1))}
+  .clear-btn,.fbtn{font-size:calc(16.5px * var(--fs,1));padding:6px 13px}
   .ev{gap:12px;padding:13px 4px}
-  .ev-badge{font-size:12.5px;padding:4px 9px}
-  .ev-title{font-size:16.5px;line-height:1.45}
-  .ev-meta{font-size:14px;margin-top:3px}
-  .ev-note{font-size:15px;line-height:1.65;margin-top:5px}
-  .ev-impact{font-size:13px;padding:3px 9px;margin-top:6px}
-  .empty-msg{font-size:15px}
-  .notice{font-size:13.5px}
-  .mbtn{font-size:15px;padding:10px}
-  .wbtn{font-size:14px;padding:7px 14px}
-  .week-title{font-size:17px}
+  .ev-badge{font-size:calc(15px * var(--fs,1));padding:4px 9px}
+  .ev-title{font-size:calc(19px * var(--fs,1));line-height:1.45}
+  .ev-meta{font-size:calc(17px * var(--fs,1));margin-top:3px}
+  .ev-note{font-size:calc(18.5px * var(--fs,1));line-height:1.65;margin-top:5px}
+  .ev-impact{font-size:calc(16px * var(--fs,1));padding:3px 9px;margin-top:6px}
+  .empty-msg{font-size:calc(18.5px * var(--fs,1))}
+  .notice{font-size:calc(16.5px * var(--fs,1))}
+  .mbtn{font-size:calc(18.5px * var(--fs,1));padding:10px}
+  .wbtn{font-size:calc(17px * var(--fs,1));padding:7px 14px}
+  .week-title{font-size:calc(19.5px * var(--fs,1))}
   .wday{padding:12px 4px}
-  .wday-date{font-size:15.5px}
-  .wday-empty{font-size:14px}
+  .wday-date{font-size:calc(19px * var(--fs,1))}
+  .wday-empty{font-size:calc(17px * var(--fs,1))}
 }
