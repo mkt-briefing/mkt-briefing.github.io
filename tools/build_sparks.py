@@ -34,14 +34,14 @@ def load(path):
         return None
 
 
-def closes_from_cache(sym):
+def closes_from_cache(sym, cutoff=None):
     path = os.path.join(CHARTS, f"{safe_key(sym)}_1d.json")
     d = load(path) or {}
-    cs = [c.get("c") for c in d.get("candles") or [] if c.get("c")]
+    cs = [c.get("c") for c in d.get("candles") or [] if c.get("c") and (not cutoff or str(c.get("d", "")) <= cutoff)]
     return cs[-DAYS:] if len(cs) >= 5 else None
 
 
-def closes_from_yahoo(sym):
+def closes_from_yahoo(sym, cutoff=None):
     try:
         r = requests.get(
             f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}",
@@ -52,9 +52,19 @@ def closes_from_yahoo(sym):
         res = (r.json().get("chart") or {}).get("result") or []
         if not res:
             return None
+        ts = res[0].get("timestamp") or []
         q = (res[0].get("indicators") or {}).get("quote", [{}])[0]
-        cs = [round(x, 2) for x in (q.get("close") or []) if x]
-        return cs[-DAYS:] if len(cs) >= 5 else None
+        closes = q.get("close") or []
+        rows = []
+        for i, c in enumerate(closes):
+            if not c:
+                continue
+            # 한국시간 날짜로 바꿔 기준일(kr_date)까지만 쓴다 — 장중에 발행해도 오늘 미완성 봉을 넣지 않는다
+            day = datetime.datetime.fromtimestamp(ts[i], tz=KST).strftime("%Y-%m-%d") if i < len(ts) else ""
+            if cutoff and day > cutoff:
+                continue
+            rows.append(round(c, 2))
+        return rows[-DAYS:] if len(rows) >= 5 else None
     except Exception:
         return None
 
@@ -68,6 +78,8 @@ def main(paths):
         if not data:
             print(f"건너뜀: {path} 읽기 실패")
             continue
+        # 기준일이 적혀 있으면 그날까지만 쓴다 (장중 발행 시 오늘 미완성 봉 제외)
+        cutoff = str(data.get("kr_date") or "").strip() or None
         filled = 0
         for st in data.get("stocks") or []:
             sym = (st.get("symbol") or "").strip()
@@ -77,7 +89,7 @@ def main(paths):
                     sym = code + ".KQ"
                 else:
                     continue
-            cs = closes_from_cache(sym) or closes_from_yahoo(sym)
+            cs = closes_from_cache(sym, cutoff) or closes_from_yahoo(sym, cutoff)
             if cs:
                 st["spark"] = cs
                 filled += 1
