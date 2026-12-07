@@ -240,6 +240,9 @@
           if (d && d.events && d.events.length) {
             state.data = d;
             state.weekIdx = 0;
+            (d.weeks || []).forEach(function (w, i) {
+                if (w.days && w.days.indexOf(Number(d.today)) >= 0) state.weekIdx = i;
+            });
             renderAll();
           }
         })
