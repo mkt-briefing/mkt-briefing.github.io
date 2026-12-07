@@ -49,6 +49,12 @@ INDEX_MAP = {
     "SOX": "^SOX",
     "코스피": "^KS11",
     "코스닥": "^KQ11",
+    "원/달러": "KRW=X",
+    "원달러": "KRW=X",
+    "원/달러 환율": "KRW=X",
+    "미 10년물": "^TNX",
+    "미10년물": "^TNX",
+    "미 10년물 국채금리": "^TNX",
 }
 
 # 따로 표기해야 하는 종목
@@ -268,6 +274,10 @@ def collect():
 
     # 국내 테마 브리핑 — 6자리 코드 + 시장 접미사(.KS/.KQ)를 그대로 티커로 쓴다
     kr_theme = load_json(os.path.join(DATA_DIR, "kr-theme.json")) or {}
+    for kri in kr_theme.get("kr_indices") or []:
+        label = (kri.get("label") or "").strip()
+        if label:
+            add(label, label)
     for st in kr_theme.get("stocks") or []:
         tk = (st.get("symbol") or st.get("code") or "").strip()
         if tk:
