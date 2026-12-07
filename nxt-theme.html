@@ -212,6 +212,7 @@
     v = Number(v||0);
     if(!v) return "—";
     if(v >= 1000000000000) return (v/1000000000000).toFixed(1).replace(/\.0$/,"")+"조";
+    if(v < 100000000) return comma(Math.round(v/10000))+"만";
     var e = Math.round(v/100000000);
     if(e >= 10000) return Math.round(e/1000).toLocaleString("en-US")+"천억";
     return comma(e)+"억";
