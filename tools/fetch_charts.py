@@ -145,6 +145,34 @@ def get_json(url, params, timeout=12, tries=2):
     raise last if last else RuntimeError("fetch failed")
 
 
+def day_bar_from_intraday(sym, bar_day):
+    """일봉 o/h/l 이 비어 있을 때 30분봉으로 그날 시·고·저·종가를 다시 만든다."""
+    payload = get_json(
+        "https://query1.finance.yahoo.com/v8/finance/chart/" + requests.utils.quote(sym, safe=""),
+        {"range": "1mo", "interval": "30m", "includePrePost": "false"},
+    )
+    result = (payload.get("chart") or {}).get("result") or []
+    if not result:
+        return None
+    payload = result[0]
+    ts_list = payload.get("timestamp") or []
+    q = (payload.get("indicators") or {}).get("quote", [{}])[0]
+    rows = []
+    for i, ts in enumerate(ts_list):
+        if datetime.datetime.fromtimestamp(ts, tz=KST).date() != bar_day:
+            continue
+        v = [
+            (q.get(k) or [])[i] if i < len(q.get(k) or []) else None
+            for k in ("open", "high", "low", "close")
+        ]
+        if None in v or not v[0]:
+            continue
+        rows.append([float(x) for x in v])
+    if not rows:
+        return None
+    return (rows[0][0], max(r[1] for r in rows), min(r[2] for r in rows), rows[-1][3])
+
+
 def fetch_yahoo_candles(sym, interval):
     """briefing/app.py 와 같은 규칙으로 캔들 목록을 만든다."""
     rng, y_iv, prepost, _ttl, fmt, limit = INTERVAL_CFG[interval]
@@ -169,13 +197,26 @@ def fetch_yahoo_candles(sym, interval):
     currency = meta.get("currency", "USD")
     overnight = overnight_periods(meta)
 
+    # 야후는 국내 지수의 마지막 일봉 종가를 비워 두는 때가 있다(값은 meta.regularMarketPrice에 있음).
+    # 그 바가 이미 끝난 거래일이면 그 값으로 종가를 채워 마지막 봉이 통째로 사라지지 않게 한다.
+    kr_symbol = sym.startswith("^KS") or sym.startswith("^KQ") or sym.endswith(".KS") or sym.endswith(".KQ")
+    meta_price = meta.get("regularMarketPrice")
+    now_kst = datetime.datetime.now(KST)
+    today_kst = now_kst.date()
+    kr_closed_today = (now_kst.hour, now_kst.minute) >= (16, 0)
+
     raw_bars = []
     for i, ts in enumerate(ts_list):
         o = opens[i] if i < len(opens) else None
         h = highs[i] if i < len(highs) else None
         l = lows[i] if i < len(lows) else None
         c = closes[i] if i < len(closes) else None
-        if None in (o, h, l, c):
+        if interval == "1d" and kr_symbol and meta_price and (c is None or not o or not h or not l):
+            bar_day = datetime.datetime.fromtimestamp(ts, tz=KST).date()
+            if bar_day < today_kst or (bar_day == today_kst and kr_closed_today):
+                o, h, l, day_close = day_bar_from_intraday(sym, bar_day) or (meta_price, meta_price, meta_price, meta_price)
+                c = c if c is not None else day_close
+        if None in (o, h, l, c) or not o or not h or not l:
             continue
         raw_bars.append((
             int(ts), float(o), float(h), float(l), float(c),
