@@ -138,8 +138,8 @@
   .h4{margin:14px 0 6px;font-size:calc(15px * var(--fs,1));font-weight:800;display:flex;align-items:center;gap:6px}
   .h4 .sm{font-size:calc(11.5px * var(--fs,1));font-weight:700;color:var(--muted)}
   .tbl{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-  table{border-collapse:collapse;width:100%;min-width:520px;font-size:calc(12.5px * var(--fs,1))}
-  th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+  table{border-collapse:collapse;width:100%;min-width:460px;font-size:calc(12.5px * var(--fs,1))}
+  th,td{padding:6px 7px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
   th{background:var(--chip);color:var(--muted);font-weight:800;font-size:calc(11.5px * var(--fs,1));white-space:nowrap;position:sticky;top:0}
   tr:last-child td{border-bottom:0}
   td.num,th.num{text-align:right;font-family:"JetBrains Mono",Pretendard,monospace;white-space:nowrap}
@@ -423,14 +423,14 @@
   function holderTable(c){
     var rows=(c.holders||[]).map(function(h){
       var cost = h.cost!=null ? (num(h.cost)+"원") : '<span class="muted">미공개</span>';
-      var note = h.costNote ? '<div class="muted" style="font-size:.92em;margin-top:2px">'+esc(h.costNote)+'</div>' : '';
-      return '<tr><td class="name">'+esc(h.name)+'</td><td>'+esc(h.rel)+'</td>'+
-        '<td class="num">'+(h.shares!=null?num(h.shares):'-')+(h.pct!=null?'<br>'+pct(h.pct):'')+'</td>'+
+      var note = h.costNote ? '<div class="muted" style="font-size:.9em;margin-top:2px;white-space:normal">'+esc(h.costNote)+'</div>' : '';
+      return '<tr><td class="name">'+esc(h.name)+'<div class="muted" style="font-size:.9em;font-weight:600;margin-top:1px">'+esc(h.rel)+'</div></td>'+
+        '<td class="num">'+(h.shares!=null?num(h.shares):'-')+(h.pct!=null?'<br><span class="muted">'+pct(h.pct)+'</span>':'')+'</td>'+
         '<td>'+esc(h.lockup||'-')+'</td>'+
-        '<td class="num">'+(h.float!=null?num(h.float)+(h.floatPct!=null?'<br>'+pct(h.floatPct):''):'-')+'</td>'+
-        '<td class="num">'+cost+note+'</td></tr>';
+        '<td class="num">'+(h.float!=null?num(h.float)+(h.floatPct!=null?'<br><span class="muted">'+pct(h.floatPct)+'</span>':''):'-')+'</td>'+
+        '<td class="num" style="white-space:normal">'+cost+note+'</td></tr>';
     }).join("");
-    return '<div class="tbl"><table><thead><tr><th>주주</th><th>관계</th><th class="num">공모 후 보유(지분)</th><th>매도 제한</th><th class="num">유통가능</th><th class="num">평단가</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    return '<div class="tbl"><table><thead><tr><th>주주 · 관계</th><th class="num">공모 후 보유</th><th>매도 제한</th><th class="num">유통가능</th><th class="num">평단가</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
   }
 
   function peerTable(c){
