@@ -294,7 +294,7 @@
 
   <div id="monthView">
     <div class="cal-card">
-      <div class="dow"><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div></div>
+      <div class="dow"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
       <div class="grid" id="grid"></div>
       <div class="cal-legend" aria-label="달력 색 안내">
         <span><i class="list"></i>공모주 상장</span>
@@ -464,7 +464,7 @@
     var ev=allEvents().filter(function(e){return matchFilter(e.c,state.filter);});
     var byDay={};
     ev.forEach(function(e){ var d=Number(e.date.split("-")[2]); (byDay[d]=byDay[d]||[]).push(e); });
-    var first=new Date(2026,11,1).getDay(); var lead=(first+6)%7; // Mon=0
+    var first=new Date(2026,11,1).getDay(); var lead=first; // Sun=0 (일요일이 맨 왼쪽)
     var html="";
     for(var i=0;i<lead;i++) html+='<div class="cell empty"></div>';
     for(var d=1; d<=31; d++){
