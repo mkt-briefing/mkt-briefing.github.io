@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="미국 증시 캘린더 — FOMC·물가 지표·주요 실적·휴장/만기·G20 정상회담 (한국시간)">
+<meta name="description" content="미국 증시 캘린더 — FOMC·물가 지표·주요 실적·휴장/만기 (한국시간)">
 <title>미국 증시 캘린더 · 오늘의 브리핑</title>
 <link rel="stylesheet" href="assets/site.css?v=20261208">
 <link rel="stylesheet" href="assets/calendar.css?v=20261208">
@@ -49,7 +49,7 @@
 <div class="wrap" id="app"></div>
 
 <footer class="site-foot">
-  일정·시각은 한국시간(KST) 기준이며 공개된 발표 일정을 정리한 것입니다. 사정에 따라 변경될 수 있습니다.<br>© skilee67
+  일정·시각은 한국시간(KST) 기준이며 공개된 발표 일정을 정리한 것입니다. 사정에 따라 변경될 수 있습니다.<br>G20·정상회담 일정은 🏛️ 정상·정책 캘린더에 있습니다.<br>© skilee67
 </footer>
 
 <script src="assets/calendar.js?v=20261208"></script>
@@ -57,7 +57,6 @@
 CalendarPage.init({
   dataUrl: "data/us-calendar.json",
   cats: [
-    { key: "summit", label: "G20·정상회담" },
     { key: "fed", label: "FOMC·연준" },
     { key: "macro", label: "물가·지표" },
     { key: "earn", label: "주요 실적" },

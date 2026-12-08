@@ -13,6 +13,7 @@
     --up:#d62b2b; --down:#1f5fd0;
     --accent:#232e6e; --accent-soft:#eceefb;
     --board:#161c31; --board-2:#232a49; --board-ink:#f3f6ff; --board-muted:#a5aecd;
+    --reason-ink:#464a55; --usf:#6d28d9; --usf-soft:#f2ebff;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -21,6 +22,7 @@
       --up:#ff6f6f; --down:#71aaff;
       --accent:#a3b8ff; --accent-soft:#1a2031;
       --board:#151b2e; --board-2:#1f2742; --board-ink:#eff3ff; --board-muted:#96a1c4;
+      --reason-ink:#c2c8d6; --usf:#c4b5fd; --usf-soft:#251d3b;
     }
   }
   *{box-sizing:border-box}
@@ -122,7 +124,11 @@
   .rail{display:block; height:3px; border-radius:2px; background:var(--chip); margin:8px 0 7px; overflow:hidden}
   .rail i{display:block; height:100%; border-radius:2px}
   .rail i.up{background:var(--up)} .rail i.down{background:var(--down)} .rail i.flat{background:var(--muted)}
-  .reason{margin:0; font-size:calc(15px * var(--fs,1)); line-height:1.55; color:var(--ink); opacity:.82; display:block}
+  .reason{margin:0; font-size:calc(15px * var(--fs,1)); line-height:1.55; color:var(--reason-ink); display:block}
+  .usf{
+    color:var(--usf); font-weight:800; background:var(--usf-soft);
+    padding:0 2px; border-radius:4px; -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  }
 
   .foot{margin-top:14px; padding:0 4px; font-size:calc(13px * var(--fs,1)); color:var(--muted); line-height:1.75}
   .foot .next{display:inline-block; color:var(--accent); font-weight:700}
@@ -257,6 +263,61 @@
 
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
   function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>"); }
+
+  /* 미국 기업명 색상 강조 — 오늘 테마 leaders 이름 + 자주 나오는 미국 기업·티커 */
+  var US_FIRM_FIXED = [
+    "크라우드스트라이크","팔로알토네트웍스","팔로알토","지스케일러","클라우드플레어","센티널원","세일포인트",
+    "포티넷","아카마이","옥타","스플렁크","데이터도그","스노우플레이크","서비스나우","세일즈포스",
+    "마이크로소프트","엔비디아","브로드컴","마이크론","애플","구글","아마존","메타","테슬라","팔란티어",
+    "아이온큐","리게티","디웨이브","코인베이스","오라클","어도비","코스트코","나이키","룰루레몬",
+    "시놉시스","케이던스","인텔","퀄컴","마벨","텍사스인스트루먼트","어플라이드머티어리얼즈","램리서치",
+    "마이크로칩","시스코","슈퍼마이크로","아리스타","씨게이트","웨스턴디지털","샌디스크",
+    "NVDA","AMD","TSMC","ASML","AVGO","MU","ORCL","ADBE","COST","NKE","CRWD","FTNT","OKTA","AKAM","PANW","NET","DDOG","SNOW","PLTR","IONQ","RGTI","QBTS","COIN","MSFT","AAPL","AMZN","GOOGL","META","TSLA","IBM","KLA"
+  ];
+  function usFirmNames(data){
+    var names = US_FIRM_FIXED.slice();
+    var src = data || KR_THEME_DATA || {};
+    var lds = (src.theme && src.theme.leaders) || [];
+    lds.forEach(function(l){ if(l && l.name) names.push(String(l.name)); });
+    var seen = {}, out = [];
+    names.forEach(function(n){
+      n = String(n || "").trim();
+      if(n.length > 1 && !seen[n]){ seen[n] = 1; out.push(n); }
+    });
+    out.sort(function(a,b){ return b.length - a.length; });
+    return out;
+  }
+  var USF_RE = /^[A-Za-z0-9&.+\-]+$/;
+  /* 다른 낱말의 일부일 때는 칠하지 않는다 (메타버스·애플리케이션 등) */
+  var USF_SKIP_AFTER = { "애플":["리케이","릿"], "메타":["버스","데이타","데이터"], "인텔":["리"] };
+  function markUsFirms(s, data){
+    var text = esc(s);
+    var list = usFirmNames(data);
+    var out = "", i = 0;
+    while(i < text.length){
+      var hit = null;
+      for(var k=0;k<list.length;k++){
+        var n = list[k];
+        if(text.substr(i, n.length) !== n) continue;
+        if(USF_RE.test(n)){
+          var before = i > 0 ? text.charAt(i-1) : "";
+          var after = text.charAt(i + n.length);
+          if(/[A-Za-z]/.test(before) || /[A-Za-z]/.test(after)) continue;
+        }
+        var skip = USF_SKIP_AFTER[n];
+        if(skip){
+          var tail = text.substr(i + n.length, 4);
+          var blocked = false;
+          for(var j=0;j<skip.length;j++){ if(tail.indexOf(skip[j]) === 0){ blocked = true; break; } }
+          if(blocked) continue;
+        }
+        hit = n; break;
+      }
+      if(hit){ out += '<span class="usf">' + hit + '</span>'; i += hit.length; }
+      else { out += text.charAt(i); i++; }
+    }
+    return out;
+  }
   function comma(n){ return Number(n).toLocaleString("en-US"); }
   function fd(d){
     if(!d) return "";
@@ -347,7 +408,7 @@
             '<span class="chart-hint">차트 ▾</span>' +
             sparkSvg(sp, spUp) + '</span>' +
           '<span class="rail"><i class="'+c+'" style="width:'+w+'%"></i></span>' +
-          '<span class="reason">'+esc(s.reason)+'</span>' +
+          '<span class="reason">'+markUsFirms(s.reason, d)+'</span>' +
         '</span></div>';
     }).join("");
 
