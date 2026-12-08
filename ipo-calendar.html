@@ -15,6 +15,7 @@
     --evt:#b45309; --evt-bg:#fef3c7;
     --merge:#0e7490; --merge-bg:#e0f2f7;
     --accent:#1e6bff; --accent-soft:#eaf2ff;
+    --float-row:rgba(220,38,38,.07); --float-line:#c81e1e; --float-ink:#c81e1e;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -24,6 +25,7 @@
       --evt:#fbbf24; --evt-bg:#362912;
       --merge:#5fd0e8; --merge-bg:#0d2c34;
       --accent:#5b95ff; --accent-soft:#17253d;
+      --float-row:rgba(248,113,113,.12); --float-line:#f87171; --float-ink:#f87171;
     }
   }
   *{box-sizing:border-box}
@@ -168,6 +170,19 @@
   tr:last-child td{border-bottom:0}
   td.num,th.num{text-align:right;font-family:"JetBrains Mono",Pretendard,monospace;white-space:nowrap}
   td.name{font-weight:700}
+  /* 상장일 당일 유통 가능 물량 강조 */
+  .flegend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:calc(13.5px * var(--fs,1));color:var(--muted);font-weight:700;margin:0 0 7px;line-height:1.45}
+  .flegend i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--float-row);border:1px solid var(--float-line);flex:0 0 auto}
+  .flegend em{font-style:normal;font-weight:800;color:var(--float-ink)}
+  tr.frow td{background:var(--float-row)}
+  tr.frow td:first-child{box-shadow:inset 3px 0 0 var(--float-line)}
+  tr.frow td.name{font-weight:800}
+  td.fcol{color:var(--float-ink);font-weight:800}
+  td.fcol .fpct{color:var(--float-ink);font-weight:800;opacity:.9}
+  tfoot td.fcol{color:var(--float-ink)}
+  tr.zrow td{color:var(--muted)}
+  tr.zrow td.name{color:var(--muted)}
+  tr.zrow td .muted{color:var(--muted);opacity:.75}
   .muted{color:var(--muted)}
   .warn{color:var(--evt);font-weight:700}
   .ok{color:var(--list);font-weight:700}
@@ -629,17 +644,22 @@
       var cost = h.cost!=null ? (num(h.cost)+"원")
         : (/공모가 확정 전/.test(h.costNote||'') ? '<span class="muted">확정 전</span>' : '<span class="muted">공시 미기재</span>');
       var note = h.costNote ? '<div class="muted" style="font-size:.9em;margin-top:2px;white-space:normal;text-align:left">'+esc(h.costNote)+'</div>' : '';
-      var isLock=/확약/.test(h.name||'');
-      return '<tr'+(isLock?' style="background:var(--accent-soft)"':'')+'><td class="name">'+esc(h.name)+'<div class="muted" style="font-size:.9em;font-weight:600;margin-top:1px">'+esc(h.rel)+'</div></td>'+
+      var hasFloat = (h.float!=null && h.float>0);
+      var rowCls = hasFloat ? ' class="frow"' : (h.float===0 ? ' class="zrow"' : '');
+      var fCell = hasFloat
+        ? '<td class="num fcol"><b>'+num(h.float)+'</b>'+(h.floatPct!=null?'<br><span class="fpct">'+pct(h.floatPct)+'</span>':'')+'</td>'
+        : '<td class="num">'+(h.float!=null?num(h.float)+(h.floatPct!=null?'<br><span class="muted">'+pct(h.floatPct)+'</span>':''):'-')+'</td>';
+      return '<tr'+rowCls+'><td class="name">'+esc(h.name)+'<div class="muted" style="font-size:.9em;font-weight:600;margin-top:1px">'+esc(h.rel)+'</div></td>'+
         '<td class="num">'+(h.shares!=null?num(h.shares):'-')+(h.pct!=null?'<br><span class="muted">'+pct(h.pct)+'</span>':'')+'</td>'+
         '<td>'+esc(h.lockup||'-')+'</td>'+
-        '<td class="num">'+(h.float!=null?num(h.float)+(h.floatPct!=null?'<br><span class="muted">'+pct(h.floatPct)+'</span>':''):'-')+'</td>'+
+        fCell+
         '<td class="num" style="white-space:normal">'+cost+note+'</td></tr>';
     }).join("");
     var post=(c.shares&&c.shares.post)||0, sumFloat=floatSum(c);
     var foot='<tfoot><tr><td>합계</td><td class="num">'+num(sumShares)+'<br><span class="muted">'+pct(post?Math.round(sumShares/post*10000)/100:null)+'</span></td><td></td>'+
-      '<td class="num">'+num(sumFloat)+'<br><span class="muted">'+pct(post?Math.round(sumFloat/post*10000)/100:null)+'</span></td><td></td></tr></tfoot>';
-    return '<div class="tbl"><table><thead><tr><th>주주 · 관계</th><th class="num">공모 후 보유</th><th>매도 제한</th><th class="num">상장일 유통</th><th class="num">평단가</th></tr></thead><tbody>'+rows+'</tbody>'+foot+'</table></div>';
+      '<td class="num fcol">'+num(sumFloat)+'<br><span class="fpct">'+pct(post?Math.round(sumFloat/post*10000)/100:null)+'</span></td><td></td></tr></tfoot>';
+    var legend='<div class="flegend"><i></i><span><em>색으로 표시한 행</em> = 상장일 당일 유통 가능 물량 · 회색 행 = 보호예수·확약으로 상장일엔 안 나오는 물량</span></div>';
+    return legend+'<div class="tbl"><table><thead><tr><th>주주 · 관계</th><th class="num">공모 후 보유</th><th>매도 제한</th><th class="num">상장일 유통</th><th class="num">평단가</th></tr></thead><tbody>'+rows+'</tbody>'+foot+'</table></div>';
   }
 
   function fiTable(c){
