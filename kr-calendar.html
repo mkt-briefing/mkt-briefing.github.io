@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="한국 증시 캘린더 — 금통위·물가/경기지표·만기/배당·휴장 (한국시간)">
+<meta name="description" content="한국 증시 캘린더 — 금통위·물가/경기지표·만기/배당·휴장·G20 정상회담 (한국시간)">
 <title>한국 증시 캘린더 · 오늘의 브리핑</title>
 <link rel="stylesheet" href="assets/site.css?v=20261208">
 <link rel="stylesheet" href="assets/calendar.css?v=20261208">
@@ -56,6 +56,7 @@
 CalendarPage.init({
   dataUrl: "data/kr-calendar.json",
   cats: [
+    { key: "summit", label: "G20·정상회담" },
     { key: "bok", label: "한은 금통위" },
     { key: "macro", label: "물가·경기지표" },
     { key: "div", label: "만기·배당" },
