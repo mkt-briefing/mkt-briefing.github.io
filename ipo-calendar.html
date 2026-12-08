@@ -697,7 +697,7 @@
       '<div class="fi-s">'+esc(c.biz||'')+(c.sector?' · '+esc(c.sector):'')+'</div>'+
       '<div class="fi-m">공모가 기준 예상 시가총액 <b>'+estTxt+'</b>'+(priceLine?' <span class="muted">('+priceLine+(c.shares&&c.shares.post?' · 상장예정주식 '+num(c.shares.post)+'주':'')+')</span>':'')+'</div>'+
       '<div class="fi-m">25년 매출 '+eokTxt(fin.rev25)+' · 25년 영업이익 '+eokTxt(fin.op25)+' · PER '+perTxt(fin.per)+' · PBR '+perTxt(fin.pbr)+'</div>'+
-      ((fin.rev26&&fin.rev26!=='-')?'<div class="fi-s">26년 3Q 매출 '+esc(q3(fin.rev26))+'억 · 영업이익 '+esc(q3(fin.op26||'-'))+'억'+(fin.net26&&fin.net26!=='-'?' · 순이익 '+esc(q3(fin.net26))+'억':'')+'</div>':'')+
+      ((fin.rev26&&fin.rev26!=='-')?'<div class="fi-s">'+esc((String(fin.rev26).indexOf('상반기')>=0)?'26년 상반기':'26년 3Q')+' 매출 '+esc(q3(fin.rev26))+'억 · 영업이익 '+esc(q3(fin.op26||'-'))+'억'+(fin.net26&&fin.net26!=='-'?' · 순이익 '+esc(q3(fin.net26))+'억':'')+'</div>':'')+
       '</div>';
     var rows=c.peers.map(function(p){
       return '<div class="fi-r">'+
