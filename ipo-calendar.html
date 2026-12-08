@@ -336,7 +336,7 @@
       <li>달력과 목록에는 <b>상장일·거래재개일·변경상장일</b>만 올립니다. 청약 일정은 종목 상세의 <b>공모 조건</b>에 있습니다.</li>
       <li><b>유통가능물량</b>은 상장일부터 바로 팔 수 있는 주식입니다. 공모주 물량 + 보호예수가 끝난 기존주주 물량을 합친 값입니다.</li>
       <li>기관 <b>의무보유확약</b>이 반영되면 실제 유통물량은 신고서 기준보다 줄어듭니다(엔키화이트햇 37.95% → 29.4%).</li>
-      <li><b>평단가</b>는 공시·보도로 확인된 값만 적었습니다. 확인되지 않으면 ‘공시상 미공개’로 표시했습니다.</li>
+      <li><b>평단가</b>는 증권신고서·보도로 확인된 값만 적었습니다. 기관·기존주주 취득단가는 상세의 <b>주요 투자자 취득단가</b>에 따로 모았고, 확인되지 않은 주주는 ‘공시 미기재’로 표시했습니다.</li>
       <li>거래재개·변경상장은 <b>실제 거래재개(오랜 정지 뒤 재개), 인적분할·물적분할 재상장, 스팩 소멸합병(스팩 합병상장)</b>만 담았습니다. <b>코넥스 종목</b>, 일반 기업 간 흡수합병 변경상장, 회생 종결처럼 거래가 재개되지 않는 건은 넣지 않았습니다(1~2일 단기 정지·액면병합·감자·정리매매도 제외).</li>
     </ul>
   </div>
@@ -576,7 +576,8 @@
 
   function holderTable(c){
     var rows=(c.holders||[]).map(function(h){
-      var cost = h.cost!=null ? (num(h.cost)+"원") : '<span class="muted">공시 미기재</span>';
+      var cost = h.cost!=null ? (num(h.cost)+"원")
+        : (/공모가 확정 전/.test(h.costNote||'') ? '<span class="muted">확정 전</span>' : '<span class="muted">공시 미기재</span>');
       var note = h.costNote ? '<div class="muted" style="font-size:.9em;margin-top:2px;white-space:normal;text-align:left">'+esc(h.costNote)+'</div>' : '';
       return '<tr><td class="name">'+esc(h.name)+'<div class="muted" style="font-size:.9em;font-weight:600;margin-top:1px">'+esc(h.rel)+'</div></td>'+
         '<td class="num">'+(h.shares!=null?num(h.shares):'-')+(h.pct!=null?'<br><span class="muted">'+pct(h.pct)+'</span>':'')+'</td>'+
@@ -607,19 +608,21 @@
   function peerTable(c){
     if(!c.peers||!c.peers.length) return '<p class="mnote">비교 가능한 상장사가 없습니다(스팩은 합병 전 페이퍼컴퍼니).</p>';
     var rows=c.peers.map(function(p){
-      return '<tr><td class="name">'+esc(p.name)+(p.code?' <span class="muted">'+esc(p.code)+'</span>':'')+'</td><td>'+esc(p.biz)+'</td>'+
-        '<td class="num">'+esc(p.mcap||'-')+'</td><td class="num">'+(p.rev!=null?num(p.rev):'-')+'</td>'+
-        '<td class="num">'+(p.op!=null?num(p.op):'-')+'</td><td class="num">'+(p.per!=null?p.per+'배':'-')+'</td>'+
-        '<td class="num">'+(p.pbr!=null?p.pbr+'배':'-')+'</td></tr>';
+      return '<div class="fi-r">'+
+        '<div class="fi-n">'+esc(p.name)+(p.code?' <span class="muted" style="font-size:.8em;font-weight:700;letter-spacing:0">'+esc(p.code)+'</span>':'')+'</div>'+
+        '<div class="fi-s">'+esc(p.biz||'')+'</div>'+
+        '<div class="fi-m">시가총액 <b>'+esc(p.mcap||'-')+'</b> · 매출 '+(p.rev!=null?num(p.rev)+'억':'-')+' · 영업이익 '+(p.op!=null?num(p.op)+'억':'-')+'</div>'+
+        '<div class="fi-m">PER '+(p.per!=null?p.per+'배':'-')+' · PBR '+(p.pbr!=null?p.pbr+'배':'-')+'</div>'+
+      '</div>';
     }).join("");
     var est="";
     if(c.price&&c.price.final!=null&&c.shares&&c.shares.post){
       est='<p class="mnote"><b>공모가 기준 예상 시가총액</b> '+num(c.price.final)+'원 × 상장예정주식 '+num(c.shares.post)+'주 = <b>'+eok(c.price.final*c.shares.post/1e8)+'</b></p>';
-    }else if(c.price&&c.shares&&c.shares.post){
-      est='<p class="mnote"><b>공모가 기준 예상 시가총액(밴드)</b> '+eok(c.price.band[0]*c.shares.post/1e8)+' ~ '+eok(c.price.band[1]*c.shares.post/1e8)+' (상장예정주식 '+num(c.shares.post)+'주)</p>';
+    }else if(c.price&&c.price.band&&c.shares&&c.shares.post){
+      est='<p class="mnote"><b>공모가 기준 예상 시가총액(밴드)</b> '+eok(c.price.band[0]*c.shares.post/1e8)+' ~ '+eok(c.price.band[1]*c.shares.post/1e8)+' <span class="muted">(상장예정주식 '+num(c.shares.post)+'주)</span></p>';
     }
-    return '<div class="tbl"><table><thead><tr><th>종목</th><th>핵심 사업</th><th class="num">시가총액</th><th class="num">매출(억)</th><th class="num">영업이익(억)</th><th class="num">PER</th><th class="num">PBR</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+est+
-      '<p class="mnote">비교기업 재무는 각 사 공시·증권신고서 기준 최근 기간, 시가총액·PER·PBR은 2026-12-08 종가 기준입니다. 적자 기업은 PER이 ‘-’로 표시됩니다.</p>';
+    return '<div class="fi">'+rows+'</div>'+est+
+      '<p class="mnote">비교기업 재무는 2025년 사업연도(별도·연결 공시 기준), 시가총액·PER·PBR은 2026-12-08 종가 기준입니다. 적자 기업은 PER이 ‘-’로 표시됩니다.</p>';
   }
 
   function floatPane(c){
@@ -645,7 +648,7 @@
       '<ul class="rel">'+(c.release||[]).map(function(r){
         return '<li><span class="rd">'+esc(r.date)+'</span><span class="rp">'+pct(r.pct)+'</span><span class="rw">'+esc(r.who)+'<br><span class="muted">'+num(r.shares)+'주 유통</span></span></li>';
       }).join("")+'</ul>'+
-      '<p class="mnote">‘공모가 기준 금액’은 유통가능 주식수 × 공모가로 계산했습니다. 평단가가 ‘미공개’인 주주는 증권신고서에 취득가액이 세부 공개되지 않은 경우입니다.</p>';
+      '<p class="mnote">‘공모가 기준 금액’은 유통가능 주식수 × 공모가로 계산했습니다. 평단가 ‘공시 미기재’는 증권신고서에 취득가액이 세부 공개되지 않은 경우이고, ‘확정 전’은 아직 공모가가 확정되지 않은 종목입니다.</p>';
   }
 
   function condPane(c){
