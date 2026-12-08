@@ -681,22 +681,35 @@
 
   function peerTable(c){
     if(!c.peers||!c.peers.length) return '<p class="mnote">비교 가능한 상장사가 없습니다(스팩은 합병 전 페이퍼컴퍼니).</p>';
+    var fin=c.fin||{}, pr=c.price||{};
+    function perTxt(v){
+      if(v==null||v==='-'||isNaN(v)) return '<span class="muted">미산출</span>';
+      return (v<0)?'<span class="muted">적자(-)</span>':v+'배';
+    }
+    function eokTxt(v){ return (v==null||v==='-')?'-':(typeof v==='number'?num(v)+'억':esc(v)); }
+    function q3(s){ return String(s).replace(/\(3Q\)/g,'').replace(/\s+/g,'').trim(); }
+    var estTxt='-';
+    if(pr.final!=null&&c.shares&&c.shares.post) estTxt=eok(pr.final*c.shares.post/1e8);
+    else if(pr.band&&c.shares&&c.shares.post) estTxt=eok(pr.band[0]*c.shares.post/1e8)+' ~ '+eok(pr.band[1]*c.shares.post/1e8);
+    var priceLine = (pr.final!=null?'공모가 '+num(pr.final)+'원':(pr.band?'희망밴드 '+num(pr.band[0])+'~'+num(pr.band[1])+'원':''));
+    var selfCard='<div class="fi-r" style="background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:10px 11px">'+
+      '<div class="fi-n">'+esc(c.name)+' <span class="badge-sm">상장 예정</span></div>'+
+      '<div class="fi-s">'+esc(c.biz||'')+(c.sector?' · '+esc(c.sector):'')+'</div>'+
+      '<div class="fi-m">공모가 기준 예상 시가총액 <b>'+estTxt+'</b>'+(priceLine?' <span class="muted">('+priceLine+(c.shares&&c.shares.post?' · 상장예정주식 '+num(c.shares.post)+'주':'')+')</span>':'')+'</div>'+
+      '<div class="fi-m">25년 매출 '+eokTxt(fin.rev25)+' · 25년 영업이익 '+eokTxt(fin.op25)+' · PER '+perTxt(fin.per)+' · PBR '+perTxt(fin.pbr)+'</div>'+
+      ((fin.rev26&&fin.rev26!=='-')?'<div class="fi-s">26년 3Q 매출 '+esc(q3(fin.rev26))+'억 · 영업이익 '+esc(q3(fin.op26||'-'))+'억'+(fin.net26&&fin.net26!=='-'?' · 순이익 '+esc(q3(fin.net26))+'억':'')+'</div>':'')+
+      '</div>';
     var rows=c.peers.map(function(p){
       return '<div class="fi-r">'+
         '<div class="fi-n">'+esc(p.name)+(p.code?' <span class="muted" style="font-size:.8em;font-weight:700;letter-spacing:0">'+esc(p.code)+'</span>':'')+'</div>'+
         '<div class="fi-s">'+esc(p.biz||'')+'</div>'+
-        '<div class="fi-m">시가총액 <b>'+esc(p.mcap||'-')+'</b> · 매출 '+(p.rev!=null?num(p.rev)+'억':'-')+' · 영업이익 '+(p.op!=null?num(p.op)+'억':'-')+'</div>'+
-        '<div class="fi-m">PER '+(p.per!=null?p.per+'배':'-')+' · PBR '+(p.pbr!=null?p.pbr+'배':'-')+'</div>'+
+        '<div class="fi-m">시가총액 <b>'+esc(p.mcap||'-')+'</b> · 25년 매출 '+(p.rev!=null?num(p.rev)+'억':'-')+' · 25년 영업이익 '+(p.op!=null?num(p.op)+'억':'-')+'</div>'+
+        '<div class="fi-m">PER '+perTxt(p.per)+' · PBR '+perTxt(p.pbr)+'</div>'+
       '</div>';
     }).join("");
-    var est="";
-    if(c.price&&c.price.final!=null&&c.shares&&c.shares.post){
-      est='<p class="mnote"><b>공모가 기준 예상 시가총액</b> '+num(c.price.final)+'원 × 상장예정주식 '+num(c.shares.post)+'주 = <b>'+eok(c.price.final*c.shares.post/1e8)+'</b></p>';
-    }else if(c.price&&c.price.band&&c.shares&&c.shares.post){
-      est='<p class="mnote"><b>공모가 기준 예상 시가총액(밴드)</b> '+eok(c.price.band[0]*c.shares.post/1e8)+' ~ '+eok(c.price.band[1]*c.shares.post/1e8)+' <span class="muted">(상장예정주식 '+num(c.shares.post)+'주)</span></p>';
-    }
-    return '<div class="fi">'+rows+'</div>'+est+
-      '<p class="mnote">비교기업 재무는 2025년 사업연도(별도·연결 공시 기준), 시가총액·PER·PBR은 2026-12-08 종가 기준입니다. 적자 기업은 PER이 ‘-’로 표시됩니다.</p>';
+    return '<div class="h4">상장 예정 vs 동종 상장사 <span class="sm">25년 사업연도 기준</span></div>'+
+      '<div class="fi">'+selfCard+rows+'</div>'+
+      '<p class="mnote">상장 예정 기업의 시가총액은 확정 공모가(확정 전이면 희망밴드 하단) × 상장예정주식수, PER·PBR은 증권신고서 기재값입니다. 비교기업 재무는 2025년 사업연도(별도·연결 공시 기준), 시가총액·PER·PBR은 2026-12-08 종가 기준입니다. 적자 기업은 ‘적자(-)’, 산출 불가는 ‘미산출’로 표시합니다.</p>';
   }
 
   function floatPane(c){
