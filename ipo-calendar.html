@@ -62,6 +62,8 @@
   .cell.sun .dnum{color:var(--ipo)} .cell.sat .dnum{color:var(--accent)}
   .today-pill{font-size:calc(11px * var(--fs,1));font-weight:800;color:#fff;background:var(--today);border-radius:999px;padding:1px 4px;letter-spacing:-.02em}
   .tags{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .tag[data-id]{cursor:pointer;position:relative}
+  .tag[data-id]:active{filter:brightness(.94)}
   .tag .via{display:block;font-size:.88em;font-weight:700;letter-spacing:-.04em;opacity:.95}
   .tag.merger{-webkit-line-clamp:4}
   .tag{font-size:calc(13px * var(--fs,1));font-weight:700;line-height:1.2;padding:2px 2px;border-radius:4px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.02em;text-align:left}
@@ -173,6 +175,12 @@
   .kv .v{font-size:calc(15px * var(--fs,1));font-weight:700;margin-top:3px;line-height:1.45;overflow-wrap:anywhere}
   .mnote{font-size:calc(14px * var(--fs,1));color:var(--muted);line-height:1.7;margin:9px 0 0;padding:10px 11px;background:var(--card);border:1px solid var(--line);border-radius:10px}
   .mnote b{color:var(--ink)}
+  .fi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 11px;margin:6px 0 0}
+  .fi-r{border-top:1px solid var(--line);padding:10px 0}
+  .fi-r:first-child{border-top:0}
+  .fi-n{font-size:calc(16px * var(--fs,1));font-weight:800;line-height:1.35}
+  .fi-m{font-size:calc(14px * var(--fs,1));margin-top:3px;color:var(--ink);line-height:1.5}
+  .fi-s{font-size:calc(13px * var(--fs,1));color:var(--muted);margin-top:2px;line-height:1.55}
   .bars{display:flex;flex-direction:column;gap:6px;margin:6px 0 0}
   .bar{display:flex;align-items:center;gap:7px;font-size:calc(13px * var(--fs,1))}
   .bar .bl{flex:0 0 104px;color:var(--muted);font-weight:700}
@@ -234,6 +242,9 @@
     .kv .v{font-size:calc(17.5px * var(--fs,1))}
     .mnote{font-size:calc(16.5px * var(--fs,1))}
     .bar{font-size:calc(15.5px * var(--fs,1))}
+    .fi-n{font-size:calc(18.5px * var(--fs,1))}
+    .fi-m{font-size:calc(16.5px * var(--fs,1))}
+    .fi-s{font-size:calc(15px * var(--fs,1))}
     .srcs{font-size:calc(15px * var(--fs,1))}
   }
 </style>
@@ -467,7 +478,7 @@
           var mm=nm.match(/^(.*?)\s*\((.+)\)\s*$/);
           if(mm){ nm=mm[1]; via='<span class="via">(스팩 합병)</span>'; }
         }
-        return '<span class="tag '+k+'" title="'+esc(e.label+' '+e.c.name)+'">'+esc(nm)+via+'</span>';
+        return '<span class="tag '+k+'" data-id="'+esc(e.c.id)+'" role="button" tabindex="0" title="'+esc(e.label+' '+e.c.name+' — 눌러서 상세 보기')+'">'+esc(nm)+via+'</span>';
       }).join("");
       if(list.length>2) tags+='<span class="more">+'+(list.length-2)+'</span>';
       html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="12월 '+d+'일 일정 '+(list.length)+'건">'+
@@ -475,10 +486,19 @@
         '<span class="tags">'+tags+'</span></button>';
     }
     grid.innerHTML=html; fixDates(grid);
-    qa("#grid .cell[data-day]").forEach(function(b){b.addEventListener("click",function(){
-      var d=Number(b.getAttribute("data-day")); state.day=(state.day===d?null:d);
-      setView("list"); renderMonth();
-    });});
+    qa("#grid .cell[data-day]").forEach(function(b){
+      b.addEventListener("click",function(ev){
+        var t=ev.target, tag=(t&&t.closest)?t.closest(".tag[data-id]"):null;
+        if(tag){ openById(tag.getAttribute("data-id")); return; }
+        var d=Number(b.getAttribute("data-day")); state.day=(state.day===d?null:d);
+        setView("list"); renderMonth();
+      });
+      b.addEventListener("keydown",function(ev){
+        if(ev.key!=="Enter"&&ev.key!==" ") return;
+        var t=ev.target, tag=(t&&t.closest)?t.closest(".tag[data-id]"):null;
+        if(tag){ ev.preventDefault(); openById(tag.getAttribute("data-id")); }
+      });
+    });
   }
 
   function rowHtml(e){
@@ -556,7 +576,7 @@
 
   function holderTable(c){
     var rows=(c.holders||[]).map(function(h){
-      var cost = h.cost!=null ? (num(h.cost)+"원") : '<span class="muted">미공개</span>';
+      var cost = h.cost!=null ? (num(h.cost)+"원") : '<span class="muted">공시 미기재</span>';
       var note = h.costNote ? '<div class="muted" style="font-size:.9em;margin-top:2px;white-space:normal;text-align:left">'+esc(h.costNote)+'</div>' : '';
       return '<tr><td class="name">'+esc(h.name)+'<div class="muted" style="font-size:.9em;font-weight:600;margin-top:1px">'+esc(h.rel)+'</div></td>'+
         '<td class="num">'+(h.shares!=null?num(h.shares):'-')+(h.pct!=null?'<br><span class="muted">'+pct(h.pct)+'</span>':'')+'</td>'+
@@ -565,6 +585,23 @@
         '<td class="num" style="white-space:normal">'+cost+note+'</td></tr>';
     }).join("");
     return '<div class="tbl"><table><thead><tr><th>주주 · 관계</th><th class="num">공모 후 보유</th><th>매도 제한</th><th class="num">유통가능</th><th class="num">평단가</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+
+  function fiTable(c){
+    if(!c.fi||!c.fi.length) return "";
+    var offer=(c.price&&(c.price.final||(c.price.band&&c.price.band[0])))||null;
+    var rows=c.fi.map(function(f){
+      var d=(offer&&f.cost)?Math.round((offer/f.cost-1)*100):null;
+      return '<div class="fi-r">'+
+        '<div class="fi-n">'+esc(f.name)+'</div>'+
+        '<div class="fi-m">'+(f.cost!=null?'<b>'+num(f.cost)+'원</b>':'<span class="muted">미기재</span>')+
+          (f.shares!=null?' · '+num(f.shares)+'주':'')+
+          (d!=null?' · 공모가 대비 <b>'+(d>=0?'+':'')+d+'%</b>':'')+'</div>'+
+        (f.note?'<div class="fi-s">'+esc(f.note)+'</div>':'')+'</div>';
+    }).join("");
+    return '<div class="h4">주요 투자자 취득단가 <span class="sm">공시·보도로 확인된 값만</span></div>'+
+      '<div class="fi">'+rows+'</div>'+
+      '<p class="mnote">‘공모가 대비’는 확정 공모가(확정 전이면 희망밴드 하단)와 비교한 평가차익입니다. 증권신고서·보도로 확인된 취득단가만 적었고, 확인되지 않은 물량은 넣지 않았습니다.</p>';
   }
 
   function peerTable(c){
@@ -603,6 +640,7 @@
       (f.afterLockup!=null?'<p class="mnote">기관 의무보유확약 반영 시 유통가능 <b>'+num(f.afterLockup)+'주('+pct(f.afterPct)+')</b>. 신고서 기준 수치보다 줄어듭니다.</p>':'')+
       '<div class="h4">주체별 보유·매도 가능 시점 <span class="sm">평단가는 확인된 값만 · 표는 좌우로 넘김</span></div>'+
       holderTable(c)+
+      fiTable(c)+
       '<div class="h4">보호예수 해제 타임라인</div>'+
       '<ul class="rel">'+(c.release||[]).map(function(r){
         return '<li><span class="rd">'+esc(r.date)+'</span><span class="rp">'+pct(r.pct)+'</span><span class="rw">'+esc(r.who)+'<br><span class="muted">'+num(r.shares)+'주 유통</span></span></li>';
