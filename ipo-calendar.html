@@ -855,6 +855,7 @@
 
   function start(d){
     DATA = d;
+    var _a=document.querySelector(".asof"); if(_a&&d.asOf) _a.textContent="기준 "+d.asOf;
     renderStats(); renderMonth(); renderJan(); renderPending(); setView("month");
     qa(".seg button").forEach(function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view"));});});
     qa(".chip").forEach(function(b){b.addEventListener("click",function(){
