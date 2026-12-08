@@ -15,7 +15,7 @@
     --evt:#b45309; --evt-bg:#fef3c7;
     --merge:#0e7490; --merge-bg:#e0f2f7;
     --accent:#1e6bff; --accent-soft:#eaf2ff;
-    --float-row:rgba(220,38,38,.07); --float-line:#c81e1e; --float-ink:#c81e1e;
+    --float-row:rgba(220,38,38,.07); --float-line:#c81e1e; --float-ink:#c81e1e; --float-swatch:rgba(220,38,38,.18);
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -25,7 +25,7 @@
       --evt:#fbbf24; --evt-bg:#362912;
       --merge:#5fd0e8; --merge-bg:#0d2c34;
       --accent:#5b95ff; --accent-soft:#17253d;
-      --float-row:rgba(248,113,113,.12); --float-line:#f87171; --float-ink:#f87171;
+      --float-row:rgba(248,113,113,.12); --float-line:#f87171; --float-ink:#f87171; --float-swatch:rgba(248,113,113,.28);
     }
   }
   *{box-sizing:border-box}
@@ -171,8 +171,8 @@
   td.num,th.num{text-align:right;font-family:"JetBrains Mono",Pretendard,monospace;white-space:nowrap}
   td.name{font-weight:700}
   /* 상장일 당일 유통 가능 물량 강조 */
-  .flegend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:calc(13.5px * var(--fs,1));color:var(--muted);font-weight:700;margin:0 0 7px;line-height:1.45}
-  .flegend i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--float-row);border:1px solid var(--float-line);flex:0 0 auto}
+  .flegend{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;font-size:calc(13.5px * var(--fs,1));color:var(--muted);font-weight:700;margin:0 0 7px;line-height:1.5}
+  .flegend i{width:16px;height:13px;border-radius:3px;display:inline-block;background:var(--float-swatch);box-shadow:inset 3px 0 0 var(--float-line);flex:0 0 auto;margin-top:2px}
   .flegend em{font-style:normal;font-weight:800;color:var(--float-ink)}
   tr.frow td{background:var(--float-row)}
   tr.frow td:first-child{box-shadow:inset 3px 0 0 var(--float-line)}
