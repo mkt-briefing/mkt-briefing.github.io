@@ -144,6 +144,15 @@
   .big3 .k{font-size:calc(13px * var(--fs,1));color:var(--muted);font-weight:700;line-height:1.35}
   .big3 .v{font-size:calc(20px * var(--fs,1));font-weight:800;margin-top:4px;font-family:"JetBrains Mono",Pretendard,monospace;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
   .big3 .v small{font-size:calc(12.5px * var(--fs,1));font-family:Pretendard,sans-serif;color:var(--muted);font-weight:700}
+  .hero-float{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+  .hero-float.pre{background:var(--chip)}
+  .hero-float .kf{flex-basis:100%;font-size:calc(13px * var(--fs,1));font-weight:800;color:var(--muted);line-height:1.4}
+  .hero-float .vf{font-size:calc(21px * var(--fs,1));font-weight:800;letter-spacing:-.02em;font-family:"JetBrains Mono",Pretendard,monospace}
+  .hero-float .pf{font-size:calc(18px * var(--fs,1));font-weight:800;color:var(--ipo)}
+  .hero-float .ef{font-size:calc(14px * var(--fs,1));font-weight:700;color:var(--muted)}
+  .hero-float .chipf{margin-left:auto;font-size:calc(12.5px * var(--fs,1));font-weight:800;padding:3px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .hero-float .sub2{flex-basis:100%;font-size:calc(13px * var(--fs,1));color:var(--muted);font-weight:600;line-height:1.55}
+  tfoot td{font-weight:800;background:var(--chip);border-top:2px solid var(--line)}
   .gauge{height:12px;border-radius:999px;background:var(--chip);overflow:hidden;display:flex;margin:2px 0 6px}
   .gauge i{display:block;height:100%}
   .gauge .f{background:var(--ipo)} .gauge .l{background:var(--list)}
@@ -335,7 +344,9 @@
     <ul>
       <li>달력과 목록에는 <b>상장일·거래재개일·변경상장일</b>만 올립니다. 청약 일정은 종목 상세의 <b>공모 조건</b>에 있습니다.</li>
       <li><b>유통가능물량</b>은 상장일부터 바로 팔 수 있는 주식입니다. 공모주 물량 + 보호예수가 끝난 기존주주 물량을 합친 값입니다.</li>
-      <li>기관 <b>의무보유확약</b>이 반영되면 실제 유통물량은 신고서 기준보다 줄어듭니다(엔키화이트햇 37.95% → 29.4%).</li>
+      <li><b>기관 의무보유확약이 확정된 종목</b>은 확약 배정분을 뺀 <b>실제 상장일 유통물량</b>이 맨 위 기본 수치입니다(엔키화이트햇 3,111,664주 · 29.36% · 약 513.4억원). 신고서 기준(37.95%)은 작은 보조 숫자로만 함께 적습니다.</li>
+      <li><b>수요예측·배정 전 종목</b>은 ‘신고서 기준 유통물량(확약 배정 전)’으로 표시합니다. 배정이 확정되면 확약 물량을 뺀 실제 상장일 유통물량으로 자동 갱신됩니다.</li>
+      <li>주체별 표 밑에는 <b>합계·검산 줄</b>이 있습니다. 주체별 ‘상장일 유통’ 합계가 맨 위 실제 유통물량과 같은지 바로 볼 수 있습니다.</li>
       <li><b>평단가</b>는 증권신고서·보도로 확인된 값만 적었습니다. 기관·기존주주 취득단가는 상세의 <b>주요 투자자 취득단가</b>에 따로 모았고, 확인되지 않은 주주는 ‘공시 미기재’로 표시했습니다.</li>
       <li>거래재개·변경상장은 <b>실제 거래재개(오랜 정지 뒤 재개), 인적분할·물적분할 재상장, 스팩 소멸합병(스팩 합병상장)</b>만 담았습니다. <b>코넥스 종목</b>, 일반 기업 간 흡수합병 변경상장, 회생 종결처럼 거래가 재개되지 않는 건은 넣지 않았습니다(1~2일 단기 정지·액면병합·감자·정리매매도 제외).</li>
     </ul>
@@ -377,6 +388,39 @@
   }
   function eok(n){ if(n==null) return "-"; var v=Number(n); if(v>=10000) return (v/10000).toFixed(2)+"조"; return (Math.round(v*10)/10).toLocaleString("ko-KR")+"억"; }
   function pct(n){ return n==null ? "-" : (Math.round(Number(n)*100)/100)+"%"; }
+  /* 유통가능물량 표시 기준: 기관 의무보유확약 배정이 확정된 종목(afterLockup)은 확약 반영 후 실제 상장일 유통을 기본값으로 쓴다 */
+  function fv(c){
+    var f=c.float||{};
+    var price=(c.price&&(c.price.final!=null?c.price.final:(c.price.band?c.price.band[0]:0)))||0;
+    if(f.afterLockup!=null) return {shares:f.afterLockup,pct:f.afterPct,amt:f.afterLockup*price/1e8,confirmed:true,f:f};
+    return {shares:f.shares,pct:f.pct,amt:(f.shares||0)*price/1e8,confirmed:false,f:f};
+  }
+  function heroFloat(c){
+    var f=c.float||{}; if(f.shares==null && f.afterLockup==null) return "";
+    var v=fv(c), pre=(c.type==="spac");
+    var sub = v.confirmed
+      ? '신고서 기준 '+pct(f.pct)+' · '+num(f.shares)+'주에서 기관 확약 배정분 '+num(f.shares-f.afterLockup)+'주를 뺀 실제 상장일 유통물량'
+      : (pre ? '스팩은 공모주 전량이 상장일부터 유통되고 발기인 지분만 의무보유됩니다'
+             : '기관 의무보유확약 배정 전이라 신고서 기준 값입니다. 수요예측·배정이 확정되면 확약 물량을 뺀 실제 상장일 유통물량으로 자동 갱신됩니다');
+    return '<div class="hero-float'+(v.confirmed?'':' pre')+'">'+
+      '<span class="kf">'+(v.confirmed?'상장일 유통가능 (기관 의무보유확약 반영)':(pre?'상장일 유통가능':'유통가능 (확약 배정 전 · 신고서 기준)'))+'</span>'+
+      '<span class="vf">'+num(v.shares)+'주</span><span class="pf">'+pct(v.pct)+'</span>'+
+      '<span class="ef">공모가 기준 약 '+eok(v.amt)+'</span>'+
+      '<span class="chipf">'+(v.confirmed?'확약 차감 반영':(pre?'공모주 전량':'신고서 기준'))+'</span>'+
+      '<span class="sub2">'+sub+'</span></div>';
+  }
+  function floatSum(c){ var s=0; (c.holders||[]).forEach(function(h){ if(h.float!=null) s+=h.float; }); return s; }
+  function floatCheck(c){
+    var v=fv(c); if(v.shares==null) return '';
+    var s=floatSum(c), post=(c.shares&&c.shares.post)||0;
+    var sp = post? Math.round(s/post*10000)/100 : null;
+    var ok=Math.abs(s-v.shares)<1;
+    var label=v.confirmed?'상단 실제 상장일 유통물량':'상단 유통물량(신고서 기준)';
+    return '<p class="mnote">'+(ok?'<b class="ok">검산 일치</b>':'<b class="warn">검산 차이</b>')+
+      ' — 주체별 상장일 유통 합계 <b>'+num(s)+'주('+pct(sp)+')</b>'+
+      (ok?'가 '+label+' <b>'+num(v.shares)+'주('+pct(v.pct)+')</b>와 같습니다.'
+          :'와 '+label+' '+num(v.shares)+'주가 '+num(s-v.shares)+'주 차이납니다.')+'</p>';
+  }
   function wd(d){ return ["일","월","화","수","목","금","토"][new Date(d+"T00:00:00").getDay()]; }
   function mmdd(d){ var p=d.split("-"); return Number(p[1])+"/"+Number(p[2]); }
 
@@ -440,10 +484,11 @@
       html+='<h3 class="pgroup">상장일 미정 · 청약 예정 <span class="cnt">'+list.length+'종목</span></h3>';
       html+=list.map(function(c){
         var price=(c.price&&c.price.final!=null)?num(c.price.final)+"원":((c.price&&c.price.band)?num(c.price.band[0])+"~"+num(c.price.band[1])+"원":"-");
+        var pv=fv(c);
         return '<button type="button" class="jrow jrow-btn" data-id="'+esc(c.id)+'">'+
           '<span class="jd">'+mmdd(c.subscribe.start)+'~'+mmdd(c.subscribe.end)+'</span>'+
           '<span class="jb"><span class="jn">'+esc(c.name)+' <span class="badge-sm">'+(c.type==="spac"?"스팩":"공모주")+'</span></span>'+
-          '<span class="jm">공모가 '+price+' · 주관 '+esc(c.underwriters.join("·"))+'<br>상장일 미정 · 눌러서 공모 조건 보기</span></span></button>';
+          '<span class="jm">공모가 '+price+' · 주관 '+esc(c.underwriters.join("·"))+'<br>유통가능 '+pct(pv.pct)+' (신고서 기준 · 확약 배정 전) · 상장일 미정 · 눌러서 공모 조건 보기</span></span></button>';
       }).join("");
     }
     if(holds.length){
@@ -515,7 +560,11 @@
     if(c.type==="event"){
       note = c.evType==="merger" ? '합병비율 '+esc(c.ratio)+' · 신주 '+num(c.newShares)+'주' : esc(c.status);
     }else{
-      note = '유통가능 <b>'+pct(c.float.pct)+'</b> · '+num(c.float.shares)+'주'+(c.type==="spac"?' · 예치 '+(c.spac?c.spac.deposit:''):'');
+      var vv=fv(c);
+      note = (vv.confirmed
+          ? '상장일 유통 <b>'+pct(vv.pct)+'</b> · '+num(vv.shares)+'주 <span class="muted">(기관 확약 반영 · 신고서 기준 '+pct(c.float.pct)+')</span>'
+          : '유통가능 <b>'+pct(vv.pct)+'</b> · '+num(vv.shares)+'주 <span class="muted">'+(c.type==="spac"?'(공모주 전량 유통)':'(신고서 기준 · 확약 배정 전)')+'</span>')
+        +(c.type==="spac"?' · 예치 '+(c.spac?c.spac.deposit:''):'');
     }
     return '<button type="button" class="row" data-id="'+esc(c.id)+'">'+
       '<span class="badge '+k+'">'+esc(e.label)+'</span>'+
@@ -575,17 +624,22 @@
   }
 
   function holderTable(c){
+    var sumShares=0; (c.holders||[]).forEach(function(h){ if(h.shares!=null) sumShares+=h.shares; });
     var rows=(c.holders||[]).map(function(h){
       var cost = h.cost!=null ? (num(h.cost)+"원")
         : (/공모가 확정 전/.test(h.costNote||'') ? '<span class="muted">확정 전</span>' : '<span class="muted">공시 미기재</span>');
       var note = h.costNote ? '<div class="muted" style="font-size:.9em;margin-top:2px;white-space:normal;text-align:left">'+esc(h.costNote)+'</div>' : '';
-      return '<tr><td class="name">'+esc(h.name)+'<div class="muted" style="font-size:.9em;font-weight:600;margin-top:1px">'+esc(h.rel)+'</div></td>'+
+      var isLock=/확약/.test(h.name||'');
+      return '<tr'+(isLock?' style="background:var(--accent-soft)"':'')+'><td class="name">'+esc(h.name)+'<div class="muted" style="font-size:.9em;font-weight:600;margin-top:1px">'+esc(h.rel)+'</div></td>'+
         '<td class="num">'+(h.shares!=null?num(h.shares):'-')+(h.pct!=null?'<br><span class="muted">'+pct(h.pct)+'</span>':'')+'</td>'+
         '<td>'+esc(h.lockup||'-')+'</td>'+
         '<td class="num">'+(h.float!=null?num(h.float)+(h.floatPct!=null?'<br><span class="muted">'+pct(h.floatPct)+'</span>':''):'-')+'</td>'+
         '<td class="num" style="white-space:normal">'+cost+note+'</td></tr>';
     }).join("");
-    return '<div class="tbl"><table><thead><tr><th>주주 · 관계</th><th class="num">공모 후 보유</th><th>매도 제한</th><th class="num">유통가능</th><th class="num">평단가</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    var post=(c.shares&&c.shares.post)||0, sumFloat=floatSum(c);
+    var foot='<tfoot><tr><td>합계</td><td class="num">'+num(sumShares)+'<br><span class="muted">'+pct(post?Math.round(sumShares/post*10000)/100:null)+'</span></td><td></td>'+
+      '<td class="num">'+num(sumFloat)+'<br><span class="muted">'+pct(post?Math.round(sumFloat/post*10000)/100:null)+'</span></td><td></td></tr></tfoot>';
+    return '<div class="tbl"><table><thead><tr><th>주주 · 관계</th><th class="num">공모 후 보유</th><th>매도 제한</th><th class="num">상장일 유통</th><th class="num">평단가</th></tr></thead><tbody>'+rows+'</tbody>'+foot+'</table></div>';
   }
 
   function fiTable(c){
@@ -626,23 +680,29 @@
   }
 
   function floatPane(c){
-    var f=c.float||{}; var price=(c.price&&(c.price.final||c.price.band[0]))||0;
-    var amount = (f.shares&&price)? eok(f.shares*price/1e8) : '-';
-    var lockedPct = f.pct!=null ? Math.max(0,100-f.pct) : null;
+    var f=c.float||{}; var v=fv(c); var isSpac=(c.type==="spac");
+    var lockedPct = v.pct!=null ? Math.max(0,100-v.pct) : null;
     var g='';
-    if(f.pct!=null){
-      g='<div class="gauge"><i class="f" style="width:'+f.pct+'%"></i><i class="l" style="width:'+(100-f.pct)+'%"></i></div>'+
-        '<div class="glegend"><span><i class="sw" style="background:var(--ipo)"></i>유통가능 '+pct(f.pct)+'</span>'+
-        '<span><i class="sw" style="background:var(--list)"></i>보호예수 '+(lockedPct!=null?pct(Math.round(lockedPct*100)/100):'-')+'</span></div>';
+    if(v.pct!=null){
+      g='<div class="gauge"><i class="f" style="width:'+v.pct+'%"></i><i class="l" style="width:'+(100-v.pct)+'%"></i></div>'+
+        '<div class="glegend"><span><i class="sw" style="background:var(--ipo)"></i>'+(v.confirmed?'상장일 유통 ':'유통가능 ')+pct(v.pct)+'</span>'+
+        '<span><i class="sw" style="background:var(--list)"></i>매각제한 '+(lockedPct!=null?pct(Math.round(lockedPct*100)/100):'-')+'</span></div>';
     }
-    return '<div class="big3">'+
-      '<div class="b"><div class="k">유통가능 주식</div><div class="v">'+(f.shares!=null?num(f.shares):'-')+'<small>주</small></div></div>'+
-      '<div class="b"><div class="k">비율</div><div class="v">'+pct(f.pct)+'</div></div>'+
-      '<div class="b"><div class="k">공모가 기준 금액</div><div class="v">'+amount+'</div></div></div>'+
+    var head = v.confirmed
+      ? '<p class="mnote" style="margin-top:0"><b>기관 의무보유확약 반영 후 실제 상장일 유통물량</b>을 기본 수치로 표시합니다. 신고서 기준 유통가능 '+num(f.shares)+'주('+pct(f.pct)+')에서 확약 배정분 <b>'+num(f.shares-f.afterLockup)+'주</b>를 뺀 값입니다.</p>'
+      : (isSpac ? '<p class="mnote" style="margin-top:0"><b>신고서 기준 유통물량</b>입니다. 스팩은 공모주 전량이 상장일부터 유통되고 발기인 지분만 의무보유됩니다.</p>'
+                : '<p class="mnote" style="margin-top:0"><b>신고서 기준 유통물량 (확약 배정 전)</b>입니다. 수요예측·배정이 확정되면 기관 의무보유확약 물량을 뺀 실제 상장일 유통물량으로 자동 갱신됩니다.</p>');
+    return head+
+      '<div class="big3">'+
+      '<div class="b"><div class="k">'+(v.confirmed?'상장일 유통 주식':'유통가능 주식(신고서)')+'</div><div class="v">'+(v.shares!=null?num(v.shares):'-')+'<small>주</small></div></div>'+
+      '<div class="b"><div class="k">비율</div><div class="v">'+pct(v.pct)+'</div></div>'+
+      '<div class="b"><div class="k">공모가 기준 금액</div><div class="v">'+((v.shares&&v.amt)?eok(v.amt):'-')+'</div></div></div>'+
       g+
-      (f.afterLockup!=null?'<p class="mnote">기관 의무보유확약 반영 시 유통가능 <b>'+num(f.afterLockup)+'주('+pct(f.afterPct)+')</b>. 신고서 기준 수치보다 줄어듭니다.</p>':'')+
+      (v.confirmed?'<p class="mnote">신고서 기준 <b>'+pct(f.pct)+' · '+num(f.shares)+'주</b> → 확약 반영 <b>'+num(f.afterLockup)+'주('+pct(f.afterPct)+')</b>.'+
+        (f.tranches&&f.tranches.length?' 공시된 확약 구간은 '+f.tranches.map(function(t){return esc(t[0])+' '+num(t[1])+'주';}).join(' · ')+'입니다.':'')+'</p>':'' )+
       '<div class="h4">주체별 보유·매도 가능 시점 <span class="sm">평단가는 확인된 값만 · 표는 좌우로 넘김</span></div>'+
       holderTable(c)+
+      floatCheck(c)+
       fiTable(c)+
       '<div class="h4">보호예수 해제 타임라인</div>'+
       '<ul class="rel">'+(c.release||[]).map(function(r){
@@ -740,6 +800,7 @@
            '<div class="pane" data-p="cond">'+condPane(c)+'</div>';
     }
     q("#mod").innerHTML='<div class="mh"><div><h3 id="mTitle">'+esc(c.name)+'</h3><p class="msub">'+esc(sub)+'</p></div><button type="button" class="xclose" aria-label="닫기">✕</button></div>'+
+      heroFloat(c)+
       '<div class="mtabs">'+tabs.map(function(t,i){return '<button type="button" class="mtab'+(i===0?" on":"")+'" data-p="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>'+
       body+
       '<p class="srcs">출처: '+esc((c.sources||[]).join(" · "))+'</p>';
