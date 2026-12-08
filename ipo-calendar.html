@@ -515,11 +515,11 @@
         '<div class="i"><div class="k">예치</div><div class="v">'+esc(s.deposit)+'</div></div>'+
         '<div class="i"><div class="k">존속기간</div><div class="v">'+esc(s.life)+'</div></div>'+
         '<div class="i"><div class="k">합병 대상</div><div class="v">'+esc(s.sector)+'</div></div>'+
-        '<div class="i"><div class="k">발기주 취득가</div><div class="v">'+num(s.founderCost)+'원</div></div>'+
+        '<div class="i"><div class="k">발기주 취득가</div><div class="v">'+(s.founderCost!=null?num(s.founderCost)+'원':'<span class="muted">공시상 미확인</span>')+'</div></div>'+
         '<div class="i"><div class="k">공모가</div><div class="v">'+num(s.offerPrice)+'원</div></div>'+
         '</div>'+
-        '<p class="mnote"><b>발기주 평단가 vs 공모가</b> — 발기인은 '+num(s.founderCost)+'원, 공모주주는 '+num(s.offerPrice)+'원. 차이 '+
-          (s.offerPrice&&s.founderCost?Math.round((s.offerPrice/s.founderCost-1)*100):'-')+'%.</p>'+
+        (s.founderCost!=null?'<p class="mnote"><b>발기주 평단가 vs 공모가</b> — 발기인은 '+num(s.founderCost)+'원, 공모주주는 '+num(s.offerPrice)+'원. 차이 '+
+          (s.offerPrice?Math.round((s.offerPrice/s.founderCost-1)*100):'-')+'%.</p>':'<p class="mnote"><b>발기주 취득가</b>는 공시에서 확인되지 않아 비교하지 않습니다. 공모가 '+num(s.offerPrice)+'원.</p>')+
         '<div class="h4">자금 구조·희석</div><p class="mnote">'+esc(s.funding)+'<br>'+esc(s.dilution)+'</p>'+
         '<div class="h4">해산·반대주주</div><p class="mnote">'+esc(s.halt)+'</p>'+
         '<p class="mnote">스팩은 합병 전 페이퍼컴퍼니라 동종 비교표 대신 <b>규모·예치금·발기인 전환가</b>로 봅니다.</p>';
