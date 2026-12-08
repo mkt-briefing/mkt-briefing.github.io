@@ -699,7 +699,7 @@
       '<div class="b"><div class="k">공모가 기준 금액</div><div class="v">'+((v.shares&&v.amt)?eok(v.amt):'-')+'</div></div></div>'+
       g+
       (v.confirmed?'<p class="mnote">신고서 기준 <b>'+pct(f.pct)+' · '+num(f.shares)+'주</b> → 확약 반영 <b>'+num(f.afterLockup)+'주('+pct(f.afterPct)+')</b>.'+
-        (f.tranches&&f.tranches.length?' 공시된 확약 구간은 '+f.tranches.map(function(t){return esc(t[0])+' '+num(t[1])+'주';}).join(' · ')+'입니다.':'')+'</p>':'' )+
+        (f.tranches&&f.tranches.length?(function(){var ts=0;f.tranches.forEach(function(t){ts+=t[1];});var gap=ts-(f.shares-f.afterLockup);return ' 공시된 확약 구간은 '+f.tranches.map(function(t){return esc(t[0])+' '+num(t[1])+'주';}).join(' · ')+'입니다.'+(gap? ' 구간 합 '+num(ts)+'주와 KIND 차감분 '+num(f.shares-f.afterLockup)+'주는 집계 기준 차이로 '+num(gap)+'주가 다릅니다(화면은 KIND 기준).':'');})():'')+'</p>':'' )+
       '<div class="h4">주체별 보유·매도 가능 시점 <span class="sm">평단가는 확인된 값만 · 표는 좌우로 넘김</span></div>'+
       holderTable(c)+
       floatCheck(c)+
