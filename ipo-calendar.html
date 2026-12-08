@@ -332,7 +332,9 @@
       var list=(byDay[d]||[]).slice().sort(function(a,b){return ORDER.indexOf(a.kind)-ORDER.indexOf(b.kind);});
       var tags=list.slice(0,2).map(function(e){
         var k=e.kind; if(e.c.type==="spac"&&k==="list") k="spac";
-        return '<span class="tag '+k+'">'+((k==="sub"||k==="subEnd")?e.label:e.c.name.replace(/^.*→ /,""))+'</span>';
+        var nm=e.c.name.replace(/^.*→ /,"");
+        var tx=k==="sub"?"청약 "+nm:(k==="subEnd"?"마감 "+nm:nm);
+        return '<span class="tag '+k+'">'+tx+'</span>';
       }).join("");
       if(list.length>2) tags+='<span class="more">+'+(list.length-2)+'</span>';
       html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="12월 '+d+'일 일정 '+(list.length)+'건">'+
