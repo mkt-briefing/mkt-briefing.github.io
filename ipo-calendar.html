@@ -424,7 +424,7 @@
     var rows=(c.holders||[]).map(function(h){
       var cost = h.cost!=null ? (num(h.cost)+"원") : '<span class="muted">미공개</span>';
       var note = h.costNote ? '<div class="muted" style="font-size:.92em;margin-top:2px">'+esc(h.costNote)+'</div>' : '';
-      return '<tr><td class="name">'+esc(h.name)+note+'</td><td>'+esc(h.rel)+'</td>'+
+      return '<tr><td class="name">'+esc(h.name)+'</td><td>'+esc(h.rel)+'</td>'+
         '<td class="num">'+(h.shares!=null?num(h.shares):'-')+(h.pct!=null?'<br>'+pct(h.pct):'')+'</td>'+
         '<td>'+esc(h.lockup||'-')+'</td>'+
         '<td class="num">'+(h.float!=null?num(h.float)+(h.floatPct!=null?'<br>'+pct(h.floatPct):''):'-')+'</td>'+
