@@ -66,8 +66,7 @@
   .tags{display:flex;flex-direction:column;gap:2px;min-width:0}
   .tag[data-id]{cursor:pointer;position:relative}
   .tag[data-id]:active{filter:brightness(.94)}
-  .tag .via{display:block;font-size:.88em;font-weight:700;letter-spacing:-.04em;opacity:.95}
-  .tag.merger{-webkit-line-clamp:4}
+  .tag .smk{font-weight:800;letter-spacing:-.02em;opacity:.85;white-space:nowrap}
   .tag{font-size:calc(13px * var(--fs,1));font-weight:700;line-height:1.2;padding:2px 2px;border-radius:4px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.02em;text-align:left}
   .tag.list{background:var(--list-bg);color:var(--list)}
   .tag.spac{background:var(--spac-bg);color:var(--spac)}
@@ -533,12 +532,13 @@
       var list=(byDay[d]||[]).slice().sort(function(a,b){return ORDER.indexOf(a.kind)-ORDER.indexOf(b.kind);});
       var tags=list.slice(0,2).map(function(e){
         var k=e.kind; if(e.c.type==="spac"&&k==="list") k="spac";
-        var nm=e.c.name, via="";
+        var nm=e.c.name, sm="";
         if(k==="merger"){
-          var mm=nm.match(/^(.*?)\s*\((.+)\)\s*$/);
-          if(mm){ nm=mm[1]; via='<span class="via">(스팩 합병)</span>'; }
+          nm=nm.replace(/\s*\(S\)\s*$/,"");
+          sm='<span class="smk">(S)</span>';
         }
-        return '<span class="tag '+k+'" data-id="'+esc(e.c.id)+'" role="button" tabindex="0" title="'+esc(e.label+' '+e.c.name+' — 눌러서 상세 보기')+'">'+esc(nm)+via+'</span>';
+        var tip=e.label+' '+e.c.name+(e.c.spac?' · '+e.c.spac+' 합병':'')+' — 눌러서 상세 보기';
+        return '<span class="tag '+k+'" data-id="'+esc(e.c.id)+'" role="button" tabindex="0" title="'+esc(tip)+'">'+esc(nm)+sm+'</span>';
       }).join("");
       if(list.length>2) tags+='<span class="more">+'+(list.length-2)+'</span>';
       html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="12월 '+d+'일 일정 '+(list.length)+'건">'+
@@ -573,7 +573,7 @@
     }
     var note="";
     if(c.type==="event"){
-      note = c.evType==="merger" ? '합병비율 '+esc(c.ratio)+' · 신주 '+num(c.newShares)+'주' : esc(c.status);
+      note = c.evType==="merger" ? (c.spac?esc(c.spac)+' 합병 · ':'')+'합병비율 '+esc(c.ratio)+' · 신주 '+num(c.newShares)+'주' : esc(c.status);
     }else{
       var vv=fv(c);
       note = (vv.confirmed
@@ -794,6 +794,7 @@
     }
     return '<div class="kv">'+
       '<div class="i"><div class="k">일자</div><div class="v">'+esc(c.date)+' ('+wd(c.date)+')</div></div>'+
+      (c.spac?'<div class="i"><div class="k">합병 스팩</div><div class="v">'+esc(c.spac)+'</div></div>':'')+
       '<div class="i"><div class="k">시장</div><div class="v">'+esc(c.market)+' '+esc(c.code)+'</div></div>'+
       '<div class="i"><div class="k">상태</div><div class="v">'+esc(c.status)+'</div></div>'+
       '<div class="i"><div class="k">거래정지</div><div class="v">'+esc(c.halt.start)+' ~ '+esc(c.halt.end)+'</div></div>'+
@@ -817,7 +818,7 @@
 
   function openModal(c){
     var tabs=tabsFor(c);
-    var sub = c.type==="event" ? (c.market+" "+c.code+" · "+c.date) : (c.market+" · "+c.sector+" · "+(c.price.final!=null?"확정 "+num(c.price.final)+"원":"희망 "+num(c.price.band[0])+"~"+num(c.price.band[1])+"원"));
+    var sub = c.type==="event" ? ((c.evType==="merger"&&c.spac?c.spac+" 합병 · ":"")+c.market+" "+c.code+" · "+c.date) : (c.market+" · "+c.sector+" · "+(c.price.final!=null?"확정 "+num(c.price.final)+"원":"희망 "+num(c.price.band[0])+"~"+num(c.price.band[1])+"원"));
     var body="";
     if(c.type==="event"){
       body='<div class="pane on" data-p="why">'+whyPane(c)+'</div>'+
