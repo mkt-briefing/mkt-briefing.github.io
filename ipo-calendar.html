@@ -423,7 +423,7 @@
   function holderTable(c){
     var rows=(c.holders||[]).map(function(h){
       var cost = h.cost!=null ? (num(h.cost)+"원") : '<span class="muted">미공개</span>';
-      var note = h.costNote ? '<div class="muted" style="font-size:.9em;margin-top:2px;white-space:normal">'+esc(h.costNote)+'</div>' : '';
+      var note = h.costNote ? '<div class="muted" style="font-size:.9em;margin-top:2px;white-space:normal;text-align:left">'+esc(h.costNote)+'</div>' : '';
       return '<tr><td class="name">'+esc(h.name)+'<div class="muted" style="font-size:.9em;font-weight:600;margin-top:1px">'+esc(h.rel)+'</div></td>'+
         '<td class="num">'+(h.shares!=null?num(h.shares):'-')+(h.pct!=null?'<br><span class="muted">'+pct(h.pct)+'</span>':'')+'</td>'+
         '<td>'+esc(h.lockup||'-')+'</td>'+
