@@ -1,4 +1,4 @@
-# skilee67.github.io
+# mkt-briefing.github.io
 
 개인 브리핑 사이트입니다. 매일 아침 브리핑과 평일 저녁 프리마켓 정리가 자동으로 갱신됩니다.
 

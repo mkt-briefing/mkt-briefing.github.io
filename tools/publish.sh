@@ -31,7 +31,7 @@ if git diff --cached --quiet; then
   echo "변경 내용이 없어 커밋하지 않습니다."
   exit 0
 fi
-git -c user.name="skilee67" -c user.email="skilee67@users.noreply.github.com" \
+git -c user.name="mkt-briefing" -c user.email="mkt-briefing@users.noreply.github.com" \
     commit -q -m "$MSG"
 git push -q origin main
 echo "푸시 완료: $MSG"

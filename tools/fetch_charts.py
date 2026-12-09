@@ -80,7 +80,7 @@ SYMBOL_MAP = {
     "금": "GC=F",
 }
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; skilee67.github.io chart builder)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; mkt-briefing.github.io chart builder)"}
 KST = datetime.timezone(datetime.timedelta(hours=9))
 try:
     from zoneinfo import ZoneInfo
