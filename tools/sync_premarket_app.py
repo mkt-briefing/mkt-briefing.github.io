@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""data/premarket.json 내용을 프리마켓 미니앱 페이지(premarket/index.html)의 PREMARKET_DATA 에 그대로 반영.
+
+미니앱과 홈페이지가 같은 테마·종목·세션별 추이(trend)를 보여 주도록, JSON 한 곳만 고치고
+이 스크립트를 돌려 미니앱 페이지를 맞춘다(홈페이지는 tools/publish.sh 의 sync_fallbacks.py 가 맞춘다).
+
+사용:
+    python3 tools/sync_premarket_app.py                 # 기본: ../../premarket/index.html
+    python3 tools/sync_premarket_app.py --page /path/to/premarket/index.html
+"""
+import argparse
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from premarket_trend import dumps_pretty, _match_brace  # noqa: E402  (보기 좋은 JSON 형식 공유)
+
+DEFAULT_DATA = ROOT / "data" / "premarket.json"
+DEFAULT_PAGE = ROOT.parent / "premarket" / "index.html"
+MARK = "const PREMARKET_DATA = "
+
+
+def find_object_end(text, start):
+    """start 위치의 '{' 부터 짝이 맞는 '}' 다음 위치를 돌려준다."""
+    return _match_brace(text, start)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="프리마켓 JSON → 미니앱 페이지 PREMARKET_DATA 동기화")
+    ap.add_argument("--data", default=str(DEFAULT_DATA))
+    ap.add_argument("--page", default=str(DEFAULT_PAGE))
+    args = ap.parse_args()
+
+    data_path = pathlib.Path(args.data)
+    page_path = pathlib.Path(args.page)
+    if not data_path.exists():
+        print(f"데이터 파일이 없습니다: {data_path}", file=sys.stderr)
+        return 1
+    if not page_path.exists():
+        print(f"미니앱 페이지가 없습니다: {page_path}", file=sys.stderr)
+        return 1
+
+    obj = json.loads(data_path.read_text(encoding="utf-8"))
+    text = page_path.read_text(encoding="utf-8")
+    i = text.find(MARK)
+    if i < 0:
+        print(f"{page_path.name} 에 '{MARK.strip()}' 가 없습니다", file=sys.stderr)
+        return 1
+    obj_start = text.find("{", i + len(MARK))
+    if obj_start < 0:
+        print("PREMARKET_DATA 객체 시작을 찾지 못했습니다", file=sys.stderr)
+        return 1
+    obj_end = find_object_end(text, obj_start)
+
+    new_obj = dumps_pretty(obj).rstrip("\n")
+    # 페이지 안에서는 두 칸 들여쓰기 그대로: 첫 줄은 MARK 뒤에 붙고 나머지는 그대로 이어진다.
+    updated = text[:obj_start] + new_obj + text[obj_end:]
+    if updated == text:
+        print("변경 없음")
+        return 0
+    page_path.write_text(updated, encoding="utf-8")
+    themes = len(obj.get("themes") or [])
+    stocks = sum(len(t.get("stocks") or []) for t in obj.get("themes") or [])
+    print(f"동기화 완료: {page_path} (테마 {themes} · 종목 {stocks})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
