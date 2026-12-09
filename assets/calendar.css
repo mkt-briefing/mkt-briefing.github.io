@@ -151,11 +151,11 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
 .co-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .co-name{font-size:calc(15px * var(--fs,1));font-weight:800;letter-spacing:-.01em}
 .co-tk{font-size:calc(12px * var(--fs,1));font-weight:700;color:var(--earn)}
-.co-row{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 8px;margin-top:5px;align-items:start}
+.co-row{display:grid;grid-template-columns:1fr;gap:1px;margin-top:5px;align-items:start}
 .co-lb{font-size:calc(12px * var(--fs,1));font-weight:700;color:var(--muted);white-space:nowrap;padding-top:1px}
-.co-tx{font-size:calc(14px * var(--fs,1));line-height:1.5}
+.co-tx{font-size:calc(13.5px * var(--fs,1));line-height:1.55}
 .co-chips{display:flex;flex-wrap:wrap;gap:4px 5px}
-.kr-chip{font-size:calc(13px * var(--fs,1));font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.kr-chip{font-size:calc(12.5px * var(--fs,1));font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
 .co-memo{font-size:calc(12px * var(--fs,1));color:var(--muted);margin-top:5px;line-height:1.4}
 .empty-msg{font-size:calc(16px * var(--fs,1));color:var(--muted);padding:12px 4px}
 .notice{font-size:calc(14.5px * var(--fs,1));color:var(--muted);margin-top:10px;line-height:1.55;padding:0 2px}
@@ -210,10 +210,10 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
   .ev-co{padding:9px 11px 10px}
   .co-name{font-size:calc(18px * var(--fs,1))}
   .co-tk{font-size:calc(14px * var(--fs,1))}
-  .co-row{grid-template-columns:1fr;gap:1px;margin-top:7px}
+  .co-row{grid-template-columns:max-content minmax(0,1fr);gap:2px 10px;margin-top:6px}
   .co-lb{font-size:calc(13.5px * var(--fs,1))}
-  .co-tx{font-size:calc(17.5px * var(--fs,1));line-height:1.6}
-  .kr-chip{font-size:calc(15.5px * var(--fs,1));padding:2px 8px}
+  .co-tx{font-size:calc(16.5px * var(--fs,1));line-height:1.6}
+  .kr-chip{font-size:calc(14.5px * var(--fs,1));padding:2px 7px}
   .co-memo{font-size:calc(13.5px * var(--fs,1));margin-top:6px}
   .empty-msg{font-size:calc(18.5px * var(--fs,1))}
   .notice{font-size:calc(16.5px * var(--fs,1))}
