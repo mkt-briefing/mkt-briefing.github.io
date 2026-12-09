@@ -2107,27 +2107,39 @@
   },
   {
    "date": "2026-12-09",
-   "kind": "heatEnd",
-   "code": "005257",
-   "name": "녹십자홀딩스2우"
+   "kind": "notice",
+   "code": "021050",
+   "name": "서원"
   },
   {
    "date": "2026-12-09",
-   "kind": "heatEnd",
-   "code": "019175",
-   "name": "신풍제약우"
+   "kind": "notice",
+   "code": "443670",
+   "name": "에스피소프트"
   },
   {
    "date": "2026-12-09",
-   "kind": "heatEnd",
-   "code": "45226K",
-   "name": "한화갤러리아우"
+   "kind": "notice",
+   "code": "067920",
+   "name": "이글루"
   },
   {
    "date": "2026-12-09",
-   "kind": "heatEnd",
-   "code": "000545",
-   "name": "흥국화재우"
+   "kind": "notice",
+   "code": "465480",
+   "name": "인스피언"
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "notice",
+   "code": "170790",
+   "name": "파이오링크"
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "notice",
+   "code": "290270",
+   "name": "휴네시온"
   },
   {
    "date": "2026-12-09",
@@ -2143,54 +2155,6 @@
   },
   {
    "date": "2026-12-10",
-   "kind": "heatEnd",
-   "code": "001515",
-   "name": "SK증권우"
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "heatEnd",
-   "code": "012205",
-   "name": "계양전기우"
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "heatEnd",
-   "code": "004835",
-   "name": "덕성우"
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "heatEnd",
-   "code": "014915",
-   "name": "성문전자우"
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "heatEnd",
-   "code": "115440",
-   "name": "우리넷"
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "heatEnd",
-   "code": "056360",
-   "name": "코위버"
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "heatEnd",
-   "code": "009415",
-   "name": "태영건설우"
-  },
-  {
-   "date": "2026-12-10",
-   "kind": "heatEnd",
-   "code": "36328K",
-   "name": "티와이홀딩스우"
-  },
-  {
-   "date": "2026-12-10",
    "kind": "heatHeal",
    "code": "005257",
    "name": "녹십자홀딩스2우"
@@ -2212,12 +2176,6 @@
    "kind": "heatHeal",
    "code": "000545",
    "name": "흥국화재우"
-  },
-  {
-   "date": "2026-12-11",
-   "kind": "heatEnd",
-   "code": "084695",
-   "name": "대상홀딩스우"
   },
   {
    "date": "2026-12-11",
