@@ -28,6 +28,20 @@
       h += '<div class="co-head"><span class="co-name">' + esc(c.name) + "</span>";
       if (c.ticker) h += '<span class="co-tk">' + esc(c.ticker) + "</span>";
       h += "</div>";
+      if (c.result) {
+        var r = c.result, dirCls = (r.tone === "down") ? " down" : " up";
+        h += '<div class="co-res' + dirCls + '">';
+        h += '<div class="res-top">';
+        if (r.tag) h += '<span class="res-tag">' + esc(r.tag) + "</span>";
+        if (r.move) h += '<span class="res-move' + dirCls + '">' + esc(r.move) + "</span>";
+        h += "</div>";
+        if (r.lines && r.lines.length) {
+          h += '<ul class="res-lines">';
+          r.lines.forEach(function (t) { h += "<li>" + esc(t) + "</li>"; });
+          h += "</ul>";
+        }
+        h += "</div>";
+      }
       if (c.biz) h += '<div class="co-row"><span class="co-lb">주요 사업</span><span class="co-tx">' + esc(c.biz) + "</span></div>";
       if (c.kr && c.kr.length) {
         h += '<div class="co-row kr"><span class="co-lb kr">🇰🇷 국내 관련주</span><span class="co-chips">';

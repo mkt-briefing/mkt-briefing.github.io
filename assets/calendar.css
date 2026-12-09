@@ -157,6 +157,19 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
 .co-chips{display:flex;flex-wrap:wrap;gap:4px 5px}
 .kr-chip{font-size:calc(12.5px * var(--fs,1));font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .co-memo{font-size:calc(12px * var(--fs,1));color:var(--muted);margin-top:5px;line-height:1.4}
+/* 실적 발표 결과 — 발표 뒤 실제 매출·EPS·가이던스·주가 반응 */
+.co-res{margin-top:7px;border:1px solid var(--line);border-radius:8px;padding:7px 9px 8px;background:var(--card)}
+.co-res.up{border-left:3px solid var(--fed)}
+.co-res.down{border-left:3px solid var(--macro)}
+.res-top{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.res-tag{font-size:calc(11px * var(--fs,1));font-weight:800;border-radius:5px;padding:1px 6px;background:var(--chip);color:var(--muted)}
+.co-res.up .res-tag{background:var(--fed-bg);color:var(--fed)}
+.co-res.down .res-tag{background:var(--macro-bg);color:var(--macro)}
+.res-move{font-size:calc(11.5px * var(--fs,1));font-weight:800;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.res-move.up{background:var(--fed-bg);color:var(--fed)}
+.res-move.down{background:var(--macro-bg);color:var(--macro)}
+.res-lines{margin:5px 0 0;padding-left:14px;display:flex;flex-direction:column;gap:2px}
+.res-lines li{font-size:calc(12.5px * var(--fs,1));line-height:1.45}
 .empty-msg{font-size:calc(16px * var(--fs,1));color:var(--muted);padding:12px 4px}
 .notice{font-size:calc(14.5px * var(--fs,1));color:var(--muted);margin-top:10px;line-height:1.55;padding:0 2px}
 
@@ -215,6 +228,9 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
   .co-tx{font-size:calc(16.5px * var(--fs,1));line-height:1.6}
   .kr-chip{font-size:calc(14.5px * var(--fs,1));padding:2px 7px}
   .co-memo{font-size:calc(13.5px * var(--fs,1));margin-top:6px}
+  .res-lines li{font-size:calc(15px * var(--fs,1))}
+  .res-tag{font-size:calc(12.5px * var(--fs,1))}
+  .res-move{font-size:calc(13px * var(--fs,1))}
   .empty-msg{font-size:calc(18.5px * var(--fs,1))}
   .notice{font-size:calc(16.5px * var(--fs,1))}
   .mbtn{font-size:calc(18.5px * var(--fs,1));padding:10px}
