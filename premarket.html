@@ -75,9 +75,10 @@
     background:var(--accent-soft); padding:3px 8px; border-radius:8px; white-space:nowrap;
   }
   .catalyst{margin:0; font-size:calc(16px * var(--fs,1)); color:var(--muted)}
-  .stocks{display:grid; grid-template-columns:minmax(0,1fr); gap:8px}
-  .stock{min-width:0;background:var(--chip); border:1.5px solid var(--edge); border-radius:12px; padding:10px 12px; cursor:pointer}
-  .stock:active{transform:scale(.995)}
+  .stocks{display:grid; grid-template-columns:minmax(0,1fr); gap:0}
+  .stock{min-width:0;background:transparent; border:none; border-bottom:1px solid var(--line); padding:11px 2px; cursor:pointer; transition:opacity .15s ease}
+  .stock:last-child{border-bottom:none}
+  .stock:active{opacity:.6}
   .stock-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 8px; min-width:0}
   .ticker-wrap{display:flex; align-items:baseline; gap:6px; min-width:0; flex:1 1 auto}
   .ticker{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:calc(16.5px * var(--fs,1)); font-weight:700; color:var(--ink)}
@@ -110,7 +111,7 @@
     .theme-title{font-size:calc(19.5px * var(--fs,1))}
     .theme-badge{font-size:calc(16px * var(--fs,1)); padding:4px 10px}
     .catalyst{font-size:calc(18.5px * var(--fs,1)); line-height:1.6}
-    .stock{padding:12px 14px}
+    .stock{padding:14px 2px}
     .ticker{font-size:calc(19px * var(--fs,1))}
     .cname{font-size:calc(18.5px * var(--fs,1))}
     .chart-hint{font-size:calc(15px * var(--fs,1))}
