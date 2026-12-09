@@ -19,6 +19,27 @@
   }
   var DOW = ["일", "월", "화", "수", "목", "금", "토"];
 
+  /* 실적 일정의 기업 블록 — 주요 사업과 국내 대표 관련주 */
+  function companiesHtml(list) {
+    if (!list || !list.length) return "";
+    var h = '<div class="ev-cos">';
+    list.forEach(function (c) {
+      h += '<div class="ev-co">';
+      h += '<div class="co-head"><span class="co-name">' + esc(c.name) + "</span>";
+      if (c.ticker) h += '<span class="co-tk">' + esc(c.ticker) + "</span>";
+      h += "</div>";
+      if (c.biz) h += '<div class="co-row"><span class="co-lb">주요 사업</span><span class="co-tx">' + esc(c.biz) + "</span></div>";
+      if (c.kr && c.kr.length) {
+        h += '<div class="co-row"><span class="co-lb kr">🇰🇷 국내 관련주</span><span class="co-chips">';
+        c.kr.forEach(function (k) { h += '<span class="kr-chip">' + esc(k) + "</span>"; });
+        h += "</span></div>";
+      }
+      if (c.krNote) h += '<div class="co-memo">' + esc(c.krNote) + "</div>";
+      h += "</div>";
+    });
+    return h + "</div>";
+  }
+
   /* 법정 공휴일만 — 달력 날짜 숫자를 일요일과 같은 빨간색으로 표시 */
   var HOLIDAYS = {
     kr: {
@@ -164,6 +185,7 @@
             if (e.time) html += '<div class="ev-meta">' + esc(e.time) + "</div>";
             if (e.note) html += '<div class="ev-note">' + esc(e.note) + "</div>";
             if (e.impact) html += '<span class="ev-impact">관련 업종 · ' + esc(e.impact) + "</span>";
+            html += companiesHtml(e.companies);
             html += "</div></div>";
           });
         }
@@ -259,6 +281,7 @@
         html += '<div class="ev-meta">' + M + "/" + e.day + (e.wd ? "(" + esc(e.wd) + ")" : "") + (e.time ? " · " + esc(e.time) : "") + "</div>";
         if (e.note) html += '<div class="ev-note">' + esc(e.note) + "</div>";
         if (e.impact) html += '<span class="ev-impact">관련 업종 · ' + esc(e.impact) + "</span>";
+        html += companiesHtml(e.companies);
         html += "</div></div>";
       });
       $("calList").innerHTML = html;
