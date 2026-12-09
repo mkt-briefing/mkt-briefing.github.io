@@ -65,11 +65,13 @@
   .cell.sel{border-color:var(--today);background:var(--card);box-shadow:0 0 0 1px var(--today)}
   .dnum{font-size:calc(15px * var(--fs,1));font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:2px;line-height:1.1;padding:0 1px}
   .cell.sun .dnum{color:var(--ipo)} .cell.sat .dnum{color:var(--accent)}
+  .cell.hol .dnum{color:var(--ipo)}
   .today-pill{font-size:calc(11px * var(--fs,1));font-weight:800;color:#fff;background:var(--today);border-radius:999px;padding:1px 4px;letter-spacing:-.02em}
   .tags{display:flex;flex-direction:column;gap:2px;min-width:0}
   .tag[data-id]{cursor:pointer;position:relative}
   .tag[data-id]:active{filter:brightness(.94)}
   .tag .smk{font-weight:800;letter-spacing:-.02em;opacity:.85;white-space:nowrap}
+  .tag .smk.est{color:var(--muted);opacity:1;font-weight:700}
   .tag{font-size:calc(13px * var(--fs,1));font-weight:700;line-height:1.2;padding:2px 2px;border-radius:4px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.02em;text-align:left}
   .tag.list,.tag.spac{background:transparent;color:var(--list-text);box-shadow:none;font-weight:800;padding-left:0;padding-right:0}
   .tag.resume,.tag.merger{background:transparent;color:var(--merge-text);box-shadow:none;font-weight:800;padding-left:0;padding-right:0}
@@ -327,7 +329,7 @@
 
   <div class="jan" id="pendingCard" hidden>
     <h2>달력에 올리지 않은 일정</h2>
-    <p class="lead">상장일이 확정되지 않은 청약 예정 종목입니다. 달력에는 넣지 않고 여기에만 두었습니다. 종목을 누르면 청약 조건을 볼 수 있습니다.</p>
+    <p class="lead">달력에 넣지 않은 청약·공시 일정(거래재개가 아닌 참고 건)만 여기에 둡니다. 종목을 누르면 청약 조건을 볼 수 있습니다.</p>
     <div id="pendingBody"></div>
   </div>
 
@@ -355,6 +357,7 @@
     <ul>
       <li>달력과 목록에는 <b>상장일·거래재개일·변경상장일</b>만 올립니다. 청약 일정은 종목 상세의 <b>공모 조건</b>에 있습니다.</li>
       <li>글씨 색 구분(배경 음영 없이 글씨 색만): <b style="color:var(--list-text)">신규상장·스팩 상장은 검은색 글씨</b>, <b style="color:var(--merge-text)">스팩 합병·변경상장(거래재개 포함)은 주황색 글씨</b>입니다.</li>
+      <li>상장일이 아직 확정되지 않은 종목도 <b>납입일 기준 예상 상장일</b>로 달력에 미리 올리고 이름 옆에 <b>(예상)</b>을 붙입니다. 확정 공시(거래소 승인)가 나오면 <b>(예상)</b>을 떼고 확정일로 바꿉니다.</li>
       <li>이름 옆 <b>(S)</b>는 <b>스팩을 흡수합병(스팩 소멸합병)해 상장하는 종목</b>입니다. 어떤 스팩과 합병했는지는 목록 설명과 종목 상세에서 확인합니다.</li>
       <li><b>유통가능물량</b>은 상장일부터 바로 팔 수 있는 주식입니다. 공모주 물량 + 보호예수가 끝난 기존주주 물량을 합친 값입니다.</li>
       <li><b>기관 의무보유확약이 확정된 종목</b>은 확약 배정분을 뺀 <b>실제 상장일 유통물량</b>이 맨 위 기본 수치입니다(엔키화이트햇 3,111,664주 · 29.36% · 약 513.4억원). 신고서 기준(37.95%)은 작은 보조 숫자로만 함께 적습니다.</li>
@@ -434,6 +437,8 @@
       (ok?'가 '+label+' <b>'+num(v.shares)+'주('+pct(v.pct)+')</b>와 같습니다.'
           :'와 '+label+' '+num(v.shares)+'주가 '+num(s-v.shares)+'주 차이납니다.')+'</p>';
   }
+  var HOLIDAYS={"2026-12-25":"성탄절","2027-01-01":"신정"};
+  function holName(y,m,d){var k=y+"-"+(m<10?"0"+m:m)+"-"+(d<10?"0"+d:d);return HOLIDAYS[k]||"";}
   function wd(d){ return ["일","월","화","수","목","금","토"][new Date(d+"T00:00:00").getDay()]; }
   function mmdd(d){ var p=d.split("-"); return Number(p[1])+"/"+Number(p[2]); }
 
@@ -475,11 +480,12 @@
       if(e.kind==="resume"||e.kind==="merger") evs.add(e.c.id);
     });
     var pend=pendingList().filter(function(c){return matchFilter(c,state.filter);}).length;
+    var estc=(DATA.companies||[]).filter(function(c){return c.listingExpected && c.listing && c.listing.indexOf("2026-12")===0 && matchFilter(c,state.filter);}).length;
     q("#stats").innerHTML =
       '<div class="stat a"><div class="k">12월 신규상장</div><div class="v">'+ipoL.size+'<small>종목</small></div></div>'+
       '<div class="stat b"><div class="k">스팩 상장</div><div class="v">'+spacL.size+'<small>종목</small></div></div>'+
       '<div class="stat c"><div class="k">스팩 합병·변경상장</div><div class="v">'+evs.size+'<small>건</small></div></div>'+
-      '<div class="stat d"><div class="k">상장일 미정</div><div class="v">'+pend+'<small>종목</small></div></div>';
+      '<div class="stat d"><div class="k">상장 예상 (미확정)</div><div class="v">'+estc+'<small>종목</small></div></div>';
   }
 
   function holdList(){
@@ -527,7 +533,8 @@
     for(var i=0;i<lead;i++) html+='<div class="cell empty"></div>';
     for(var d=1; d<=31; d++){
       var dt=new Date(2026,11,d); var w=dt.getDay();
-      var cls="cell"+((w===0)?" sun":(w===6)?" sat":"")+((d<DATA.today)?" past":"")+((d===DATA.today)?" today":"")+((state.day===d)?" sel":"");
+      var hn=holName(2026,12,d);
+      var cls="cell"+((w===0)?" sun":(w===6)?" sat":"")+(hn?" hol":"")+((d<DATA.today)?" past":"")+((d===DATA.today)?" today":"")+((state.day===d)?" sel":"");
       var list=(byDay[d]||[]).slice().sort(function(a,b){return ORDER.indexOf(a.kind)-ORDER.indexOf(b.kind);});
       var tags=list.slice(0,2).map(function(e){
         var k=e.kind; if(e.c.type==="spac"&&k==="list") k="spac";
@@ -536,12 +543,13 @@
           nm=nm.replace(/\s*\(S\)\s*$/,"");
           sm='<span class="smk">(S)</span>';
         }
-        var tip=e.label+' '+e.c.name+(e.c.spac?' · '+e.c.spac+' 합병':'')+' — 눌러서 상세 보기';
+        var tip=e.label+' '+e.c.name+(e.c.listingExpected?' (예상)':'')+(e.c.spac?' · '+e.c.spac+' 합병':'')+' — 눌러서 상세 보기';
+        if(e.c.listingExpected) sm+='<span class="smk est">(예상)</span>';
         return '<span class="tag '+k+'" data-id="'+esc(e.c.id)+'" role="button" tabindex="0" title="'+esc(tip)+'">'+esc(nm)+sm+'</span>';
       }).join("");
       if(list.length>2) tags+='<span class="more">+'+(list.length-2)+'</span>';
       html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="12월 '+d+'일 일정 '+(list.length)+'건">'+
-        '<span class="dnum"><span>'+d+'</span>'+(d===DATA.today?'<span class="today-pill">오늘</span>':'')+'</span>'+
+        '<span class="dnum"><span'+(hn?' title="'+esc(hn)+'"':'')+'>'+d+'</span>'+(d===DATA.today?'<span class="today-pill">오늘</span>':'')+'</span>'+
         '<span class="tags">'+tags+'</span></button>';
     }
     grid.innerHTML=html; fixDates(grid);
@@ -580,8 +588,9 @@
           : '유통가능 <b>'+pct(vv.pct)+'</b> · '+num(vv.shares)+'주 <span class="muted">'+(c.type==="spac"?'(공모주 전량 유통)':'(신고서 기준 · 확약 배정 전)')+'</span>')
         +(c.type==="spac"?' · 예치 '+(c.spac?c.spac.deposit:''):'');
     }
+    if(c.listingExpected) note += ' · <span class="muted">상장일 '+mmdd(c.listing)+' 예상(확정 전)</span>';
     return '<button type="button" class="row" data-id="'+esc(c.id)+'">'+
-      '<span class="badge '+k+'">'+esc(e.label)+'</span>'+
+      '<span class="badge '+k+'">'+esc(e.label)+(c.listingExpected?' (예상)':'')+'</span>'+
       '<span class="row-b"><span class="row-t">'+esc(title)+'</span>'+
       '<span class="row-m">'+meta+'</span><span class="row-n">'+note+'</span></span>'+
       '<span class="arrow">›</span></button>';
@@ -817,7 +826,7 @@
 
   function openModal(c){
     var tabs=tabsFor(c);
-    var sub = c.type==="event" ? ((c.evType==="merger"&&c.spac?c.spac+" 합병 · ":"")+c.market+" "+c.code+" · "+c.date) : (c.market+" · "+c.sector+" · "+(c.price.final!=null?"확정 "+num(c.price.final)+"원":"희망 "+num(c.price.band[0])+"~"+num(c.price.band[1])+"원"));
+    var sub = c.type==="event" ? ((c.evType==="merger"&&c.spac?c.spac+" 합병 · ":"")+c.market+" "+c.code+" · "+c.date) : (c.market+" · "+c.sector+" · "+(c.price.final!=null?"확정 "+num(c.price.final)+"원":"희망 "+num(c.price.band[0])+"~"+num(c.price.band[1])+"원")+(c.listingExpected?" · 상장 예상 "+c.listing:""));
     var body="";
     if(c.type==="event"){
       body='<div class="pane on" data-p="why">'+whyPane(c)+'</div>'+

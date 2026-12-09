@@ -81,6 +81,7 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
 .dnum{font-size:calc(14.5px * var(--fs,1));font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .cell.sun .dnum{color:var(--fed)}
 .cell.sat .dnum{color:var(--macro)}
+.cell.hol .dnum{color:var(--fed)}
 .today-pill{font-size:calc(13px * var(--fs,1));font-weight:700;color:#fff;background:var(--today);border-radius:999px;padding:1px 5px}
 
 .tags{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -160,7 +161,7 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
 .wday:first-of-type{border-top:0;padding-top:2px}
 .wday-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .wday-date{font-size:calc(16.5px * var(--fs,1));font-weight:700}
-.wday-date.sun{color:var(--fed)} .wday-date.sat{color:var(--macro)}
+.wday-date.sun{color:var(--fed)} .wday-date.sat{color:var(--macro)} .wday-date.hol{color:var(--fed)}
 .wday-empty{font-size:calc(15px * var(--fs,1));color:var(--muted);padding-left:2px}
 
 @media (min-width:820px){

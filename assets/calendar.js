@@ -19,10 +19,44 @@
   }
   var DOW = ["일", "월", "화", "수", "목", "금", "토"];
 
+  /* 공휴일·휴장일 — 달력 날짜 숫자를 일요일과 같은 빨간색으로 표시 */
+  var HOLIDAYS = {
+    kr: {
+      "2026-12-25": "성탄절",
+      "2027-01-01": "신정",
+      "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "대체공휴일(설날)",
+      "2027-03-01": "삼일절",
+      "2027-05-01": "노동절", "2027-05-03": "대체공휴일(노동절)", "2027-05-05": "어린이날", "2027-05-13": "부처님오신날",
+      "2027-06-06": "현충일",
+      "2027-07-17": "제헌절", "2027-07-19": "대체공휴일(제헌절)",
+      "2027-08-15": "광복절", "2027-08-16": "대체공휴일(광복절)",
+      "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴",
+      "2027-10-03": "개천절", "2027-10-04": "대체공휴일(개천절)",
+      "2027-10-09": "한글날", "2027-10-11": "대체공휴일(한글날)",
+      "2027-12-25": "기독탄신일", "2027-12-27": "대체공휴일(기독탄신일)"
+    },
+    us: {
+      "2026-01-01": "New Year's Day", "2026-01-19": "MLK Day", "2026-02-16": "Washington's Birthday",
+      "2026-04-03": "Good Friday", "2026-05-25": "Memorial Day", "2026-06-19": "Juneteenth",
+      "2026-07-03": "Independence Day(observed)", "2026-09-07": "Labor Day",
+      "2026-11-26": "Thanksgiving", "2026-12-25": "Christmas Day",
+      "2027-01-01": "New Year's Day", "2027-01-18": "MLK Day", "2027-02-15": "Presidents' Day",
+      "2027-03-26": "Good Friday", "2027-05-31": "Memorial Day", "2027-06-18": "Juneteenth(observed)",
+      "2027-07-05": "Independence Day(observed)", "2027-09-06": "Labor Day",
+      "2027-11-25": "Thanksgiving", "2027-12-24": "Christmas Day(observed)"
+    }
+  };
+  function holName(set, Y, M, d) {
+    var m = HOLIDAYS[set]; if (!m) return "";
+    var key = Y + "-" + (M < 10 ? "0" + M : M) + "-" + (d < 10 ? "0" + d : d);
+    return m[key] || "";
+  }
+
   function init(cfg) {
     var root = document.getElementById("app");
     if (!root) return;
     var state = { data: cfg.fallback, mode: cfg.fallback.weeks ? "week" : "month", weekIdx: 0, selected: null, cat: "all" };
+    var HS = cfg.holidaySet || "";
 
     root.innerHTML = [
       '<header class="cal-head">',
@@ -101,9 +135,10 @@
       var html = "";
       (w.days || []).forEach(function (d) {
         var dow = new Date(Y, M - 1, d).getDay();
-        var dcls = "wday-date" + (dow === 0 ? " sun" : (dow === 6 ? " sat" : ""));
+        var hn = holName(HS, Y, M, d);
+        var dcls = "wday-date" + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) + (hn ? " hol" : "");
         var evs = byDay(d);
-        html += '<div class="wday"><div class="wday-head"><span class="' + dcls + '">' + M + "월 " + d + "일(" + DOW[dow] + ")</span>";
+        html += '<div class="wday"><div class="wday-head"><span class="' + dcls + '">' + M + "월 " + d + "일(" + DOW[dow] + ")" + (hn ? " · " + esc(hn) : "") + "</span>";
         if (Number(d) === Number(state.data.today)) html += '<span class="today-pill">오늘</span>';
         html += "</div>";
         if (!evs.length) {
@@ -131,14 +166,16 @@
       for (var i = 0; i < firstDow; i++) html += '<div class="cell empty"></div>';
       for (var d = 1; d <= daysInMonth; d++) {
         var dow = (firstDow + d - 1) % 7;
+        var hn = holName(HS, Y, M, d);
         var cls = "cell";
         if (dow === 0) cls += " sun";
         if (dow === 6) cls += " sat";
+        if (hn) cls += " hol";
         if (d < TODAY) cls += " past";
         if (state.selected === d) cls += " selected";
         var evs = byDay(d);
         html += '<button type="button" class="' + cls + '" data-day="' + d + '">';
-        html += '<div class="dnum"><span>' + d + "</span>";
+        html += '<div class="dnum"' + (hn ? ' title="' + esc(hn) + '"' : '') + '><span>' + d + "</span>";
         if (d === TODAY) html += '<span class="today-pill">오늘</span>';
         html += "</div>";
         if (evs.length) {
