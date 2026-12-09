@@ -403,15 +403,15 @@
   /* ── 목록 ── */
   function rowHtml(e){
     var s = byCode(e.code) || {};
-    var badge = {warn:"경고지정", risk:"위험지정", notice:"경고예고", release:"해제가능", heat:"과열발동", heatEnd:"과열종료", heatHeal:"과열해제"}[e.kind]||e.kind;
+    var badge = {warn:"경고지정", risk:"위험지정", notice:"경고예고", release:"심사시작", heat:"과열발동", heatEnd:"과열종료", heatHeal:"과열해"}[e.kind]||e.kind;
     var memo = "";
     if(String(e.kind).indexOf("heat")===0){
       var h = s.h || {};
       memo = mmdd(h.start)+" 발동 · "+(h.end?mmdd(h.end)+" 종료 · "+mmdd(h.heal)+" 해제":"")+" · "+(s.kind||"");
     } else if(s.level==="예고"){
-      memo = (s.noticeDate||"")+" 지정예고 · "+(s.noticeNext||"").slice(5)+" 지정 심사 · 5일 "+pct((s.reason||{}).r5)+" / 15일 "+pct((s.reason||{}).r15);
+      memo = mmdd(s.noticeDate||"")+" 지정예고 · "+mmdd(s.noticeNext||"")+" 지정 심사 · 5일 "+pct((s.reason||{}).r5)+" / 15일 "+pct((s.reason||{}).r15);
     } else {
-      memo = (s.market||"")+" · 지정 "+(s.designated||"").slice(5)+" · "+(s.status||"")+" · 종가 "+num(s.close)+"원";
+      memo = (s.market||"")+" · 지정 "+mmdd(s.designated||"")+" · "+(s.status||"")+" · 종가 "+num(s.close)+"원";
     }
     return '<button type="button" class="row" data-code="'+esc(e.code)+'">'+
       '<span class="badge '+e.kind+'">'+badge+'</span>'+
@@ -420,8 +420,10 @@
       '<span class="arrow">›</span></button>';
   }
   function renderList(){
+    var pre = D.year+"-"+(D.month<10?"0"+D.month:D.month);
     var evs = (D.events||[]).filter(function(e){
-      if(state.sel && e.date!==state.sel) return false;
+      if(state.sel) { if(e.date!==state.sel) return false; }
+      else if(String(e.date).slice(0,7)!==pre) return false;
       return matchFilter(e.code,e.kind) && matchQ(e.code);
     });
     var groups = {};
