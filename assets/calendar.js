@@ -67,6 +67,7 @@
     if (!root) return;
     var state = { data: cfg.fallback, mode: cfg.fallback.weeks ? "week" : "month", weekIdx: 0, selected: null, cat: "all" };
     var HS = cfg.holidaySet || "";
+    var MOS = cfg.marketOffSet || "";   /* 공휴일 아닌 증시 휴장일 표시를 쓰는 페이지에서만 지정 */
 
     root.innerHTML = [
       '<header class="cal-head">',
@@ -146,7 +147,7 @@
       (w.days || []).forEach(function (d) {
         var dow = new Date(Y, M - 1, d).getDay();
         var hn = holName(HS, Y, M, d);
-        var of = offName(HS, Y, M, d);
+        var of = offName(MOS, Y, M, d);
         var evs = byDay(d);
         var hasHolEv = evs.some(function (e) { return e.cat === "hol"; });
         var dcls = "wday-date" + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) + (hn ? " hol" : "");
@@ -180,7 +181,7 @@
       for (var d = 1; d <= daysInMonth; d++) {
         var dow = (firstDow + d - 1) % 7;
         var hn = holName(HS, Y, M, d);
-        var of = offName(HS, Y, M, d);
+        var of = offName(MOS, Y, M, d);
         var cls = "cell";
         if (dow === 0) cls += " sun";
         if (dow === 6) cls += " sat";
