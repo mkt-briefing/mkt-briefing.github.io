@@ -341,6 +341,15 @@ def collect():
         if tk:
             add(tk, st.get("name") or tk)
 
+    # 특징주·애프터 급등 — 6자리 코드에 시장 접미사를 붙여 넘긴다(국내 종목 차트)
+    am = load_json(os.path.join(DATA_DIR, "aftermarket.json")) or {}
+    for st in (am.get("today") or []) + (am.get("after") or []):
+        code = (st.get("code") or "").strip()
+        if not re.fullmatch(r"[0-9A-Z]{6}", code):
+            continue
+        suffix = "KS" if (st.get("market") or "KS") == "KS" else "KQ"
+        add(code + "." + suffix, st.get("name") or code)
+
     for display, info in targets.items():
         key = display.strip()
         up = key.upper()

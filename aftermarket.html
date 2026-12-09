@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="오늘 상한가·특징주와 애프터마켓(KRX·NXT)에서 정규장 종가보다 새로 뛰는 종목 — 평일 19:40 갱신">
+<title>특징주 · 애프터 급등 · 오늘의 브리핑</title>
+<link rel="stylesheet" href="assets/site.css?v=20261208">
+<style>
+  :root{
+    --bg:#f6f4ee; --card:#ffffff; --ink:#15171c; --muted:#6c7080;
+    --line:#e5e2d8; --chip:#f2efe6; --chip-ink:#5d646f;
+    --up:#d31d2a; --down:#1b53c4;
+    --board:#121722; --board-2:#1d2740; --board-ink:#eef3fa; --board-muted:#93a2b8;
+    --gold:#a8730c; --gold-bg:#fbf0d5; --gold-line:#ecd9a9;
+    --vio:#5b3fa8; --vio-bg:#f0ecfd; --vio-line:#dbd2f7;
+    --nxt:#0b7a6a; --nxt-soft:#e4f4f1; --nxt-line:#bfe2dc;
+    --caution:#6f7681; --caution-soft:#eef0f3; --caution-line:#dcdfe4;
+    --shadow:0 1px 2px rgba(20,22,29,.05), 0 6px 18px rgba(20,22,29,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1015; --card:#161b22; --ink:#eef2f8; --muted:#97a1b0;
+      --line:#262d38; --chip:#1c222c; --chip-ink:#a6b1be;
+      --up:#ff6f6f; --down:#74a9ff;
+      --board:#0e1420; --board-2:#1b2740; --board-ink:#eef3fa; --board-muted:#8fa0b8;
+      --gold:#f0bb5b; --gold-bg:#251d0f; --gold-line:#3e3018;
+      --vio:#c2b4ff; --vio-bg:#1e1a2e; --vio-line:#332c4d;
+      --nxt:#4bd6c1; --nxt-soft:#0f2320; --nxt-line:#1d3c37;
+      --caution:#9aa4af; --caution-soft:#1c222a; --caution-line:#2c3540;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:18px 16px 26px}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+  .mono{font-family:"JetBrains Mono",Pretendard,ui-monospace,monospace; font-variant-numeric:tabular-nums}
+
+  header{padding:2px 2px 12px}
+  .eyebrow{display:inline-flex; align-items:center; gap:6px; font-size:calc(13px * var(--fs,1)); font-weight:700;
+    color:#8a4008; background:var(--gold-bg); border:1px solid var(--gold-line);
+    padding:4px 10px; border-radius:999px; letter-spacing:.02em}
+  h1{margin:10px 0 4px; font-size:calc(25.5px * var(--fs,1)); line-height:1.24; letter-spacing:-.02em; font-weight:800}
+  h1 em{font-style:normal; color:var(--up)}
+  .asof{margin:0; font-size:calc(15px * var(--fs,1)); color:var(--muted); line-height:1.5}
+
+  .board{
+    position:relative; overflow:hidden; border-radius:18px; padding:12px 14px;
+    background:radial-gradient(120% 160% at 90% -30%, var(--board-2) 0%, var(--board) 62%);
+    color:var(--board-ink); box-shadow:0 12px 28px rgba(14,20,32,.18);
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .board .dot{width:8px; height:8px; border-radius:50%; background:#ff7b6b; box-shadow:0 0 0 4px rgba(255,123,107,.18)}
+  .board .lb{font-size:calc(14.5px * var(--fs,1)); font-weight:800; letter-spacing:-.01em}
+  .board .sm2{font-size:calc(12.5px * var(--fs,1)); color:var(--board-muted)}
+  .board .rt{margin-left:auto; text-align:right; font-family:"JetBrains Mono",monospace; font-size:calc(12.5px * var(--fs,1)); color:var(--board-muted)}
+
+  .tabs{display:flex; gap:8px; margin:14px 0 0}
+  .tab{flex:1 1 0; min-width:0; border:1px solid var(--line); background:var(--card); color:var(--chip-ink);
+    border-radius:14px; padding:10px 11px; cursor:pointer; text-align:left; font-family:inherit}
+  .tab b{display:block; font-size:calc(16px * var(--fs,1)); font-weight:900; color:var(--ink); letter-spacing:-.01em}
+  .tab small{display:block; margin-top:1px; font-size:calc(12.5px * var(--fs,1)); font-weight:700; color:var(--muted)}
+  .tab.on{background:var(--board); border-color:transparent; box-shadow:var(--shadow)}
+  .tab.on b{color:var(--board-ink)} .tab.on small{color:var(--board-muted)}
+
+  .sec-head{display:flex; align-items:baseline; gap:8px; padding:16px 2px 8px; border-bottom:1px solid var(--line); margin-bottom:10px}
+  .sec-head h2{margin:0; font-size:calc(19px * var(--fs,1)); font-weight:800; letter-spacing:-.02em}
+  .sec-head .hint{margin-left:auto; font-size:calc(12.5px * var(--fs,1)); color:var(--muted)}
+
+  .chiprow{display:flex; gap:6px; overflow-x:auto; padding:0 0 2px; margin-bottom:9px; scrollbar-width:none}
+  .chiprow::-webkit-scrollbar{display:none}
+  .thchip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); border-radius:999px;
+    padding:4px 10px; font-size:calc(12.5px * var(--fs,1)); font-weight:700; color:var(--chip-ink)}
+  .thchip b{font-family:"JetBrains Mono",monospace; color:var(--up)}
+
+  .rows{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+  .row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; padding:12px 14px 13px;
+    border-top:1px solid var(--line); cursor:pointer}
+  .row:first-child{border-top:0}
+  .row:hover{background:var(--chip)}
+  .row.lim{background:linear-gradient(90deg,var(--gold-bg),transparent 72%)}
+  .r-l{min-width:0}
+  .nm{font-size:calc(19px * var(--fs,1)); font-weight:800; letter-spacing:-.01em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cd{font-family:"JetBrains Mono",monospace; font-size:calc(12.5px * var(--fs,1)); font-weight:700; color:var(--muted);
+    background:var(--chip); border-radius:5px; padding:1px 5px; margin-left:5px; vertical-align:2px}
+  .r-r{text-align:right}
+  .pct{font-family:"JetBrains Mono",monospace; font-size:calc(21px * var(--fs,1)); font-weight:800; letter-spacing:-.03em; white-space:nowrap; line-height:1.15}
+  .px{font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); color:var(--muted); font-weight:700; white-space:nowrap}
+  .sub2{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:4px}
+  .bdg{font-style:normal; font-size:calc(12px * var(--fs,1)); font-weight:900; border-radius:5px; padding:1px 5px; white-space:nowrap}
+  .bdg.limit{color:#7a4c00; background:var(--gold-bg); border:1px solid var(--gold-line)}
+  .bdg.alimit{color:var(--vio); background:var(--vio-bg); border:1px solid var(--vio-line)}
+  .bdg.feat{color:var(--chip-ink); background:var(--chip); border:1px solid var(--line)}
+  .bdg.nxt{color:var(--nxt); background:var(--nxt-soft); border:1px solid var(--nxt-line)}
+  .bdg.no{color:var(--caution); background:var(--caution-soft); border:1px solid var(--caution-line)}
+  .bdg.krxb{color:#8a5300; background:var(--gold-bg); border:1px solid var(--gold-line)}
+  .mat{margin-top:5px; font-size:calc(13.5px * var(--fs,1)); line-height:1.55; color:var(--ink); opacity:.88}
+  .mat a{color:inherit; text-decoration:none}
+  .mat.blank{color:var(--muted); opacity:.7}
+  .add{margin-top:5px; font-size:calc(13px * var(--fs,1)); font-weight:800; font-family:"JetBrains Mono",monospace}
+  .add span{font-weight:600; color:var(--muted); font-family:Pretendard,sans-serif; font-size:calc(12.5px * var(--fs,1))}
+  .empty{padding:26px 14px; border:1px dashed var(--line); border-radius:14px; color:var(--muted);
+    font-size:calc(15px * var(--fs,1)); text-align:center; line-height:1.7; background:var(--card)}
+  .empty b{display:block; color:var(--ink); font-size:calc(16px * var(--fs,1)); margin-bottom:4px}
+  footer.foot{margin-top:16px; padding:0 3px; font-size:calc(12.5px * var(--fs,1)); color:var(--muted); line-height:1.8}
+  @media (min-width:820px){
+    .wrap{max-width:1040px; padding:26px 30px 32px}
+    h1{font-size:30px}
+    .rows.two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .rows.two .row:nth-child(2){border-top:0}
+  }
+</style>
+<script>try{var _fs=localStorage.getItem("sk_fs_level");if(_fs==="l"||_fs==="x")document.documentElement.setAttribute("data-fs",_fs);}catch(e){}</script>
+<script src="assets/fs.js?v=20261208"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="./index.html">오늘의 브리핑</a>
+  <div class="links">
+    <a class="lnk" href="./index.html">☀️ 아침 브리핑</a>
+    <a class="lnk" href="./kr-theme.html">🛡️ 국내테마</a>
+    <a class="lnk" href="./premarket.html">📈 프리마켓</a>
+    <a class="lnk" href="./us-calendar.html">🇺🇸 미국 캘린더</a>
+    <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
+    <a class="lnk" href="./policy-calendar.html">🏛️ 정상·정책</a>
+    <a class="lnk" href="./ipo-calendar.html">🆕 신규상장</a>
+    <a class="lnk active" href="./aftermarket.html">🔥 특징주·애프터</a>
+  </div>
+
+  <div class="fs-ctrl" role="group" aria-label="글자 크기"><button type="button" data-fs="n" title="보통 크기" aria-pressed="false">가</button><button type="button" data-fs="l" title="크게" aria-pressed="false">가</button><button type="button" data-fs="x" title="아주 크게" aria-pressed="false">가</button></div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">🔥 특징주 · 애프터 급등</span>
+    <h1>오늘 <em>상한가·특징주</em>와<br>애프터마켓에 새로 뛴 종목</h1>
+    <p class="asof" id="asof"></p>
+  </header>
+
+  <div class="board" id="board"></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-tab="today"><b>🔥 오늘 상한가·특징주</b><small>09:00 ~ 저녁 애프터장 · <span id="nToday">0</span></small></button>
+    <button class="tab" data-tab="after"><b>🌙 애프터마켓 급등</b><small>15:40~20:00 KRX+NXT · <span id="nAfter">0</span></small></button>
+  </div>
+
+  <section id="paneToday"></section>
+  <section id="paneAfter" style="display:none"></section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<footer class="site-foot">
+  시세는 네이버 증권·넥스트레이드 공개 자료이며, 정규장 종가는 15:30 일봉 기준입니다.
+  공개된 정보만 담는 페이지입니다.<br>© skilee67
+</footer>
+
+<div class="modal-bg" id="chartModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head">
+      <div>
+        <h3 class="m-title" id="mTitle"></h3>
+        <p class="m-sub" id="mSub"></p>
+      </div>
+      <button class="m-close" id="mClose" aria-label="닫기">×</button>
+    </div>
+    <div class="m-tabs">
+      <button class="m-tab active" data-iv="1d">일봉</button>
+      <button class="m-tab" data-iv="3m">3분봉</button>
+      <button class="m-tab" data-iv="15m">15분봉</button>
+      <button class="m-tab" data-iv="30m">30분봉</button>
+      <span class="m-zoom">
+        <button class="m-zbtn" id="zCross" title="십자가 추적">십자</button>
+        <button class="m-zbtn" id="zOut" title="축소">－</button>
+        <button class="m-zbtn" id="zIn" title="확대">＋</button>
+        <button class="m-zbtn" id="zEnd" title="최근">최근</button>
+      </span>
+    </div>
+    <div class="m-ohlc" id="mOhlc">캔들을 누르면 날짜별 시·고·저·종가가 표시됩니다.</div>
+    <div class="m-legend">
+      <span><i class="sw" style="background:#e03e36"></i>양봉</span>
+      <span><i class="sw" style="background:#2563eb"></i>음봉</span>
+      <span><i class="sw" style="background:#f59e0b"></i>5일선</span>
+      <span><i class="sw" style="background:#8b5cf6"></i>20일선</span>
+      <span id="legSess" style="display:none;gap:8px"><span><i class="sw" style="background:rgba(14,165,233,.28)"></i>야간</span><span><i class="sw" style="background:rgba(245,158,11,.28)"></i>프리</span><span><i class="sw" style="background:rgba(139,92,246,.28)"></i>애프터</span></span>
+    </div>
+    <div id="mBody"></div>
+    <div class="m-links" id="mLinks"></div>
+    <p class="m-note" id="mNote"></p>
+  </div>
+</div>
+
+<script src="assets/chart.js?v=13"></script>
+<script>
+(function(){
+  /*FALLBACK_START*/
+  var AFTER_DATA = {"date":"2026-12-09","updated":"2026-12-09T15:47:45+09:00","session":{"clock":"15:47","date":"2026-12-09","weekend":false,"krx":{"state":"break","label":"정규장 마감 · 애프터 준비"},"nxt":{"state":"after","label":"NXT 애프터마켓"},"after_open":true,"after_label":"NXT 15:40~ · KRX 16:00~20:00"},"themes":[{"no":497,"name":"토스(toss)","pct":5.21,"count":6},{"no":63,"name":"제지","pct":3.32,"count":14},{"no":452,"name":"코로나19(음압병실/음압구급차)","pct":2.53,"count":7},{"no":505,"name":"로봇(산업용/협동로봇 등)","pct":2.42,"count":82},{"no":159,"name":"자동차 대표주","pct":2.29,"count":7},{"no":384,"name":"편의점","pct":2.13,"count":5}],"today":[{"code":"289220","name":"자이언트스텝","market":"KQ","price":1534,"pct":30.0,"regPct":30.0,"regClose":1534,"value":2739000000,"cap":342,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":true,"tags":["limit"],"badges":[{"k":"limit","t":"정규장 상한가"}],"material":{"text":"삼성전자·구글 AI 안경 '인텔리전트 아이웨어' 12/10 한·미 동시 출시를 하루 앞두고 XR 관련주로 매수 집중 — 자이언트스텝은 버추얼 스튜디오 기반 XR 콘텐츠·실시간 영상 솔루션 사업","source":"아주경제","url":"https://www.ajunews.com/view/20261209140749823","date":"2026-12-09"}},{"code":"004540","name":"깨끗한나라","market":"KS","price":1717,"pct":29.98,"regPct":29.98,"regClose":1717,"value":10623000000,"cap":639,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":true,"tags":["limit","feature"],"badges":[{"k":"limit","t":"정규장 상한가"},{"k":"feat","t":"특징주"}],"material":{"text":"연말 인사에서 제조통 출신 대표 내정 — 원가·수익성 개선 기대에 저평가 소형주로 매수. 다만 인사 자체가 25% 급등을 설명할 만한 재료인지는 논란","source":"KOSPIMAP","url":"https://kospimap.com/movers","date":"2026-12-09"}},{"code":"004545","name":"깨끗한나라우","market":"KS","price":4905,"pct":29.93,"regPct":29.93,"regClose":4905,"value":142000000,"cap":17,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":true,"tags":["limit"],"badges":[{"k":"limit","t":"정규장 상한가"}],"material":{"text":"깨끗한나라 본주 상한가에 우선주 동반 급등 — 모회사 대표 교체·수익성 개선 기대","source":"KOSPIMAP","url":"https://kospimap.com/movers","date":"2026-12-09"}},{"code":"004310","name":"현대약품","market":"KS","price":8380,"pct":29.92,"regPct":29.92,"regClose":8380,"value":167767000000,"cap":2681,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":true,"tags":["limit","feature"],"badges":[{"k":"limit","t":"정규장 상한가"},{"k":"feat","t":"특징주"}],"material":{"text":"식약처가 경구용 임신중지약 '미프지미소정'을 국내 첫 품목허가 — 수입·판매사인 현대약품이 내년 1분기 유통, 독점 신규 매출 기대. 거래대금 1,678억으로 20일 평균의 50배","source":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261209083300008","date":"2026-12-09"}},{"code":"001525","name":"동양우","market":"KS","price":7340,"pct":29.91,"regPct":29.91,"regClose":7340,"value":580000000,"cap":19,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":true,"tags":["limit"],"badges":[{"k":"limit","t":"정규장 상한가"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"212560","name":"네오오토","market":"KQ","price":11930,"pct":26.91,"regPct":26.91,"regClose":11930,"value":17368000000,"cap":1608,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"삼성전자 19조 냉각 빅딜로 자동차 열관리·구동 부품주가 묶여 급등 — 네오오토는 변속기 부품사로 데이터센터 사업을 직접 하지는 않음","source":"KOSPIMAP","url":"https://kospimap.com/movers","date":"2026-12-09"}},{"code":"264850","name":"이랜시스","market":"KQ","price":7190,"pct":26.81,"regPct":26.81,"regClose":7190,"value":114288000000,"cap":2178,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"삼성전자 휴머노이드 사업 참전 보도로 로봇 협력사 쟁탈전 기대 — 자동차 부품·정밀 구동 부품사로 수주 기대. 실제 공급 계약은 아직 없음","source":"KOSPIMAP","url":"https://kospimap.com/movers","date":"2026-12-09"}},{"code":"488280","name":"에스투더블유","market":"KQ","price":16100,"pct":25.78,"regPct":25.78,"regClose":16100,"value":97057000000,"cap":1744,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"AI가 스스로 취약점을 찾는 자율형 모의해킹 플랫폼 '아트라'를 12/16 정식 출시 + NHN페이코 개인정보 유출로 보안주 수급 집중","source":"KOSPIMAP","url":"https://kospimap.com/movers","date":"2026-12-09"}},{"code":"010280","name":"아이티센엔텍","market":"KQ","price":8960,"pct":25.49,"regPct":25.49,"regClose":8960,"value":20465000000,"cap":1167,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"'AI·SW기업 ESG 경영대상' 수상 소식에 AI·보안 테마 매수 — 다만 상 수상만으로 25% 급등을 설명하긴 약하고, K-에듀파인 사업 지연 보도가 남아 있음","source":"KOSPIMAP","url":"https://kospimap.com/movers","date":"2026-12-09"}},{"code":"471800","name":"에이엘로봇","market":"KQ","price":20700,"pct":19.72,"regPct":19.72,"regClose":20700,"value":409963000000,"cap":2500,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"뚜렷한 공시 없이 로봇(휴머노이드) 테마 수급으로 급등 — 거래대금 4,099억이 몰린 오늘 코스닥 최대 수급 종목. 삼성전자 로봇 참전 보도가 배경","source":"오늘의종목","url":"https://todaystk.kr/news/%ED%8A%B9%EC%A7%95%EC%A3%BC/2026-12-09","date":"2026-12-09"}},{"code":"041460","name":"한국전자인증","market":"KQ","price":5300,"pct":19.5,"regPct":19.5,"regClose":5300,"value":127350000000,"cap":976,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"NHN페이코 606만명 개인정보 유출 사고로 본인인증·전자서명 수요 기대 — 공인인증·전자서명 인증업체로 보안주 랠리 합류","source":"KOSPIMAP","url":"https://kospimap.com/movers","date":"2026-12-09"}},{"code":"950160","name":"코오롱티슈진","market":"KQ","price":10200,"pct":16.84,"regPct":16.84,"regClose":10200,"value":177893000000,"cap":8666,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"전일 하한가(미국 3상 두 차례 연속 실패·개발비 부담) 뒤 유상증자 결정 공시 속 반등 — 낙폭 과대 인식 매수","source":"오늘의종목","url":"https://todaystk.kr/news/%ED%8A%B9%EC%A7%95%EC%A3%BC/2026-12-09","date":"2026-12-09"}},{"code":"060900","name":"에이전트AI","market":"KQ","price":2770,"pct":16.63,"regPct":16.63,"regClose":2770,"value":6586000000,"cap":181,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"0039P0","name":"매드업","market":"KQ","price":10840,"pct":16.43,"regPct":16.43,"regClose":10840,"value":69082000000,"cap":2043,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"메타 '올해의 광고 대행사' 선정 + 자체 AI 광고 솔루션 '레버 엑스퍼트' 실적 기대 — 3분기 영업이익이 컨센서스 137% 상회","source":"와이드경제·SK증권","url":"https://www.widedaily.com/news/articleView.html?idxno=306009","date":"2026-12-09"}},{"code":"053080","name":"케이엔솔","market":"KQ","price":8960,"pct":13.27,"regPct":13.27,"regClose":8960,"value":17117000000,"cap":1164,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"삼성전자 모덱서스 인수로 데이터센터 냉각·공조 발주 확대 기대 — 반도체·디스플레이 클린룸·공조 설비 시공사","source":"KOSPIMAP","url":"https://kospimap.com/movers","date":"2026-12-09"}},{"code":"475400","name":"씨메스로보틱스","market":"KQ","price":23900,"pct":13.0,"regPct":13.0,"regClose":23900,"value":11810000000,"cap":2821,"nxt":true,"nok":true,"afterPct":12.06,"afterPrice":23700,"afterSess":"NXT","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"휴머노이드·피지컬 AI 테마 강세 — 로봇 비전·제어 솔루션 기업으로 로봇 관련주에 수급","source":"오늘의종목","url":"https://todaystk.kr/news/%ED%8A%B9%EC%A7%95%EC%A3%BC/2026-12-09","date":"2026-12-09"}},{"code":"008930","name":"한미사이언스","market":"KS","price":59000,"pct":11.32,"regPct":11.32,"regClose":59000,"value":10784000000,"cap":40086,"nxt":true,"nok":true,"afterPct":11.13,"afterPrice":58900,"afterSess":"NXT","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"외국인 11거래일 연속 순매수(누적 40만주)에 지주사·바이오 계열 매수 — 한미약품 대표 사임 뒤 그룹 재편 기대도 겹침","source":"뉴스핌","url":"https://www.newspim.com/news/view/20261209000374","date":"2026-12-09"}},{"code":"465480","name":"인스피언","market":"KQ","price":6960,"pct":11.0,"regPct":11.0,"regClose":6960,"value":46000000000,"cap":705,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"SAP 데이터 암호화 솔루션에 양자내성암호(PQC) 적용 완료·내년 1월 상용화 보도에 보안·PQC 테마 수급 — 12/7·8 이틀 연속 상한가 후 오늘도 강세","source":"지디넷코리아·전자신문","url":"https://k-stock.net/stock/kospi-kosdaq-stock/3168/","date":"2026-12-09"}},{"code":"006660","name":"삼성공조","market":"KS","price":11810,"pct":10.79,"regPct":10.79,"regClose":11810,"value":38116000000,"cap":959,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"삼성전자의 미국 데이터센터 냉각업체 모덱서스 19조원 인수 소식에 '이름만 같은' 공조주로 상한가 — 삼성전자와 자본·지분 관계 없음, 거래대금 97억의 초소형주","source":"KOSPIMAP","url":"https://kospimap.com/movers","date":"2026-12-09"}},{"code":"131370","name":"알서포트","market":"KQ","price":1645,"pct":10.77,"regPct":10.77,"regClose":1645,"value":13629000000,"cap":876,"nxt":false,"nok":false,"afterPct":null,"afterPrice":null,"afterSess":"","limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}}],"after":[],"summary":{"limitup":5,"feature":15,"after":0,"after_open":true},"nxt":{"total":602,"tradable":601,"quote_time":"1545","agg_date":"20261209","stale":false,"error":""},"note":"시세는 네이버 증권·넥스트레이드 공개 자료, 정규장 종가는 일봉 기준입니다. 참고용 정보이며 투자 판단·매수 권유가 아닙니다."};
+  /*FALLBACK_END*/
+
+  var TAB = "today";
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function comma(n){ if(n==null||isNaN(n)) return "-"; return Number(n).toLocaleString("ko-KR"); }
+  function pct(n){ if(n==null||isNaN(n)) return "-"; return (n>0?"+":(n<0?"":"+"))+Number(n).toFixed(2)+"%"; }
+  function cls(n){ return n>0?"up":(n<0?"down":"flat"); }
+  function won(p){ return p? comma(p)+"원" : "-"; }
+  function eok(v){
+    if(!v) return "0";
+    if(v>=1e12) return (v/1e12).toFixed(1)+"조";
+    if(v>=1e8) return Math.round(v/1e8).toLocaleString("ko-KR")+"억";
+    return Math.round(v/1e4).toLocaleString("ko-KR")+"만";
+  }
+  function fd(d){
+    if(!d) return "";
+    var p=String(d).split("-");
+    var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+    var wd=["일","월","화","수","목","금","토"][dt.getDay()];
+    return Number(p[0])+"년 "+Number(p[1])+"월 "+Number(p[2])+"일("+wd+")";
+  }
+  function shortDate(d){
+    if(!d) return "";
+    var p=String(d).split("-");
+    var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+    var wd=["일","월","화","수","목","금","토"][dt.getDay()];
+    return Number(p[1])+"/"+Number(p[2])+"("+wd+")";
+  }
+  function agoTxt(iso){
+    if(!iso) return "";
+    var t = Date.parse(iso);
+    if(isNaN(t)) return "";
+    var m = Math.round((Date.now()-t)/60000);
+    if(m < 1) return "방금";
+    if(m < 60) return m+"분 전";
+    var h = Math.floor(m/60);
+    if(h < 24) return h+"시간 전";
+    return Math.floor(h/24)+"일 전";
+  }
+
+  function badge(b){
+    var k=b.k||"";
+    var c = k==="limit"?"limit":(k==="alimit"?"alimit":"feat");
+    return '<i class="bdg '+c+'">'+esc(b.t)+'</i>';
+  }
+  function nxtBadge(x){
+    if(x.nok) return '<i class="bdg nxt">NXT 가능</i>';
+    if(x.nxt) return '<i class="bdg no">NXT 거래불가</i>';
+    return "";
+  }
+  function matLine(x){
+    var m=(x.material&&x.material.text)||"";
+    if(!m) return '<div class="mat blank">재료 조사 전 — 다음 정리에서 채워집니다</div>';
+    var t=esc(m);
+    if(x.material&&x.material.url) t='<a href="'+esc(x.material.url)+'" target="_blank" rel="noopener">'+t+' ↗</a>';
+    return '<div class="mat">'+t+'</div>';
+  }
+
+  function rowToday(x){
+    var tk = x.code ? (x.code+"."+(x.market==="KS"?"KS":"KQ")) : "";
+    return '<div class="row'+(x.limitUp?" lim":"")+'"'+(tk?' data-ticker="'+esc(tk)+'" data-name="'+esc(x.name)+'"':"")+'>'+
+      '<div class="r-l">'+
+        '<div class="nm">'+esc(x.name)+'<span class="cd">'+esc(x.code||"")+'</span></div>'+
+        '<div class="sub2">'+(x.badges||[]).map(badge).join("")+nxtBadge(x)+'<span class="px">대금 '+eok(x.value)+'</span></div>'+
+        matLine(x)+
+      '</div>'+
+      '<div class="r-r">'+
+        '<div class="pct '+cls(x.pct)+'">'+pct(x.pct)+'</div>'+
+        '<div class="px">'+won(x.price)+'</div>'+
+        '<div class="px">정규장 '+pct(x.regPct)+'</div>'+
+      '</div>'+
+    '</div>';
+  }
+  function rowAfter(x){
+    var tk = x.code ? (x.code+"."+(x.market==="KS"?"KS":"KQ")) : "";
+    var sess = x.sess==="NXT" ? '<i class="bdg nxt">NXT 체결</i>' : '<i class="bdg krxb">KRX 체결</i>';
+    var sign = (x.afterAdd>0?"+":"");
+    return '<div class="row"'+(tk?' data-ticker="'+esc(tk)+'" data-name="'+esc(x.name)+'"':"")+'>'+
+      '<div class="r-l">'+
+        '<div class="nm">'+esc(x.name)+'<span class="cd">'+esc(x.code||"")+'</span></div>'+
+        '<div class="sub2">'+sess+nxtBadge(x)+'<span class="px">애프터 대금 '+eok(x.afterValue)+'</span></div>'+
+        '<div class="add '+cls(x.afterAdd)+'">정규장 '+comma(x.regClose)+'원 → '+comma(x.afterPrice)+'원 <span>('+sign+Number(x.afterAdd||0).toFixed(2)+'% 더)</span></div>'+
+        matLine(x)+
+      '</div>'+
+      '<div class="r-r">'+
+        '<div class="pct '+cls(x.afterAdd)+'">'+sign+Number(x.afterAdd||0).toFixed(2)+'%</div>'+
+        '<div class="px">전일比 '+pct(x.afterPct)+'</div>'+
+        '<div class="px">정규장 '+pct(x.dayPct)+'</div>'+
+      '</div>'+
+    '</div>';
+  }
+
+  function paneToday(d){
+    var items = d.today||[];
+    var themes = (d.themes||[]).slice(0,6);
+    var h = '<div class="sec-head"><h2>🔥 오늘 상한가·특징주</h2><span class="hint">종목을 누르면 차트</span></div>';
+    if(themes.length){
+      h += '<div class="chiprow">'+themes.map(function(x){
+        return '<span class="thchip">'+esc(x.name)+' <b>'+pct(x.pct)+'</b></span>';
+      }).join("")+'</div>';
+    }
+    if(!items.length){
+      return h+'<div class="empty"><b>오늘은 아직 상한가·특징주가 없습니다</b>다음 정리(19:40)에 다시 채워집니다.</div>';
+    }
+    h += '<div class="rows'+(items.length>3?" two":"")+'">'+items.map(rowToday).join("")+'</div>';
+    return h;
+  }
+  function paneAfter(d){
+    var items = d.after||[];
+    var s = d.session||{};
+    var h = '<div class="sec-head"><h2>🌙 애프터마켓 급등</h2>'+
+      '<span class="hint">정규장(15:30) 종가 대비 더 오른 종목</span></div>';
+    if(!items.length){
+      var open = (s.krx&&s.krx.state==="after") || (s.nxt&&s.nxt.state==="after");
+      return h+'<div class="empty"><b>'+(open?"정규장 종가 대비 +3% 넘게 더 뛴 종목이 없습니다":"애프터마켓이 열리기 전입니다")+'</b>'+
+        'NXT 15:40~20:00 · KRX 16:00~20:00 애프터마켓에서 새로 뛴 종목이 여기에 정리됩니다.</div>';
+    }
+    h += '<div class="rows'+(items.length>2?" two":"")+'">'+items.map(rowAfter).join("")+'</div>';
+    return h;
+  }
+
+  function render(){
+    var d = AFTER_DATA||{};
+    var s = d.session||{};
+    document.getElementById("asof").textContent =
+      fd(d.date) + (s.clock ? " · "+s.clock+" 기준" : "") + " · " + (s.krx ? "KRX "+s.krx.label : "") + " · " + (s.nxt ? "NXT "+s.nxt.label : "");
+    document.getElementById("board").innerHTML =
+      '<span class="dot"></span><span class="lb">'+esc((s.after_open ? "애프터마켓 진행" : "정규장 기준"))+'</span>'+
+      '<span class="sm2">상한가 '+((d.summary||{}).limitup||0)+' · 특징주 '+((d.summary||{}).feature||0)+' · 애프터 급등 '+((d.summary||{}).after||0)+'</span>'+
+      '<span class="rt">'+(d.updated?('정리 '+esc(String(d.updated).slice(5,16).replace("T"," "))):"")+'<br>'+esc(agoTxt(d.updated||""))+'</span>';
+
+    document.getElementById("nToday").textContent = (d.today||[]).length;
+    document.getElementById("nAfter").textContent = (d.after||[]).length;
+    document.getElementById("paneToday").innerHTML = paneToday(d);
+    document.getElementById("paneAfter").innerHTML = paneAfter(d);
+    document.getElementById("paneToday").style.display = TAB==="today"?"":"none";
+    document.getElementById("paneAfter").style.display = TAB==="after"?"":"none";
+
+    document.getElementById("foot").innerHTML =
+      (d.note?esc(d.note)+"<br>":"") +
+      "등락률은 12/9(수) 정규장 종가·애프터마켓 체결 기준이며, 애프터 추가 등락률은 15:30 정규장 종가 대비입니다. " +
+      "NXT 애프터마켓 15:40~20:00 · KRX 애프터마켓 16:00~20:00, 다음 날 08:00 NXT 프리마켓은 NXT 매매체결대상만 거래됩니다.";
+  }
+
+  document.getElementById("tabs").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-tab]") : null;
+    if(!b) return;
+    TAB = b.getAttribute("data-tab");
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs .tab"), function(x){
+      x.classList.toggle("on", x===b);
+    });
+    render();
+    window.scrollTo(0,0);
+  });
+
+  render();
+  fetch("data/aftermarket.json", {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("no"); return r.json(); })
+    .then(function(d){ if(d && d.date){ AFTER_DATA = d; render(); } })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
