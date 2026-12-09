@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
-"""📈 프리마켓 세션별 등락 추이(trend) 채우기.
+"""📈 프리마켓 종목의 전일 정규장 마감가·등락률과 세션별 등락 추이(trend) 채우기.
 
-각 종목에 trend = {"after":…, "1500":…, "1830":…, "1930":…} 를 붙인다.
-값은 모두 **직전 미국 정규장 종가 대비 등락률(%)** 이고, 형식은 {"pct": 1.25, "str": "+1.25%"}
-(그 시각 기록이 없으면 null → 화면에는 "-").
+종목 옆에 크게 보이는 숫자(price·pct)는 **직전(전일) 미국 정규장 마감 가격과 그날 정규장 등락률**이다.
+각 종목의 trend = {"after":…, "1500":…, "1830":…, "1930":…} 는 모두 **그 전일 정규장 종가 대비 등락률(%)**
+이고, 형식은 {"pct": 1.25, "str": "+1.25%"} (그 시각 기록이 없으면 null → 화면에는 "-").
 
 사용 예:
+    python3 tools/premarket_trend.py --refresh-close        # price·pct·close_date = 전일 정규장 마감가·등락률(야후 일봉)
     python3 tools/premarket_trend.py --slot after          # 애프터장 종가 % 를 야후에서 계산해 채움
-    python3 tools/premarket_trend.py --slot 1500           # 지금 JSON의 pct(야간장 등락률)를 1500에 기록
-    python3 tools/premarket_trend.py --slot 1830           # 지금 JSON의 pct(18:30 시세)를 1830에 기록
-    python3 tools/premarket_trend.py --slot 1930           # 지금 JSON의 pct(19:30 시세)를 1930에 기록
+    python3 tools/premarket_trend.py --slot 1500           # 지금(15:00) 시세의 전일 종가 대비 등락률을 1500에 기록
+    python3 tools/premarket_trend.py --slot 1830           # 지금(18:30) 시세의 전일 종가 대비 등락률을 1830에 기록
+    python3 tools/premarket_trend.py --slot 1930           # 지금(19:30) 시세의 전일 종가 대비 등락률을 1930에 기록
     python3 tools/premarket_trend.py --show                # 지금 추이를 표로 확인
 
 규칙:
   · 한 번 적은 칸은 지우지 않는다(15:00 이 하루의 첫 기록이므로 그때 1830·1930 만 비운다).
-  · 1500·1830·1930 은 JSON에 이미 적혀 있는 pct(= 그 시각에 조사한 등락률)를 그대로 옮겨 적는다.
+  · 1500·1830·1930 은 **그 시각 야후 시세**를 '직전 정규장 종가'와 비교해 계산해 적는다
+    (종목 옆 pct 는 전일 정규장 등락률이라 그 값을 그대로 옮겨 적으면 안 된다).
+    야후 조회가 안 되면 JSON에 적혀 있는 live_pct 값을 쓰고, 그것도 없으면 그 칸은 비워 둔다.
   · after 는 야후 15분봉(range=5d, includePrePost)에서 '직전에 끝난 정규장'의 마지막 정규장 봉과
     그 뒤 애프터마켓(16:00~20:00 ET) 마지막 봉을 비교해 계산한다. 미국 티커가 아니면 null.
+  · refresh-close 는 야후 일봉(range=1mo)에서 '직전에 끝난 정규장'의 종가와 그 앞 정규장 종가를
+    비교해 price(예: $104.64)·pct(예: +5.07%)·close_date(예: 12/8)를 채운다.
 """
 import argparse
 import datetime
@@ -63,6 +68,134 @@ def symbol_of(stock):
     if not raw or not US_TICKER.match(raw):
         return None
     return SYMBOL_MAP.get(raw, raw)
+
+
+def yahoo_daily(sym, timeout=12):
+    """야후 일봉에서 '끝난 정규장'들의 (ET 날짜, 종가) 목록과 통화."""
+    import requests
+    url = (
+        "https://query1.finance.yahoo.com/v8/finance/chart/"
+        f"{sym}?range=1mo&interval=1d"
+    )
+    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=timeout)
+    if r.status_code != 200:
+        return None
+    res = ((r.json().get("chart") or {}).get("result") or [])
+    if not res:
+        return None
+    p = res[0]
+    meta = p.get("meta") or {}
+    ts = p.get("timestamp") or []
+    closes = ((p.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
+    now = datetime.datetime.now(NY)
+    today = now.date()
+    mins = now.hour * 60 + now.minute
+    out = []
+    for i, t in enumerate(ts):
+        c = closes[i] if i < len(closes) else None
+        if c is None:
+            continue
+        d = datetime.datetime.fromtimestamp(int(t), tz=NY).date()
+        # 오늘 정규장이 아직 안 끝났으면 오늘 봉은 '끝난 정규장'이 아니다.
+        if d > today or (d == today and mins < 16 * 60):
+            continue
+        out.append((d, float(c)))
+    return {"sessions": out, "currency": meta.get("currency") or "USD"}
+
+
+def prev_close_info(sym):
+    """직전(전일) 정규장 종가와 그날 정규장 등락률 — 종목 옆에 크게 보이는 숫자."""
+    got = yahoo_daily(sym)
+    if not got or not got["sessions"]:
+        return None
+    sessions = got["sessions"]
+    d, close = sessions[-1]
+    pct = None
+    if len(sessions) >= 2 and sessions[-2][1]:
+        pct = round((close / sessions[-2][1] - 1) * 100, 2)
+    return {"date": d, "close": close, "pct": pct, "currency": got["currency"]}
+
+
+def fmt_price(v, currency="USD"):
+    sym = "$" if (currency or "USD") == "USD" else ""
+    try:
+        return f"{sym}{float(v):,.2f}"
+    except (TypeError, ValueError):
+        return ""
+
+
+def live_change(sym, timeout=12):
+    """지금 시세의 '직전 정규장 종가' 대비 등락률(%) — 야간장·프리마켓 시세.
+
+    기준 종가는 일봉의 '끝난 정규장' 종가를 쓴다(야후 1일봉 meta 의 chartPreviousClose 는
+    범위 시작 전 종가라 야간장에서 이틀치 등락률이 될 수 있다).
+    """
+    import requests
+    info = prev_close_info(sym)
+    base = info["close"] if info else None
+    url = (
+        "https://query1.finance.yahoo.com/v8/finance/chart/"
+        f"{sym}?range=1d&interval=15m&includePrePost=true"
+    )
+    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=timeout)
+    if r.status_code != 200:
+        return None
+    res = ((r.json().get("chart") or {}).get("result") or [])
+    if not res:
+        return None
+    p = res[0]
+    meta = p.get("meta") or {}
+    closes = ((p.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
+    vals = [float(c) for c in closes if c is not None]
+    last_bar = vals[-1] if vals else None
+
+    def _f(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+
+    full, reg = _f(meta.get("fulldayPrice")), _f(meta.get("regularMarketPrice"))
+    # fulldayPrice 가 정규장 종가와 같으면 그 종목은 야간·프리 시세가 아직 없는 것 → 마지막 봉(애프터) 종가를 쓴다.
+    price = full
+    if price is None or (reg is not None and full is not None and abs(full - reg) < 1e-9):
+        price = last_bar if last_bar is not None else (reg or full)
+    if price is None or not base:
+        return None
+    return round((price / base - 1) * 100, 2)
+
+
+def refresh_prev_close(data):
+    """모든 미국 종목의 price·pct·close_date 를 '전일 정규장 마감가·등락률'로 채운다."""
+    todo, seen = [], set()
+    for s in stocks_of(data):
+        sym = symbol_of(s)
+        if not sym or sym in seen:
+            continue
+        seen.add(sym)
+        todo.append((s, sym))
+    if not todo:
+        return 0
+    got = {}
+    pool = ThreadPoolExecutor(max_workers=min(10, len(todo)))
+    futs = {pool.submit(prev_close_info, sym): sym for _, sym in todo}
+    for f, sym in futs.items():
+        try:
+            got[sym] = f.result()
+        except Exception:
+            got[sym] = None
+    pool.shutdown(wait=True)
+    n = 0
+    for s, sym in todo:
+        info = got.get(sym)
+        if not info:
+            continue
+        s["price"] = fmt_price(info["close"], info.get("currency"))
+        if info["pct"] is not None:
+            s["pct"] = cell(info["pct"])["str"]
+        s["close_date"] = f"{info['date'].month}/{info['date'].day}"
+        n += 1
+    return n
 
 
 def yahoo_bars(sym, timeout=12):
@@ -211,6 +344,28 @@ def restore_same_day(data, session):
 
 
 def apply_slot(data, slot):
+    """지금 시세의 '전일 정규장 종가 대비' 등락률을 그 칸에 적는다.
+
+    종목 옆 pct 는 전일 정규장 등락률이라 그 값을 옮겨 적지 않고, 야후에서 지금 시세를 새로 받아
+    '직전 정규장 종가'와 비교한다(조회 실패 시 JSON의 live_pct, 그것도 없으면 그 칸은 비운다).
+    """
+    todo, seen = [], set()
+    for s in stocks_of(data):
+        sym = symbol_of(s)
+        if sym and sym not in seen:
+            seen.add(sym)
+            todo.append((s, sym))
+    got = {}
+    if todo:
+        pool = ThreadPoolExecutor(max_workers=min(10, len(todo)))
+        futs = {pool.submit(live_change, sym): sym for _, sym in todo}
+        for f, sym in futs.items():
+            try:
+                got[sym] = f.result()
+            except Exception:
+                got[sym] = None
+        pool.shutdown(wait=True)
+
     n = 0
     for s in stocks_of(data):
         tr = s.get("trend")
@@ -219,7 +374,10 @@ def apply_slot(data, slot):
             s["trend"] = tr
         for k in SLOTS:
             tr.setdefault(k, None)
-        v = num(s.get("pct"))
+        sym = symbol_of(s)
+        v = got.get(sym) if sym else None
+        if v is None:
+            v = num(s.get("live_pct"))
         if v is None:
             continue
         tr[slot] = cell(v)
@@ -238,9 +396,11 @@ def table(data):
         for k in SLOTS:
             v = num(tr.get(k)) if tr.get(k) is not None else None
             cells.append("-" if v is None else f"{v:+.2f}%")
-        rows.append(f"{str(s.get('ticker') or s.get('name') or ''):>9}  {cells[0]:>8}  {cells[1]:>8}  "
-                    f"{cells[2]:>8}  {cells[3]:>8}   {s.get('name') or ''}")
-    head = f"{'티커':>9}  {'애프터':>8}  {'15시':>8}  {'18:30':>8}  {'19:30':>8}   종목"
+        close = f"{s.get('price') or '-'} ({s.get('pct') or '-'})"
+        rows.append(f"{str(s.get('ticker') or s.get('name') or ''):>9}  {close:>22}  "
+                    f"{cells[0]:>8}  {cells[1]:>8}  {cells[2]:>8}  {cells[3]:>8}   {s.get('name') or ''}")
+    head = (f"{'티커':>9}  {'전일 정규장 마감':>22}  {'애프터':>8}  {'15시':>8}  "
+            f"{'18:30':>8}  {'19:30':>8}   종목")
     return "\n".join([head] + rows)
 
 
@@ -293,6 +453,8 @@ def main():
                     help="기록할 칸 (after / 1500 / 1830 / 1930)")
     ap.add_argument("--file", default=str(DEFAULT_FILE))
     ap.add_argument("--show", action="store_true", help="지금 추이만 표로 보여 주고 끝낸다")
+    ap.add_argument("--refresh-close", action="store_true",
+                    help="price·pct·close_date 를 전일 정규장 마감가·등락률로 채운다")
     ap.add_argument("--no-after", action="store_true", help="after 자동 채우기를 하지 않는다")
     ap.add_argument("--ref-date", default=None,
                     help="after 계산 기준 정규장 날짜(ET, YYYY-MM-DD) — 지난 날 데이터를 채울 때")
@@ -309,7 +471,11 @@ def main():
         print(table(data))
         return 0
 
-    if args.slot == "none":
+    if args.refresh_close:
+        n = refresh_prev_close(data)
+        print(f"전일 정규장 마감가·등락률 {n}건 기록")
+
+    if args.slot == "none" and not args.refresh_close:
         ap.print_help()
         return 1
 
@@ -317,7 +483,7 @@ def main():
         ref = (datetime.date.fromisoformat(args.ref_date) if args.ref_date else None)
         n = fill_after(data, ref_date=ref)
         print(f"애프터장 종가 등락률 {n}건 기록")
-    else:
+    elif args.slot != "none":
         session = datetime.datetime.now(KST).strftime("%Y-%m-%d")
         back = restore_same_day(data, session)
         if back:
