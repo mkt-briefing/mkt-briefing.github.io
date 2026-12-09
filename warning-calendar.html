@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="투자경고·투자위험 지정과 해제 심사, 단기과열 3거래일 단일가 일정을 한 달 달력으로. 종목별 해제 경계 가격과 요건 충족 여부까지.">
-<title>시장경보 캘린더 · 오늘의 캘린더</title>
+<title>시장경보 캘린더 · 오늘의 브리핑</title>
 <link rel="stylesheet" href="assets/site.css?v=20261208">
 <style>
   :root{
@@ -60,7 +60,7 @@
   .dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:calc(13.5px * var(--fs,1));font-weight:700;color:var(--muted);padding:0 0 7px}
   .dow div:first-child{color:var(--warn)} .dow div:last-child{color:var(--accent)}
   .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-  .cell{min-height:88px;border:1px solid transparent;border-radius:10px;padding:5px 2px 4px;background:var(--chip);cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:inherit;min-width:0;overflow:hidden}
+  .cell{min-height:98px;border:1px solid transparent;border-radius:10px;padding:5px 2px 4px;background:var(--chip);cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:inherit;min-width:0;overflow:hidden}
   .cell.empty{background:transparent;cursor:default}
   .cell.today{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
   .cell.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--card)}
@@ -70,7 +70,7 @@
   .mkt-off{display:inline-block;margin-left:3px;vertical-align:2px;font-size:calc(11.5px * var(--fs,1));font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--warn);white-space:nowrap}
   .today-pill{font-size:calc(11px * var(--fs,1));font-weight:800;color:#fff;background:var(--warn);border-radius:999px;padding:1px 4px;letter-spacing:-.02em}
   .tags{display:flex;flex-direction:column;gap:1px;min-width:0}
-  .etag{font-size:calc(12.5px * var(--fs,1));font-weight:800;line-height:1.22;padding:1px 1px;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.02em;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit}
+  .etag{font-size:calc(12px * var(--fs,1));font-weight:800;line-height:1.2;padding:1px 0;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.02em;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit}
   .etag.warn{color:var(--warn)} .etag.risk{color:var(--risk)}
   .etag.notice{color:var(--notice)} .etag.release{color:var(--release)}
   .etag.heat{color:var(--heat)} .etag.heatEnd{color:var(--heat);opacity:.8} .etag.heatHeal{color:var(--heat);opacity:.62}
@@ -238,7 +238,7 @@
         <span><i class="risk"></i>⛔ 투자위험 지정</span>
         <span><i class="notice"></i>🟠 지정예고</span>
         <span><i class="release"></i>🔓 해제 심사 시작</span>
-        <span><i class="heat"></i>🔥 단기과열 발동·종료·해제</span>
+        <span><i class="heat"></i>🔥 단기과열 발동·해제</span>
       </div>
     </div>
     <p class="mnote" style="margin-bottom:12px">날짜의 여백을 누르면 그날 일정만 아래 목록에 모입니다. 종목 이름을 누르면 상세가 열립니다. <b>12/31은 공휴일은 아니지만 증시가 쉬는 날</b>이라 날짜 옆에 <span style="color:var(--warn);font-weight:800">휴장</span>을 붙였습니다.</p>
@@ -467,8 +467,8 @@
 
   /* ── 상세 모달 ── */
   function box(k,v){ return '<div class="i"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'; }
-  function chk(ok, text){
-    var ic = ok===true?'<span class="ic y">✓</span>':(ok===false?'<span class="ic n">✕</span>':'<span class="ic q">?</span>');
+  function chk(ok, text, neutral){
+    var ic = ok===true?'<span class="ic y">✓</span>':(ok===false?(neutral?'<span class="ic q">–</span>':'<span class="ic n">✕</span>'):'<span class="ic q">?</span>');
     return '<li>'+ic+'<span class="body">'+text+'</span></li>';
   }
   function stockModal(s){
@@ -510,7 +510,8 @@
         h += '<div class="gauge">'+(ratio!=null?'<i style="width:'+Math.round(ratio*100)+'%"></i><span class="mk" style="left:100%"></span>':'')+'</div>'+
           '<div class="gl"><span>0</span><span>해제 경계 '+num(lim)+'원</span></div>';
       }
-      h += '<ul class="chk">'+
+      h += '<p class="mnote" style="margin:0 0 6px">아래 ✓·✕는 <b>오늘('+esc((s.closeDate||"").slice(5))+') 종가 기준</b>입니다. 실제 심사는 판단일 종가로 합니다.</p>'+
+        '<ul class="chk">'+
         chk(rel.lim5==null?null:(rel.base5? (cl < rel.lim5) : null), '5일 전 종가 대비 60% 미만 <span class="muted">(기준 '+num(rel.base5)+'원 → '+num(rel.lim5)+'원 미만)</span>')+
         chk(rel.lim15==null?null:(rel.base15? (cl < rel.lim15) : null), '15일 전 종가 대비 100% 미만 <span class="muted">(기준 '+num(rel.base15)+'원 → '+num(rel.lim15)+'원 미만)</span>')+
         chk(rel.high15==null?null:(cl < rel.high15), '최근 15일 종가 중 최고가가 아님 <span class="muted">(15일 최고 '+num(rel.high15)+'원)</span>')+
@@ -520,7 +521,7 @@
 
       h += '<div class="h4">위험(한 단계 위) 전환 <span class="sm">참고 계산</span></div>'+
         '<ul class="chk">'+
-        chk((up.pct!=null? (cl>=up.limit? true:null):null), '내일 종가 <b>'+num(up.limit)+'원</b> 이상('+pct(up.pct)+' 상승)이면 투자위험 요건에 닿음 <span class="muted">(3일 전 종가 ×1.45 또는 5일 전 종가 ×1.60)</span>')+
+        chk((up.pct!=null? (cl>=up.limit? true:false):null), '내일 종가 <b>'+num(up.limit)+'원</b> 이상('+pct(up.pct)+' 상승)이면 투자위험 요건에 닿음 <span class="muted">(3일 전 종가 ×1.45 또는 5일 전 종가 ×1.60)</span>', true)+
         chk(null, '15일 종가 중 최고가 경신 · 지수 대비 5배 상승률 · 불건전거래 요건을 함께 충족해야 지정')+
         '</ul>'+
         '<div class="mnote">투자위험으로 지정되면 지정일 하루 매매거래가 정지되고, 해제되면 자동으로 투자경고로 내려갑니다.</div>';
