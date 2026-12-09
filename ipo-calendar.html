@@ -556,7 +556,7 @@
       if(list.length>2) tags+='<span class="more">+'+(list.length-2)+'</span>';
       html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="12월 '+d+'일 일정 '+(list.length)+'건'+(of?' · '+esc(of):'')+'">'+
         '<span class="dnum"><span'+(hn?' title="'+esc(hn)+'"':(of?' title="'+esc(of)+' (공휴일 아님)"':'')) +'>'+d+'</span>'+(d===DATA.today?'<span class="today-pill">오늘</span>':'')+'</span>'+
-        (of?'<span class="mkt-off">'+esc(of)+'</span>':'')+
+        (of?'<span class="mkt-off" title="'+esc(of)+' (공휴일 아님 · 증시 휴장)">휴장</span>':'')+
         '<span class="tags">'+tags+'</span></button>';
     }
     grid.innerHTML=html; fixDates(grid);

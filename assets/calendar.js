@@ -151,7 +151,7 @@
         var hasHolEv = evs.some(function (e) { return e.cat === "hol"; });
         var dcls = "wday-date" + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) + (hn ? " hol" : "");
         html += '<div class="wday"><div class="wday-head"><span class="' + dcls + '">' + M + "월 " + d + "일(" + DOW[dow] + ")" + (hn ? " · " + esc(hn) : "") + "</span>";
-        if (of && !hasHolEv) html += '<span class="mkt-off">' + esc(of) + "</span>";
+        if (of && !hasHolEv) html += '<span class="mkt-off" title="' + esc(of) + ' (공휴일 아님 · 증시 휴장)">휴장</span>';
         if (Number(d) === Number(state.data.today)) html += '<span class="today-pill">오늘</span>';
         html += "</div>";
         if (!evs.length) {
@@ -194,7 +194,7 @@
         html += '<div class="dnum"' + (hn ? ' title="' + esc(hn) + '"' : (of ? ' title="' + esc(of) + '(공휴일 아님)"' : '')) + '><span>' + d + "</span>";
         if (d === TODAY) html += '<span class="today-pill">오늘</span>';
         html += "</div>";
-        if (of && !hasHolEv) html += '<span class="mkt-off">' + esc(of) + "</span>";
+        if (of && !hasHolEv) html += '<span class="mkt-off" title="' + esc(of) + ' (공휴일 아님 · 증시 휴장)">휴장</span>';
         if (evs.length) {
           html += '<div class="tags">';
           evs.slice(0, 3).forEach(function (e) {
