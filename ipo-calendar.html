@@ -10,20 +10,22 @@
 <style>
   :root{
     --ipo:#d9383a; --ipo-bg:#fdecec;
-    --list:#1b8a4b; --list-bg:#e8f6ee;
-    --spac:#6b5ce7; --spac-bg:#f0eeff;
+    --ok:#1b8a4b;
+    /* 신규상장(공모주)·스팩 상장 = 같은 검은색 */
+    --list:#111827; --list-ink:#ffffff; --list-line:transparent;
     --evt:#b45309; --evt-bg:#fef3c7;
-    --merge:#0e7490; --merge-bg:#e0f2f7;
+    /* 스팩 합병·변경상장은 검은색과 확연히 다른 보라 */
+    --merge:#7c3aed; --merge-ink:#ffffff; --merge-line:transparent;
     --accent:#1e6bff; --accent-soft:#eaf2ff;
     --float-row:rgba(220,38,38,.07); --float-line:#c81e1e; --float-ink:#c81e1e; --float-swatch:rgba(220,38,38,.18);
   }
   @media (prefers-color-scheme: dark){
     :root{
       --ipo:#ff7b7b; --ipo-bg:#381d20;
-      --list:#65cf91; --list-bg:#193224;
-      --spac:#b3a6ff; --spac-bg:#272242;
+      --ok:#65cf91;
+      --list:#0b0f16; --list-ink:#f3f5f8; --list-line:rgba(255,255,255,.24);
       --evt:#fbbf24; --evt-bg:#362912;
-      --merge:#5fd0e8; --merge-bg:#0d2c34;
+      --merge:#7c3aed; --merge-ink:#ffffff; --merge-line:rgba(255,255,255,.16);
       --accent:#5b95ff; --accent-soft:#17253d;
       --float-row:rgba(248,113,113,.12); --float-line:#f87171; --float-ink:#f87171; --float-swatch:rgba(248,113,113,.28);
     }
@@ -41,7 +43,7 @@
   .stat .k{font-size:calc(13.5px * var(--fs,1));color:var(--muted);font-weight:600;line-height:1.35}
   .stat .v{font-size:calc(23px * var(--fs,1));font-weight:800;letter-spacing:-.02em;margin-top:3px;font-family:"JetBrains Mono",Pretendard,monospace}
   .stat .v small{font-size:calc(13px * var(--fs,1));font-weight:600;color:var(--muted);margin-left:3px;font-family:Pretendard,sans-serif}
-  .stat.a .v{color:var(--ipo)} .stat.b .v{color:var(--list)} .stat.c .v{color:var(--merge)} .stat.d .v{color:var(--evt)}
+  .stat.a .v{color:var(--list)} .stat.b .v{color:var(--list)} .stat.c .v{color:var(--merge)} .stat.d .v{color:var(--evt)}
 
   .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
   .seg{display:flex;gap:3px;background:var(--chip);padding:3px;border-radius:11px}
@@ -68,18 +70,14 @@
   .tag[data-id]:active{filter:brightness(.94)}
   .tag .smk{font-weight:800;letter-spacing:-.02em;opacity:.85;white-space:nowrap}
   .tag{font-size:calc(13px * var(--fs,1));font-weight:700;line-height:1.2;padding:2px 2px;border-radius:4px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.02em;text-align:left}
-  .tag.list{background:var(--list-bg);color:var(--list)}
-  .tag.spac{background:var(--spac-bg);color:var(--spac)}
-  .tag.resume{background:var(--evt-bg);color:var(--evt)}
-  .tag.merger{background:var(--merge-bg);color:var(--merge)}
+  .tag.list,.tag.spac{background:var(--list);color:var(--list-ink);box-shadow:inset 0 0 0 1px var(--list-line)}
+  .tag.resume,.tag.merger{background:var(--merge);color:var(--merge-ink);box-shadow:inset 0 0 0 1px var(--merge-line)}
   .more{font-size:calc(12.5px * var(--fs,1));color:var(--muted);font-weight:700;padding:0 2px;line-height:1.2}
   .cal-legend{display:flex;flex-wrap:wrap;gap:5px 10px;margin:9px 2px 0;padding-top:9px;border-top:1px solid var(--line);font-size:calc(13px * var(--fs,1));color:var(--muted);font-weight:600}
   .cal-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .cal-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:0 0 auto}
-  .cal-legend i.list{background:var(--list)}
-  .cal-legend i.spac{background:var(--spac)}
-  .cal-legend i.resume{background:var(--evt)}
-  .cal-legend i.merger{background:var(--merge)}
+  .cal-legend i.list,.cal-legend i.spac{background:var(--list);box-shadow:inset 0 0 0 1px var(--list-line)}
+  .cal-legend i.resume,.cal-legend i.merger{background:var(--merge)}
 
   .list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 8px;padding:0 2px}
   .list-head h2{margin:0;font-size:calc(20px * var(--fs,1));font-weight:800;letter-spacing:-.02em}
@@ -93,10 +91,8 @@
   .row:last-child{border-bottom:0}
   .row:hover{background:var(--accent-soft)}
   .badge{flex:0 0 auto;font-size:calc(13px * var(--fs,1));font-weight:800;padding:3px 7px;border-radius:6px;margin-top:1px;white-space:nowrap;letter-spacing:-.02em}
-  .badge.list{background:var(--list-bg);color:var(--list)}
-  .badge.spac{background:var(--spac-bg);color:var(--spac)}
-  .badge.resume{background:var(--evt-bg);color:var(--evt)}
-  .badge.merger{background:var(--merge-bg);color:var(--merge)}
+  .badge.list,.badge.spac{background:var(--list);color:var(--list-ink);box-shadow:inset 0 0 0 1px var(--list-line)}
+  .badge.resume,.badge.merger{background:var(--merge);color:var(--merge-ink);box-shadow:inset 0 0 0 1px var(--merge-line)}
   .row-b{flex:1;min-width:0;overflow-wrap:anywhere}
   .row-t{font-size:calc(17.5px * var(--fs,1));font-weight:800;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1.3}
   .row-t .mk{font-size:calc(13px * var(--fs,1));font-weight:700;color:var(--muted)}
@@ -156,7 +152,7 @@
   tfoot td{font-weight:800;background:var(--chip);border-top:2px solid var(--line)}
   .gauge{height:12px;border-radius:999px;background:var(--chip);overflow:hidden;display:flex;margin:2px 0 6px}
   .gauge i{display:block;height:100%}
-  .gauge .f{background:var(--ipo)} .gauge .l{background:var(--list)}
+  .gauge .f{background:var(--ipo)} .gauge .l{background:var(--ok)}
   .glegend{display:flex;gap:10px;flex-wrap:wrap;font-size:calc(13.5px * var(--fs,1));color:var(--muted);margin-bottom:10px}
   .glegend span{display:inline-flex;align-items:center;gap:4px}
   .sw{width:9px;height:9px;border-radius:2px;display:inline-block}
@@ -184,7 +180,7 @@
   tr.zrow td .muted{color:var(--muted);opacity:.75}
   .muted{color:var(--muted)}
   .warn{color:var(--evt);font-weight:700}
-  .ok{color:var(--list);font-weight:700}
+  .ok{color:var(--ok);font-weight:700}
   .badge-sm{display:inline-block;font-size:calc(12.5px * var(--fs,1));font-weight:800;padding:2px 6px;border-radius:4px;background:var(--chip);color:var(--muted);white-space:nowrap}
   .rel{list-style:none;margin:0;padding:0}
   .rel li{display:flex;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:calc(14px * var(--fs,1));line-height:1.5}
@@ -309,8 +305,8 @@
     </div>
     <div class="chips" role="group" aria-label="필터">
       <button type="button" class="chip on" data-filter="all">전체</button>
-      <button type="button" class="chip" data-filter="ipo"><span class="dot" style="background:var(--ipo)"></span>공모주 상장</button>
-      <button type="button" class="chip" data-filter="spac"><span class="dot" style="background:var(--spac)"></span>스팩 상장</button>
+      <button type="button" class="chip" data-filter="ipo"><span class="dot" style="background:var(--list)"></span>공모주 상장</button>
+      <button type="button" class="chip" data-filter="spac"><span class="dot" style="background:var(--list)"></span>스팩 상장</button>
       <button type="button" class="chip" data-filter="event"><span class="dot" style="background:var(--merge)"></span>스팩 합병·변경상장</button>
     </div>
   </div>
@@ -357,6 +353,7 @@
     <h3>읽는 법 · 유의사항</h3>
     <ul>
       <li>달력과 목록에는 <b>상장일·거래재개일·변경상장일</b>만 올립니다. 청약 일정은 종목 상세의 <b>공모 조건</b>에 있습니다.</li>
+      <li>색 구분: <b style="color:var(--list)">신규상장·스팩 상장은 같은 검은색</b>, <b style="color:var(--merge)">스팩 합병·변경상장(거래재개 포함)은 보라색</b>입니다.</li>
       <li>이름 옆 <b>(S)</b>는 <b>스팩을 흡수합병(스팩 소멸합병)해 상장하는 종목</b>입니다. 어떤 스팩과 합병했는지는 목록 설명과 종목 상세에서 확인합니다.</li>
       <li><b>유통가능물량</b>은 상장일부터 바로 팔 수 있는 주식입니다. 공모주 물량 + 보호예수가 끝난 기존주주 물량을 합친 값입니다.</li>
       <li><b>기관 의무보유확약이 확정된 종목</b>은 확약 배정분을 뺀 <b>실제 상장일 유통물량</b>이 맨 위 기본 수치입니다(엔키화이트햇 3,111,664주 · 29.36% · 약 513.4억원). 신고서 기준(37.95%)은 작은 보조 숫자로만 함께 적습니다.</li>
@@ -720,7 +717,7 @@
     if(v.pct!=null){
       g='<div class="gauge"><i class="f" style="width:'+v.pct+'%"></i><i class="l" style="width:'+(100-v.pct)+'%"></i></div>'+
         '<div class="glegend"><span><i class="sw" style="background:var(--ipo)"></i>'+(v.confirmed?'상장일 유통 ':'유통가능 ')+pct(v.pct)+'</span>'+
-        '<span><i class="sw" style="background:var(--list)"></i>매각제한 '+(lockedPct!=null?pct(Math.round(lockedPct*100)/100):'-')+'</span></div>';
+        '<span><i class="sw" style="background:var(--ok)"></i>매각제한 '+(lockedPct!=null?pct(Math.round(lockedPct*100)/100):'-')+'</span></div>';
     }
     var head = v.confirmed
       ? '<p class="mnote" style="margin-top:0"><b>기관 의무보유확약 반영 후 실제 상장일 유통물량</b>을 기본 수치로 표시합니다. 신고서 기준 유통가능 '+num(f.shares)+'주('+pct(f.pct)+')에서 확약 배정분 <b>'+num(f.shares-f.afterLockup)+'주</b>를 뺀 값입니다.</p>'
