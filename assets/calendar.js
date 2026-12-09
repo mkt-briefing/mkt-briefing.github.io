@@ -31,7 +31,10 @@
       if (c.biz) h += '<div class="co-row"><span class="co-lb">주요 사업</span><span class="co-tx">' + esc(c.biz) + "</span></div>";
       if (c.kr && c.kr.length) {
         h += '<div class="co-row"><span class="co-lb kr">🇰🇷 국내 관련주</span><span class="co-chips">';
-        c.kr.forEach(function (k) { h += '<span class="kr-chip">' + esc(k) + "</span>"; });
+        c.kr.forEach(function (k) {
+          var nm = String(k).replace(/\s*\(.*$/, '');
+          h += '<span class="kr-chip" title="' + esc(k) + '">' + esc(nm) + "</span>";
+        });
         h += "</span></div>";
       }
       if (c.krNote) h += '<div class="co-memo">' + esc(c.krNote) + "</div>";

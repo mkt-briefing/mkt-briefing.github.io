@@ -155,7 +155,7 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
 .co-lb{font-size:calc(12px * var(--fs,1));font-weight:700;color:var(--muted);white-space:nowrap;padding-top:1px}
 .co-tx{font-size:calc(13.5px * var(--fs,1));line-height:1.55}
 .co-chips{display:flex;flex-wrap:wrap;gap:4px 5px}
-.kr-chip{font-size:calc(12.5px * var(--fs,1));font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.kr-chip{font-size:calc(12.5px * var(--fs,1));font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .co-memo{font-size:calc(12px * var(--fs,1));color:var(--muted);margin-top:5px;line-height:1.4}
 .empty-msg{font-size:calc(16px * var(--fs,1));color:var(--muted);padding:12px 4px}
 .notice{font-size:calc(14.5px * var(--fs,1));color:var(--muted);margin-top:10px;line-height:1.55;padding:0 2px}
