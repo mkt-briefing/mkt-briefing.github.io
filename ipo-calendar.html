@@ -6,7 +6,7 @@
 <meta name="description" content="국내 공모주·스팩 청약과 상장, 거래재개·변경상장 일정을 한눈에. 종목별 유통가능물량·평단가·동종 비교표까지.">
 <title>신규상장 캘린더 · 오늘의 브리핑</title>
 <link rel="stylesheet" href="assets/site.css?v=20261208">
-<link rel="stylesheet" href="assets/calendar.css?v=20261209d">
+<link rel="stylesheet" href="assets/calendar.css?v=20261209e">
 <style>
   :root{
     --ipo:#d9383a; --ipo-bg:#fdecec;
@@ -66,7 +66,7 @@
   .dnum{font-size:calc(15px * var(--fs,1));font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:2px;line-height:1.1;padding:0 1px}
   .cell.sun .dnum{color:var(--ipo)} .cell.sat .dnum{color:var(--accent)}
   .cell.hol .dnum{color:var(--ipo)}
-  .mkt-off{align-self:flex-start;font-size:calc(11.5px * var(--fs,1));font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 4px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .mkt-off{display:inline-block;margin-left:3px;vertical-align:2px;font-size:calc(11.5px * var(--fs,1));font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--ipo);background:none;border:0;padding:0;white-space:nowrap}
   .today-pill{font-size:calc(11px * var(--fs,1));font-weight:800;color:#fff;background:var(--today);border-radius:999px;padding:1px 4px;letter-spacing:-.02em}
   .tags{display:flex;flex-direction:column;gap:2px;min-width:0}
   .tag[data-id]{cursor:pointer;position:relative}
@@ -555,8 +555,7 @@
       }).join("");
       if(list.length>2) tags+='<span class="more">+'+(list.length-2)+'</span>';
       html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="12월 '+d+'일 일정 '+(list.length)+'건'+(of?' · '+esc(of):'')+'">'+
-        '<span class="dnum"><span'+(hn?' title="'+esc(hn)+'"':(of?' title="'+esc(of)+' (공휴일 아님)"':'')) +'>'+d+'</span>'+(d===DATA.today?'<span class="today-pill">오늘</span>':'')+'</span>'+
-        (of?'<span class="mkt-off" title="'+esc(of)+' (공휴일 아님 · 증시 휴장)">휴장</span>':'')+
+        '<span class="dnum"><span'+(hn?' title="'+esc(hn)+'"':(of?' title="'+esc(of)+' (공휴일 아님 · 증시 휴장)"':'')) +'>'+d+(of?'<span class="mkt-off">휴장</span>':'')+'</span>'+(d===DATA.today?'<span class="today-pill">오늘</span>':'')+'</span>'+
         '<span class="tags">'+tags+'</span></button>';
     }
     grid.innerHTML=html; fixDates(grid);

@@ -84,10 +84,10 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
 .cell.hol .dnum{color:var(--fed)}
 /* 공휴일 아닌 증시 휴장일 — 날짜 숫자는 평일 색 그대로, 칸 안에 작은 휴장 표시 */
 .mkt-off{
-  align-self:flex-start; font-size:calc(11px * var(--fs,1)); font-weight:700;
-  line-height:1.15; letter-spacing:-.02em; color:var(--muted);
-  background:var(--card); border:1px solid var(--line); border-radius:5px;
-  padding:1px 4px; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis;
+  display:inline-block; margin-left:3px; vertical-align:2px;
+  font-size:calc(11px * var(--fs,1)); font-weight:800; line-height:1;
+  letter-spacing:-.02em; color:var(--fed,#d9383a);
+  background:none; border:0; padding:0; white-space:nowrap;
 }
 .cell.past .mkt-off{opacity:1}
 .today-pill{font-size:calc(13px * var(--fs,1));font-weight:700;color:#fff;background:var(--today);border-radius:999px;padding:1px 5px}

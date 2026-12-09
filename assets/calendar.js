@@ -152,7 +152,7 @@
         var hasHolEv = evs.some(function (e) { return e.cat === "hol"; });
         var dcls = "wday-date" + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) + (hn ? " hol" : "");
         html += '<div class="wday"><div class="wday-head"><span class="' + dcls + '">' + M + "월 " + d + "일(" + DOW[dow] + ")" + (hn ? " · " + esc(hn) : "") + "</span>";
-        if (of && !hasHolEv) html += '<span class="mkt-off" title="' + esc(of) + ' (공휴일 아님 · 증시 휴장)">휴장</span>';
+        if (of) html += '<span class="mkt-off" title="' + esc(of) + ' (공휴일 아님 · 증시 휴장)">휴장</span>';
         if (Number(d) === Number(state.data.today)) html += '<span class="today-pill">오늘</span>';
         html += "</div>";
         if (!evs.length) {
@@ -190,18 +190,19 @@
         if (d < TODAY) cls += " past";
         if (state.selected === d) cls += " selected";
         var evs = byDay(d);
-        var hasHolEv = evs.some(function (e) { return e.cat === "hol"; });
+        /* 휴장 표시는 날짜 숫자 바로 옆에 붙이므로, 같은 뜻의 휴장 태그는 그 날 칸에서 뺀다 */
+        var tagEvs = of ? evs.filter(function (e) { return e.cat !== "hol"; }) : evs;
         html += '<button type="button" class="' + cls + '" data-day="' + d + '">';
-        html += '<div class="dnum"' + (hn ? ' title="' + esc(hn) + '"' : (of ? ' title="' + esc(of) + '(공휴일 아님)"' : '')) + '><span>' + d + "</span>";
+        html += '<div class="dnum"' + (hn ? ' title="' + esc(hn) + '"' : (of ? ' title="' + esc(of) + '(공휴일 아님)"' : '')) + '><span class="dnum-n">' + d +
+          (of ? '<span class="mkt-off">휴장</span>' : '') + "</span>";
         if (d === TODAY) html += '<span class="today-pill">오늘</span>';
         html += "</div>";
-        if (of && !hasHolEv) html += '<span class="mkt-off" title="' + esc(of) + ' (공휴일 아님 · 증시 휴장)">휴장</span>';
-        if (evs.length) {
+        if (tagEvs.length) {
           html += '<div class="tags">';
-          evs.slice(0, 3).forEach(function (e) {
+          tagEvs.slice(0, 3).forEach(function (e) {
             html += '<span class="tag cat-' + esc(e.cat) + '">' + esc(e.short || e.catLabel || "") + "</span>";
           });
-          if (evs.length > 3) html += '<span class="tag cat-hol">+' + (evs.length - 3) + "건</span>";
+          if (tagEvs.length > 3) html += '<span class="tag cat-hol">+' + (tagEvs.length - 3) + "건</span>";
           html += "</div>";
         }
         html += "</button>";
