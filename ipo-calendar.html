@@ -6,7 +6,7 @@
 <meta name="description" content="국내 공모주·스팩 청약과 상장, 거래재개·변경상장 일정을 한눈에. 종목별 유통가능물량·평단가·동종 비교표까지.">
 <title>신규상장 캘린더 · 오늘의 브리핑</title>
 <link rel="stylesheet" href="assets/site.css?v=20261208">
-<link rel="stylesheet" href="assets/calendar.css?v=20261209b">
+<link rel="stylesheet" href="assets/calendar.css?v=20261209c">
 <style>
   :root{
     --ipo:#d9383a; --ipo-bg:#fdecec;
@@ -66,6 +66,7 @@
   .dnum{font-size:calc(15px * var(--fs,1));font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:2px;line-height:1.1;padding:0 1px}
   .cell.sun .dnum{color:var(--ipo)} .cell.sat .dnum{color:var(--accent)}
   .cell.hol .dnum{color:var(--ipo)}
+  .mkt-off{align-self:flex-start;font-size:calc(11.5px * var(--fs,1));font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 4px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .today-pill{font-size:calc(11px * var(--fs,1));font-weight:800;color:#fff;background:var(--today);border-radius:999px;padding:1px 4px;letter-spacing:-.02em}
   .tags{display:flex;flex-direction:column;gap:2px;min-width:0}
   .tag[data-id]{cursor:pointer;position:relative}
@@ -81,6 +82,7 @@
   .cal-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:0 0 auto}
   .cal-legend i.list,.cal-legend i.spac{background:var(--list-text);box-shadow:none}
   .cal-legend i.resume,.cal-legend i.merger{background:var(--merge-text)}
+  .cal-legend i.off{background:var(--muted)}
 
   .list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 8px;padding:0 2px}
   .list-head h2{margin:0;font-size:calc(20px * var(--fs,1));font-weight:800;letter-spacing:-.02em}
@@ -322,6 +324,7 @@
         <span><i class="list"></i>공모주 상장</span>
         <span><i class="spac"></i>스팩 상장</span>
         <span><i class="merger"></i>스팩 합병·변경상장</span>
+        <span><i class="off"></i>증시 휴장(공휴일 아님)</span>
       </div>
     </div>
     <p class="mnote" style="margin-bottom:12px">날짜를 누르면 아래 목록이 그날 일정으로 좁혀집니다. 달력에는 <b>상장일·거래재개일·변경상장일</b>만 올리고, 청약 일정과 공모가는 종목을 눌러 <b>공모 조건</b>에서 확인합니다.</p>
@@ -437,8 +440,10 @@
       (ok?'가 '+label+' <b>'+num(v.shares)+'주('+pct(v.pct)+')</b>와 같습니다.'
           :'와 '+label+' '+num(v.shares)+'주가 '+num(s-v.shares)+'주 차이납니다.')+'</p>';
   }
-  var HOLIDAYS={"2026-12-25":"성탄절","2026-12-31":"연말 휴장(증시)","2027-01-01":"신정"};
+  var HOLIDAYS={"2026-12-25":"성탄절","2027-01-01":"신정"};
+  var MKT_OFF={"2026-12-31":"연말 휴장"};
   function holName(y,m,d){var k=y+"-"+(m<10?"0"+m:m)+"-"+(d<10?"0"+d:d);return HOLIDAYS[k]||"";}
+  function offName(y,m,d){var k=y+"-"+(m<10?"0"+m:m)+"-"+(d<10?"0"+d:d);return MKT_OFF[k]||"";}
   function wd(d){ return ["일","월","화","수","목","금","토"][new Date(d+"T00:00:00").getDay()]; }
   function mmdd(d){ var p=d.split("-"); return Number(p[1])+"/"+Number(p[2]); }
 
@@ -534,7 +539,8 @@
     for(var d=1; d<=31; d++){
       var dt=new Date(2026,11,d); var w=dt.getDay();
       var hn=holName(2026,12,d);
-      var cls="cell"+((w===0)?" sun":(w===6)?" sat":"")+(hn?" hol":"")+((d<DATA.today)?" past":"")+((d===DATA.today)?" today":"")+((state.day===d)?" sel":"");
+      var of=offName(2026,12,d);
+      var cls="cell"+((w===0)?" sun":(w===6)?" sat":"")+(hn?" hol":"")+(of?" closed":"")+((d<DATA.today)?" past":"")+((d===DATA.today)?" today":"")+((state.day===d)?" sel":"");
       var list=(byDay[d]||[]).slice().sort(function(a,b){return ORDER.indexOf(a.kind)-ORDER.indexOf(b.kind);});
       var tags=list.slice(0,2).map(function(e){
         var k=e.kind; if(e.c.type==="spac"&&k==="list") k="spac";
@@ -548,8 +554,9 @@
         return '<span class="tag '+k+'" data-id="'+esc(e.c.id)+'" role="button" tabindex="0" title="'+esc(tip)+'">'+esc(nm)+sm+'</span>';
       }).join("");
       if(list.length>2) tags+='<span class="more">+'+(list.length-2)+'</span>';
-      html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="12월 '+d+'일 일정 '+(list.length)+'건">'+
-        '<span class="dnum"><span'+(hn?' title="'+esc(hn)+'"':'')+'>'+d+'</span>'+(d===DATA.today?'<span class="today-pill">오늘</span>':'')+'</span>'+
+      html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="12월 '+d+'일 일정 '+(list.length)+'건'+(of?' · '+esc(of):'')+'">'+
+        '<span class="dnum"><span'+(hn?' title="'+esc(hn)+'"':(of?' title="'+esc(of)+' (공휴일 아님)"':'')) +'>'+d+'</span>'+(d===DATA.today?'<span class="today-pill">오늘</span>':'')+'</span>'+
+        (of?'<span class="mkt-off">'+esc(of)+'</span>':'')+
         '<span class="tags">'+tags+'</span></button>';
     }
     grid.innerHTML=html; fixDates(grid);

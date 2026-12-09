@@ -19,10 +19,10 @@
   }
   var DOW = ["일", "월", "화", "수", "목", "금", "토"];
 
-  /* 공휴일·휴장일 — 달력 날짜 숫자를 일요일과 같은 빨간색으로 표시 */
+  /* 법정 공휴일만 — 달력 날짜 숫자를 일요일과 같은 빨간색으로 표시 */
   var HOLIDAYS = {
     kr: {
-      "2026-12-25": "성탄절", "2026-12-31": "연말 휴장(증시)",
+      "2026-12-25": "성탄절",
       "2027-01-01": "신정",
       "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴", "2027-02-09": "대체공휴일(설날)",
       "2027-03-01": "삼일절",
@@ -46,10 +46,20 @@
       "2027-11-25": "Thanksgiving", "2027-12-24": "Christmas Day(observed)"
     }
   };
+  /* 공휴일은 아니지만 증시가 열리지 않는 날 — 날짜 숫자는 평일 색 그대로 두고 칸 안에 휴장 표시만 붙임 */
+  var MARKET_OFF = {
+    kr: { "2026-12-31": "연말 휴장", "2027-12-31": "연말 휴장" }
+  };
+  function keyOf(Y, M, d) {
+    return Y + "-" + (M < 10 ? "0" + M : M) + "-" + (d < 10 ? "0" + d : d);
+  }
   function holName(set, Y, M, d) {
     var m = HOLIDAYS[set]; if (!m) return "";
-    var key = Y + "-" + (M < 10 ? "0" + M : M) + "-" + (d < 10 ? "0" + d : d);
-    return m[key] || "";
+    return m[keyOf(Y, M, d)] || "";
+  }
+  function offName(set, Y, M, d) {
+    var m = MARKET_OFF[set]; if (!m) return "";
+    return m[keyOf(Y, M, d)] || "";
   }
 
   function init(cfg) {
@@ -136,9 +146,12 @@
       (w.days || []).forEach(function (d) {
         var dow = new Date(Y, M - 1, d).getDay();
         var hn = holName(HS, Y, M, d);
-        var dcls = "wday-date" + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) + (hn ? " hol" : "");
+        var of = offName(HS, Y, M, d);
         var evs = byDay(d);
+        var hasHolEv = evs.some(function (e) { return e.cat === "hol"; });
+        var dcls = "wday-date" + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) + (hn ? " hol" : "");
         html += '<div class="wday"><div class="wday-head"><span class="' + dcls + '">' + M + "월 " + d + "일(" + DOW[dow] + ")" + (hn ? " · " + esc(hn) : "") + "</span>";
+        if (of && !hasHolEv) html += '<span class="mkt-off">' + esc(of) + "</span>";
         if (Number(d) === Number(state.data.today)) html += '<span class="today-pill">오늘</span>';
         html += "</div>";
         if (!evs.length) {
@@ -167,17 +180,21 @@
       for (var d = 1; d <= daysInMonth; d++) {
         var dow = (firstDow + d - 1) % 7;
         var hn = holName(HS, Y, M, d);
+        var of = offName(HS, Y, M, d);
         var cls = "cell";
         if (dow === 0) cls += " sun";
         if (dow === 6) cls += " sat";
         if (hn) cls += " hol";
+        if (of) cls += " mkt-closed";
         if (d < TODAY) cls += " past";
         if (state.selected === d) cls += " selected";
         var evs = byDay(d);
+        var hasHolEv = evs.some(function (e) { return e.cat === "hol"; });
         html += '<button type="button" class="' + cls + '" data-day="' + d + '">';
-        html += '<div class="dnum"' + (hn ? ' title="' + esc(hn) + '"' : '') + '><span>' + d + "</span>";
+        html += '<div class="dnum"' + (hn ? ' title="' + esc(hn) + '"' : (of ? ' title="' + esc(of) + '(공휴일 아님)"' : '')) + '><span>' + d + "</span>";
         if (d === TODAY) html += '<span class="today-pill">오늘</span>';
         html += "</div>";
+        if (of && !hasHolEv) html += '<span class="mkt-off">' + esc(of) + "</span>";
         if (evs.length) {
           html += '<div class="tags">';
           evs.slice(0, 3).forEach(function (e) {
