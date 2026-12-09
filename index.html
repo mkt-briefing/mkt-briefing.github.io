@@ -130,11 +130,12 @@
   .sec-hint{font-size:calc(13px * var(--fs,1)); font-weight:600; color:var(--muted); text-align:right; min-width:0; max-width:100%; margin-left:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 
   /* ── 테마 카드 ─────────────────────────────── */
-  .theme-grid{display:block}
+  /* 1·2위 / 3·4위 — 좌→우 차례로 2열 */
+  .theme-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:13px}
   .theme{
     background:var(--card); border:1px solid var(--line); border-top:3px solid var(--line-2);
     border-radius:15px; padding:12px 13px 11px; box-shadow:var(--shadow);
-    margin:0 0 13px; break-inside:avoid; -webkit-column-break-inside:avoid;
+    margin:0; min-width:0;
   }
   .theme.rank1{border-top-color:var(--gold); box-shadow:0 10px 26px rgba(156,112,21,.15)}
   .th-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px}
@@ -202,6 +203,10 @@
     .idx{grid-template-columns:repeat(3,minmax(0,1fr))}
     .idx-item:last-child{grid-column:span 3}
   }
+  /* 태블릿부터 테마 카드 2열 (1·2위 / 3·4위) */
+  @media (min-width:640px){
+    .theme-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px}
+  }
   @media (min-width:820px){
     .wrap{max-width:1180px; padding:26px 30px 30px}
     h1{font-size:38px}
@@ -230,8 +235,8 @@
     .sec-head h2{font-size:calc(22.5px * var(--fs,1))}
     .sec-head h2:before{height:18px}
     .sec-hint{font-size:calc(15px * var(--fs,1))}
-    .theme-grid{column-count:2; column-gap:16px}
-    .theme{padding:15px 16px 14px; margin-bottom:16px; border-radius:17px}
+    .theme-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+    .theme{padding:15px 16px 14px; border-radius:17px}
     .rank{font-size:calc(13px * var(--fs,1)); padding:3px 8px}
     .rank-n{font-size:calc(13px * var(--fs,1)); padding:3px 7px}
     .theme-range{font-size:calc(16.5px * var(--fs,1))}
