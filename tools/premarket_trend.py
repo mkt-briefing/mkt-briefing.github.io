@@ -18,6 +18,9 @@
   · 1500·1830·1930 은 **그 시각 야후 시세**를 '직전 정규장 종가'와 비교해 계산해 적는다
     (종목 옆 pct 는 전일 정규장 등락률이라 그 값을 그대로 옮겨 적으면 안 된다).
     야후 조회가 안 되면 JSON에 적혀 있는 live_pct 값을 쓰고, 그것도 없으면 그 칸은 비워 둔다.
+  · **18:30·19:30 실행은 같은 날 15분봉에서 앞선 슬롯(15:00·18:30)을 자동으로 채운다**
+    (그 시각이 지나쳤는데 그 실행이 없었을 때 19:30 한 번으로 세 칸을 맞추기 위해서다.
+     이미 값이 있는 칸은 지우지 않는다. 15:00 실행은 예전처럼 1830·1930 을 비운다.)
   · after 는 야후 15분봉(range=5d, includePrePost)에서 '직전에 끝난 정규장'의 마지막 정규장 봉과
     그 뒤 애프터마켓(16:00~20:00 ET) 마지막 봉을 비교해 계산한다. 미국 티커가 아니면 null.
   · refresh-close 는 야후 일봉(range=1mo)에서 '직전에 끝난 정규장'의 종가와 그 앞 정규장 종가를
@@ -40,6 +43,9 @@ KST = ZoneInfo("Asia/Seoul")
 
 SLOTS = ("after", "1500", "1830", "1930")
 LABELS = {"after": "애프터", "1500": "15시", "1830": "18:30", "1930": "19:30"}
+# 같은 날 안의 시각 슬롯(15분봉에서 되살릴 수 있는 칸)과 그 KST 시각
+SLOT_ORDER = ("1500", "1830", "1930")
+SLOT_TIMES = {"1500": (15, 0), "1830": (18, 30), "1930": (19, 30)}
 
 SYMBOL_MAP = {"SKHY": "000660.KS"}
 
@@ -256,6 +262,38 @@ def after_pct(sym, ref_date=None):
     return None
 
 
+def slot_pcts(sym, timeout=12):
+    """당일(KST) 15:00·18:30·19:30 시점의 '전일 정규장 종가 대비' 등락률을 야후 15분봉에서 계산한다.
+
+    19:30 한 번만 돌려도 15:00·18:30 칸을 되살릴 수 있게 하는 계산입니다.
+    15분봉이 없는 시각은 그 직전 봉의 종가를 쓴니다(데이터가 아예 없으면 그 칸은 빠짐).
+    """
+    info = prev_close_info(sym)
+    base = info["close"] if info else None
+    if not base:
+        return {}
+    bars = yahoo_bars(sym)
+    if not bars:
+        return {}
+    today = datetime.datetime.now(KST).date()
+    out = {}
+    for key in SLOT_ORDER:
+        hh, mm = SLOT_TIMES[key]
+        target = datetime.datetime.combine(today, datetime.time(hh, mm), KST)
+        last = None
+        for et, c in bars:
+            kt = et.astimezone(KST)
+            if kt.date() != today:
+                continue
+            if kt <= target:
+                last = c
+            else:
+                break
+        if last is not None:
+            out[key] = round((last / base - 1) * 100, 2)
+    return out
+
+
 def stocks_of(data):
     for th in data.get("themes") or []:
         for s in th.get("stocks") or []:
@@ -346,6 +384,8 @@ def restore_same_day(data, session):
 def apply_slot(data, slot):
     """지금 시세의 '전일 정규장 종가 대비' 등락률을 그 칸에 적는다.
 
+    18:30·19:30 실행에서는 같은 날 15분봉에서 앞선 슬롯(15:00·18:30) 값을 함께 계산해
+    비어 있는 칸을 채운다(이미 값이 있는 칸은 보존).
     종목 옆 pct 는 전일 정규장 등락률이라 그 값을 옮겨 적지 않고, 야후에서 지금 시세를 새로 받아
     '직전 정규장 종가'와 비교한다(조회 실패 시 JSON의 live_pct, 그것도 없으면 그 칸은 비운다).
     """
@@ -355,10 +395,18 @@ def apply_slot(data, slot):
         if sym and sym not in seen:
             seen.add(sym)
             todo.append((s, sym))
+    want_past = slot in SLOT_ORDER and SLOT_ORDER.index(slot) > 0
+
+    def _probe(sym):
+        got = {"live": live_change(sym), "slots": {}}
+        if want_past:
+            got["slots"] = slot_pcts(sym)
+        return got
+
     got = {}
     if todo:
         pool = ThreadPoolExecutor(max_workers=min(10, len(todo)))
-        futs = {pool.submit(live_change, sym): sym for _, sym in todo}
+        futs = {pool.submit(_probe, sym): sym for _, sym in todo}
         for f, sym in futs.items():
             try:
                 got[sym] = f.result()
@@ -367,6 +415,7 @@ def apply_slot(data, slot):
         pool.shutdown(wait=True)
 
     n = 0
+    filled = 0
     for s in stocks_of(data):
         tr = s.get("trend")
         if not isinstance(tr, dict):
@@ -375,17 +424,23 @@ def apply_slot(data, slot):
         for k in SLOTS:
             tr.setdefault(k, None)
         sym = symbol_of(s)
-        v = got.get(sym) if sym else None
+        payload = got.get(sym) if sym else None
+        v = (payload or {}).get("live")
         if v is None:
             v = num(s.get("live_pct"))
-        if v is None:
-            continue
-        tr[slot] = cell(v)
-        if slot == "1500":          # 하루의 첫 기록 — 이전 날 애프터·프리장 값은 비운다
-            tr["1830"] = None
-            tr["1930"] = None
-        n += 1
-    return n
+        if v is not None:
+            tr[slot] = cell(v)
+            if slot == "1500":          # 하루의 첫 기록 — 이전 날 애프터·프리장 값은 비운다
+                tr["1830"] = None
+                tr["1930"] = None
+            n += 1
+        # 앞선 시각 슬롯: 비어 있으면 15분봉에서 계산한 값으로 채운다(있으면 보존)
+        for k in (SLOT_ORDER[:SLOT_ORDER.index(slot)] if want_past else ()):
+            pv = ((payload or {}).get("slots") or {}).get(k)
+            if pv is not None and tr.get(k) is None:
+                tr[k] = cell(pv)
+                filled += 1
+    return n, filled
 
 
 def table(data):
@@ -491,9 +546,11 @@ def main():
         if not args.no_after:
             ref = (datetime.date.fromisoformat(args.ref_date) if args.ref_date else None)
             fill_after(data, only_missing=True, ref_date=ref)
-        n = apply_slot(data, args.slot)
+        n, filled = apply_slot(data, args.slot)
         cleared = " (1830·1930 비움)" if args.slot == "1500" else ""
         print(f"{LABELS[args.slot]} 등락률 {n}건 기록{cleared}")
+        if filled:
+            print(f"앞선 시각 슬롯(15:00·18:30) 자동 복원 {filled}칸")
 
     print(table(data))
     if args.dry_run:
