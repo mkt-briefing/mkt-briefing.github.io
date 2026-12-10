@@ -367,6 +367,7 @@
   /* ── 달력 ── */
   function renderMonth(){
     var y = D.year, m = D.month;
+    var k = new Date(Date.now()+9*3600000); if(k.getUTCFullYear()===y&&(k.getUTCMonth()+1)===m) D.today=k.getUTCDate();
     var first = new Date(y, m-1, 1), lead = first.getDay();
     var last = new Date(y, m, 0).getDate();
     var cells = [];
