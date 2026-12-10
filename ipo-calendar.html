@@ -532,6 +532,7 @@
 
   function renderMonth(){
     var grid=q("#grid"); if(!grid) return;
+    var k=new Date(Date.now()+9*3600000);if(k.getUTCFullYear()===DATA.year&&(k.getUTCMonth()+1)===DATA.month)DATA.today=k.getUTCDate();
     var ev=allEvents().filter(function(e){return matchFilter(e.c,state.filter);});
     var byDay={};
     ev.forEach(function(e){ var d=Number(e.date.split("-")[2]); (byDay[d]=byDay[d]||[]).push(e); });
