@@ -257,7 +257,7 @@
       <button type="button" class="chip" data-filter="risk">⛔ 투자위험</button>
       <button type="button" class="chip" data-filter="warn">🚨 투자경고</button>
       <button type="button" class="chip" data-filter="heat">🔥 단기과열</button>
-      <button type="button" class="chip" data-filter="heatNotice">🔥 과열예고</button>
+      <button type="button" class="chip" data-filter="heatNotice">🌡️ 과열예고</button>
       <button type="button" class="chip" data-filter="notice">🟠 지정예고</button>
     </div>
     <input class="find" id="find" type="search" placeholder="종목명·코드 검색" autocomplete="off">
@@ -272,7 +272,8 @@
         <span><i class="risk"></i>⛔ 투자위험 지정</span>
         <span><i class="notice"></i>🟠 지정예고</span>
         <span><i class="release"></i>🔓 해제 심사 시작</span>
-        <span><i class="heat"></i>🔥 단기과열 발동·해제·예고</span>
+        <span><i class="heat"></i>🔥 단기과열 발동·해제</span>
+        <span><i class="heatNotice"></i>🌡️ 과열예고</span>
       </div>
     </div>
     <p class="mnote" style="margin-bottom:12px">날짜의 여백을 누르면 그날 일정만 아래 목록에 모입니다. 종목 이름을 누르면 상세가 열립니다. <b>12/31은 공휴일은 아니지만 증시가 쉬는 날</b>이라 날짜 옆에 <span style="color:var(--warn);font-weight:800">휴장</span>을 붙였습니다.</p>
@@ -293,7 +294,7 @@
   </div>
 
   <div class="jan">
-    <h2>🔥 단기과열 지정예고 <span class="cnt" id="heatNoticeCnt"></span></h2>
+    <h2>🌡️ 단기과열 지정예고 <span class="cnt" id="heatNoticeCnt"></span></h2>
     <p class="lead">아직 단일가가 아닙니다. 예고일부터 10거래일 안에 요건을 채우면 그 다음 거래일부터 3거래일 30분 단일가가 걸립니다. 종가가 <b>회피 기준가</b> 이하(또는 미만)로 마감하면 그날은 걸리지 않습니다.</p>
     <div id="heatNoticeBody"></div>
   </div>
@@ -366,10 +367,10 @@
   function wd(dt){ return ["일","월","화","수","목","금","토"][new Date(dt+"T00:00:00").getDay()]; }
   function key(y,m,d){ return y+"-"+(m<10?"0"+m:m)+"-"+(d<10?"0"+d:d); }
   function evLabel(e){
-    return {warn:"🚨 경고지정", risk:"⛔ 위험지정", notice:"🟠 경고예고", release:"🔓 해제심사", heat:"🔥 과열발동", heatEnd:"🔥 과열종료", heatHeal:"🔥 과열해제", heatNotice:"🔥 과열예고"}[e.kind]||e.kind;
+    return {warn:"🚨 경고지정", risk:"⛔ 위험지정", notice:"🟠 경고예고", release:"🔓 해제심사", heat:"🔥 과열발동", heatEnd:"🔥 과열종료", heatHeal:"🔥 과열해제", heatNotice:"🌡️ 과열예고"}[e.kind]||e.kind;
   }
   function evShort(e){
-    return {warn:"🚨 ", risk:"⛔ ", notice:"🟠 ", release:"🔓 ", heat:"🔥 ", heatEnd:"🔥 ", heatHeal:"🔥 ", heatNotice:"🔥 "}[e.kind]||"";
+    return {warn:"🚨 ", risk:"⛔ ", notice:"🟠 ", release:"🔓 ", heat:"🔥 ", heatEnd:"🔥 ", heatHeal:"🔥 ", heatNotice:"🌡️ "}[e.kind]||"";
   }
   function byCode(code){
     var all = (D.stocks||[]).concat(D.preNotice||[]).concat(D.overheat||[]).concat(D.overheatNotice||[]);
