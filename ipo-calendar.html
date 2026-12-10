@@ -353,7 +353,7 @@
   </div>
 
   <div class="note-card">
-    <h3>12월 공모 철회 2건</h3>
+    <h3>12월 공모 철회 <span id="wdCount">3</span>건</h3>
     <ul id="wdBody"></ul>
   </div>
 
@@ -641,6 +641,7 @@
     q("#wdBody").innerHTML=(DATA.withdrawn||[]).map(function(w){
       return '<li><b>'+esc(w.name)+'</b> — '+esc(w.note)+'</li>';
     }).join("");
+    var _wc=q("#wdCount"); if(_wc) _wc.textContent=(DATA.withdrawn||[]).length;
   }
 
   // ── 모달 ──
