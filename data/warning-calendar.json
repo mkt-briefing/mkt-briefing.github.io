@@ -9,7 +9,7 @@
  "stats": {
   "warning": 28,
   "risk": 1,
-  "notice": 5,
+  "notice": 0,
   "overheat": 3,
   "heatNotice": 11,
   "releaseReady": 2,
@@ -1380,138 +1380,7 @@
    "status": "심사 대기 (D+1일째)"
   }
  ],
- "preNotice": [
-  {
-   "code": "438700",
-   "name": "버넥트",
-   "market": "코스닥",
-   "noticeDate": "2026-12-11",
-   "disclosure": "2026-12-10",
-   "level": "예고",
-   "levelLabel": "투자경고 지정예고",
-   "bars": 137,
-   "close": 1584,
-   "closeDate": "2026-12-11",
-   "chg": -6.16,
-   "status": "지정예고 중",
-   "judgeIfDesignated": "2026-12-28",
-   "reason": {
-    "disclosure": "2026-12-10",
-    "close": 1688,
-    "r5": 52.2,
-    "r15": 48.9,
-    "at_high": true,
-    "base5": 1109,
-    "base15": 1134
-   },
-   "text": "2026-12-11 지정예고 · 2026-12-14 지정 심사",
-   "noticeNext": "2026-12-14"
-  },
-  {
-   "code": "065170",
-   "name": "비엘팜텍",
-   "market": "코스닥",
-   "noticeDate": "2026-12-11",
-   "disclosure": "2026-12-10",
-   "level": "예고",
-   "levelLabel": "투자경고 지정예고",
-   "bars": 137,
-   "close": 1470,
-   "closeDate": "2026-12-11",
-   "chg": -17.55,
-   "status": "지정예고 중",
-   "judgeIfDesignated": "2026-12-28",
-   "reason": {
-    "disclosure": "2026-12-10",
-    "close": 1783,
-    "r5": 18.1,
-    "r15": 32.2,
-    "at_high": true,
-    "base5": 1510,
-    "base15": 1349
-   },
-   "text": "2026-12-11 지정예고 · 2026-12-14 지정 심사",
-   "noticeNext": "2026-12-14"
-  },
-  {
-   "code": "010280",
-   "name": "아이티센엔텍",
-   "market": "코스닥",
-   "noticeDate": "2026-12-11",
-   "disclosure": "2026-12-10",
-   "level": "예고",
-   "levelLabel": "투자경고 지정예고",
-   "bars": 137,
-   "close": 9840,
-   "closeDate": "2026-12-11",
-   "chg": -9.56,
-   "status": "지정예고 중",
-   "judgeIfDesignated": "2026-12-28",
-   "reason": {
-    "disclosure": "2026-12-10",
-    "close": 10880,
-    "r5": 63.9,
-    "r15": 78.1,
-    "at_high": true,
-    "base5": 6640,
-    "base15": 6110
-   },
-   "text": "2026-12-11 지정예고 · 2026-12-14 지정 심사",
-   "noticeNext": "2026-12-14"
-  },
-  {
-   "code": "239340",
-   "name": "이스트에이드",
-   "market": "코스닥",
-   "noticeDate": "2026-12-11",
-   "disclosure": "2026-12-10",
-   "level": "예고",
-   "levelLabel": "투자경고 지정예고",
-   "bars": 137,
-   "close": 3250,
-   "closeDate": "2026-12-11",
-   "chg": 30.0,
-   "status": "지정예고 중",
-   "judgeIfDesignated": "2026-12-28",
-   "reason": {
-    "disclosure": "2026-12-10",
-    "close": 2500,
-    "r5": 54.6,
-    "r15": 47.1,
-    "at_high": true,
-    "base5": 1617,
-    "base15": 1699
-   },
-   "text": "2026-12-11 지정예고 · 2026-12-14 지정 심사",
-   "noticeNext": "2026-12-14"
-  },
-  {
-   "code": "289220",
-   "name": "자이언트스텝",
-   "market": "코스닥",
-   "noticeDate": "2026-12-11",
-   "disclosure": "2026-12-10",
-   "level": "예고",
-   "levelLabel": "투자경고 지정예고",
-   "bars": 137,
-   "close": 2155,
-   "closeDate": "2026-12-11",
-   "chg": 8.07,
-   "status": "지정예고 중",
-   "judgeIfDesignated": "2026-12-28",
-   "reason": {
-    "disclosure": "2026-12-10",
-    "close": 1994,
-    "r5": 64.1,
-    "r15": 59.0,
-    "at_high": true,
-    "base5": 1215,
-    "base15": 1254
-   },
-   "text": "2026-12-11 지정예고 · 2026-12-14 지정 심사",
-   "noticeNext": "2026-12-14"
-  }
- ],
+ "preNotice": [],
  "overheat": [
   {
    "code": "136540",
@@ -2141,36 +2010,6 @@
   },
   {
    "date": "2026-12-11",
-   "kind": "notice",
-   "code": "438700",
-   "name": "버넥트"
-  },
-  {
-   "date": "2026-12-11",
-   "kind": "notice",
-   "code": "065170",
-   "name": "비엘팜텍"
-  },
-  {
-   "date": "2026-12-11",
-   "kind": "notice",
-   "code": "010280",
-   "name": "아이티센엔텍"
-  },
-  {
-   "date": "2026-12-11",
-   "kind": "notice",
-   "code": "239340",
-   "name": "이스트에이드"
-  },
-  {
-   "date": "2026-12-11",
-   "kind": "notice",
-   "code": "289220",
-   "name": "자이언트스텝"
-  },
-  {
-   "date": "2026-12-11",
    "kind": "release",
    "code": "078590",
    "name": "휴림에이텍"
@@ -2402,9 +2241,10 @@
   "2027-12-31": "연말 휴장"
  },
  "sources": [
-  "한국거래소 시장경보종목 현황 (10bagger.market 자동수집, asOf 2026-12-11)",
+  "한국거래소 시장경보종목 현황 (10bagger.market 자동수집, asOf 2026-12-11 — 12/11 종가 반영)",
   "매동(maedong.kr) 단기과열 종목 — 기준일 2026-12-11",
   "케이워치(kwatch.kr) 단기과열 지정예고 — 2026-12-09 기준(하루 1회 오전 갱신, 당일 공시분은 다음 날 반영)",
+  "CML(changemylife925.com) 투자경고 지정예고 — 2026-12-10 21:17 기준(24시간 이상 경과 안내), 12/11 지정 심사분 결과는 미반영",
   "한국거래소 KIND 시장조치 공시 (투자경고종목 지정·지정예고, 단기과열종목 지정예고) — 12/11 접속 차단(403)",
   "시장감시위원회 — 투자경고·투자위험·단기과열 제도 안내",
   "네이버 금융 일봉(종가·거래량) — 2026-12-11 종가"
