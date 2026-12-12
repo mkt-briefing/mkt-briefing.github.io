@@ -143,7 +143,7 @@
   .brk .f{color:var(--vio); font-weight:800; white-space:nowrap}
   .brk .f b{font-family:"JetBrains Mono",monospace}
 
-  /* ── 전일 상한가 창구 전환 ─────────────────────────── */
+  /* ── 상한가 창구분석 (전일 상한가 매수창구가 다음 날 어떻게 됐나) ─── */
   .flipbox{border:1px solid var(--line); border-radius:16px; background:var(--card); overflow:hidden}
   .flipbox .fhead{padding:11px 14px 2px; font-size:calc(16.5px * var(--fs,1)); font-weight:900; letter-spacing:-.01em}
   .flipbox .fh{padding:1px 14px 9px; font-size:calc(13px * var(--fs,1)); color:var(--muted); font-weight:700;
@@ -246,7 +246,7 @@
 
   <div class="tabs" id="tabs" role="tablist">
     <button class="tab on" data-tab="today" role="tab" aria-selected="true"><b><i>🔥</i>오늘 상한가·특징주</b><small><span class="n" id="nToday">0</span> · 09:00~</small></button>
-    <button class="tab" data-tab="flip" role="tab" aria-selected="false"><b><i>🔁</i>창구 전환</b><small><span class="n" id="nFlip">0</span> · 전일 상한가</small></button>
+    <button class="tab" data-tab="flip" role="tab" aria-selected="false"><b><i>🔁</i>상한가 창구분석</b><small><span class="n" id="nFlip">0</span> · 전일 상한가</small></button>
     <button class="tab" data-tab="after" role="tab" aria-selected="false"><b><i>🌙</i>애프터마켓 급등</b><small><span class="n" id="nAfter">0</span> · 15:40~</small></button>
   </div>
 
@@ -379,7 +379,7 @@
     return '<div class="mat">'+t+'</div>';
   }
 
-  /* ── 창구·전일 상한가 창구 전환 ─────────────── */
+  /* ── 창구·상한가 창구분석 ─────────────── */
   // 상한가 종목 행 한 줄: 창구 매수 NH +86만 · 미래 +20만 | 매도 삼성 -19만
   //  순매수 창구는 **전부** 보여 준다(4~5곳이면 자연스럽게 줄바꿈).
   function brokerLine(b){
@@ -433,7 +433,7 @@
     var compare = p.mode==="compare";
     var c = p.counts||{};
     var h='<div class="flipbox'+(flat?" flat":"")+'">';
-    if(!flat) h+='<div class="fhead">🔁 전일 상한가 창구 전환</div>';
+    if(!flat) h+='<div class="fhead">🔁 전일 상한가 창구분석</div>';
     h+='<div class="fh">'+(compare
       ? '<b>'+esc(mdShort(p.prevDate))+'</b> 상한가 '+comma(c.stocks||0)+'종목의 <b>매수(순매수) 창구</b>가 <b>'+esc(mdShort(p.compareDate))+'</b>에 어떻게 됐는지'
       : '<b>'+esc(mdShort(p.prevDate))+'</b> 상한가 '+comma(c.stocks||0)+'종목의 창구 — 휴장·장 시작 전이거나 오늘 창구 자료를 받지 못해 비교하지 않았습니다')+'</div>';
@@ -528,10 +528,10 @@
     var c = p.counts||{};
     var sub = (p.prevDate ? mdShort(p.prevDate)+" 상한가 " : "전일 상한가 ")+n+"종목";
     if(compare) sub += " · 매도 전환 "+(c.flip||0);
-    var h = '<div class="sec-head"><h2>🔁 전일 상한가 창구 전환</h2>'+
+    var h = '<div class="sec-head"><h2>🔁 상한가 창구분석</h2>'+
       '<span class="hint">'+esc(sub)+' · 종목을 누르면 차트</span></div>';
     if(!n){
-      return h+'<div class="empty"><b>아직 창구 전환 자료가 없습니다</b>'+
+      return h+'<div class="empty"><b>아직 상한가 창구분석 자료가 없습니다</b>'+
         '전일 상한가로 마감한 종목의 당일 매수 창구를 모아, 다음 날 그 창구가 매도로 돌아섰는지 보여 주는 자리입니다. 장이 열려 창구 자료가 쌓이면 여기에 바로 뜨는 경우가 있습니다.</div>';
     }
     return h + prevBlock(p, true);
@@ -576,7 +576,7 @@
       "큰 숫자는 실시간 현재가(애프터마켓 체결가)와 전일 대비 등락률, 아래 보조줄의 '정규장 마감'·'정규장 대비'는 15:30 종가 기준입니다. " +
       "애프터 거래대금은 15:30 이후 1분봉 체결만 합산한 값(정규장+애프터 누적 아님)입니다. " +
       "🔥 탭의 창구 = 네이버 증권 당일 누적 상위 거래원으로, 매수는 순매수(+) 창구 전부·매도는 상위 3곳입니다. " +
-      "🔁 탭은 전일 상한가 종목의 매수 창구가 다음 날 매도로 돌아섰는지, 장초반 09:00~09:25 3분 간격 창구 흐름과 함께 보여 줍니다. " +
+      "🔁 상한가 창구분석 탭은 전일 상한가 종목의 매수 창구가 다음 날 매도로 돌아섰는지, 장초반 09:00~09:25 3분 간격 창구 흐름과 함께 보여 줍니다. " +
       "🌙 탭은 정규장 종가 대비 +3% 더 오르고 애프터 대금 1억↑·하루 누적 10억↑인 종목만 담습니다(상한가 예외). " +
       "NXT 애프터마켓 15:40~20:00 · KRX 애프터마켓 16:00~20:00, 다음 날 08:00 NXT 프리마켓은 NXT 매매체결대상만 거래됩니다.";
   }
