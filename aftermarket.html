@@ -79,8 +79,8 @@
     .tab.on{background:var(--board-2); border-color:rgba(255,255,255,.22)}
   }
 
-  .sec-head{display:flex; align-items:baseline; gap:8px; padding:16px 2px 8px; border-bottom:1px solid var(--line); margin-bottom:10px}
-  .sec-head h2{margin:0; font-size:calc(19.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em}
+  .sec-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding:16px 2px 8px; border-bottom:1px solid var(--line); margin-bottom:10px}
+  .sec-head h2{margin:0; font-size:calc(19.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; word-break:keep-all}
   .sec-head .hint{margin-left:auto; font-size:calc(13px * var(--fs,1)); color:var(--muted)}
 
   .chiprow{display:flex; gap:6px; overflow-x:auto; padding:0 0 2px; margin-bottom:9px; scrollbar-width:none}
