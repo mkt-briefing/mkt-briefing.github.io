@@ -19,6 +19,17 @@
   }
   var DOW = ["일", "월", "화", "수", "목", "금", "토"];
 
+  /* 정책 일정의 대표 관련 상장사 — '대표주' 라벨 + 종목 칩(길면 자동 줄바꿈) */
+  function stocksHtml(list) {
+    if (!list || !list.length) return "";
+    var h = '<div class="ev-stocks"><span class="ev-stocks-lb">대표주</span>';
+    list.forEach(function (s) {
+      var us = /^[A-Za-z]/.test(String(s));
+      h += '<span class="ev-stock' + (us ? " ev-stock-us" : "") + '">' + esc(s) + "</span>";
+    });
+    return h + "</div>";
+  }
+
   /* 실적 일정의 기업 블록 — 주요 사업과 국내 대표 관련주 */
   function companiesHtml(list) {
     if (!list || !list.length) return "";
@@ -202,6 +213,7 @@
             if (e.time) html += '<div class="ev-meta">' + esc(e.time) + "</div>";
             if (e.note) html += '<div class="ev-note">' + esc(e.note) + "</div>";
             if (e.impact) html += '<span class="ev-impact">관련 업종 · ' + esc(e.impact) + "</span>";
+            html += stocksHtml(e.stocks);
             html += companiesHtml(e.companies);
             html += "</div></div>";
           });
@@ -298,6 +310,7 @@
         html += '<div class="ev-meta">' + M + "/" + e.day + (e.wd ? "(" + esc(e.wd) + ")" : "") + (e.time ? " · " + esc(e.time) : "") + "</div>";
         if (e.note) html += '<div class="ev-note">' + esc(e.note) + "</div>";
         if (e.impact) html += '<span class="ev-impact">관련 업종 · ' + esc(e.impact) + "</span>";
+        html += stocksHtml(e.stocks);
         html += companiesHtml(e.companies);
         html += "</div></div>";
       });

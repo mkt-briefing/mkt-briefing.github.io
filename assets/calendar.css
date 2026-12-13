@@ -145,6 +145,12 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
 .ev-note{font-size:calc(15px * var(--fs,1));color:var(--ink);margin-top:4px;opacity:.9}
 .ev-impact{display:inline-block;margin-top:4px;font-size:calc(13px * var(--fs,1));font-weight:600;color:var(--muted);background:var(--chip);padding:2px 7px;border-radius:6px}
 
+/* 정책 일정 — 대표 관련 상장사 칩 */
+.ev-stocks{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
+.ev-stocks-lb{font-size:calc(12px * var(--fs,1));font-weight:700;color:var(--muted);white-space:nowrap}
+.ev-stock{font-size:calc(12.5px * var(--fs,1));font-weight:700;color:var(--kr);background:var(--kr-bg);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.ev-stock-us{color:var(--us);background:var(--us-bg)}
+
 /* 실적 일정 — 기업 주요 사업 · 국내 대표 관련주 */
 .ev-cos{margin-top:8px;display:flex;flex-direction:column;gap:7px}
 .ev-co{background:var(--chip);border-left:3px solid var(--earn);border-radius:9px;padding:7px 9px 8px}
