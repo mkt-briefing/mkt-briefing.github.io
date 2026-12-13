@@ -96,12 +96,26 @@
   .row:hover{background:var(--chip)}
   .row.lim{background:linear-gradient(90deg,var(--gold-bg),transparent 72%)}
   .r-l{min-width:0; overflow-wrap:anywhere}
+  /* 배지·창구·재료는 두 칸 아래 전폭으로 — 오른쪽 숫자 칸이 넓어져도 설명 줄이 좁아지지 않게 */
+  .r-x{grid-column:1/-1; min-width:0}
+  .r-x .sub2{margin-top:0}
   .nm{font-size:calc(19px * var(--fs,1)); font-weight:800; letter-spacing:-.01em; white-space:normal; word-break:keep-all; overflow-wrap:anywhere}
-  .cd{font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--muted);
-    background:var(--chip); border-radius:5px; padding:1px 5px; margin-left:5px; vertical-align:2px}
+  .cd{font-family:"JetBrains Mono",monospace; font-size:calc(12px * var(--fs,1)); font-weight:700; color:var(--muted);
+    background:var(--chip); border-radius:5px; padding:1px 3px; margin-left:3px; vertical-align:2px; white-space:nowrap}
   .r-r{text-align:right; min-width:0}
   .pct{font-family:"JetBrains Mono",monospace; font-size:calc(19.5px * var(--fs,1)); font-weight:800; letter-spacing:-.03em; white-space:nowrap; line-height:1.15}
   .px{font-family:"JetBrains Mono",monospace; font-size:calc(14.5px * var(--fs,1)); color:var(--muted); font-weight:700; white-space:nowrap}
+  /* 정규장 종가와 현재가가 다를 때 — 오른쪽을 [정규 | 현재] 두 칸으로 나눠 나란히 비교 */
+  .cmp{display:flex; align-items:flex-start; justify-content:flex-end; gap:6px; min-width:0}
+  .cmp-c{display:flex; flex-direction:column; align-items:flex-end; min-width:0; line-height:1.16}
+  .cmp-l{font-size:calc(11.5px * var(--fs,1)); font-weight:900; letter-spacing:.02em; color:var(--muted);
+    line-height:1.45; margin-bottom:1px}
+  .cmp-c.cur{padding-left:6px; border-left:1px solid var(--line)}
+  .cmp-c.cur .cmp-l{color:var(--ink)}
+  .cmp-c .pct{font-size:calc(16px * var(--fs,1)); letter-spacing:-.02em}
+  .cmp-c.cur .pct{font-size:calc(18.5px * var(--fs,1))}
+  .cmp-c .px{font-size:calc(13px * var(--fs,1))}
+  .cmp-c.cur .px{font-size:calc(14px * var(--fs,1))}
   .sub2{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:4px; min-width:0}
   .bdg{font-style:normal; font-size:calc(13px * var(--fs,1)); font-weight:900; border-radius:5px; padding:1px 5px; white-space:nowrap}
   .bdg.limit{color:#7a4c00; background:var(--gold-bg); border:1px solid var(--gold-line)}
@@ -197,6 +211,10 @@
     .nm{font-size:calc(19.5px * var(--fs,1))}
     .pct{font-size:calc(20.5px * var(--fs,1))}
     .px{font-size:calc(16.5px * var(--fs,1))}
+    .cmp-c .pct{font-size:calc(17.5px * var(--fs,1))}
+    .cmp-c.cur .pct{font-size:calc(20px * var(--fs,1))}
+    .cmp-c .px{font-size:calc(13.5px * var(--fs,1))}
+    .cmp-c.cur .px{font-size:calc(15px * var(--fs,1))}
     .regline{font-size:calc(16px * var(--fs,1))}
     .regline .addbig{font-size:calc(18px * var(--fs,1))}
     .mat{font-size:calc(18px * var(--fs,1)); line-height:1.7; padding:8px 11px}
@@ -260,8 +278,8 @@
 </div>
 
 <footer class="site-foot">
-  시세는 네이버 증권·넥스트레이드 공개 자료이며, 큰 숫자는 실시간 현재가(애프터마켓 체결가)·전일 대비 등락률,
-  '정규장 마감'·'정규장 대비'는 15:30 정규장 종가 기준입니다.
+  시세는 네이버 증권·넥스트레이드 공개 자료이며, 오른쪽 숫자는 실시간 현재가(애프터마켓 체결가)·전일 대비 등락률,
+  정규장 종가와 다를 때는 '정규'(15:30 종가)와 '현재'를 나란히 보여 줍니다. '정규장 대비'도 15:30 정규장 종가 기준입니다.
   애프터 거래대금은 15:30 이후 1분봉 체결만 합산한 값입니다.
   '애프터마켓 급등' 탭은 정규장 종가보다 +3% 더 오르고 애프터 대금 1억 원↑·하루 누적 10억 원↑인 종목만 담습니다(상한가 예외).
   공개된 정보만 담는 페이지입니다.<br>© mkt-briefing
@@ -450,20 +468,27 @@
 
   function rowToday(x){
     var tk = tickerOf(x);
-    // 머리 숫자는 실시간 현재가(애프터마켓 체결가) — 정규장 15:30 종가와 다를 때만 아래에 병기
-    var regLine = (x.regClose && x.price && Number(x.regClose)!==Number(x.price))
-      ? '<div class="regline"><span class="regsub">정규장 마감 '+comma(x.regClose)+'원 <b>('+pct(x.regPct)+')</b></span></div>' : "";
+    // 오른쪽 숫자 — 정규장 15:30 종가와 현재가(애프터마켓 체결가)가 다르면 [정규 | 현재]를 나란히, 같으면 현재가 한 번만
+    var diff = !!(x.regClose && x.price && Number(x.regClose)!==Number(x.price));
+    var right = diff
+      ? '<div class="r-r"><div class="cmp">'+
+          '<div class="cmp-c reg"><span class="cmp-l">정규</span>'+
+            '<div class="pct '+cls(x.regPct)+'">'+pct(x.regPct)+'</div>'+
+            '<div class="px">'+won(x.regClose)+'</div></div>'+
+          '<div class="cmp-c cur"><span class="cmp-l">현재</span>'+
+            '<div class="pct '+cls(x.pct)+'">'+pct(x.pct)+'</div>'+
+            '<div class="px">'+won(x.price)+'</div></div>'+
+        '</div></div>'
+      : '<div class="r-r">'+
+          '<div class="pct '+cls(x.pct)+'">'+pct(x.pct)+'</div>'+
+          '<div class="px">'+won(x.price)+'</div>'+
+        '</div>';
     return '<div class="row'+(x.limitUp?" lim":"")+'"'+(tk?' data-ticker="'+esc(tk)+'" data-name="'+esc(x.name)+'"':"")+'>'+
-      '<div class="r-l">'+
-        '<div class="nm">'+esc(x.name)+'<span class="cd">'+esc(x.code||"")+'</span></div>'+
+      '<div class="r-l"><div class="nm">'+esc(x.name)+'<span class="cd">'+esc(x.code||"")+'</span></div></div>'+
+      right+
+      '<div class="r-x">'+
         '<div class="sub2">'+(x.badges||[]).map(badge).join("")+nxtBadge(x)+'<span class="px">대금 '+eok(x.value)+'</span></div>'+
-        regLine+
-        brokerLine(x.brokers)+
-        matLine(x)+
-      '</div>'+
-      '<div class="r-r">'+
-        '<div class="pct '+cls(x.pct)+'">'+pct(x.pct)+'</div>'+
-        '<div class="px">'+won(x.price)+'</div>'+
+        brokerLine(x.brokers)+matLine(x)+
       '</div>'+
     '</div>';
   }
@@ -575,7 +600,7 @@
 
     document.getElementById("foot").innerHTML =
       (d.note?esc(d.note)+"<br>":"") +
-      "큰 숫자는 실시간 현재가(애프터마켓 체결가)와 전일 대비 등락률, 아래 보조줄의 '정규장 마감'·'정규장 대비'는 15:30 종가 기준입니다. " +
+      "큰 숫자는 실시간 현재가(애프터마켓 체결가)와 전일 대비 등락률, 정규장 종가와 다르면 '정규'(15:30 종가)와 '현재'를 나란히 표시합니다. '정규장 대비'는 15:30 종가 기준입니다. " +
       "애프터 거래대금은 15:30 이후 1분봉 체결만 합산한 값(정규장+애프터 누적 아님)입니다. " +
       "🔥 탭의 창구 = 네이버 증권 당일 누적 상위 거래원으로, 매수는 순매수(+) 창구 전부·매도는 상위 3곳입니다. " +
       "🔁 상한가 창구분석 탭은 전일 상한가 종목의 매수 창구가 다음 날 매도로 돌아섰는지, 장초반 09:00~09:25 3분 간격 창구 흐름과 함께 보여 줍니다. " +
