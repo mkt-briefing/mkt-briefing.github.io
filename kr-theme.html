@@ -431,8 +431,7 @@
     document.getElementById("foot").innerHTML =
       (d.note?esc(d.note)+"<br>":"") +
       "브리핑 정리 " + esc(String(d.updated||"").replace("T"," ").slice(0,16)) +
-      " · 피클이 자동으로 정리합니다. " +
-      (d.next?'<span class="next">'+esc(d.next)+'</span>':"");
+      (d.next?' <span class="next">'+esc(d.next)+'</span>':"");
   }
 
   render(KR_THEME_DATA);
