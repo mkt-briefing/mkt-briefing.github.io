@@ -501,7 +501,22 @@
       : '<span class="px">애프터 '+comma(x.afterVol||0)+'주 · '+eok(x.afterValue)+'</span>';
     var dv = x.dayValue ? '<span class="px">하루 누적 '+eok(x.dayValue)+'</span>' : "";
     var thin = x.thin ? '<i class="bdg thin">체결 적음</i>' : "";
-    // 머리 숫자 = 현재가·전일 대비 등락률, 아래 = 정규장 종가 대비 얼마나 더 올랐는지(강조 칩)
+    // 오른쪽 숫자 — 정규장 15:30 종가와 현재가(애프터마켓 체결가)가 다르면 [정규 | 현재]를 나란히, 같으면 현재가 한 번만
+    var diff = !!(x.regClose && x.afterPrice && Number(x.regClose)!==Number(x.afterPrice));
+    var right = diff
+      ? '<div class="r-r"><div class="cmp">'+
+          '<div class="cmp-c reg"><span class="cmp-l">정규</span>'+
+            '<div class="pct '+cls(x.dayPct)+'">'+pct(x.dayPct)+'</div>'+
+            '<div class="px">'+won(x.regClose)+'</div></div>'+
+          '<div class="cmp-c cur"><span class="cmp-l">현재</span>'+
+            '<div class="pct '+cls(x.afterPct)+'">'+pct(x.afterPct)+'</div>'+
+            '<div class="px">'+won(x.afterPrice)+'</div></div>'+
+        '</div></div>'
+      : '<div class="r-r">'+
+          '<div class="pct '+cls(x.afterPct)+'">'+pct(x.afterPct)+'</div>'+
+          '<div class="px">'+won(x.afterPrice)+'</div>'+
+        '</div>';
+    // 아래 = 정규장 종가 대비 얼마나 더 올랐는지(강조 칩)
     var addLine = '<div class="regline">'+
       '<b class="addbig '+(x.afterAdd>=0?"up":"down")+'">정규장 대비 '+sign+Number(x.afterAdd||0).toFixed(2)+'% 더</b>'+
       '<span class="regsub">정규장 '+comma(x.regClose)+'원 <b>('+pct(x.dayPct)+')</b></span></div>';
@@ -512,10 +527,7 @@
         addLine+
         matLine(x)+
       '</div>'+
-      '<div class="r-r">'+
-        '<div class="pct '+cls(x.afterPct)+'">'+pct(x.afterPct)+'</div>'+
-        '<div class="px">'+won(x.afterPrice)+'</div>'+
-      '</div>'+
+      right+
     '</div>';
   }
 
