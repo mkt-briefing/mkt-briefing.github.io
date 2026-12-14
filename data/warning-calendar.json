@@ -3,17 +3,17 @@
  "title": "시장경보 캘린더",
  "year": 2026,
  "month": 12,
- "today": 14,
- "asOf": "2026-12-14 기준 · 종가 반영",
- "updated": "2026-12-14",
+ "today": 15,
+ "asOf": "2026-12-15 기준 · 종가 반영",
+ "updated": "2026-12-15",
  "stats": {
   "warning": 29,
   "risk": 1,
   "notice": 0,
   "overheat": 3,
-  "heatNotice": 13,
-  "releaseReady": 2,
-  "judgeToday": 2
+  "heatNotice": 14,
+  "releaseReady": 3,
+  "judgeToday": 3
  },
  "stocks": [
   {
@@ -29,7 +29,7 @@
    "close": 30500,
    "closeDate": "2026-12-14",
    "chg": 9.71,
-   "dplus": 10,
+   "dplus": 11,
    "judgeDate": "2026-12-14",
    "reason": {
     "disclosure": "2026-11-30",
@@ -76,7 +76,7 @@
    "close": 10980,
    "closeDate": "2026-12-14",
    "chg": 1.67,
-   "dplus": 10,
+   "dplus": 11,
    "judgeDate": "2026-12-14",
    "reason": {
     "disclosure": "2026-11-30",
@@ -123,7 +123,7 @@
    "close": 28650,
    "closeDate": "2026-12-14",
    "chg": 16.94,
-   "dplus": 9,
+   "dplus": 10,
    "judgeDate": "2026-12-15",
    "reason": {
     "disclosure": "2026-12-01",
@@ -155,7 +155,7 @@
     "pct": 19.720767888307144
    },
    "suspended": false,
-   "status": "심사 대기 (D+9일째)"
+   "status": "심사 중 (D+10일째)"
   },
   {
    "code": "053800",
@@ -170,7 +170,7 @@
    "close": 266500,
    "closeDate": "2026-12-14",
    "chg": 23.95,
-   "dplus": 9,
+   "dplus": 10,
    "judgeDate": "2026-12-15",
    "reason": {
     "disclosure": "2026-12-01",
@@ -202,7 +202,7 @@
     "pct": 12.945590994371493
    },
    "suspended": false,
-   "status": "심사 대기 (D+9일째)"
+   "status": "심사 중 (D+10일째)"
   },
   {
    "code": "487400",
@@ -217,7 +217,7 @@
    "close": 4110,
    "closeDate": "2026-12-14",
    "chg": -0.6,
-   "dplus": 9,
+   "dplus": 10,
    "judgeDate": "2026-12-15",
    "reason": {
     "disclosure": "2026-12-01",
@@ -249,7 +249,7 @@
     "pct": 40.85158150851582
    },
    "suspended": false,
-   "status": "심사 대기 (D+9일째)"
+   "status": "해제 가능 조건 충족"
   },
   {
    "code": "296520",
@@ -264,7 +264,7 @@
    "close": 188,
    "closeDate": "2026-12-14",
    "chg": -14.16,
-   "dplus": 8,
+   "dplus": 9,
    "judgeDate": "2026-12-16",
    "reason": {
     "disclosure": "2026-12-02",
@@ -296,7 +296,7 @@
     "pct": 144.70531914893616
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "208640",
@@ -311,7 +311,7 @@
    "close": 2985,
    "closeDate": "2026-12-14",
    "chg": 6.61,
-   "dplus": 8,
+   "dplus": 9,
    "judgeDate": "2026-12-16",
    "reason": {
     "disclosure": "2026-12-02",
@@ -343,7 +343,7 @@
     "pct": 31.323283082077037
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "390110",
@@ -358,7 +358,7 @@
    "close": 201,
    "closeDate": "2026-12-14",
    "chg": -14.83,
-   "dplus": 8,
+   "dplus": 9,
    "judgeDate": "2026-12-16",
    "reason": {
     "disclosure": "2026-12-02",
@@ -390,7 +390,7 @@
     "pct": 64.3781094527363
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "060900",
@@ -405,7 +405,7 @@
    "close": 2775,
    "closeDate": "2026-12-14",
    "chg": 29.98,
-   "dplus": 8,
+   "dplus": 9,
    "judgeDate": "2026-12-16",
    "reason": {
     "disclosure": "2026-12-02",
@@ -437,7 +437,7 @@
     "pct": 7.711711711711722
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "347700",
@@ -452,7 +452,7 @@
    "close": 25500,
    "closeDate": "2026-12-14",
    "chg": 3.03,
-   "dplus": 7,
+   "dplus": 8,
    "judgeDate": "2026-12-17",
    "reason": {
     "disclosure": "2026-12-03",
@@ -484,7 +484,7 @@
     "pct": 35.88235294117648
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "456010",
@@ -499,7 +499,7 @@
    "close": 31300,
    "closeDate": "2026-12-14",
    "chg": 3.3,
-   "dplus": 7,
+   "dplus": 8,
    "judgeDate": "2026-12-17",
    "reason": {
     "disclosure": "2026-12-03",
@@ -531,7 +531,7 @@
     "pct": 35.52715654952077
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "052460",
@@ -546,7 +546,7 @@
    "close": 8810,
    "closeDate": "2026-12-14",
    "chg": 6.79,
-   "dplus": 7,
+   "dplus": 8,
    "judgeDate": "2026-12-17",
    "reason": {
     "disclosure": "2026-12-03",
@@ -578,7 +578,7 @@
     "pct": 31.10102156640182
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "046970",
@@ -593,7 +593,7 @@
    "close": 6570,
    "closeDate": "2026-12-14",
    "chg": 5.97,
-   "dplus": 7,
+   "dplus": 8,
    "judgeDate": "2026-12-17",
    "reason": {
     "disclosure": "2026-12-03",
@@ -625,7 +625,7 @@
     "pct": 32.11567732115677
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "070300",
@@ -640,7 +640,7 @@
    "close": 325,
    "closeDate": "2026-12-14",
    "chg": 9.06,
-   "dplus": 7,
+   "dplus": 8,
    "judgeDate": "2026-12-17",
    "reason": {
     "disclosure": "2026-12-03",
@@ -672,7 +672,7 @@
     "pct": 28.369230769230768
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "0053F0",
@@ -687,7 +687,7 @@
    "close": 20700,
    "closeDate": "2026-12-14",
    "chg": 2.22,
-   "dplus": 7,
+   "dplus": 8,
    "judgeDate": "2026-12-17",
    "reason": {
     "disclosure": "2026-12-03",
@@ -719,7 +719,7 @@
     "pct": 36.956521739130444
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "203650",
@@ -734,7 +734,7 @@
    "close": 3625,
    "closeDate": "2026-12-14",
    "chg": 1.4,
-   "dplus": 6,
+   "dplus": 7,
    "judgeDate": "2026-12-18",
    "reason": {
     "disclosure": "2026-12-04",
@@ -766,7 +766,7 @@
     "pct": 38.068965517241374
    },
    "suspended": false,
-   "status": "심사 대기 (D+6일째)"
+   "status": "심사 대기 (D+7일째)"
   },
   {
    "code": "356680",
@@ -781,7 +781,7 @@
    "close": 31600,
    "closeDate": "2026-12-14",
    "chg": 9.34,
-   "dplus": 6,
+   "dplus": 7,
    "judgeDate": "2026-12-18",
    "reason": {
     "disclosure": "2026-12-04",
@@ -813,7 +813,7 @@
     "pct": 28.0379746835443
    },
    "suspended": false,
-   "status": "심사 대기 (D+6일째)"
+   "status": "심사 대기 (D+7일째)"
   },
   {
    "code": "317120",
@@ -828,7 +828,7 @@
    "close": 1470,
    "closeDate": "2026-12-14",
    "chg": 3.67,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2026-12-21",
    "reason": {
     "disclosure": "2026-12-07",
@@ -860,7 +860,7 @@
     "pct": 40.83040816326531
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "232830",
@@ -875,7 +875,7 @@
    "close": 3285,
    "closeDate": "2026-12-14",
    "chg": 9.68,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2026-12-21",
    "reason": {
     "disclosure": "2026-12-07",
@@ -907,7 +907,7 @@
     "pct": 27.640791476407923
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "115500",
@@ -922,7 +922,7 @@
    "close": 13790,
    "closeDate": "2026-12-14",
    "chg": 5.27,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2026-12-21",
    "reason": {
     "disclosure": "2026-12-07",
@@ -954,7 +954,7 @@
     "pct": 32.99492385786802
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "150900",
@@ -969,7 +969,7 @@
    "close": 12580,
    "closeDate": "2026-12-14",
    "chg": 26.56,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2026-12-21",
    "reason": {
     "disclosure": "2026-12-07",
@@ -1001,7 +1001,7 @@
     "pct": 10.620031796502394
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "053300",
@@ -1016,7 +1016,7 @@
    "close": 9710,
    "closeDate": "2026-12-14",
    "chg": 2.64,
-   "dplus": 4,
+   "dplus": 5,
    "judgeDate": "2026-12-22",
    "reason": {
     "disclosure": "2026-12-08",
@@ -1048,7 +1048,7 @@
     "pct": 36.39546858908342
    },
    "suspended": false,
-   "status": "심사 대기 (D+4일째)"
+   "status": "심사 대기 (D+5일째)"
   },
   {
    "code": "471800",
@@ -1063,7 +1063,7 @@
    "close": 20400,
    "closeDate": "2026-12-14",
    "chg": 8.22,
-   "dplus": 3,
+   "dplus": 4,
    "judgeDate": "2026-12-23",
    "reason": {
     "disclosure": "2026-12-09",
@@ -1095,7 +1095,7 @@
     "pct": 29.362745098039223
    },
    "suspended": false,
-   "status": "심사 대기 (D+3일째)"
+   "status": "심사 대기 (D+4일째)"
   },
   {
    "code": "067920",
@@ -1110,7 +1110,7 @@
    "close": 13200,
    "closeDate": "2026-12-14",
    "chg": 0.76,
-   "dplus": 3,
+   "dplus": 4,
    "judgeDate": "2026-12-23",
    "reason": {
     "disclosure": "2026-12-09",
@@ -1142,7 +1142,7 @@
     "pct": 38.93939393939394
    },
    "suspended": false,
-   "status": "심사 대기 (D+3일째)"
+   "status": "심사 대기 (D+4일째)"
   },
   {
    "code": "465480",
@@ -1157,7 +1157,7 @@
    "close": 6370,
    "closeDate": "2026-12-14",
    "chg": 4.08,
-   "dplus": 3,
+   "dplus": 4,
    "judgeDate": "2026-12-23",
    "reason": {
     "disclosure": "2026-12-09",
@@ -1189,7 +1189,7 @@
     "pct": 34.50549450549452
    },
    "suspended": false,
-   "status": "심사 대기 (D+3일째)"
+   "status": "심사 대기 (D+4일째)"
   },
   {
    "code": "158430",
@@ -1204,7 +1204,7 @@
    "close": 9030,
    "closeDate": "2026-12-14",
    "chg": 0.22,
-   "dplus": 2,
+   "dplus": 3,
    "judgeDate": "2026-12-24",
    "reason": {
     "disclosure": "2026-12-10",
@@ -1236,7 +1236,7 @@
     "pct": 39.689922480620154
    },
    "suspended": false,
-   "status": "심사 대기 (D+2일째)"
+   "status": "심사 대기 (D+3일째)"
   },
   {
    "code": "263860",
@@ -1251,7 +1251,7 @@
    "close": 74200,
    "closeDate": "2026-12-14",
    "chg": 8.96,
-   "dplus": 2,
+   "dplus": 3,
    "judgeDate": "2026-12-24",
    "reason": {
     "disclosure": "2026-12-10",
@@ -1283,7 +1283,7 @@
     "pct": 28.490566037735853
    },
    "suspended": false,
-   "status": "심사 대기 (D+2일째)"
+   "status": "심사 대기 (D+3일째)"
   },
   {
    "code": "289220",
@@ -1298,7 +1298,7 @@
    "close": 2050,
    "closeDate": "2026-12-14",
    "chg": -4.65,
-   "dplus": 1,
+   "dplus": 2,
    "judgeDate": "2026-12-28",
    "reason": {
     "disclosure": "2026-12-11",
@@ -1330,7 +1330,7 @@
     "pct": 46.829268292682926
    },
    "suspended": false,
-   "status": "심사 대기 (D+1일째)"
+   "status": "심사 대기 (D+2일째)"
   },
   {
    "code": "170790",
@@ -1345,7 +1345,7 @@
    "close": 24600,
    "closeDate": "2026-12-14",
    "chg": 21.78,
-   "dplus": 1,
+   "dplus": 2,
    "judgeDate": "2026-12-28",
    "reason": {
     "disclosure": "2026-12-11",
@@ -1377,7 +1377,7 @@
     "pct": 14.95934959349594
    },
    "suspended": false,
-   "status": "심사 대기 (D+1일째)"
+   "status": "심사 대기 (D+2일째)"
   },
   {
    "code": "290270",
@@ -1392,7 +1392,7 @@
    "close": 5460,
    "closeDate": "2026-12-14",
    "chg": 32.2,
-   "dplus": 1,
+   "dplus": 2,
    "judgeDate": "2026-12-28",
    "reason": {
     "disclosure": "2026-12-11",
@@ -1424,7 +1424,7 @@
     "pct": 5.897435897435899
    },
    "suspended": false,
-   "status": "심사 대기 (D+1일째)"
+   "status": "심사 대기 (D+2일째)"
   }
  ],
  "preNotice": [],
@@ -1492,6 +1492,32 @@
  ],
  "overheatNotice": [
   {
+   "code": "025770",
+   "name": "한국정보통신",
+   "market": "코스닥",
+   "noticeDate": "2026-12-15",
+   "until": "2026-12-29",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 12250,
+   "closeDate": "2026-12-14",
+   "chg": 10.46,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 12250,
+    "noticePrev": 12250,
+    "avg40": 8074.5,
+    "base130": 10496.9,
+    "need": 12250,
+    "needMode": "이하",
+    "needPct": 0.0
+   },
+   "need": 12250,
+   "needMode": "이하",
+   "needText": "종가 12,250원 이하이면 단일가 안 걸림",
+   "text": "2026-12-15 지정예고 · 2026-12-29까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
    "code": "049480",
    "name": "오픈베이스",
    "market": "코스닥",
@@ -1506,8 +1532,8 @@
    "lim": {
     "close": 2545,
     "noticePrev": 2615,
-    "avg40": 1965.2,
-    "base130": 2554.8,
+    "avg40": 1980.7,
+    "base130": 2574.9,
     "need": 2615,
     "needMode": "이하",
     "needPct": 2.8
@@ -1532,8 +1558,8 @@
    "lim": {
     "close": 24700,
     "noticePrev": 21600,
-    "avg40": 16060.2,
-    "base130": 20878.3,
+    "avg40": 16255.5,
+    "base130": 21132.2,
     "need": 24700,
     "needMode": "이하",
     "needPct": 0.0
@@ -1558,8 +1584,8 @@
    "lim": {
     "close": 6150,
     "noticePrev": 5120,
-    "avg40": 3335.4,
-    "base130": 4336.0,
+    "avg40": 3408.2,
+    "base130": 4430.7,
     "need": 6150,
     "needMode": "이하",
     "needPct": 0.0
@@ -1584,8 +1610,8 @@
    "lim": {
     "close": 9110,
     "noticePrev": 8340,
-    "avg40": 5853.4,
-    "base130": 7609.4,
+    "avg40": 5918.9,
+    "base130": 7694.6,
     "need": 9110,
     "needMode": "이하",
     "needPct": 0.0
@@ -1610,8 +1636,8 @@
    "lim": {
     "close": 3520,
     "noticePrev": 3405,
-    "avg40": 2410.6,
-    "base130": 3133.8,
+    "avg40": 2437.9,
+    "base130": 3169.3,
     "need": 3520,
     "needMode": "이하",
     "needPct": 0.0
@@ -1636,8 +1662,8 @@
    "lim": {
     "close": 24600,
     "noticePrev": 19490,
-    "avg40": 10946.8,
-    "base130": 14230.8,
+    "avg40": 11357.8,
+    "base130": 14765.1,
     "need": 24600,
     "needMode": "이하",
     "needPct": 0.0
@@ -1662,8 +1688,8 @@
    "lim": {
     "close": 5460,
     "noticePrev": 4115,
-    "avg40": 2555.0,
-    "base130": 3321.5,
+    "avg40": 2631.4,
+    "base130": 3420.8,
     "need": 5460,
     "needMode": "이하",
     "needPct": 0.0
@@ -1688,8 +1714,8 @@
    "lim": {
     "close": 6580,
     "noticePrev": 7630,
-    "avg40": 4147.8,
-    "base130": 5392.1,
+    "avg40": 4203.6,
+    "base130": 5464.7,
     "need": 7630,
     "needMode": "이하",
     "needPct": 16.0
@@ -1714,8 +1740,8 @@
    "lim": {
     "close": 2810,
     "noticePrev": 3340,
-    "avg40": 2341.8,
-    "base130": 3044.3,
+    "avg40": 2350.7,
+    "base130": 3055.9,
     "need": 3340,
     "needMode": "이하",
     "needPct": 18.9
@@ -1740,8 +1766,8 @@
    "lim": {
     "close": 9030,
     "noticePrev": 9170,
-    "avg40": 5501.2,
-    "base130": 7151.6,
+    "avg40": 5586.5,
+    "base130": 7262.4,
     "need": 9170,
     "needMode": "이하",
     "needPct": 1.6
@@ -1766,8 +1792,8 @@
    "lim": {
     "close": 13250,
     "noticePrev": 13440,
-    "avg40": 8800.8,
-    "base130": 11441.0,
+    "avg40": 8922.2,
+    "base130": 11598.9,
     "need": 13440,
     "needMode": "이하",
     "needPct": 1.4
@@ -1792,8 +1818,8 @@
    "lim": {
     "close": 21900,
     "noticePrev": 25350,
-    "avg40": 18893.0,
-    "base130": 24560.9,
+    "avg40": 18994.2,
+    "base130": 24692.5,
     "need": 25350,
     "needMode": "이하",
     "needPct": 15.8
@@ -1818,8 +1844,8 @@
    "lim": {
     "close": 17430,
     "noticePrev": 17110,
-    "avg40": 12369.0,
-    "base130": 16079.7,
+    "avg40": 12524.8,
+    "base130": 16282.2,
     "need": 17430,
     "needMode": "이하",
     "needPct": 0.0
@@ -2124,6 +2150,12 @@
    "kind": "heatHeal",
    "code": "136540",
    "name": "윈스테크넷"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "heatNotice",
+   "code": "025770",
+   "name": "한국정보통신"
   },
   {
    "date": "2026-12-15",
