@@ -19,6 +19,52 @@
   }
   var DOW = ["일", "월", "화", "수", "목", "금", "토"];
 
+  /* ── 오늘 날짜는 데이터의 정적 today가 아니라 '지금 한국시간'으로 정한다 ──
+   * 데이터 JSON은 갱신 시점의 today(예: 13)를 담고 있어 하루만 지나도 어긋난다.
+   * 그래서 KST(UTC+9) 기준 오늘을 계산해, 같은 연·월이면 today를 덮어쓴다.
+   * 다른 달 데이터면 today=0 → '오늘' 배지도, 지난 날짜 흐림도 붙이지 않는다. */
+  function kstToday() {
+    var t = new Date(Date.now() + 9 * 3600 * 1000);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+  }
+  function applyToday(d) {
+    if (!d) return d;
+    var k = kstToday();
+    d.today = (Number(d.year) === k.y && Number(d.month) === k.m) ? k.d : 0;
+    return d;
+  }
+
+  /* 주 라벨의 상대 표시('이번 주·지난 주·다음 주')도 오늘 기준으로 다시 매긴다.
+   * JSON 라벨에 박혀 있던 옛 표시는 떼고, 가장 가까운 지난 주·이번 주·다음 주만 붙인다. */
+  var WEEK_REL = ["이번 주", "다음 주", "지난 주"];
+  function relTagFor(weeks, idx, today) {
+    var t = Number(today) || 0;
+    if (!t || !weeks || !weeks[idx]) return "";
+    if ((weeks[idx].days || []).indexOf(t) >= 0) return "이번 주";
+    var i, ds, lastPast = -1, firstFuture = -1;
+    for (i = 0; i < weeks.length; i++) {
+      ds = weeks[i].days || [];
+      if (!ds.length) continue;
+      if (ds[ds.length - 1] < t) lastPast = i;
+      if (ds[0] > t && firstFuture < 0) firstFuture = i;
+    }
+    if (idx === lastPast) return "지난 주";
+    if (idx === firstFuture) return "다음 주";
+    return "";
+  }
+  function weekLabel(weeks, idx, today) {
+    var w = weeks && weeks[idx];
+    if (!w) return "";
+    var parts = String(w.label || "").split(" · ");
+    var head = parts.shift() || "";
+    var rest = parts.filter(function (p) { return WEEK_REL.indexOf(p) < 0; });
+    var rel = relTagFor(weeks, idx, today);
+    var out = head;
+    if (rel) out += " · " + rel;
+    if (rest.length) out += " · " + rest.join(" · ");
+    return out;
+  }
+
   /* 정책 일정의 대표 관련 상장사 — '대표주' 라벨 + 종목 칩(길면 자동 줄바꿈) */
   function stocksHtml(list) {
     if (!list || !list.length) return "";
@@ -114,7 +160,7 @@
   function init(cfg) {
     var root = document.getElementById("app");
     if (!root) return;
-    var state = { data: cfg.fallback, mode: cfg.fallback.weeks ? "week" : "month", weekIdx: 0, selected: null, cat: "all" };
+    var state = { data: applyToday(cfg.fallback), mode: cfg.fallback.weeks ? "week" : "month", weekIdx: 0, selected: null, cat: "all" };
     var HS = cfg.holidaySet || "";
     var MOS = cfg.marketOffSet || "";   /* 공휴일 아닌 증시 휴장일 표시를 쓰는 페이지에서만 지정 */
 
@@ -188,7 +234,7 @@
     function renderWeek() {
       var w = (state.data.weeks || [])[state.weekIdx];
       if (!w) return;
-      $("weekTitle").textContent = w.label || "";
+      $("weekTitle").textContent = weekLabel(state.data.weeks || [], state.weekIdx, state.data.today) || w.label || "";
       $("prevWeek").disabled = state.weekIdx === 0;
       $("nextWeek").disabled = state.weekIdx === (state.data.weeks || []).length - 1;
       var Y = state.data.year, M = state.data.month;
@@ -347,10 +393,10 @@
         .then(function (r) { if (!r.ok) throw new Error("no"); return r.json(); })
         .then(function (d) {
           if (d && d.events && d.events.length) {
-            state.data = d;
+            state.data = applyToday(d);
             state.weekIdx = 0;
-            (d.weeks || []).forEach(function (w, i) {
-                if (w.days && w.days.indexOf(Number(d.today)) >= 0) state.weekIdx = i;
+            (state.data.weeks || []).forEach(function (w, i) {
+                if (w.days && w.days.indexOf(Number(state.data.today)) >= 0) state.weekIdx = i;
             });
             renderAll();
           }
