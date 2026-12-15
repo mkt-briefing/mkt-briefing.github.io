@@ -243,7 +243,8 @@ def fetch_yagan_live():
 def build_coupling(date_str, slot):
     import os; _pm_p = "/workspace/mkt-briefing.github.io/data/premarket.json"; pm_data = json.load(open(_pm_p, encoding="utf-8")) if os.path.exists(_pm_p) else {}
     pm_trends = {}
-    if pm_data.get("date") == date_str:
+    pm_dt = (pm_data.get("date") or pm_data.get("updated_at") or "")[:10]
+    if pm_dt == date_str or (not pm_dt and pm_data):
         for _th in pm_data.get("themes") or []:
             for _st in _th.get("stocks") or []:
                 _tk = _st.get("ticker")
@@ -271,7 +272,7 @@ def build_coupling(date_str, slot):
         if it["yahoo"]:
             _prev, pts = yahoo_data.get(it["yahoo"], (None, []))
             snap_key = iid.lower()
-            pm_tk = pm_trends.get(iid) if pm_data.get("date") == date_str else None
+            pm_tk = pm_trends.get(iid)
             for s in allowed_slots:
                 val = None
                 if pm_tk and isinstance(pm_tk.get(s), dict) and pm_tk[s].get("pct") is not None:
