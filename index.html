@@ -276,6 +276,8 @@
   .d-list li{margin:4px 0}
   .d-reason{background:rgba(224,62,54,.08); border:1px solid rgba(224,62,54,.24); border-radius:10px; padding:10px 12px; margin-top:8px}
   .d-reason .d-lbl{color:var(--up)}
+  .d-kr{background:rgba(37,99,235,.06); border:1px solid rgba(37,99,235,.22); border-radius:10px; padding:10px 12px; margin-top:8px}
+  .d-kr .d-lbl{color:var(--accent)}
   .d-foot{margin-top:14px; display:flex; justify-content:flex-end; gap:8px}
   .d-chart-btn{border:none; background:var(--accent); color:#fff; padding:7px 14px; border-radius:10px; font-size:calc(14px * var(--fs,1)); font-weight:700; cursor:pointer; font-family:inherit}
 </style>
@@ -627,6 +629,9 @@
     document.getElementById("dSub").textContent = p.sector || "미국 증시 종목";
     var html = "";
     if(reason) html += '<div class="d-sec d-reason"><p class="d-lbl">📈 강한 상승 이유</p><p class="d-txt">'+esc(reason)+'</p></div>';
+    if(Array.isArray(p.kr_peers) && p.kr_peers.length){
+      html += '<div class="d-sec d-kr"><p class="d-lbl">🇰🇷 국내 관련 기업</p><ul class="d-list">'+p.kr_peers.map(function(k){return '<li>'+esc(k)+'</li>';}).join("")+'</ul></div>';
+    }
     if(p.overview) html += '<div class="d-sec"><p class="d-lbl">🏢 회사 개요</p><p class="d-txt">'+esc(p.overview)+'</p></div>';
     if(Array.isArray(p.biz) && p.biz.length){
       html += '<div class="d-sec"><p class="d-lbl">⚙️ 주요 사업</p><ul class="d-list">'+p.biz.map(function(b){return '<li>'+esc(b)+'</li>';}).join("")+'</ul></div>';
