@@ -505,10 +505,8 @@ const COUPLING_DATA = {"date": "2026-12-15", "slot": "2000", "updated": "2026-12
 
   function buildCompareSvg(items){
     var chosen = items.filter(function(it){ return cpState.active[it.id] && it.series && it.series.length; });
-    var W = 540, PL = 64, PR = 24, PT = 14, CH = 138, rowH = 15;
-    var PB = 24 + chosen.length * rowH;
-    var H = PT + CH + PB;
-    var CW = W - PL - PR;
+    var W = 540, H = 195, PL = 38, PR = 24, PT = 16, PB = 24;
+    var CW = W - PL - PR, CH = H - PT - PB;
     var minY = -1, maxY = 1;
     chosen.forEach(function(it){
       it.series.forEach(function(pt){
@@ -548,34 +546,34 @@ const COUPLING_DATA = {"date": "2026-12-15", "slot": "2000", "updated": "2026-12
       return best;
     }
     var times = ["18:00","18:30","19:00","19:30","20:00"];
-    var axisY = PT + CH + 13;
     times.forEach(function(t){
       var x = xOf(t);
       svg += '<line x1="'+x.toFixed(1)+'" y1="'+PT+'" x2="'+x.toFixed(1)+'" y2="'+(PT+CH)+'" stroke="rgba(148,163,184,.18)" stroke-width="1"/>';
-      svg += '<text x="'+x.toFixed(1)+'" y="'+axisY+'" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">'+t+'</text>';
-    });
-    var shortNames = {"NQ":"나스닥","YAGAN":"야간선물","000660":"하이닉스","005930":"삼성전자","MU":"마이크론","SKHY":"SKH ADR","SNDK":"샌디스크","TSM":"TSMC","NVDA":"엔비디아"};
-    chosen.forEach(function(it, idx){
-      var ry = axisY + 15 + idx * rowH;
-      var col = it.color || "#2563eb";
-      svg += '<circle cx="6" cy="'+(ry-3.5)+'" r="3" fill="'+col+'"/>';
-      svg += '<text x="12" y="'+ry+'" text-anchor="start" font-size="9.5" font-weight="700" fill="currentColor">'+(shortNames[it.id]||it.name)+'</text>';
-      times.forEach(function(t){
-        var x = xOf(t);
-        var v = mainValAt(it, t);
-        var s = v == null ? "-" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
-        var c = v == null ? "#94a3b8" : (v > 0 ? "#dc2626" : (v < 0 ? "#2563eb" : "#94a3b8"));
-        svg += '<text x="'+x.toFixed(1)+'" y="'+ry+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+c+'">'+s+'</text>';
-      });
+      svg += '<text x="'+x.toFixed(1)+'" y="'+(H-5)+'" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">'+t+'</text>';
     });
 
     chosen.forEach(function(it){
+      var col = it.color || "#2563eb";
       var d = it.series.map(function(pt, idx){
         return (idx===0?"M":"L") + xOf(pt.t).toFixed(1) + "," + yOf(pt.pct).toFixed(1);
       }).join(" ");
-      svg += '<path d="'+d+'" fill="none" stroke="'+(it.color||"#2563eb")+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      svg += '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
       var last = it.series[it.series.length-1];
-      svg += '<circle cx="'+xOf(last.t).toFixed(1)+'" cy="'+yOf(last.pct).toFixed(1)+'" r="3" fill="'+(it.color||"#2563eb")+'"/>';
+      svg += '<circle cx="'+xOf(last.t).toFixed(1)+'" cy="'+yOf(last.pct).toFixed(1)+'" r="3" fill="'+col+'"/>';
+    });
+    // 각 선의 기준 시간대 지점 바로 아래에 수치 표시
+    chosen.forEach(function(it){
+      var col = it.color || "#2563eb";
+      times.forEach(function(t){
+        var v = mainValAt(it, t);
+        if(v == null) return;
+        var x = xOf(t);
+        var y = yOf(v);
+        var ly = Math.min(PT + CH - 3, y + 11);
+        var s = (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+        svg += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.4" fill="'+col+'"/>';
+        svg += '<text x="'+x.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="8.8" font-weight="700" fill="'+col+'" style="paint-order:stroke;stroke:var(--card,#ffffff);stroke-width:3px;stroke-linejoin:round">'+s+'</text>';
+      });
     });
     svg += '</svg>';
     return svg;
