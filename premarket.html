@@ -545,28 +545,14 @@ const COUPLING_DATA = {"date": "2026-12-15", "slot": "2000", "updated": "2026-12
       svg += '<circle cx="'+xOf(last.t).toFixed(1)+'" cy="'+yOf(last.pct).toFixed(1)+'" r="3" fill="'+(it.color||"#2563eb")+'"/>';
     });
     svg += '</svg>';
-    return svg;
-  }
-
-  function buildItemSvg(it){
-    var pts = it.series || [];
-    if(!pts.length) return '<div class="cp-meta" style="padding:8px 0">18:00~20:00 데이터 대기 중</div>';
-    var W = 500, H = 90, PL = 36, PR = 22, PT = 8, PB = 29;
-    var CW = W - PL - PR, CH = H - PT - PB;
-    var minY = 0, maxY = 0;
-    pts.forEach(function(p){ if(p.pct<minY) minY=p.pct; if(p.pct>maxY) maxY=p.pct; });
-    var pad = Math.max(0.3, (maxY - minY) * 0.18);
-    minY -= pad; maxY += pad;
-    function xOf(hm){ var m = Math.max(1080, Math.min(1200, hmToMin(hm))); return PL + ((m - 1080) / 120) * CW; }
-    function yOf(v){ return PT + ((maxY - v) / (maxY - minY || 1)) * CH; }
-    function valAt(t){
+    function mainValAt(it, t){
       var sk = t.replace(":", "");
       var sl = (it.slots || {})[sk];
       if(sl && sl.pct != null) return sl.pct;
+      var pts = it.series || [];
       var targetM = hmToMin(t), best = null;
       for(var i=0;i<pts.length;i++){
-        var pm = hmToMin(pts[i].t);
-        if(pm <= targetM + 1) best = pts[i].pct;
+        if(hmToMin(pts[i].t) <= targetM + 1) best = pts[i].pct;
       }
       if(best == null && t === "18:00"){
         var s0 = (it.slots || {})["1805"];
@@ -574,6 +560,37 @@ const COUPLING_DATA = {"date": "2026-12-15", "slot": "2000", "updated": "2026-12
       }
       return best;
     }
+    var times = ["18:00","18:30","19:00","19:30","20:00"];
+    var tbl = '<div style="margin-top:8px;border-top:1px solid var(--border);padding-top:6px;overflow-x:auto">';
+    tbl += '<table style="width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums">';
+    tbl += '<thead><tr style="color:#94a3b8;font-weight:600"><th style="text-align:left;padding:2px 4px">종목</th>';
+    times.forEach(function(t){ tbl += '<th style="text-align:right;padding:2px 4px">'+t+'</th>'; });
+    tbl += '</tr></thead><tbody>';
+    chosen.forEach(function(it){
+      tbl += '<tr><td style="padding:3px 4px;font-weight:700;white-space:nowrap"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+(it.color||"#2563eb")+';margin-right:4px"></span>'+it.name+'</td>';
+      times.forEach(function(t){
+        var v = mainValAt(it, t);
+        var s = v == null ? "-" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+        var c = v == null ? "#94a3b8" : (v > 0 ? "#dc2626" : (v < 0 ? "#2563eb" : "#94a3b8"));
+        tbl += '<td style="text-align:right;padding:3px 4px;font-weight:700;color:'+c+'">'+s+'</td>';
+      });
+      tbl += '</tr>';
+    });
+    tbl += '</tbody></table></div>';
+    return svg + tbl;
+  }
+
+  function buildItemSvg(it){
+    var pts = it.series || [];
+    if(!pts.length) return '<div class="cp-meta" style="padding:8px 0">18:00~20:00 데이터 대기 중</div>';
+    var W = 500, H = 76, PL = 36, PR = 10, PT = 8, PB = 16;
+    var CW = W - PL - PR, CH = H - PT - PB;
+    var minY = 0, maxY = 0;
+    pts.forEach(function(p){ if(p.pct<minY) minY=p.pct; if(p.pct>maxY) maxY=p.pct; });
+    var pad = Math.max(0.3, (maxY - minY) * 0.18);
+    minY -= pad; maxY += pad;
+    function xOf(hm){ var m = Math.max(1080, Math.min(1200, hmToMin(hm))); return PL + ((m - 1080) / 120) * CW; }
+    function yOf(v){ return PT + ((maxY - v) / (maxY - minY || 1)) * CH; }
     var y0 = yOf(0);
     var d = pts.map(function(pt, idx){ return (idx===0?"M":"L")+xOf(pt.t).toFixed(1)+","+yOf(pt.pct).toFixed(1); }).join(" ");
     var last = pts[pts.length-1];
@@ -583,12 +600,8 @@ const COUPLING_DATA = {"date": "2026-12-15", "slot": "2000", "updated": "2026-12
     svg += '<text x="'+(PL-4)+'" y="'+(y0+3).toFixed(1)+'" text-anchor="end" font-size="9" fill="#94a3b8">0%</text>';
     ["18:00","18:30","19:00","19:30","20:00"].forEach(function(t){
       var x = xOf(t);
-      var v = valAt(t);
-      var vStr = v == null ? "-" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
-      var vCol = v == null ? "#94a3b8" : (v > 0 ? "#dc2626" : (v < 0 ? "#2563eb" : "#94a3b8"));
       svg += '<line x1="'+x.toFixed(1)+'" y1="'+PT+'" x2="'+x.toFixed(1)+'" y2="'+(PT+CH)+'" stroke="rgba(148,163,184,.15)" stroke-width="1"/>';
-      svg += '<text x="'+x.toFixed(1)+'" y="'+(H-16)+'" text-anchor="middle" font-size="9" fill="#94a3b8">'+t+'</text>';
-      svg += '<text x="'+x.toFixed(1)+'" y="'+(H-4)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+vCol+'">'+vStr+'</text>';
+      svg += '<text x="'+x.toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle" font-size="9" fill="#94a3b8">'+t+'</text>';
     });
     svg += '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
     svg += '<circle cx="'+xOf(last.t).toFixed(1)+'" cy="'+yOf(last.pct).toFixed(1)+'" r="3.2" fill="'+col+'"/>';
