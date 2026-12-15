@@ -264,14 +264,11 @@ def build_coupling(date_str, slot):
             _prev, pts = yahoo_data.get(it["yahoo"], (None, []))
             snap_key = iid.lower()
             for s in allowed_slots:
-                val = None
-                # 1) 스냅샷 우선 (정각 실시간 기록)
-                if s in snaps:
+                # 프리마켓 상승 테마(premarket_trend.py)와 동일 기준: 직전 정규장 마감가 대비 야후 5분봉
+                val = pick_slot_from_pts(pts, date_str, s)
+                if val is None and s in snaps:
                     sd = ((snaps[s].get(snap_key) or {}).get("data") or {})
                     val = fnum(sd.get("ext_pct") if sd.get("ext_pct") is not None else sd.get("pct"))
-                # 2) 없으면 야후 5분봉에서 복원 (TSM 및 20:00 슬롯 포함)
-                if val is None:
-                    val = pick_slot_from_pts(pts, date_str, s)
                 slots_out[s] = fmt_pct(val)
 
             # 18:00~20:00 선차트 포인트
