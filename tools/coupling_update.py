@@ -241,6 +241,14 @@ def fetch_yagan_live():
 
 
 def build_coupling(date_str, slot):
+    import os; _pm_p = "/workspace/mkt-briefing.github.io/data/premarket.json"; pm_data = json.load(open(_pm_p, encoding="utf-8")) if os.path.exists(_pm_p) else {}
+    pm_trends = {}
+    if pm_data.get("date") == date_str:
+        for _th in pm_data.get("themes") or []:
+            for _st in _th.get("stocks") or []:
+                _tk = _st.get("ticker")
+                if _tk and isinstance(_st.get("trend"), dict):
+                    pm_trends[_tk] = _st["trend"]
     snaps = load_snapshots(date_str)
     allowed_slots = SLOTS if slot == "2000" else ("1805", "1830", "1900", "1930")
 
@@ -263,9 +271,13 @@ def build_coupling(date_str, slot):
         if it["yahoo"]:
             _prev, pts = yahoo_data.get(it["yahoo"], (None, []))
             snap_key = iid.lower()
+            pm_tk = pm_trends.get(iid) if pm_data.get("date") == date_str else None
             for s in allowed_slots:
-                # 프리마켓 상승 테마(premarket_trend.py)와 동일 기준: 직전 정규장 마감가 대비 야후 5분봉
-                val = pick_slot_from_pts(pts, date_str, s)
+                val = None
+                if pm_tk and isinstance(pm_tk.get(s), dict) and pm_tk[s].get("pct") is not None:
+                    val = fnum(pm_tk[s]["pct"])
+                if val is None:
+                    val = pick_slot_from_pts(pts, date_str, s)
                 if val is None and s in snaps:
                     sd = ((snaps[s].get(snap_key) or {}).get("data") or {})
                     val = fnum(sd.get("ext_pct") if sd.get("ext_pct") is not None else sd.get("pct"))
