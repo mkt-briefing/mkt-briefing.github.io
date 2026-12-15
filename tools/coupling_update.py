@@ -129,7 +129,7 @@ def fetch_yahoo_window(sym, date_str):
                 ts = res[0].get("timestamp") or []
                 closes = ((res[0].get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
                 t_start = datetime.datetime(target_date.year, target_date.month, target_date.day, 18, 0, tzinfo=KST)
-                t_end = datetime.datetime(target_date.year, target_date.month, target_date.day, 20, 5, tzinfo=KST)
+                t_end = datetime.datetime(target_date.year, target_date.month, target_date.day, 20, 0, tzinfo=KST)
                 for i, t in enumerate(ts):
                     c = closes[i] if i < len(closes) else None
                     if c is None or not prev_close:
@@ -230,7 +230,7 @@ def fetch_naver_after(code):
 
 def fetch_yagan_live():
     try:
-        r = requests.get("https://yagan.picjjang.com/api/futures", headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
+        r = requests.get("https://yagan.picjjang.com/api/quotes.php?action=nightfutures", headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
         if r.status_code == 200:
             d = r.json()
             if isinstance(d, dict) and d.get("changePct") is not None:
@@ -290,21 +290,36 @@ def build_coupling(date_str, slot):
                         series.append({"t": lbl, "pct": v["pct"]})
 
         elif iid == "YAGAN":
+            today_str = datetime.datetime.now(KST).strftime("%Y-%m-%d")
+            yag_live = fetch_yagan_live() if (date_str == today_str and slot == "2000") else None
+            best_snap = None
+            if yag_live and yag_live.get("points"):
+                best_snap = yag_live
+            else:
+                for s in ("2000", "1950", "1930", "1900", "1830", "1805"):
+                    if s in snaps and ((snaps[s].get("yagan_futures") or {}).get("data") or {}).get("points"):
+                        best_snap = snaps[s]["yagan_futures"]["data"]
+                        break
             for s in allowed_slots:
                 val = None
                 if s in snaps:
                     val = fnum(((snaps[s].get("yagan_futures") or {}).get("data") or {}).get("changePct"))
-                elif s == "2000" and "1950" in snaps:
-                    # 19:50 스냅샷의 points 또는 실시간 야간선물
-                    val = fnum(((snaps["1950"].get("yagan_futures") or {}).get("data") or {}).get("changePct"))
+                elif s == "2000":
+                    if best_snap and best_snap.get("points"):
+                        pc = fnum(best_snap.get("prevClose"))
+                        td = datetime.date.fromisoformat(date_str)
+                        cut = datetime.datetime(td.year, td.month, td.day, 20, 0, tzinfo=KST)
+                        for pt in best_snap["points"]:
+                            ts_ms = pt.get("t")
+                            px = fnum(pt.get("v") if pt.get("v") is not None else (pt.get("c") if pt.get("c") is not None else pt.get("p")))
+                            if ts_ms and px is not None and pc:
+                                dt = datetime.datetime.fromtimestamp(ts_ms / 1000.0 if ts_ms > 1e12 else ts_ms, tz=KST)
+                                if dt <= cut:
+                                    val = (px / pc - 1.0) * 100.0
+                    if val is None and "1950" in snaps:
+                        val = fnum(((snaps["1950"].get("yagan_futures") or {}).get("data") or {}).get("changePct"))
                 slots_out[s] = fmt_pct(val)
 
-            # 야간선물 시계열: 최신 스냅샷의 points 활용
-            best_snap = None
-            for s in ("2000", "1950", "1930", "1900", "1830", "1805"):
-                if s in snaps and ((snaps[s].get("yagan_futures") or {}).get("data") or {}).get("points"):
-                    best_snap = snaps[s]["yagan_futures"]["data"]
-                    break
             if best_snap:
                 prev_c = fnum(best_snap.get("prevClose"))
                 target_date = datetime.date.fromisoformat(date_str)
