@@ -243,6 +243,13 @@ def fetch_yagan_live():
 def build_coupling(date_str, slot):
     import os; _pm_p = "/workspace/mkt-briefing.github.io/data/premarket.json"; pm_data = json.load(open(_pm_p, encoding="utf-8")) if os.path.exists(_pm_p) else {}
     pm_trends = {}
+    _cp_p = "/workspace/mkt-briefing.github.io/data/coupling.json"
+    _old_cp = json.load(open(_cp_p, encoding="utf-8")) if os.path.exists(_cp_p) else {}
+    old_series_map = {
+        _it["id"]: _it.get("series") or []
+        for _it in (_old_cp.get("items") or [])
+        if _old_cp.get("date") == date_str
+    }
     pm_dt = (pm_data.get("date") or pm_data.get("updated_at") or "")[:10]
     if pm_dt == date_str or (not pm_dt and pm_data):
         for _th in pm_data.get("themes") or []:
