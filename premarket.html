@@ -113,10 +113,10 @@
   .pct.up{color:var(--up)} .pct.down{color:var(--down)}
   .price{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:calc(14.5px * var(--fs,1)); color:var(--muted); margin-left:5px}
   .reason{margin:4px 0 0; overflow-wrap:anywhere; font-size:calc(15px * var(--fs,1)); color:var(--ink); opacity:.9}
-  /* ── 세션별 등락 추이 (애프터 → 18:05 → 18:30 → 19:00 → 19:30) ── */
+  /* ── 세션별 등락 추이 (애프터 → 18:05 → 18:30 → 19:00 → 19:30 → 20:00) ── */
   .trend{
     display:grid;
-    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-columns:repeat(5, minmax(0,1fr) auto) minmax(0,1fr);
     align-items:center; gap:2px 2px; margin:7px 0 0; padding:6px 6px 7px;
     border-radius:10px; background:var(--chip); min-width:0;
   }
@@ -199,7 +199,7 @@
 
   <div class="tabs" id="tabs"></div>
   <div class="summary" id="summary"></div>
-  <p class="tlegend">종목 옆 숫자는 <b>전일 정규장 마감가·등락률</b>이고, 아래 <b>애프터 → 18:05 → 18:30 → 19:00 → 19:30</b> 은 모두 그 마감가 대비 등락률입니다.</p>
+  <p class="tlegend">종목 옆 숫자는 <b>전일 정규장 마감가·등락률</b>이고, 아래 <b>애프터 → 18:05 → 18:30 → 19:00 → 19:30 → 20:00</b> 은 모두 그 마감가 대비 등락률입니다.</p>
   <main class="grid" id="grid"></main>
   <p class="pagefoot" id="foot"></p>
 </div>
@@ -285,7 +285,7 @@
   function latestVal(s){
     if(s && s.cur && s.cur.pct != null){ var cv = pctVal(s.cur.pct); if(cv !== null) return cv; }
     var tr = (s && s.trend) || {};
-    var keys = ["1930","1900","1830","1805","after"];
+    var keys = ["2000","1930","1900","1830","1805","after"];
     for(var i=0;i<keys.length;i++){ var v = trendVal(tr[keys[i]]); if(v !== null) return v; }
     return pctVal(s && s.pct);
   }
@@ -307,7 +307,7 @@
   /* ── 세션별 등락 추이 ────────────────────────────────────────────
      s.trend = {after, "1805", "1830", "1900", "1930"} · 각 값 {"pct":n,"str":"+1.25%"} 또는 null
      다섯 칸이 모두 비어 있으면 줄을 그리지 않는다. */
-  var TREND_STEPS = [["after","애프터"],["1805","18:05"],["1830","18:30"],["1900","19:00"],["1930","19:30"]];
+  var TREND_STEPS = [["after","애프터"],["1805","18:05"],["1830","18:30"],["1900","19:00"],["1930","19:30"],["2000","20:00"]];
   function trendVal(v){
     if(v === null || v === undefined) return null;
     if(typeof v === "number") return v;

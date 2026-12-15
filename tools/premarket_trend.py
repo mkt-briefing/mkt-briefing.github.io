@@ -41,11 +41,11 @@ HISTORY = ROOT / "data" / ".trend_history.json"   # 같은 날 안전판(rewrite
 NY = ZoneInfo("America/New_York")
 KST = ZoneInfo("Asia/Seoul")
 
-SLOTS = ("after", "1805", "1830", "1900", "1930")
-LABELS = {"after": "애프터", "1805": "18:05", "1830": "18:30", "1900": "19:00", "1930": "19:30"}
+SLOTS = ("after", "1805", "1830", "1900", "1930", "2000")
+LABELS = {"after": "애프터", "1805": "18:05", "1830": "18:30", "1900": "19:00", "1930": "19:30", "2000": "20:00"}
 # 같은 날 안의 시각 슬롯(15분봉에서 되살릴 수 있는 칸)과 그 KST 시각
-SLOT_ORDER = ("1805", "1830", "1900", "1930")
-SLOT_TIMES = {"1805": (18, 5), "1830": (18, 30), "1900": (19, 0), "1930": (19, 30)}
+SLOT_ORDER = ("1805", "1830", "1900", "1930", "2000")
+SLOT_TIMES = {"1805": (18, 5), "1830": (18, 30), "1900": (19, 0), "1930": (19, 30), "2000": (20, 0)}
 
 SYMBOL_MAP = {"SKHY": "000660.KS"}
 
@@ -434,6 +434,7 @@ def apply_slot(data, slot):
                 tr["1830"] = None
                 tr["1900"] = None
                 tr["1930"] = None
+                tr["2000"] = None
             n += 1
         # 앞선 시각 슬롯: 비어 있으면 15분봉에서 계산한 값으로 채운다(있으면 보존)
         for k in (SLOT_ORDER[:SLOT_ORDER.index(slot)] if want_past else ()):
@@ -454,7 +455,7 @@ def table(data):
             cells.append("-" if v is None else f"{v:+.2f}%")
         close = f"{s.get('price') or '-'} ({s.get('pct') or '-'})"
         rows.append(f"{str(s.get('ticker') or s.get('name') or ''):>9}  {close:>22}  "
-                    f"{cells[0]:>8}  {cells[1]:>8}  {cells[2]:>8}  {cells[3]:>8}  {cells[4]:>8}   {s.get('name') or ''}")
+                    f"{cells[0]:>8}  {cells[1]:>8}  {cells[2]:>8}  {cells[3]:>8}  {cells[4]:>8}  {cells[5]:>8}   {s.get('name') or ''}")
     head = (f"{'티커':>9}  {'전일 정규장 마감':>22}  {'애프터':>8}  {'18:05':>8}  "
             f"{'18:30':>8}  {'19:00':>8}  {'19:30':>8}   종목")
     return "\n".join([head] + rows)
@@ -506,7 +507,7 @@ def dumps_pretty(data):
 def main():
     ap = argparse.ArgumentParser(description="프리마켓 세션별 등락 추이 채우기")
     ap.add_argument("--slot", choices=SLOTS + ("none",), default="none",
-                    help="기록할 칸 (after / 1800 / 1830 / 1900 / 1930)")
+                    help="기록할 칸 (after / 1805 / 1830 / 1900 / 1930 / 2000)")
     ap.add_argument("--file", default=str(DEFAULT_FILE))
     ap.add_argument("--show", action="store_true", help="지금 추이만 표로 보여 주고 끝낸다")
     ap.add_argument("--refresh-close", action="store_true",
