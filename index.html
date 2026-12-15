@@ -266,6 +266,16 @@
   @media (max-width:430px){
     .stamp{display:none}
   }
+  .detail-btn{flex:0 0 auto; margin-left:6px; font-size:calc(11px * var(--fs,1)); font-weight:700; color:var(--accent); background:rgba(37,99,235,.09); border:1px solid rgba(37,99,235,.22); border-radius:6px; padding:1px 6px; line-height:1.35; white-space:nowrap; cursor:pointer; font-family:inherit; vertical-align:middle}
+  .detail-btn:active{opacity:.7}
+  .d-sec{margin-top:12px; padding-top:10px; border-top:1px solid var(--line)}
+  .d-sec:first-child{margin-top:8px; padding-top:8px}
+  .d-lbl{font-size:calc(12.5px * var(--fs,1)); font-weight:800; color:var(--accent); margin:0 0 5px}
+  .d-txt{margin:0; font-size:calc(14.5px * var(--fs,1)); line-height:1.58; color:var(--ink)}
+  .d-list{margin:0; padding-left:18px; font-size:calc(14px * var(--fs,1)); line-height:1.58; color:var(--ink)}
+  .d-list li{margin:4px 0}
+  .d-foot{margin-top:14px; display:flex; justify-content:flex-end; gap:8px}
+  .d-chart-btn{border:none; background:var(--accent); color:#fff; padding:7px 14px; border-radius:10px; font-size:calc(14px * var(--fs,1)); font-weight:700; cursor:pointer; font-family:inherit}
 </style>
 <script>try{var _fs=localStorage.getItem("sk_fs_level");if(_fs==="l"||_fs==="x")document.documentElement.setAttribute("data-fs",_fs);}catch(e){}</script>
 <script src="assets/fs.js?v=20261208"></script>
@@ -336,6 +346,19 @@
     <div id="mBody"></div>
     <div class="m-links" id="mLinks"></div>
     <p class="m-note" id="mNote"></p>
+  </div>
+</div>
+
+<div class="modal-bg" id="detailModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="m-head">
+      <div>
+        <h3 class="m-title" id="dTitle"></h3>
+        <p class="m-sub" id="dSub"></p>
+      </div>
+      <button class="m-close" id="dClose" aria-label="닫기">×</button>
+    </div>
+    <div id="dBody"></div>
   </div>
 </div>
 
@@ -453,7 +476,8 @@
     var sk = splitStock(st.name);
     var tk = tickerOf(st);
     return '<div class="trow"' + (tk ? ' data-ticker="' + esc(tk) + '" data-name="' + esc(st.name) + '"' : '') + '>' +
-      '<span class="tk">' + esc(sk.name) + (sk.ticker ? '<span class="tkr">' + esc(sk.ticker) + '</span>' : '') + '</span>' +
+      '<span class="tk">' + esc(sk.name) + (sk.ticker ? '<span class="tkr">' + esc(sk.ticker) + '</span>' : '') +
+      (tk ? '<button type="button" class="detail-btn" data-ticker="' + esc(tk) + '" data-name="' + esc(sk.name) + '">종목상세</button>' : '') + '</span>' +
       '<span class="tc ' + scls + '">' + esc(st.change) + '</span>' +
       '<span class="chev" aria-hidden="true">' + (tk ? "▾" : "") + '</span></div>';
   }
@@ -557,7 +581,7 @@
 
       if(sorted.length){
         html += '<section class="sec"><div class="sec-head"><h2>테마별 마감</h2>' +
-          '<span class="sec-hint">등락률 높은 순 · 종목을 누르면 차트</span></div>' +
+          '<span class="sec-hint">등락률 높은 순 · 종목상세는 기업소개, 행은 차트</span></div>' +
           '<div class="theme-grid">' + sorted.map(themeCard).join("") + '</div></section>';
       }
       if(m.points && m.points.length){
@@ -584,6 +608,48 @@
   var sf = document.getElementById("sitefoot");
   sf.innerHTML = "미국 증시 수치는 정규장 마감 기준이며, 차트는 야후 파이낸스 시세를 한국시간으로 그립니다. " +
     "공개된 정보만 담는 페이지입니다.<br>© mkt-briefing";
+
+  var STOCK_PROFILES = {};
+  fetch("data/stock-profiles.json", {cache:"no-store"})
+    .then(function(r){ return r.ok ? r.json() : {}; })
+    .then(function(p){ if(p && typeof p === "object") STOCK_PROFILES = p; })
+    .catch(function(){});
+
+  var dModal = document.getElementById("detailModal");
+  document.getElementById("dClose").addEventListener("click", function(){ dModal.classList.remove("open"); });
+  dModal.addEventListener("click", function(e){ if(e.target === dModal) dModal.classList.remove("open"); });
+
+  function openDetail(ticker, name){
+    var p = STOCK_PROFILES[ticker] || {};
+    document.getElementById("dTitle").textContent = (name || ticker) + " (" + ticker + ")";
+    document.getElementById("dSub").textContent = p.sector || "미국 증시 종목";
+    var html = "";
+    if(p.overview) html += '<div class="d-sec"><p class="d-lbl">🏢 회사 개요</p><p class="d-txt">'+esc(p.overview)+'</p></div>';
+    if(Array.isArray(p.biz) && p.biz.length){
+      html += '<div class="d-sec"><p class="d-lbl">⚙️ 주요 사업</p><ul class="d-list">'+p.biz.map(function(b){return '<li>'+esc(b)+'</li>';}).join("")+'</ul></div>';
+    }
+    if(p.point) html += '<div class="d-sec"><p class="d-lbl">💡 시장 포인트</p><p class="d-txt">'+esc(p.point)+'</p></div>';
+    if(!p.overview && !(p.biz && p.biz.length)){
+      html += '<div class="d-sec"><p class="d-txt">상세 기업 소개가 아직 등록되지 않았어요.</p></div>';
+    }
+    html += '<div class="d-foot"><button type="button" class="d-chart-btn" id="dToChart">📈 차트 보기</button></div>';
+    document.getElementById("dBody").innerHTML = html;
+    document.getElementById("dToChart").addEventListener("click", function(){
+      dModal.classList.remove("open");
+      var row = main.querySelector('.trow[data-ticker="'+ticker+'"]');
+      if(row) row.click();
+    });
+    dModal.classList.add("open");
+  }
+
+  main.addEventListener("click", function(e){
+    var db = e.target.closest ? e.target.closest(".detail-btn") : null;
+    if(db){
+      e.stopPropagation();
+      var dtk = db.getAttribute("data-ticker");
+      if(dtk) openDetail(dtk, db.getAttribute("data-name") || dtk);
+    }
+  }, true);
 
   render(FALLBACK_BRIEFING);
   fetch("data/briefing.json", {cache:"no-store"})
