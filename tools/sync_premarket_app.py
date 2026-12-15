@@ -57,6 +57,18 @@ def main():
     new_obj = dumps_pretty(obj).rstrip("\n")
     # 페이지 안에서는 두 칸 들여쓰기 그대로: 첫 줄은 MARK 뒤에 붙고 나머지는 그대로 이어진다.
     updated = text[:obj_start] + new_obj + text[obj_end:]
+
+    # COUPLING_DATA 동기화 (있을 때만)
+    c_data = ROOT / "data" / "coupling.json"
+    c_mark = "const COUPLING_DATA = "
+    ci = updated.find(c_mark)
+    if ci >= 0 and c_data.exists():
+        cs = updated.find("{", ci + len(c_mark))
+        if cs >= 0:
+            ce = find_object_end(updated, cs)
+            c_obj = dumps_pretty(json.loads(c_data.read_text(encoding="utf-8"))).rstrip("\n")
+            updated = updated[:cs] + c_obj + updated[ce:]
+
     if updated == text:
         print("변경 없음")
         return 0
