@@ -505,7 +505,7 @@ const COUPLING_DATA = {"date": "2026-12-15", "slot": "2000", "updated": "2026-12
 
   function buildCompareSvg(items){
     var chosen = items.filter(function(it){ return cpState.active[it.id] && it.series && it.series.length; });
-    var W = 540, H = 195, PL = 38, PR = 24, PT = 16, PB = 24;
+    var W = 540, H = 195, PL = 72, PR = 38, PT = 16, PB = 24;
     var CW = W - PL - PR, CH = H - PT - PB;
     var minY = -1, maxY = 1;
     chosen.forEach(function(it){
@@ -520,14 +520,14 @@ const COUPLING_DATA = {"date": "2026-12-15", "slot": "2000", "updated": "2026-12
     function yOf(v){ return PT + ((maxY - v) / (maxY - minY || 1)) * CH; }
 
     var svg = '<svg class="cp-svg" viewBox="0 0 '+W+' '+H+'">';
-    // 0% 기준선
+    // 0% 기준선 & 오른쪽 Y축 눈금
     var y0 = yOf(0);
     if(y0 >= PT && y0 <= PT + CH){
       svg += '<line x1="'+PL+'" y1="'+y0.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+y0.toFixed(1)+'" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1"/>';
-      svg += '<text x="'+(PL-4)+'" y="'+(y0+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#94a3b8">0%</text>';
+      svg += '<text x="'+(W-PR+4)+'" y="'+(y0+3.5).toFixed(1)+'" text-anchor="start" font-size="10" fill="#94a3b8">0%</text>';
     }
-    svg += '<text x="'+(PL-4)+'" y="'+(PT+8)+'" text-anchor="end" font-size="10" fill="#94a3b8">'+fmtP(maxY)+'</text>';
-    svg += '<text x="'+(PL-4)+'" y="'+(PT+CH)+'" text-anchor="end" font-size="10" fill="#94a3b8">'+fmtP(minY)+'</text>';
+    svg += '<text x="'+(W-PR+4)+'" y="'+(PT+8)+'" text-anchor="start" font-size="10" fill="#94a3b8">'+fmtP(maxY)+'</text>';
+    svg += '<text x="'+(W-PR+4)+'" y="'+(PT+CH)+'" text-anchor="start" font-size="10" fill="#94a3b8">'+fmtP(minY)+'</text>';
 
     // 시간 눈금 (18:00, 18:30, 19:00, 19:30, 20:00) + 눈금 바로 아래 선택 종목 수치
     function mainValAt(it, t){
@@ -574,6 +574,27 @@ const COUPLING_DATA = {"date": "2026-12-15", "slot": "2000", "updated": "2026-12
         svg += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.4" fill="'+col+'"/>';
         svg += '<text x="'+x.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="8.8" font-weight="700" fill="'+col+'" style="paint-order:stroke;stroke:var(--card,#ffffff);stroke-width:3px;stroke-linejoin:round">'+s+'</text>';
       });
+    });
+    // 각 선 맨 왼쪽에 종목 이름 표시 (겹침 방지 간격 조정)
+    var shortName = {"NQ":"나스닥선물","YAGAN":"야간선물","000660":"SK하이닉스","005930":"삼성전자","MU":"마이크론","SKHY":"하이닉스ADR","SNDK":"샌디스크","TSM":"TSMC","NVDA":"엔비디아"};
+    var lbls = chosen.map(function(it){
+      var fp = it.series[0];
+      var ry = yOf(fp.pct);
+      return {it:it, x0:xOf(fp.t), y0:ry, ly:ry, name:shortName[it.id]||it.name};
+    }).sort(function(a,b){ return a.ly - b.ly; });
+    for(var li=1;li<lbls.length;li++){
+      if(lbls[li].ly - lbls[li-1].ly < 11) lbls[li].ly = lbls[li-1].ly + 11;
+    }
+    if(lbls.length && lbls[lbls.length-1].ly > PT + CH - 2){
+      lbls[lbls.length-1].ly = PT + CH - 2;
+      for(var lj=lbls.length-2;lj>=0;lj--){
+        if(lbls[lj+1].ly - lbls[lj].ly < 11) lbls[lj].ly = lbls[lj+1].ly - 11;
+      }
+    }
+    lbls.forEach(function(lb){
+      var col = lb.it.color || "#2563eb";
+      svg += '<line x1="'+(PL-4)+'" y1="'+(lb.ly-1).toFixed(1)+'" x2="'+lb.x0.toFixed(1)+'" y2="'+lb.y0.toFixed(1)+'" stroke="'+col+'" stroke-width="1" stroke-opacity="0.55"/>';
+      svg += '<text x="'+(PL-6)+'" y="'+(lb.ly+3).toFixed(1)+'" text-anchor="end" font-size="9.5" font-weight="800" fill="'+col+'">'+lb.name+'</text>';
     });
     svg += '</svg>';
     return svg;
