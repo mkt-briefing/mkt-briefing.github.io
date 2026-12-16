@@ -1,1 +1,4912 @@
-{"date":"2026-12-16","updated":"2026-12-16T20:20:51+09:00","session":{"clock":"20:20","date":"2026-12-16","weekend":false,"krx":{"state":"closed","label":"장 마감"},"nxt":{"state":"closed","label":"마감"},"after_open":false,"after_label":"NXT 15:40~ · KRX 16:00~20:00"},"themes":[{"no":575,"name":"지역화폐","pct":9.03,"count":5},{"no":313,"name":"남-북-러 가스관사업","pct":5.67,"count":13},{"no":223,"name":"강관업체(Steel pipe)","pct":5.36,"count":11},{"no":599,"name":"소캠(SOCAMM)","pct":4.36,"count":11},{"no":608,"name":"반도체 기판(FC-BGA/PCB/MLB 등)","pct":4.18,"count":14},{"no":547,"name":"CXL(컴퓨트익스프레스링크)","pct":3.83,"count":13}],"today":[{"code":"396270","name":"넥스트칩","market":"KQ","price":1937,"pct":30.0,"sess":"KRX","regClose":1840,"regPct":23.49,"afterPrice":1937,"afterPct":30.0,"afterAdd":5.27,"afterSess":"KRX","value":12421000000,"cap":637,"nxt":false,"nok":false,"limitUp":true,"tags":["feature"],"badges":[{"k":"alimit","t":"애프터 상한가"},{"k":"feat","t":"특징주"}],"material":{"text":"테마: 자율주행차 · 시스템반도체","source":"","url":"","date":""},"brokers":{"code":"396270","date":"2026-12-16","at":"2026-12-16T20:23:47+09:00","buy":[{"no":"30","name":"삼성증권(주)","short":"삼성","ask":205340,"bid":555703,"net":350363},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":804052,"bid":885891,"net":81839},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":0,"bid":4688,"net":4688},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":400,"net":400},{"no":"21","name":"한화투자증권(주)","short":"한화","ask":0,"bid":85,"net":85},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":42,"bid":67,"net":25}],"sell":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":761923,"bid":708467,"net":-53456},{"no":"50","name":"키움증권(주)","short":"키움","ask":1345212,"bid":1303742,"net":-41470},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":687498,"bid":652513,"net":-34985}],"all":[{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":804052,"bid":885891,"net":81839},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":687498,"bid":652513,"net":-34985},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":761923,"bid":708467,"net":-53456},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":563585,"bid":552324,"net":-11261},{"no":"21","name":"한화투자증권(주)","short":"한화","ask":0,"bid":85,"net":85},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":400,"net":400},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":205340,"bid":555703,"net":350363},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":0,"bid":4688,"net":4688},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":42,"bid":67,"net":25},{"no":"50","name":"키움증권(주)","short":"키움","ask":1345212,"bid":1303742,"net":-41470},{"no":"56","name":"하나증권주식회사","short":"하나","ask":2000,"bid":0,"net":-2000}],"foreign":{"short":"외국계","net":4713,"ask":42,"bid":4755}}},{"code":"448710","name":"코츠테크놀로지","market":"KQ","price":11570,"pct":30.0,"sess":"KRX","regClose":11570,"regPct":30.0,"afterPrice":11570,"afterPct":30.0,"afterAdd":0.0,"afterSess":"KRX","value":5331000000,"cap":611,"nxt":false,"nok":false,"limitUp":true,"tags":["limit","feature"],"badges":[{"k":"limit","t":"정규장 상한가"},{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""},"brokers":{"code":"448710","date":"2026-12-16","at":"2026-12-16T20:23:47+09:00","buy":[{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":44563,"bid":128891,"net":84328},{"no":"50","name":"키움증권(주)","short":"키움","ask":143269,"bid":159212,"net":15943},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":7760,"net":7760},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":0,"bid":4770,"net":4770},{"no":"17","name":"KB증권(주)","short":"KB","ask":0,"bid":364,"net":364},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":0,"bid":82,"net":82},{"no":"56","name":"하나증권주식회사","short":"하나","ask":0,"bid":5,"net":5},{"no":"69","name":"주식회사 카카오페이증권","short":"카카오페이","ask":0,"bid":1,"net":1}],"sell":[{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":68305,"bid":36379,"net":-31926},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":46786,"bid":32704,"net":-14082},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":64327,"bid":55791,"net":-8536}],"all":[{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":68305,"bid":36379,"net":-31926},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":64327,"bid":55791,"net":-8536},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":46786,"bid":32704,"net":-14082},{"no":"8","name":"유진투자증권(주)","short":"유진","ask":387,"bid":0,"net":-387},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":44563,"bid":128891,"net":84328},{"no":"17","name":"KB증권(주)","short":"KB","ask":0,"bid":364,"net":364},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":7760,"net":7760},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":1436,"bid":22,"net":-1414},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":0,"bid":82,"net":82},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":50,"bid":32,"net":-18},{"no":"45","name":"골드만삭스증권 서울지점","short":"골드만","ask":85,"bid":0,"net":-85},{"no":"50","name":"키움증권(주)","short":"키움","ask":143269,"bid":159212,"net":15943},{"no":"56","name":"하나증권주식회사","short":"하나","ask":0,"bid":5,"net":5},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":0,"bid":4770,"net":4770},{"no":"69","name":"주식회사 카카오페이증권","short":"카카오페이","ask":0,"bid":1,"net":1}],"foreign":{"short":"외국계","net":-21,"ask":135,"bid":114}}},{"code":"424960","name":"스마트레이더시스템","market":"KQ","price":3705,"pct":30.0,"sess":"KRX","regClose":3705,"regPct":30.0,"afterPrice":3705,"afterPct":30.0,"afterAdd":0.0,"afterSess":"KRX","value":1164000000,"cap":610,"nxt":false,"nok":false,"limitUp":true,"tags":["limit"],"badges":[{"k":"limit","t":"정규장 상한가"}],"material":{"text":"테마: 자율주행차","source":"","url":"","date":""},"brokers":{"code":"424960","date":"2026-12-16","at":"2026-12-16T20:23:47+09:00","buy":[{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":35534,"bid":163642,"net":128108},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":0,"bid":11761,"net":11761},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":3954,"net":3954},{"no":"31","name":"DB금융투자주식회사","short":"DB","ask":0,"bid":3,"net":3},{"no":"69","name":"주식회사 카카오페이증권","short":"카카오페이","ask":0,"bid":2,"net":2}],"sell":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":87720,"bid":18486,"net":-69234},{"no":"50","name":"키움증권(주)","short":"키움","ask":78090,"bid":56795,"net":-21295},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":19401,"bid":1572,"net":-17829}],"all":[{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":21805,"bid":21195,"net":-610},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":19401,"bid":1572,"net":-17829},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":87720,"bid":18486,"net":-69234},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":35534,"bid":163642,"net":128108},{"no":"17","name":"KB증권(주)","short":"KB","ask":16339,"bid":0,"net":-16339},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":3954,"net":3954},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":0,"bid":11761,"net":11761},{"no":"31","name":"DB금융투자주식회사","short":"DB","ask":0,"bid":3,"net":3},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":152,"bid":0,"net":-152},{"no":"50","name":"키움증권(주)","short":"키움","ask":78090,"bid":56795,"net":-21295},{"no":"69","name":"주식회사 카카오페이증권","short":"카카오페이","ask":0,"bid":2,"net":2}],"foreign":{"short":"외국계","net":-152,"ask":152,"bid":0}}},{"code":"008970","name":"KBI동양철관","market":"KS","price":1461,"pct":29.98,"sess":"KRX","regClose":1430,"regPct":27.22,"afterPrice":1461,"afterPct":29.98,"afterAdd":2.17,"afterSess":"KRX","value":72033000000,"cap":1515,"nxt":false,"nok":false,"limitUp":true,"tags":["feature"],"badges":[{"k":"alimit","t":"애프터 상한가"},{"k":"feat","t":"특징주"}],"material":{"text":"테마: 남-북-러 가스관사업 · 강관업체(Steel pipe)","source":"","url":"","date":""},"brokers":{"code":"008970","date":"2026-12-16","at":"2026-12-16T20:23:47+09:00","buy":[{"no":"50","name":"키움증권(주)","short":"키움","ask":15664901,"bid":16460013,"net":795112},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":6135117,"bid":6645373,"net":510256},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":50812,"bid":457254,"net":406442},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":4273901,"bid":4304326,"net":30425},{"no":"17","name":"KB증권(주)","short":"KB","ask":0,"bid":23855,"net":23855},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":17355,"net":17355}],"sell":[{"no":"3","name":"한국투자증권(주)","short":"한국","ask":4236574,"bid":3771605,"net":-464969},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":5366927,"bid":5233031,"net":-133896},{"no":"4","name":"대신증권(주)","short":"대신","ask":13381,"bid":0,"net":-13381}],"all":[{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":6135117,"bid":6645373,"net":510256},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":4236574,"bid":3771605,"net":-464969},{"no":"4","name":"대신증권(주)","short":"대신","ask":13381,"bid":0,"net":-13381},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":50812,"bid":457254,"net":406442},{"no":"8","name":"유진투자증권(주)","short":"유진","ask":2000,"bid":0,"net":-2000},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":5366927,"bid":5233031,"net":-133896},{"no":"17","name":"KB증권(주)","short":"KB","ask":0,"bid":23855,"net":23855},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":17355,"net":17355},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":4273901,"bid":4304326,"net":30425},{"no":"50","name":"키움증권(주)","short":"키움","ask":15664901,"bid":16460013,"net":795112}],"foreign":null}},{"code":"370090","name":"퓨런티어","market":"KQ","price":6070,"pct":29.98,"sess":"KRX","regClose":6070,"regPct":29.98,"afterPrice":6070,"afterPct":29.98,"afterAdd":0.0,"afterSess":"KRX","value":8327000000,"cap":519,"nxt":false,"nok":false,"limitUp":true,"tags":["limit","feature"],"badges":[{"k":"limit","t":"정규장 상한가"},{"k":"feat","t":"특징주"}],"material":{"text":"테마: 자율주행차","source":"","url":"","date":""},"brokers":{"code":"370090","date":"2026-12-16","at":"2026-12-16T20:23:47+09:00","buy":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":83891,"bid":123634,"net":39743},{"no":"4","name":"대신증권(주)","short":"대신","ask":65476,"bid":92968,"net":27492},{"no":"50","name":"키움증권(주)","short":"키움","ask":397955,"bid":416492,"net":18537},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":1360,"bid":16437,"net":15077},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":80118,"bid":93204,"net":13086},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":217990,"bid":224562,"net":6572},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":0,"bid":416,"net":416}],"sell":[{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":70372,"bid":21276,"net":-49096},{"no":"17","name":"KB증권(주)","short":"KB","ask":42050,"bid":208,"net":-41842},{"no":"45","name":"골드만삭스증권 서울지점","short":"골드만","ask":41205,"bid":975,"net":-40230}],"all":[{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":217990,"bid":224562,"net":6572},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":36455,"bid":32821,"net":-3634},{"no":"4","name":"대신증권(주)","short":"대신","ask":65476,"bid":92968,"net":27492},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":83891,"bid":123634,"net":39743},{"no":"8","name":"유진투자증권(주)","short":"유진","ask":60674,"bid":37728,"net":-22946},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":70372,"bid":21276,"net":-49096},{"no":"17","name":"KB증권(주)","short":"KB","ask":42050,"bid":208,"net":-41842},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":80118,"bid":93204,"net":13086},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":151,"bid":0,"net":-151},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":0,"bid":416,"net":416},{"no":"45","name":"골드만삭스증권 서울지점","short":"골드만","ask":41205,"bid":975,"net":-40230},{"no":"50","name":"키움증권(주)","short":"키움","ask":397955,"bid":416492,"net":18537},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":1360,"bid":16437,"net":15077}],"foreign":{"short":"외국계","net":-39965,"ask":41356,"bid":1391}}},{"code":"088340","name":"유라클","market":"KQ","price":7810,"pct":29.95,"sess":"KRX","regClose":7810,"regPct":29.95,"afterPrice":7810,"afterPct":29.95,"afterAdd":0.0,"afterSess":"KRX","value":10003000000,"cap":340,"nxt":false,"nok":false,"limitUp":true,"tags":["limit","feature"],"badges":[{"k":"limit","t":"정규장 상한가"},{"k":"feat","t":"특징주"}],"material":{"text":"테마: 지역화폐","source":"","url":"","date":""},"brokers":{"code":"088340","date":"2026-12-16","at":"2026-12-16T20:23:48+09:00","buy":[{"no":"50","name":"키움증권(주)","short":"키움","ask":401199,"bid":492915,"net":91716},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":149371,"bid":187150,"net":37779},{"no":"56","name":"하나증권주식회사","short":"하나","ask":0,"bid":12968,"net":12968},{"no":"8","name":"유진투자증권(주)","short":"유진","ask":0,"bid":475,"net":475}],"sell":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":137399,"bid":116620,"net":-20779},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":13460,"bid":0,"net":-13460},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":108782,"bid":97969,"net":-10813}],"all":[{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":108782,"bid":97969,"net":-10813},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":149371,"bid":187150,"net":37779},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":137399,"bid":116620,"net":-20779},{"no":"8","name":"유진투자증권(주)","short":"유진","ask":0,"bid":475,"net":475},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":161314,"bid":153290,"net":-8024},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":747,"bid":0,"net":-747},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":385,"bid":0,"net":-385},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":13460,"bid":0,"net":-13460},{"no":"50","name":"키움증권(주)","short":"키움","ask":401199,"bid":492915,"net":91716},{"no":"56","name":"하나증권주식회사","short":"하나","ask":0,"bid":12968,"net":12968}],"foreign":{"short":"외국계","net":-13845,"ask":13845,"bid":0}}},{"code":"004545","name":"깨끗한나라우","market":"KS","price":8330,"pct":29.95,"sess":"KRX","regClose":8330,"regPct":29.95,"afterPrice":8330,"afterPct":29.95,"afterAdd":0.0,"afterSess":"KRX","value":417000000,"cap":30,"nxt":false,"nok":false,"limitUp":true,"tags":["limit"],"badges":[{"k":"limit","t":"정규장 상한가"}],"material":{"text":"","source":"","url":"","date":""},"brokers":{"code":"004545","date":"2026-12-16","at":"2026-12-16T20:23:48+09:00","buy":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":3001,"bid":13159,"net":10158},{"no":"50","name":"키움증권(주)","short":"키움","ask":9606,"bid":15509,"net":5903},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":0,"bid":3292,"net":3292},{"no":"4","name":"대신증권(주)","short":"대신","ask":3307,"bid":5211,"net":1904}],"sell":[{"no":"69","name":"주식회사 카카오페이증권","short":"카카오페이","ask":6670,"bid":0,"net":-6670},{"no":"17","name":"KB증권(주)","short":"KB","ask":8904,"bid":4210,"net":-4694},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":6585,"bid":3357,"net":-3228}],"all":[{"no":"4","name":"대신증권(주)","short":"대신","ask":3307,"bid":5211,"net":1904},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":3001,"bid":13159,"net":10158},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":6585,"bid":3357,"net":-3228},{"no":"17","name":"KB증권(주)","short":"KB","ask":8904,"bid":4210,"net":-4694},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":0,"bid":3292,"net":3292},{"no":"50","name":"키움증권(주)","short":"키움","ask":9606,"bid":15509,"net":5903},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":1209,"bid":0,"net":-1209},{"no":"69","name":"주식회사 카카오페이증권","short":"카카오페이","ask":6670,"bid":0,"net":-6670}],"foreign":null}},{"code":"345290","name":"영광와이케이엠씨","market":"KQ","price":9510,"pct":29.92,"sess":"KRX","regClose":9510,"regPct":29.92,"afterPrice":9510,"afterPct":29.92,"afterAdd":0.0,"afterSess":"KRX","value":106689000000,"cap":1377,"nxt":false,"nok":false,"limitUp":true,"tags":["limit","feature"],"badges":[{"k":"limit","t":"정규장 상한가"},{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""},"brokers":{"code":"345290","date":"2026-12-16","at":"2026-12-16T20:23:48+09:00","buy":[{"no":"50","name":"키움증권(주)","short":"키움","ask":4742581,"bid":5429512,"net":686931},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":589314,"bid":799957,"net":210643},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":0,"bid":54660,"net":54660},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":895797,"bid":947759,"net":51962},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":0,"bid":4882,"net":4882}],"sell":[{"no":"4","name":"대신증권(주)","short":"대신","ask":854871,"bid":0,"net":-854871},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":1314798,"bid":1107983,"net":-206815},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":1120697,"bid":944628,"net":-176069}],"all":[{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":1314798,"bid":1107983,"net":-206815},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":589314,"bid":799957,"net":210643},{"no":"4","name":"대신증권(주)","short":"대신","ask":854871,"bid":0,"net":-854871},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":895797,"bid":947759,"net":51962},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":1120697,"bid":944628,"net":-176069},{"no":"17","name":"KB증권(주)","short":"KB","ask":4858,"bid":0,"net":-4858},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":0,"bid":54660,"net":54660},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":0,"bid":4882,"net":4882},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":36662,"bid":0,"net":-36662},{"no":"43","name":"유비에스증권 리미티드 서울지점","short":"UBS","ask":3319,"bid":0,"net":-3319},{"no":"50","name":"키움증권(주)","short":"키움","ask":4742581,"bid":5429512,"net":686931}],"foreign":{"short":"외국계","net":-35099,"ask":39981,"bid":4882}}},{"code":"038060","name":"루멘스바이오스","market":"KQ","price":4695,"pct":29.88,"sess":"KRX","regClose":4695,"regPct":29.88,"afterPrice":4695,"afterPct":29.88,"afterAdd":0.0,"afterSess":"KRX","value":967000000,"cap":242,"nxt":false,"nok":false,"limitUp":true,"tags":["limit"],"badges":[{"k":"limit","t":"정규장 상한가"}],"material":{"text":"테마: 마이크로 LED","source":"","url":"","date":""},"brokers":{"code":"038060","date":"2026-12-16","at":"2026-12-16T20:23:48+09:00","buy":[{"no":"8","name":"유진투자증권(주)","short":"유진","ask":0,"bid":27742,"net":27742},{"no":"50","name":"키움증권(주)","short":"키움","ask":39289,"bid":63970,"net":24681},{"no":"17","name":"KB증권(주)","short":"KB","ask":0,"bid":17066,"net":17066},{"no":"4","name":"대신증권(주)","short":"대신","ask":0,"bid":5026,"net":5026},{"no":"1","name":"교보증권(주)","short":"교보","ask":34386,"bid":39074,"net":4688},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":7911,"bid":7954,"net":43}],"sell":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":19333,"bid":1500,"net":-17833},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":24673,"bid":8024,"net":-16649},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":18728,"bid":11709,"net":-7019}],"all":[{"no":"1","name":"교보증권(주)","short":"교보","ask":34386,"bid":39074,"net":4688},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":12137,"bid":8135,"net":-4002},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":18728,"bid":11709,"net":-7019},{"no":"4","name":"대신증권(주)","short":"대신","ask":0,"bid":5026,"net":5026},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":19333,"bid":1500,"net":-17833},{"no":"8","name":"유진투자증권(주)","short":"유진","ask":0,"bid":27742,"net":27742},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":204,"bid":0,"net":-204},{"no":"17","name":"KB증권(주)","short":"KB","ask":0,"bid":17066,"net":17066},{"no":"21","name":"한화투자증권(주)","short":"한화","ask":4721,"bid":0,"net":-4721},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":24673,"bid":8024,"net":-16649},{"no":"50","name":"키움증권(주)","short":"키움","ask":39289,"bid":63970,"net":24681},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":7911,"bid":7954,"net":43}],"foreign":null}},{"code":"0015M0","name":"디티에스","market":"KQ","price":11010,"pct":22.74,"sess":"KRX","regClose":11150,"regPct":24.3,"afterPrice":11010,"afterPct":22.74,"afterAdd":-1.26,"afterSess":"KRX","value":22537000000,"cap":1638,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"000700","name":"유수홀딩스","market":"KS","price":12830,"pct":20.58,"sess":"KRX","regClose":12840,"regPct":20.68,"afterPrice":12830,"afterPct":20.58,"afterAdd":-0.08,"afterSess":"KRX","value":48170000000,"cap":3341,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"039610","name":"화성밸브","market":"KQ","price":7050,"pct":19.09,"sess":"KRX","regClose":6930,"regPct":17.06,"afterPrice":7050,"afterPct":19.09,"afterAdd":1.73,"afterSess":"KRX","value":50847000000,"cap":733,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 남-북-러 가스관사업 · 피팅(관이음쇠)/밸브","source":"","url":"","date":""}},{"code":"036540","name":"SFA반도체","market":"KQ","price":9850,"pct":17.96,"sess":"KRX","regClose":9650,"regPct":15.57,"afterPrice":9850,"afterPct":17.96,"afterAdd":2.07,"afterSess":"KRX","value":139395000000,"cap":16199,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 시스템반도체","source":"","url":"","date":""}},{"code":"438700","name":"버넥트","market":"KQ","price":2005,"pct":17.66,"sess":"KRX","regClose":2200,"regPct":29.11,"afterPrice":2005,"afterPct":17.66,"afterAdd":-8.86,"afterSess":"KRX","value":11544000000,"cap":223,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"025560","name":"미래산업","market":"KS","price":6200,"pct":17.42,"sess":"KRX","regClose":6170,"regPct":16.86,"afterPrice":6200,"afterPct":17.42,"afterAdd":0.49,"afterSess":"KRX","value":7387000000,"cap":1722,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"077500","name":"유니퀘스트","market":"KS","price":13550,"pct":16.91,"sess":"KRX","regClose":13350,"regPct":15.19,"afterPrice":13550,"afterPct":16.91,"afterAdd":1.5,"afterSess":"KRX","value":13541000000,"cap":2926,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 온디바이스 AI · 자율주행차","source":"","url":"","date":""}},{"code":"0162D0","name":"동원파츠","market":"KQ","price":23500,"pct":16.63,"sess":"KRX","regClose":23650,"regPct":17.37,"afterPrice":23500,"afterPct":16.63,"afterAdd":-0.63,"afterSess":"KRX","value":35441000000,"cap":2178,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"002710","name":"TCC스틸","market":"KS","price":11750,"pct":16.22,"sess":"KRX","regClose":10280,"regPct":1.68,"afterPrice":11750,"afterPct":16.22,"afterAdd":14.3,"afterSess":"KRX","value":10925000000,"cap":3080,"nxt":true,"nok":true,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"032620","name":"GC메디아이","market":"KQ","price":3630,"pct":15.61,"sess":"KRX","regClose":3570,"regPct":13.69,"afterPrice":3630,"afterPct":15.61,"afterAdd":1.68,"afterSess":"KRX","value":16126000000,"cap":1894,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"054450","name":"텔레칩스","market":"KQ","price":9090,"pct":15.5,"sess":"KRX","regClose":9030,"regPct":14.74,"afterPrice":9090,"afterPct":15.5,"afterAdd":0.66,"afterSess":"KRX","value":31423000000,"cap":1376,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 온디바이스 AI · 자율주행차","source":"","url":"","date":""}},{"code":"950200","name":"소마젠","market":"KQ","price":2730,"pct":14.71,"sess":"KRX","regClose":2700,"regPct":13.45,"afterPrice":2730,"afterPct":14.71,"afterAdd":1.11,"afterSess":"KRX","value":10945000000,"cap":525,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"101730","name":"위메이드맥스","market":"KQ","price":4900,"pct":14.49,"sess":"NXT","regClose":4850,"regPct":13.32,"afterPrice":4900,"afterPct":14.49,"afterAdd":1.03,"afterSess":"NXT","value":19801000000,"cap":4079,"nxt":true,"nok":true,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"053580","name":"웹케시","market":"KQ","price":9680,"pct":14.42,"sess":"KRX","regClose":9720,"regPct":14.89,"afterPrice":9680,"afterPct":14.42,"afterAdd":-0.41,"afterSess":"KRX","value":111316000000,"cap":1253,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 지역화폐","source":"","url":"","date":""}},{"code":"033340","name":"좋은사람들","market":"KQ","price":2405,"pct":14.25,"sess":"KRX","regClose":2365,"regPct":12.35,"afterPrice":2405,"afterPct":14.25,"afterAdd":1.69,"afterSess":"KRX","value":9532000000,"cap":466,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"059090","name":"미코","market":"KQ","price":22100,"pct":13.74,"sess":"KRX","regClose":21350,"regPct":9.88,"afterPrice":22100,"afterPct":13.74,"afterAdd":3.51,"afterSess":"KRX","value":13549000000,"cap":7385,"nxt":true,"nok":true,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"448900","name":"한국피아이엠","market":"KQ","price":97200,"pct":13.68,"sess":"NXT","regClose":102800,"regPct":20.23,"afterPrice":97200,"afterPct":13.68,"afterAdd":-5.45,"afterSess":"NXT","value":136143000000,"cap":5904,"nxt":true,"nok":true,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"미국 휴머노이드 로봇 기업의 양산 공급업체로 선정됐다는 소식에 장중 상한가(+29.94%)까지 올랐고 +19.21%(8만4,400원)로 마감 — CES 2027 피지컬 AI 부품 기대.","source":"연합뉴스","url":"https://www.yna.co.kr/view/AKR20261211080851008","date":"2026-12-11"}},{"code":"118990","name":"모트렉스","market":"KQ","price":6540,"pct":12.95,"sess":"KRX","regClose":6470,"regPct":11.74,"afterPrice":6540,"afterPct":12.95,"afterAdd":1.08,"afterSess":"KRX","value":15571000000,"cap":1604,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 자율주행차","source":"","url":"","date":""}},{"code":"003160","name":"디아이","market":"KS","price":31550,"pct":12.68,"sess":"NXT","regClose":31300,"regPct":11.79,"afterPrice":31550,"afterPct":12.68,"afterAdd":0.8,"afterSess":"NXT","value":34607000000,"cap":8928,"nxt":true,"nok":true,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 시스템반도체","source":"","url":"","date":""}},{"code":"0017J0","name":"세미티에스","market":"KQ","price":2285,"pct":12.29,"sess":"KRX","regClose":2270,"regPct":11.55,"afterPrice":2285,"afterPct":12.29,"afterAdd":0.66,"afterSess":"KRX","value":3223000000,"cap":688,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"078350","name":"한양디지텍","market":"KQ","price":22400,"pct":12.28,"sess":"NXT","regClose":22400,"regPct":12.28,"afterPrice":22400,"afterPct":12.28,"afterAdd":0.0,"afterSess":"NXT","value":6515000000,"cap":3414,"nxt":true,"nok":true,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"060900","name":"에이전트AI","market":"KQ","price":3020,"pct":12.27,"sess":"KRX","regClose":3020,"regPct":12.27,"afterPrice":3020,"afterPct":12.27,"afterAdd":0.0,"afterSess":"KRX","value":4913000000,"cap":197,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"420770","name":"기가비스","market":"KQ","price":88800,"pct":11.84,"sess":"NXT","regClose":87700,"regPct":10.45,"afterPrice":88800,"afterPct":11.84,"afterAdd":1.25,"afterSess":"NXT","value":15296000000,"cap":11243,"nxt":true,"nok":true,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 반도체 기판(FC-BGA/PCB/MLB 등)","source":"","url":"","date":""}},{"code":"356860","name":"티엘비","market":"KQ","price":45000,"pct":11.11,"sess":"NXT","regClose":44350,"regPct":9.51,"afterPrice":45000,"afterPct":11.11,"afterAdd":1.47,"afterSess":"NXT","value":44904000000,"cap":10665,"nxt":true,"nok":true,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 소캠(SOCAMM) · 반도체 기판(FC-BGA/PCB/MLB 등)","source":"","url":"","date":""}},{"code":"490470","name":"세미파이브","market":"KQ","price":16920,"pct":10.95,"sess":"KRX","regClose":16720,"regPct":9.64,"afterPrice":16920,"afterPct":10.95,"afterAdd":1.2,"afterSess":"KRX","value":83873000000,"cap":5806,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 시스템반도체","source":"","url":"","date":""}},{"code":"170920","name":"엘티씨","market":"KQ","price":39600,"pct":10.61,"sess":"KRX","regClose":39600,"regPct":10.61,"afterPrice":39600,"afterPct":10.61,"afterAdd":0.0,"afterSess":"KRX","value":16561000000,"cap":4183,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"092870","name":"엑시콘","market":"KQ","price":63700,"pct":10.59,"sess":"KRX","regClose":63600,"regPct":10.42,"afterPrice":63700,"afterPct":10.59,"afterAdd":0.16,"afterSess":"KRX","value":40717000000,"cap":8313,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: CXL(컴퓨트익스프레스링크)","source":"","url":"","date":""}},{"code":"098120","name":"마이크로컨텍솔","market":"KQ","price":35500,"pct":10.59,"sess":"KRX","regClose":35700,"regPct":11.21,"afterPrice":35500,"afterPct":10.59,"afterAdd":-0.56,"afterSess":"KRX","value":6470000000,"cap":2951,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"071090","name":"하이스틸","market":"KS","price":3220,"pct":10.27,"sess":"KRX","regClose":3185,"regPct":9.08,"afterPrice":3220,"afterPct":10.27,"afterAdd":1.1,"afterSess":"KRX","value":28852000000,"cap":650,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"테마: 남-북-러 가스관사업 · 강관업체(Steel pipe)","source":"","url":"","date":""}},{"code":"100790","name":"미래에셋벤처투자","market":"KQ","price":22250,"pct":10.15,"sess":"KRX","regClose":22050,"regPct":9.16,"afterPrice":22250,"afterPct":10.15,"afterAdd":0.91,"afterSess":"KRX","value":194559000000,"cap":11819,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}},{"code":"232140","name":"와이씨","market":"KQ","price":16110,"pct":10.04,"sess":"KRX","regClose":15840,"regPct":8.2,"afterPrice":16110,"afterPct":10.04,"afterAdd":1.7,"afterSess":"KRX","value":35994000000,"cap":13217,"nxt":false,"nok":false,"limitUp":false,"tags":["feature"],"badges":[{"k":"feat","t":"특징주"}],"material":{"text":"","source":"","url":"","date":""}}],"prev_limit_brokers":{"mode":"compare","prevDate":"2026-12-15","compareDate":"2026-12-16","asof":"2026-12-16T20:20:51+09:00","stocks":[{"code":"004545","name":"깨끗한나라우","market":"KS","prevDate":"2026-12-15","prevPrice":6410,"prevPct":29.89,"regPct":29.89,"price":8330,"pct":29.95,"prevBuy":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":6820,"bid":21511,"net":14691},{"no":"46","name":"하이투자증권(주)","short":"하이","ask":0,"bid":6863,"net":6863},{"no":"4","name":"대신증권(주)","short":"대신","ask":369,"bid":6128,"net":5759},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":0,"bid":2285,"net":2285},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":0,"bid":864,"net":864},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":415,"net":415}],"prevSell":[{"no":"50","name":"키움증권(주)","short":"키움","ask":27968,"bid":16365,"net":-11603},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":6141,"bid":0,"net":-6141},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":6422,"bid":3084,"net":-3338}],"foreign":null,"flows":[{"short":"미래","name":"미래에셋증권 주식회사","prevNet":14691,"nowNet":10158,"state":"hold"},{"short":"하이","name":"하이투자증권(주)","prevNet":6863,"nowNet":null,"state":"gone"},{"short":"대신","name":"대신증권(주)","prevNet":5759,"nowNet":1904,"state":"hold"},{"short":"LS","name":"엘에스증권 주식회사","prevNet":2285,"nowNet":-1209,"state":"flip"},{"short":"한국","name":"한국투자증권(주)","prevNet":864,"nowNet":null,"state":"gone"},{"short":"유안타","name":"유안타증권(주)","prevNet":415,"nowNet":null,"state":"gone"}],"state":"flip","morning_snaps":[]},{"code":"053580","name":"웹케시","market":"KQ","prevDate":"2026-12-15","prevPrice":8460,"prevPct":29.95,"regPct":29.95,"price":9680,"pct":14.42,"prevBuy":[{"no":"50","name":"키움증권(주)","short":"키움","ask":852727,"bid":993165,"net":140438},{"no":"10","name":"메리츠증권 주식회사","short":"메리츠","ask":0,"bid":3000,"net":3000},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":47952,"bid":48405,"net":453},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":0,"bid":59,"net":59},{"no":"4","name":"대신증권(주)","short":"대신","ask":0,"bid":10,"net":10},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":0,"bid":5,"net":5}],"prevSell":[{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":169355,"bid":140730,"net":-28625},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":208386,"bid":181043,"net":-27343},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":389003,"bid":364458,"net":-24545}],"foreign":64,"flows":[{"short":"키움","name":"키움증권(주)","prevNet":140438,"nowNet":-80403,"state":"flip"},{"short":"메리츠","name":"메리츠증권 주식회사","prevNet":3000,"nowNet":null,"state":"gone"},{"short":"LS","name":"엘에스증권 주식회사","prevNet":453,"nowNet":-20297,"state":"flip"},{"short":"JP모간","name":"제이피모간증권회사 서울지점","prevNet":59,"nowNet":null,"state":"gone"},{"short":"대신","name":"대신증권(주)","prevNet":10,"nowNet":null,"state":"gone"},{"short":"모간서울","name":"모간스탠리인터내셔날증권회사 서울지점","prevNet":5,"nowNet":null,"state":"gone"}],"state":"flip","morning_snaps":[]},{"code":"078860","name":"아이오케이이엔엠","market":"KQ","prevDate":"2026-12-15","prevPrice":5070,"prevPct":29.83,"regPct":null,"price":5220,"pct":2.96,"prevBuy":[{"no":"8","name":"유진투자증권(주)","short":"유진","ask":0,"bid":30700,"net":30700},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":0,"bid":13717,"net":13717}],"prevSell":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":24215,"bid":14317,"net":-9898},{"no":"50","name":"키움증권(주)","short":"키움","ask":16432,"bid":7668,"net":-8764},{"no":"17","name":"KB증권(주)","short":"KB","ask":7811,"bid":0,"net":-7811}],"foreign":null,"flows":[{"short":"유진","name":"유진투자증권(주)","prevNet":30700,"nowNet":72652,"state":"hold"},{"short":"NH","name":"엔에이치투자증권(주)","prevNet":13717,"nowNet":-23041,"state":"flip"}],"state":"flip","morning_snaps":[{"at":"2026-12-16T09:05:53+09:00","t":"09:05","state":"mix","label":"일부매도","net":12038,"flips":["미래","키움"],"by_broker":[{"short":"유진","state":"hold","net":30700},{"short":"교보","state":"gone","net":null},{"short":"미래","state":"flip","net":-9898},{"short":"키움","state":"flip","net":-8764},{"short":"JP모간","state":"gone","net":null}],"price":null,"pct":null},{"at":"2026-12-16T09:10:32+09:00","t":"09:10","state":"mix","label":"일부매도","net":12038,"flips":["미래","키움"],"by_broker":[{"short":"유진","state":"hold","net":30700},{"short":"교보","state":"gone","net":null},{"short":"미래","state":"flip","net":-9898},{"short":"키움","state":"flip","net":-8764},{"short":"JP모간","state":"gone","net":null}],"price":null,"pct":null},{"at":"2026-12-16T09:15:38+09:00","t":"09:15","state":"mix","label":"일부매도","net":12038,"flips":["미래","키움"],"by_broker":[{"short":"유진","state":"hold","net":30700},{"short":"교보","state":"gone","net":null},{"short":"미래","state":"flip","net":-9898},{"short":"키움","state":"flip","net":-8764},{"short":"JP모간","state":"gone","net":null}],"price":null,"pct":null},{"at":"2026-12-16T09:20:40+09:00","t":"09:20","state":"mix","label":"일부매도","net":12038,"flips":["미래","키움"],"by_broker":[{"short":"유진","state":"hold","net":30700},{"short":"교보","state":"gone","net":null},{"short":"미래","state":"flip","net":-9898},{"short":"키움","state":"flip","net":-8764},{"short":"JP모간","state":"gone","net":null}],"price":null,"pct":null},{"at":"2026-12-16T09:30:30+09:00","t":"09:30","state":"hold","label":"매수유지","net":1208,"flips":[],"by_broker":[{"short":"유진","state":"gone","net":null},{"short":"교보","state":"gone","net":null},{"short":"미래","state":"hold","net":981},{"short":"키움","state":"hold","net":227},{"short":"JP모간","state":"gone","net":null}],"price":null,"pct":null}]},{"code":"462860","name":"더즌","market":"KQ","prevDate":"2026-12-15","prevPrice":2910,"prevPct":29.91,"regPct":29.91,"price":2980,"pct":2.41,"prevBuy":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":0,"bid":1015565,"net":1015565},{"no":"50","name":"키움증권(주)","short":"키움","ask":5946411,"bid":6255999,"net":309588},{"no":"4","name":"대신증권(주)","short":"대신","ask":0,"bid":26421,"net":26421},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":1836,"net":1836}],"prevSell":[{"no":"3","name":"한국투자증권(주)","short":"한국","ask":1414608,"bid":1311227,"net":-103381},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":1379254,"bid":1309333,"net":-69921},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":899197,"bid":858374,"net":-40823}],"foreign":-13147,"flows":[{"short":"미래","name":"미래에셋증권 주식회사","prevNet":1015565,"nowNet":-756056,"state":"flip"},{"short":"키움","name":"키움증권(주)","prevNet":309588,"nowNet":1217,"state":"hold"},{"short":"대신","name":"대신증권(주)","prevNet":26421,"nowNet":null,"state":"gone"},{"short":"유안타","name":"유안타증권(주)","prevNet":1836,"nowNet":-75249,"state":"flip"}],"state":"flip","morning_snaps":[]},{"code":"294570","name":"쿠콘","market":"KQ","prevDate":"2026-12-15","prevPrice":35350,"prevPct":29.96,"regPct":29.96,"price":36000,"pct":1.84,"prevBuy":[{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":192589,"bid":294829,"net":102240},{"no":"50","name":"키움증권(주)","short":"키움","ask":826518,"bid":871432,"net":44914},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":6001,"net":6001},{"no":"71","name":"다올투자증권 주식회사","short":"다올","ask":0,"bid":4181,"net":4181},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":0,"bid":2322,"net":2322}],"prevSell":[{"no":"3","name":"한국투자증권(주)","short":"한국","ask":237955,"bid":215719,"net":-22236},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":223289,"bid":209529,"net":-13760},{"no":"8","name":"유진투자증권(주)","short":"유진","ask":4836,"bid":0,"net":-4836}],"foreign":2322,"flows":[{"short":"NH","name":"엔에이치투자증권(주)","prevNet":102240,"nowNet":-1492,"state":"flip"},{"short":"키움","name":"키움증권(주)","prevNet":44914,"nowNet":9568,"state":"hold"},{"short":"유안타","name":"유안타증권(주)","prevNet":6001,"nowNet":null,"state":"gone"},{"short":"다올","name":"다올투자증권 주식회사","prevNet":4181,"nowNet":null,"state":"gone"},{"short":"JP모간","name":"제이피모간증권회사 서울지점","prevNet":2322,"nowNet":-17890,"state":"flip"}],"state":"flip","morning_snaps":[]},{"code":"005745","name":"크라운해태홀딩스우","market":"KS","prevDate":"2026-12-15","prevPrice":6440,"prevPct":29.84,"regPct":29.84,"price":6370,"pct":-1.09,"prevBuy":[{"no":"50","name":"키움증권(주)","short":"키움","ask":13420,"bid":25867,"net":12447},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":322,"bid":3694,"net":3372},{"no":"4","name":"대신증권(주)","short":"대신","ask":6013,"bid":8281,"net":2268},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":0,"bid":1400,"net":1400},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":9527,"bid":10075,"net":548},{"no":"71","name":"다올투자증권 주식회사","short":"다올","ask":0,"bid":313,"net":313}],"prevSell":[{"no":"17","name":"KB증권(주)","short":"KB","ask":25912,"bid":7136,"net":-18776},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":15649,"bid":4611,"net":-11038},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":1254,"bid":511,"net":-743}],"foreign":null,"flows":[{"short":"키움","name":"키움증권(주)","prevNet":12447,"nowNet":15933,"state":"hold"},{"short":"삼성","name":"삼성증권(주)","prevNet":3372,"nowNet":1286,"state":"hold"},{"short":"대신","name":"대신증권(주)","prevNet":2268,"nowNet":null,"state":"gone"},{"short":"LS","name":"엘에스증권 주식회사","prevNet":1400,"nowNet":null,"state":"gone"},{"short":"미래","name":"미래에셋증권 주식회사","prevNet":548,"nowNet":-4647,"state":"flip"},{"short":"다올","name":"다올투자증권 주식회사","prevNet":313,"nowNet":null,"state":"gone"}],"state":"flip","morning_snaps":[]},{"code":"0161M0","name":"네오사피엔스","market":"KQ","prevDate":"2026-12-15","prevPrice":6560,"prevPct":29.9,"regPct":29.9,"price":6270,"pct":-4.42,"prevBuy":[{"no":"4","name":"대신증권(주)","short":"대신","ask":0,"bid":126793,"net":126793},{"no":"8","name":"유진투자증권(주)","short":"유진","ask":0,"bid":35427,"net":35427},{"no":"1","name":"교보증권(주)","short":"교보","ask":0,"bid":16485,"net":16485},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":48016,"bid":52568,"net":4552},{"no":"36","name":"모간스탠리인터내셔날증권회사 서울지점","short":"모간서울","ask":0,"bid":4235,"net":4235},{"no":"68","name":"IBK투자증권(주)","short":"IBK","ask":0,"bid":3000,"net":3000},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":0,"bid":2483,"net":2483},{"no":"10","name":"메리츠증권 주식회사","short":"메리츠","ask":0,"bid":1370,"net":1370}],"prevSell":[{"no":"50","name":"키움증권(주)","short":"키움","ask":167374,"bid":128393,"net":-38981},{"no":"30","name":"삼성증권(주)","short":"삼성","ask":36571,"bid":1126,"net":-35445},{"no":"69","name":"주식회사 카카오페이증권","short":"카카오페이","ask":29407,"bid":790,"net":-28617}],"foreign":3033,"flows":[{"short":"대신","name":"대신증권(주)","prevNet":126793,"nowNet":-141886,"state":"flip"},{"short":"유진","name":"유진투자증권(주)","prevNet":35427,"nowNet":-34777,"state":"flip"},{"short":"교보","name":"교보증권(주)","prevNet":16485,"nowNet":null,"state":"gone"},{"short":"신한","name":"신한투자증권 주식회사","prevNet":4552,"nowNet":-41737,"state":"flip"},{"short":"모간서울","name":"모간스탠리인터내셔날증권회사 서울지점","prevNet":4235,"nowNet":null,"state":"gone"},{"short":"IBK","name":"IBK투자증권(주)","prevNet":3000,"nowNet":null,"state":"gone"},{"short":"미래","name":"미래에셋증권 주식회사","prevNet":2483,"nowNet":126566,"state":"hold"},{"short":"메리츠","name":"메리츠증권 주식회사","prevNet":1370,"nowNet":null,"state":"gone"}],"state":"flip","morning_snaps":[]},{"code":"002630","name":"오리엔트바이오","market":"KS","prevDate":"2026-12-15","prevPrice":1420,"prevPct":17.74,"regPct":29.93,"price":1293,"pct":-17.49,"prevBuy":[{"no":"4","name":"대신증권(주)","short":"대신","ask":0,"bid":249258,"net":249258},{"no":"50","name":"키움증권(주)","short":"키움","ask":1053198,"bid":1215622,"net":162424},{"no":"3","name":"한국투자증권(주)","short":"한국","ask":94829,"bid":126362,"net":31533},{"no":"24","name":"유안타증권(주)","short":"유안타","ask":0,"bid":23439,"net":23439},{"no":"33","name":"제이피모간증권회사 서울지점","short":"JP모간","ask":0,"bid":7522,"net":7522},{"no":"69","name":"주식회사 카카오페이증권","short":"카카오페이","ask":0,"bid":3863,"net":3863},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":346565,"bid":349237,"net":2672},{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":0,"bid":1988,"net":1988}],"prevSell":[{"no":"17","name":"KB증권(주)","short":"KB","ask":198520,"bid":0,"net":-198520},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":397474,"bid":282569,"net":-114905},{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":353024,"bid":306260,"net":-46764}],"foreign":7522,"flows":[{"short":"대신","name":"대신증권(주)","prevNet":249258,"nowNet":null,"state":"gone"},{"short":"키움","name":"키움증권(주)","prevNet":162424,"nowNet":-114670,"state":"flip"},{"short":"한국","name":"한국투자증권(주)","prevNet":31533,"nowNet":35080,"state":"hold"},{"short":"유안타","name":"유안타증권(주)","prevNet":23439,"nowNet":-2209,"state":"flip"},{"short":"JP모간","name":"제이피모간증권회사 서울지점","prevNet":7522,"nowNet":null,"state":"gone"},{"short":"카카오페이","name":"주식회사 카카오페이증권","prevNet":3863,"nowNet":null,"state":"gone"},{"short":"NH","name":"엔에이치투자증권(주)","prevNet":2672,"nowNet":-10304,"state":"flip"},{"short":"LS","name":"엘에스증권 주식회사","prevNet":1988,"nowNet":null,"state":"gone"}],"state":"flip","morning_snaps":[]},{"code":"000700","name":"유수홀딩스","market":"KS","prevDate":"2026-12-15","prevPrice":10640,"prevPct":29.91,"regPct":29.91,"price":12830,"pct":20.58,"prevBuy":[{"no":"63","name":"엘에스증권 주식회사","short":"LS","ask":0,"bid":9600,"net":9600},{"no":"50","name":"키움증권(주)","short":"키움","ask":0,"bid":7800,"net":7800},{"no":"1","name":"교보증권(주)","short":"교보","ask":0,"bid":7300,"net":7300},{"no":"8","name":"유진투자증권(주)","short":"유진","ask":0,"bid":1900,"net":1900},{"no":"4","name":"대신증권(주)","short":"대신","ask":0,"bid":900,"net":900}],"prevSell":[{"no":"5","name":"미래에셋증권 주식회사","short":"미래","ask":11826,"bid":0,"net":-11826},{"no":"2","name":"신한투자증권 주식회사","short":"신한","ask":9042,"bid":0,"net":-9042},{"no":"12","name":"엔에이치투자증권(주)","short":"NH","ask":5589,"bid":2440,"net":-3149}],"foreign":null,"flows":[{"short":"LS","name":"엘에스증권 주식회사","prevNet":9600,"nowNet":null,"state":"gone"},{"short":"키움","name":"키움증권(주)","prevNet":7800,"nowNet":726964,"state":"hold"},{"short":"교보","name":"교보증권(주)","prevNet":7300,"nowNet":468161,"state":"hold"},{"short":"유진","name":"유진투자증권(주)","prevNet":1900,"nowNet":null,"state":"gone"},{"short":"대신","name":"대신증권(주)","prevNet":900,"nowNet":null,"state":"gone"}],"state":"hold","morning_snaps":[{"at":"2026-12-16T09:05:53+09:00","t":"09:05","state":"mix","label":"일부매도","net":9623,"flips":["NH","KB","미래"],"by_broker":[{"short":"LS","state":"hold","net":9600},{"short":"키움","state":"hold","net":7800},{"short":"교보","state":"hold","net":7300},{"short":"NH","state":"flip","net":-3149},{"short":"KB","state":"flip","net":-102},{"short":"미래","state":"flip","net":-11826}],"price":null,"pct":null},{"at":"2026-12-16T09:10:32+09:00","t":"09:10","state":"mix","label":"일부매도","net":9623,"flips":["NH","KB","미래"],"by_broker":[{"short":"LS","state":"hold","net":9600},{"short":"키움","state":"hold","net":7800},{"short":"교보","state":"hold","net":7300},{"short":"NH","state":"flip","net":-3149},{"short":"KB","state":"flip","net":-102},{"short":"미래","state":"flip","net":-11826}],"price":null,"pct":null},{"at":"2026-12-16T09:15:38+09:00","t":"09:15","state":"mix","label":"일부매도","net":9623,"flips":["NH","KB","미래"],"by_broker":[{"short":"LS","state":"hold","net":9600},{"short":"키움","state":"hold","net":7800},{"short":"교보","state":"hold","net":7300},{"short":"NH","state":"flip","net":-3149},{"short":"KB","state":"flip","net":-102},{"short":"미래","state":"flip","net":-11826}],"price":null,"pct":null},{"at":"2026-12-16T09:20:40+09:00","t":"09:20","state":"mix","label":"일부매도","net":9623,"flips":["NH","KB","미래"],"by_broker":[{"short":"LS","state":"hold","net":9600},{"short":"키움","state":"hold","net":7800},{"short":"교보","state":"hold","net":7300},{"short":"NH","state":"flip","net":-3149},{"short":"KB","state":"flip","net":-102},{"short":"미래","state":"flip","net":-11826}],"price":null,"pct":null},{"at":"2026-12-16T09:30:30+09:00","t":"09:30","state":"mix","label":"일부매도","net":1096364,"flips":["NH","미래"],"by_broker":[{"short":"LS","state":"gone","net":null},{"short":"키움","state":"hold","net":977012},{"short":"교보","state":"gone","net":null},{"short":"NH","state":"flip","net":-28353},{"short":"KB","state":"hold","net":210581},{"short":"미래","state":"flip","net":-62876}],"price":null,"pct":null}]}],"counts":{"stocks":9,"flip":8,"hold":1,"gone":0},"note":"2026-12-15 상한가 9종목의 매수 상위 창구가 2026-12-16 어떻게 됐는지 — 매도 전환 8 · 매수 유지 1 · 상위 이탈 0"},"after":[{"code":"002710","name":"TCC스틸","market":"KS","regClose":10280,"afterPrice":11750,"afterAdd":14.3,"afterPct":16.22,"dayPct":1.68,"afterValue":8841933100,"afterVol":776971,"thin":false,"dayValue":10925000000,"sess":"KRX","nxt":true,"nok":true,"cap":3080,"material":{"text":"","source":"","url":"","date":""}},{"code":"053800","name":"안랩","market":"KQ","regClose":245000,"afterPrice":275000,"afterAdd":12.24,"afterPct":0.0,"dayPct":-10.91,"afterValue":512540000,"afterVol":2092,"thin":false,"dayValue":291583000000,"sess":"NXT","nxt":true,"nok":false,"cap":27259,"material":{"text":"AI 암호체계 위협에 따른 정보보호 투자 확대 기대에 거래대금 3,062억 원 몰리며 +23.95%(266,500원).","source":"연합뉴스·매일경제","url":"https://www.yna.co.kr/view/AKR20261214063651008","date":"2026-12-14"}},{"code":"084010","name":"대한제강","market":"KS","regClose":8190,"afterPrice":8800,"afterAdd":7.45,"afterPct":9.59,"dayPct":1.99,"afterValue":1639643840,"afterVol":190700,"thin":false,"dayValue":2695000000,"sess":"NXT","nxt":true,"nok":true,"cap":3024,"material":{"text":"","source":"","url":"","date":""}},{"code":"396270","name":"넥스트칩","market":"KQ","regClose":1840,"afterPrice":1937,"afterAdd":5.27,"afterPct":30.0,"dayPct":23.49,"afterValue":1164815053,"afterVol":610271,"thin":false,"dayValue":12421000000,"sess":"KRX","nxt":false,"nok":false,"cap":637,"material":{"text":"테마: 자율주행차 · 시스템반도체","source":"","url":"","date":""}},{"code":"023790","name":"동일스틸럭스","market":"KQ","regClose":1420,"afterPrice":1480,"afterAdd":4.23,"afterPct":9.31,"dayPct":4.87,"afterValue":123951487,"afterVol":85578,"thin":true,"dayValue":2007000000,"sess":"KRX","nxt":false,"nok":false,"cap":193,"material":{"text":"","source":"","url":"","date":""}},{"code":"067280","name":"멀티캠퍼스","market":"KQ","regClose":28950,"afterPrice":30050,"afterAdd":3.8,"afterPct":3.98,"dayPct":0.17,"afterValue":1089164150,"afterVol":35823,"thin":false,"dayValue":1219000000,"sess":"KRX","nxt":false,"nok":false,"cap":1780,"material":{"text":"","source":"","url":"","date":""}},{"code":"338840","name":"와이바이오로직스","market":"KQ","regClose":12780,"afterPrice":13260,"afterAdd":3.76,"afterPct":-10.59,"dayPct":-13.82,"afterValue":123925850,"afterVol":9401,"thin":true,"dayValue":2766000000,"sess":"KRX","nxt":true,"nok":true,"cap":2042,"material":{"text":"","source":"","url":"","date":""}},{"code":"059090","name":"미코","market":"KQ","regClose":21350,"afterPrice":22100,"afterAdd":3.51,"afterPct":13.74,"dayPct":9.88,"afterValue":2584471300,"afterVol":117908,"thin":false,"dayValue":13549000000,"sess":"KRX","nxt":true,"nok":true,"cap":7385,"material":{"text":"","source":"","url":"","date":""}},{"code":"383220","name":"F&F","market":"KS","regClose":60700,"afterPrice":62700,"afterAdd":3.29,"afterPct":1.95,"dayPct":-1.3,"afterValue":131397300,"afterVol":2115,"thin":true,"dayValue":4642000000,"sess":"KRX","nxt":true,"nok":true,"cap":24018,"material":{"text":"","source":"","url":"","date":""}},{"code":"025890","name":"한국주강","market":"KS","regClose":2385,"afterPrice":2460,"afterAdd":3.14,"afterPct":-6.29,"dayPct":-9.14,"afterValue":161108155,"afterVol":66623,"thin":true,"dayValue":2351000000,"sess":"KRX","nxt":false,"nok":false,"cap":274,"material":{"text":"","source":"","url":"","date":""}},{"code":"282720","name":"금양그린파워","market":"KQ","regClose":9190,"afterPrice":9470,"afterAdd":3.05,"afterPct":1.61,"dayPct":-1.39,"afterValue":4437405200,"afterVol":451141,"thin":false,"dayValue":5098000000,"sess":"KRX","nxt":false,"nok":false,"cap":1147,"material":{"text":"","source":"","url":"","date":""}},{"code":"294570","name":"쿠콘","market":"KQ","regClose":34950,"afterPrice":36000,"afterAdd":3.0,"afterPct":1.84,"dayPct":-1.13,"afterValue":1887147700,"afterVol":53193,"thin":false,"dayValue":32782000000,"sess":"NXT","nxt":true,"nok":true,"cap":3633,"material":{"text":"테마: 지역화폐","source":"","url":"","date":""}}],"summary":{"limitup":9,"regLimit":7,"feature":31,"after":12,"after_open":false},"nxt":{"total":600,"tradable":596,"quote_time":"2018","agg_date":"20261216","stale":false,"error":""},"note":"시세는 네이버 증권·넥스트레이드 공개 자료입니다. 참고용 정보이며 투자 판단·매수 권유가 아닙니다."}
+{
+  "date": "2026-12-16",
+  "updated": "2026-12-16T20:20:51+09:00",
+  "session": {
+    "clock": "20:20",
+    "date": "2026-12-16",
+    "weekend": false,
+    "krx": {
+      "state": "closed",
+      "label": "장 마감"
+    },
+    "nxt": {
+      "state": "closed",
+      "label": "마감"
+    },
+    "after_open": false,
+    "after_label": "NXT 15:40~ · KRX 16:00~20:00"
+  },
+  "themes": [
+    {
+      "no": 575,
+      "name": "지역화폐",
+      "pct": 9.03,
+      "count": 5
+    },
+    {
+      "no": 313,
+      "name": "남-북-러 가스관사업",
+      "pct": 5.67,
+      "count": 13
+    },
+    {
+      "no": 223,
+      "name": "강관업체(Steel pipe)",
+      "pct": 5.36,
+      "count": 11
+    },
+    {
+      "no": 599,
+      "name": "소캠(SOCAMM)",
+      "pct": 4.36,
+      "count": 11
+    },
+    {
+      "no": 608,
+      "name": "반도체 기판(FC-BGA/PCB/MLB 등)",
+      "pct": 4.18,
+      "count": 14
+    },
+    {
+      "no": 547,
+      "name": "CXL(컴퓨트익스프레스링크)",
+      "pct": 3.83,
+      "count": 13
+    }
+  ],
+  "today": [
+    {
+      "code": "396270",
+      "name": "넥스트칩",
+      "market": "KQ",
+      "price": 1937,
+      "pct": 30.0,
+      "sess": "KRX",
+      "regClose": 1840,
+      "regPct": 23.49,
+      "afterPrice": 1937,
+      "afterPct": 30.0,
+      "afterAdd": 5.27,
+      "afterSess": "KRX",
+      "value": 12421000000,
+      "cap": 637,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "alimit",
+          "t": "애프터 상한가"
+        },
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 자율주행차 · 시스템반도체",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "396270",
+        "date": "2026-12-16",
+        "at": "2026-12-16T20:23:47+09:00",
+        "buy": [
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 205340,
+            "bid": 555703,
+            "net": 350363
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 804052,
+            "bid": 885891,
+            "net": 81839
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 0,
+            "bid": 4688,
+            "net": 4688
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 400,
+            "net": 400
+          },
+          {
+            "no": "21",
+            "name": "한화투자증권(주)",
+            "short": "한화",
+            "ask": 0,
+            "bid": 85,
+            "net": 85
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 42,
+            "bid": 67,
+            "net": 25
+          }
+        ],
+        "sell": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 761923,
+            "bid": 708467,
+            "net": -53456
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 1345212,
+            "bid": 1303742,
+            "net": -41470
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 687498,
+            "bid": 652513,
+            "net": -34985
+          }
+        ],
+        "all": [
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 804052,
+            "bid": 885891,
+            "net": 81839
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 687498,
+            "bid": 652513,
+            "net": -34985
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 761923,
+            "bid": 708467,
+            "net": -53456
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 563585,
+            "bid": 552324,
+            "net": -11261
+          },
+          {
+            "no": "21",
+            "name": "한화투자증권(주)",
+            "short": "한화",
+            "ask": 0,
+            "bid": 85,
+            "net": 85
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 400,
+            "net": 400
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 205340,
+            "bid": 555703,
+            "net": 350363
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 0,
+            "bid": 4688,
+            "net": 4688
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 42,
+            "bid": 67,
+            "net": 25
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 1345212,
+            "bid": 1303742,
+            "net": -41470
+          },
+          {
+            "no": "56",
+            "name": "하나증권주식회사",
+            "short": "하나",
+            "ask": 2000,
+            "bid": 0,
+            "net": -2000
+          }
+        ],
+        "foreign": {
+          "short": "외국계",
+          "net": 4713,
+          "ask": 42,
+          "bid": 4755
+        }
+      }
+    },
+    {
+      "code": "448710",
+      "name": "코츠테크놀로지",
+      "market": "KQ",
+      "price": 11570,
+      "pct": 30.0,
+      "sess": "KRX",
+      "regClose": 11570,
+      "regPct": 30.0,
+      "afterPrice": 11570,
+      "afterPct": 30.0,
+      "afterAdd": 0.0,
+      "afterSess": "KRX",
+      "value": 5331000000,
+      "cap": 611,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "limit",
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "limit",
+          "t": "정규장 상한가"
+        },
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "448710",
+        "date": "2026-12-16",
+        "at": "2026-12-16T20:23:47+09:00",
+        "buy": [
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 44563,
+            "bid": 128891,
+            "net": 84328
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 143269,
+            "bid": 159212,
+            "net": 15943
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 7760,
+            "net": 7760
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 0,
+            "bid": 4770,
+            "net": 4770
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 0,
+            "bid": 364,
+            "net": 364
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 0,
+            "bid": 82,
+            "net": 82
+          },
+          {
+            "no": "56",
+            "name": "하나증권주식회사",
+            "short": "하나",
+            "ask": 0,
+            "bid": 5,
+            "net": 5
+          },
+          {
+            "no": "69",
+            "name": "주식회사 카카오페이증권",
+            "short": "카카오페이",
+            "ask": 0,
+            "bid": 1,
+            "net": 1
+          }
+        ],
+        "sell": [
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 68305,
+            "bid": 36379,
+            "net": -31926
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 46786,
+            "bid": 32704,
+            "net": -14082
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 64327,
+            "bid": 55791,
+            "net": -8536
+          }
+        ],
+        "all": [
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 68305,
+            "bid": 36379,
+            "net": -31926
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 64327,
+            "bid": 55791,
+            "net": -8536
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 46786,
+            "bid": 32704,
+            "net": -14082
+          },
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 387,
+            "bid": 0,
+            "net": -387
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 44563,
+            "bid": 128891,
+            "net": 84328
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 0,
+            "bid": 364,
+            "net": 364
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 7760,
+            "net": 7760
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 1436,
+            "bid": 22,
+            "net": -1414
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 0,
+            "bid": 82,
+            "net": 82
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 50,
+            "bid": 32,
+            "net": -18
+          },
+          {
+            "no": "45",
+            "name": "골드만삭스증권 서울지점",
+            "short": "골드만",
+            "ask": 85,
+            "bid": 0,
+            "net": -85
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 143269,
+            "bid": 159212,
+            "net": 15943
+          },
+          {
+            "no": "56",
+            "name": "하나증권주식회사",
+            "short": "하나",
+            "ask": 0,
+            "bid": 5,
+            "net": 5
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 0,
+            "bid": 4770,
+            "net": 4770
+          },
+          {
+            "no": "69",
+            "name": "주식회사 카카오페이증권",
+            "short": "카카오페이",
+            "ask": 0,
+            "bid": 1,
+            "net": 1
+          }
+        ],
+        "foreign": {
+          "short": "외국계",
+          "net": -21,
+          "ask": 135,
+          "bid": 114
+        }
+      }
+    },
+    {
+      "code": "424960",
+      "name": "스마트레이더시스템",
+      "market": "KQ",
+      "price": 3705,
+      "pct": 30.0,
+      "sess": "KRX",
+      "regClose": 3705,
+      "regPct": 30.0,
+      "afterPrice": 3705,
+      "afterPct": 30.0,
+      "afterAdd": 0.0,
+      "afterSess": "KRX",
+      "value": 1164000000,
+      "cap": 610,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "limit"
+      ],
+      "badges": [
+        {
+          "k": "limit",
+          "t": "정규장 상한가"
+        }
+      ],
+      "material": {
+        "text": "테마: 자율주행차",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "424960",
+        "date": "2026-12-16",
+        "at": "2026-12-16T20:23:47+09:00",
+        "buy": [
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 35534,
+            "bid": 163642,
+            "net": 128108
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 0,
+            "bid": 11761,
+            "net": 11761
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 3954,
+            "net": 3954
+          },
+          {
+            "no": "31",
+            "name": "DB금융투자주식회사",
+            "short": "DB",
+            "ask": 0,
+            "bid": 3,
+            "net": 3
+          },
+          {
+            "no": "69",
+            "name": "주식회사 카카오페이증권",
+            "short": "카카오페이",
+            "ask": 0,
+            "bid": 2,
+            "net": 2
+          }
+        ],
+        "sell": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 87720,
+            "bid": 18486,
+            "net": -69234
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 78090,
+            "bid": 56795,
+            "net": -21295
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 19401,
+            "bid": 1572,
+            "net": -17829
+          }
+        ],
+        "all": [
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 21805,
+            "bid": 21195,
+            "net": -610
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 19401,
+            "bid": 1572,
+            "net": -17829
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 87720,
+            "bid": 18486,
+            "net": -69234
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 35534,
+            "bid": 163642,
+            "net": 128108
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 16339,
+            "bid": 0,
+            "net": -16339
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 3954,
+            "net": 3954
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 0,
+            "bid": 11761,
+            "net": 11761
+          },
+          {
+            "no": "31",
+            "name": "DB금융투자주식회사",
+            "short": "DB",
+            "ask": 0,
+            "bid": 3,
+            "net": 3
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 152,
+            "bid": 0,
+            "net": -152
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 78090,
+            "bid": 56795,
+            "net": -21295
+          },
+          {
+            "no": "69",
+            "name": "주식회사 카카오페이증권",
+            "short": "카카오페이",
+            "ask": 0,
+            "bid": 2,
+            "net": 2
+          }
+        ],
+        "foreign": {
+          "short": "외국계",
+          "net": -152,
+          "ask": 152,
+          "bid": 0
+        }
+      }
+    },
+    {
+      "code": "008970",
+      "name": "KBI동양철관",
+      "market": "KS",
+      "price": 1461,
+      "pct": 29.98,
+      "sess": "KRX",
+      "regClose": 1430,
+      "regPct": 27.22,
+      "afterPrice": 1461,
+      "afterPct": 29.98,
+      "afterAdd": 2.17,
+      "afterSess": "KRX",
+      "value": 72033000000,
+      "cap": 1515,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "alimit",
+          "t": "애프터 상한가"
+        },
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 남-북-러 가스관사업 · 강관업체(Steel pipe)",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "008970",
+        "date": "2026-12-16",
+        "at": "2026-12-16T20:23:47+09:00",
+        "buy": [
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 15664901,
+            "bid": 16460013,
+            "net": 795112
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 6135117,
+            "bid": 6645373,
+            "net": 510256
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 50812,
+            "bid": 457254,
+            "net": 406442
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 4273901,
+            "bid": 4304326,
+            "net": 30425
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 0,
+            "bid": 23855,
+            "net": 23855
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 17355,
+            "net": 17355
+          }
+        ],
+        "sell": [
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 4236574,
+            "bid": 3771605,
+            "net": -464969
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 5366927,
+            "bid": 5233031,
+            "net": -133896
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 13381,
+            "bid": 0,
+            "net": -13381
+          }
+        ],
+        "all": [
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 6135117,
+            "bid": 6645373,
+            "net": 510256
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 4236574,
+            "bid": 3771605,
+            "net": -464969
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 13381,
+            "bid": 0,
+            "net": -13381
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 50812,
+            "bid": 457254,
+            "net": 406442
+          },
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 2000,
+            "bid": 0,
+            "net": -2000
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 5366927,
+            "bid": 5233031,
+            "net": -133896
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 0,
+            "bid": 23855,
+            "net": 23855
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 17355,
+            "net": 17355
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 4273901,
+            "bid": 4304326,
+            "net": 30425
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 15664901,
+            "bid": 16460013,
+            "net": 795112
+          }
+        ],
+        "foreign": null
+      }
+    },
+    {
+      "code": "370090",
+      "name": "퓨런티어",
+      "market": "KQ",
+      "price": 6070,
+      "pct": 29.98,
+      "sess": "KRX",
+      "regClose": 6070,
+      "regPct": 29.98,
+      "afterPrice": 6070,
+      "afterPct": 29.98,
+      "afterAdd": 0.0,
+      "afterSess": "KRX",
+      "value": 8327000000,
+      "cap": 519,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "limit",
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "limit",
+          "t": "정규장 상한가"
+        },
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 자율주행차",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "370090",
+        "date": "2026-12-16",
+        "at": "2026-12-16T20:23:47+09:00",
+        "buy": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 83891,
+            "bid": 123634,
+            "net": 39743
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 65476,
+            "bid": 92968,
+            "net": 27492
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 397955,
+            "bid": 416492,
+            "net": 18537
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 1360,
+            "bid": 16437,
+            "net": 15077
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 80118,
+            "bid": 93204,
+            "net": 13086
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 217990,
+            "bid": 224562,
+            "net": 6572
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 0,
+            "bid": 416,
+            "net": 416
+          }
+        ],
+        "sell": [
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 70372,
+            "bid": 21276,
+            "net": -49096
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 42050,
+            "bid": 208,
+            "net": -41842
+          },
+          {
+            "no": "45",
+            "name": "골드만삭스증권 서울지점",
+            "short": "골드만",
+            "ask": 41205,
+            "bid": 975,
+            "net": -40230
+          }
+        ],
+        "all": [
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 217990,
+            "bid": 224562,
+            "net": 6572
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 36455,
+            "bid": 32821,
+            "net": -3634
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 65476,
+            "bid": 92968,
+            "net": 27492
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 83891,
+            "bid": 123634,
+            "net": 39743
+          },
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 60674,
+            "bid": 37728,
+            "net": -22946
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 70372,
+            "bid": 21276,
+            "net": -49096
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 42050,
+            "bid": 208,
+            "net": -41842
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 80118,
+            "bid": 93204,
+            "net": 13086
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 151,
+            "bid": 0,
+            "net": -151
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 0,
+            "bid": 416,
+            "net": 416
+          },
+          {
+            "no": "45",
+            "name": "골드만삭스증권 서울지점",
+            "short": "골드만",
+            "ask": 41205,
+            "bid": 975,
+            "net": -40230
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 397955,
+            "bid": 416492,
+            "net": 18537
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 1360,
+            "bid": 16437,
+            "net": 15077
+          }
+        ],
+        "foreign": {
+          "short": "외국계",
+          "net": -39965,
+          "ask": 41356,
+          "bid": 1391
+        }
+      }
+    },
+    {
+      "code": "088340",
+      "name": "유라클",
+      "market": "KQ",
+      "price": 7810,
+      "pct": 29.95,
+      "sess": "KRX",
+      "regClose": 7810,
+      "regPct": 29.95,
+      "afterPrice": 7810,
+      "afterPct": 29.95,
+      "afterAdd": 0.0,
+      "afterSess": "KRX",
+      "value": 10003000000,
+      "cap": 340,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "limit",
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "limit",
+          "t": "정규장 상한가"
+        },
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 지역화폐",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "088340",
+        "date": "2026-12-16",
+        "at": "2026-12-16T20:23:48+09:00",
+        "buy": [
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 401199,
+            "bid": 492915,
+            "net": 91716
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 149371,
+            "bid": 187150,
+            "net": 37779
+          },
+          {
+            "no": "56",
+            "name": "하나증권주식회사",
+            "short": "하나",
+            "ask": 0,
+            "bid": 12968,
+            "net": 12968
+          },
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 0,
+            "bid": 475,
+            "net": 475
+          }
+        ],
+        "sell": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 137399,
+            "bid": 116620,
+            "net": -20779
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 13460,
+            "bid": 0,
+            "net": -13460
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 108782,
+            "bid": 97969,
+            "net": -10813
+          }
+        ],
+        "all": [
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 108782,
+            "bid": 97969,
+            "net": -10813
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 149371,
+            "bid": 187150,
+            "net": 37779
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 137399,
+            "bid": 116620,
+            "net": -20779
+          },
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 0,
+            "bid": 475,
+            "net": 475
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 161314,
+            "bid": 153290,
+            "net": -8024
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 747,
+            "bid": 0,
+            "net": -747
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 385,
+            "bid": 0,
+            "net": -385
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 13460,
+            "bid": 0,
+            "net": -13460
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 401199,
+            "bid": 492915,
+            "net": 91716
+          },
+          {
+            "no": "56",
+            "name": "하나증권주식회사",
+            "short": "하나",
+            "ask": 0,
+            "bid": 12968,
+            "net": 12968
+          }
+        ],
+        "foreign": {
+          "short": "외국계",
+          "net": -13845,
+          "ask": 13845,
+          "bid": 0
+        }
+      }
+    },
+    {
+      "code": "004545",
+      "name": "깨끗한나라우",
+      "market": "KS",
+      "price": 8330,
+      "pct": 29.95,
+      "sess": "KRX",
+      "regClose": 8330,
+      "regPct": 29.95,
+      "afterPrice": 8330,
+      "afterPct": 29.95,
+      "afterAdd": 0.0,
+      "afterSess": "KRX",
+      "value": 417000000,
+      "cap": 30,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "limit"
+      ],
+      "badges": [
+        {
+          "k": "limit",
+          "t": "정규장 상한가"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "004545",
+        "date": "2026-12-16",
+        "at": "2026-12-16T20:23:48+09:00",
+        "buy": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 3001,
+            "bid": 13159,
+            "net": 10158
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 9606,
+            "bid": 15509,
+            "net": 5903
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 0,
+            "bid": 3292,
+            "net": 3292
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 3307,
+            "bid": 5211,
+            "net": 1904
+          }
+        ],
+        "sell": [
+          {
+            "no": "69",
+            "name": "주식회사 카카오페이증권",
+            "short": "카카오페이",
+            "ask": 6670,
+            "bid": 0,
+            "net": -6670
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 8904,
+            "bid": 4210,
+            "net": -4694
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 6585,
+            "bid": 3357,
+            "net": -3228
+          }
+        ],
+        "all": [
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 3307,
+            "bid": 5211,
+            "net": 1904
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 3001,
+            "bid": 13159,
+            "net": 10158
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 6585,
+            "bid": 3357,
+            "net": -3228
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 8904,
+            "bid": 4210,
+            "net": -4694
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 0,
+            "bid": 3292,
+            "net": 3292
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 9606,
+            "bid": 15509,
+            "net": 5903
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 1209,
+            "bid": 0,
+            "net": -1209
+          },
+          {
+            "no": "69",
+            "name": "주식회사 카카오페이증권",
+            "short": "카카오페이",
+            "ask": 6670,
+            "bid": 0,
+            "net": -6670
+          }
+        ],
+        "foreign": null
+      }
+    },
+    {
+      "code": "345290",
+      "name": "영광와이케이엠씨",
+      "market": "KQ",
+      "price": 9510,
+      "pct": 29.92,
+      "sess": "KRX",
+      "regClose": 9510,
+      "regPct": 29.92,
+      "afterPrice": 9510,
+      "afterPct": 29.92,
+      "afterAdd": 0.0,
+      "afterSess": "KRX",
+      "value": 106689000000,
+      "cap": 1377,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "limit",
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "limit",
+          "t": "정규장 상한가"
+        },
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "345290",
+        "date": "2026-12-16",
+        "at": "2026-12-16T20:23:48+09:00",
+        "buy": [
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 4742581,
+            "bid": 5429512,
+            "net": 686931
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 589314,
+            "bid": 799957,
+            "net": 210643
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 0,
+            "bid": 54660,
+            "net": 54660
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 895797,
+            "bid": 947759,
+            "net": 51962
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 0,
+            "bid": 4882,
+            "net": 4882
+          }
+        ],
+        "sell": [
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 854871,
+            "bid": 0,
+            "net": -854871
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 1314798,
+            "bid": 1107983,
+            "net": -206815
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 1120697,
+            "bid": 944628,
+            "net": -176069
+          }
+        ],
+        "all": [
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 1314798,
+            "bid": 1107983,
+            "net": -206815
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 589314,
+            "bid": 799957,
+            "net": 210643
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 854871,
+            "bid": 0,
+            "net": -854871
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 895797,
+            "bid": 947759,
+            "net": 51962
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 1120697,
+            "bid": 944628,
+            "net": -176069
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 4858,
+            "bid": 0,
+            "net": -4858
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 0,
+            "bid": 54660,
+            "net": 54660
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 0,
+            "bid": 4882,
+            "net": 4882
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 36662,
+            "bid": 0,
+            "net": -36662
+          },
+          {
+            "no": "43",
+            "name": "유비에스증권 리미티드 서울지점",
+            "short": "UBS",
+            "ask": 3319,
+            "bid": 0,
+            "net": -3319
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 4742581,
+            "bid": 5429512,
+            "net": 686931
+          }
+        ],
+        "foreign": {
+          "short": "외국계",
+          "net": -35099,
+          "ask": 39981,
+          "bid": 4882
+        }
+      }
+    },
+    {
+      "code": "038060",
+      "name": "루멘스바이오스",
+      "market": "KQ",
+      "price": 4695,
+      "pct": 29.88,
+      "sess": "KRX",
+      "regClose": 4695,
+      "regPct": 29.88,
+      "afterPrice": 4695,
+      "afterPct": 29.88,
+      "afterAdd": 0.0,
+      "afterSess": "KRX",
+      "value": 967000000,
+      "cap": 242,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "limit"
+      ],
+      "badges": [
+        {
+          "k": "limit",
+          "t": "정규장 상한가"
+        }
+      ],
+      "material": {
+        "text": "테마: 마이크로 LED",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "038060",
+        "date": "2026-12-16",
+        "at": "2026-12-16T20:23:48+09:00",
+        "buy": [
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 0,
+            "bid": 27742,
+            "net": 27742
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 39289,
+            "bid": 63970,
+            "net": 24681
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 0,
+            "bid": 17066,
+            "net": 17066
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 0,
+            "bid": 5026,
+            "net": 5026
+          },
+          {
+            "no": "1",
+            "name": "교보증권(주)",
+            "short": "교보",
+            "ask": 34386,
+            "bid": 39074,
+            "net": 4688
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 7911,
+            "bid": 7954,
+            "net": 43
+          }
+        ],
+        "sell": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 19333,
+            "bid": 1500,
+            "net": -17833
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 24673,
+            "bid": 8024,
+            "net": -16649
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 18728,
+            "bid": 11709,
+            "net": -7019
+          }
+        ],
+        "all": [
+          {
+            "no": "1",
+            "name": "교보증권(주)",
+            "short": "교보",
+            "ask": 34386,
+            "bid": 39074,
+            "net": 4688
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 12137,
+            "bid": 8135,
+            "net": -4002
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 18728,
+            "bid": 11709,
+            "net": -7019
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 0,
+            "bid": 5026,
+            "net": 5026
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 19333,
+            "bid": 1500,
+            "net": -17833
+          },
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 0,
+            "bid": 27742,
+            "net": 27742
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 204,
+            "bid": 0,
+            "net": -204
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 0,
+            "bid": 17066,
+            "net": 17066
+          },
+          {
+            "no": "21",
+            "name": "한화투자증권(주)",
+            "short": "한화",
+            "ask": 4721,
+            "bid": 0,
+            "net": -4721
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 24673,
+            "bid": 8024,
+            "net": -16649
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 39289,
+            "bid": 63970,
+            "net": 24681
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 7911,
+            "bid": 7954,
+            "net": 43
+          }
+        ],
+        "foreign": null
+      }
+    },
+    {
+      "code": "0015M0",
+      "name": "디티에스",
+      "market": "KQ",
+      "price": 11010,
+      "pct": 22.74,
+      "sess": "KRX",
+      "regClose": 11150,
+      "regPct": 24.3,
+      "afterPrice": 11010,
+      "afterPct": 22.74,
+      "afterAdd": -1.26,
+      "afterSess": "KRX",
+      "value": 22537000000,
+      "cap": 1638,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "000700",
+      "name": "유수홀딩스",
+      "market": "KS",
+      "price": 12830,
+      "pct": 20.58,
+      "sess": "KRX",
+      "regClose": 12840,
+      "regPct": 20.68,
+      "afterPrice": 12830,
+      "afterPct": 20.58,
+      "afterAdd": -0.08,
+      "afterSess": "KRX",
+      "value": 48170000000,
+      "cap": 3341,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "039610",
+      "name": "화성밸브",
+      "market": "KQ",
+      "price": 7050,
+      "pct": 19.09,
+      "sess": "KRX",
+      "regClose": 6930,
+      "regPct": 17.06,
+      "afterPrice": 7050,
+      "afterPct": 19.09,
+      "afterAdd": 1.73,
+      "afterSess": "KRX",
+      "value": 50847000000,
+      "cap": 733,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 남-북-러 가스관사업 · 피팅(관이음쇠)/밸브",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "036540",
+      "name": "SFA반도체",
+      "market": "KQ",
+      "price": 9850,
+      "pct": 17.96,
+      "sess": "KRX",
+      "regClose": 9650,
+      "regPct": 15.57,
+      "afterPrice": 9850,
+      "afterPct": 17.96,
+      "afterAdd": 2.07,
+      "afterSess": "KRX",
+      "value": 139395000000,
+      "cap": 16199,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 시스템반도체",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "438700",
+      "name": "버넥트",
+      "market": "KQ",
+      "price": 2005,
+      "pct": 17.66,
+      "sess": "KRX",
+      "regClose": 2200,
+      "regPct": 29.11,
+      "afterPrice": 2005,
+      "afterPct": 17.66,
+      "afterAdd": -8.86,
+      "afterSess": "KRX",
+      "value": 11544000000,
+      "cap": 223,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "025560",
+      "name": "미래산업",
+      "market": "KS",
+      "price": 6200,
+      "pct": 17.42,
+      "sess": "KRX",
+      "regClose": 6170,
+      "regPct": 16.86,
+      "afterPrice": 6200,
+      "afterPct": 17.42,
+      "afterAdd": 0.49,
+      "afterSess": "KRX",
+      "value": 7387000000,
+      "cap": 1722,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "077500",
+      "name": "유니퀘스트",
+      "market": "KS",
+      "price": 13550,
+      "pct": 16.91,
+      "sess": "KRX",
+      "regClose": 13350,
+      "regPct": 15.19,
+      "afterPrice": 13550,
+      "afterPct": 16.91,
+      "afterAdd": 1.5,
+      "afterSess": "KRX",
+      "value": 13541000000,
+      "cap": 2926,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 온디바이스 AI · 자율주행차",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "0162D0",
+      "name": "동원파츠",
+      "market": "KQ",
+      "price": 23500,
+      "pct": 16.63,
+      "sess": "KRX",
+      "regClose": 23650,
+      "regPct": 17.37,
+      "afterPrice": 23500,
+      "afterPct": 16.63,
+      "afterAdd": -0.63,
+      "afterSess": "KRX",
+      "value": 35441000000,
+      "cap": 2178,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "002710",
+      "name": "TCC스틸",
+      "market": "KS",
+      "price": 11750,
+      "pct": 16.22,
+      "sess": "KRX",
+      "regClose": 10280,
+      "regPct": 1.68,
+      "afterPrice": 11750,
+      "afterPct": 16.22,
+      "afterAdd": 14.3,
+      "afterSess": "KRX",
+      "value": 10925000000,
+      "cap": 3080,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "032620",
+      "name": "GC메디아이",
+      "market": "KQ",
+      "price": 3630,
+      "pct": 15.61,
+      "sess": "KRX",
+      "regClose": 3570,
+      "regPct": 13.69,
+      "afterPrice": 3630,
+      "afterPct": 15.61,
+      "afterAdd": 1.68,
+      "afterSess": "KRX",
+      "value": 16126000000,
+      "cap": 1894,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "054450",
+      "name": "텔레칩스",
+      "market": "KQ",
+      "price": 9090,
+      "pct": 15.5,
+      "sess": "KRX",
+      "regClose": 9030,
+      "regPct": 14.74,
+      "afterPrice": 9090,
+      "afterPct": 15.5,
+      "afterAdd": 0.66,
+      "afterSess": "KRX",
+      "value": 31423000000,
+      "cap": 1376,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 온디바이스 AI · 자율주행차",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "950200",
+      "name": "소마젠",
+      "market": "KQ",
+      "price": 2730,
+      "pct": 14.71,
+      "sess": "KRX",
+      "regClose": 2700,
+      "regPct": 13.45,
+      "afterPrice": 2730,
+      "afterPct": 14.71,
+      "afterAdd": 1.11,
+      "afterSess": "KRX",
+      "value": 10945000000,
+      "cap": 525,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "101730",
+      "name": "위메이드맥스",
+      "market": "KQ",
+      "price": 4900,
+      "pct": 14.49,
+      "sess": "NXT",
+      "regClose": 4850,
+      "regPct": 13.32,
+      "afterPrice": 4900,
+      "afterPct": 14.49,
+      "afterAdd": 1.03,
+      "afterSess": "NXT",
+      "value": 19801000000,
+      "cap": 4079,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "053580",
+      "name": "웹케시",
+      "market": "KQ",
+      "price": 9680,
+      "pct": 14.42,
+      "sess": "KRX",
+      "regClose": 9720,
+      "regPct": 14.89,
+      "afterPrice": 9680,
+      "afterPct": 14.42,
+      "afterAdd": -0.41,
+      "afterSess": "KRX",
+      "value": 111316000000,
+      "cap": 1253,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 지역화폐",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "033340",
+      "name": "좋은사람들",
+      "market": "KQ",
+      "price": 2405,
+      "pct": 14.25,
+      "sess": "KRX",
+      "regClose": 2365,
+      "regPct": 12.35,
+      "afterPrice": 2405,
+      "afterPct": 14.25,
+      "afterAdd": 1.69,
+      "afterSess": "KRX",
+      "value": 9532000000,
+      "cap": 466,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "059090",
+      "name": "미코",
+      "market": "KQ",
+      "price": 22100,
+      "pct": 13.74,
+      "sess": "KRX",
+      "regClose": 21350,
+      "regPct": 9.88,
+      "afterPrice": 22100,
+      "afterPct": 13.74,
+      "afterAdd": 3.51,
+      "afterSess": "KRX",
+      "value": 13549000000,
+      "cap": 7385,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "448900",
+      "name": "한국피아이엠",
+      "market": "KQ",
+      "price": 97200,
+      "pct": 13.68,
+      "sess": "NXT",
+      "regClose": 102800,
+      "regPct": 20.23,
+      "afterPrice": 97200,
+      "afterPct": 13.68,
+      "afterAdd": -5.45,
+      "afterSess": "NXT",
+      "value": 136143000000,
+      "cap": 5904,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "미국 휴머노이드 로봇 기업의 양산 공급업체로 선정됐다는 소식에 장중 상한가(+29.94%)까지 올랐고 +19.21%(8만4,400원)로 마감 — CES 2027 피지컬 AI 부품 기대.",
+        "source": "연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261211080851008",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "code": "118990",
+      "name": "모트렉스",
+      "market": "KQ",
+      "price": 6540,
+      "pct": 12.95,
+      "sess": "KRX",
+      "regClose": 6470,
+      "regPct": 11.74,
+      "afterPrice": 6540,
+      "afterPct": 12.95,
+      "afterAdd": 1.08,
+      "afterSess": "KRX",
+      "value": 15571000000,
+      "cap": 1604,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 자율주행차",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "003160",
+      "name": "디아이",
+      "market": "KS",
+      "price": 31550,
+      "pct": 12.68,
+      "sess": "NXT",
+      "regClose": 31300,
+      "regPct": 11.79,
+      "afterPrice": 31550,
+      "afterPct": 12.68,
+      "afterAdd": 0.8,
+      "afterSess": "NXT",
+      "value": 34607000000,
+      "cap": 8928,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 시스템반도체",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "0017J0",
+      "name": "세미티에스",
+      "market": "KQ",
+      "price": 2285,
+      "pct": 12.29,
+      "sess": "KRX",
+      "regClose": 2270,
+      "regPct": 11.55,
+      "afterPrice": 2285,
+      "afterPct": 12.29,
+      "afterAdd": 0.66,
+      "afterSess": "KRX",
+      "value": 3223000000,
+      "cap": 688,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "078350",
+      "name": "한양디지텍",
+      "market": "KQ",
+      "price": 22400,
+      "pct": 12.28,
+      "sess": "NXT",
+      "regClose": 22400,
+      "regPct": 12.28,
+      "afterPrice": 22400,
+      "afterPct": 12.28,
+      "afterAdd": 0.0,
+      "afterSess": "NXT",
+      "value": 6515000000,
+      "cap": 3414,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "060900",
+      "name": "에이전트AI",
+      "market": "KQ",
+      "price": 3020,
+      "pct": 12.27,
+      "sess": "KRX",
+      "regClose": 3020,
+      "regPct": 12.27,
+      "afterPrice": 3020,
+      "afterPct": 12.27,
+      "afterAdd": 0.0,
+      "afterSess": "KRX",
+      "value": 4913000000,
+      "cap": 197,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "420770",
+      "name": "기가비스",
+      "market": "KQ",
+      "price": 88800,
+      "pct": 11.84,
+      "sess": "NXT",
+      "regClose": 87700,
+      "regPct": 10.45,
+      "afterPrice": 88800,
+      "afterPct": 11.84,
+      "afterAdd": 1.25,
+      "afterSess": "NXT",
+      "value": 15296000000,
+      "cap": 11243,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 반도체 기판(FC-BGA/PCB/MLB 등)",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "356860",
+      "name": "티엘비",
+      "market": "KQ",
+      "price": 45000,
+      "pct": 11.11,
+      "sess": "NXT",
+      "regClose": 44350,
+      "regPct": 9.51,
+      "afterPrice": 45000,
+      "afterPct": 11.11,
+      "afterAdd": 1.47,
+      "afterSess": "NXT",
+      "value": 44904000000,
+      "cap": 10665,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 소캠(SOCAMM) · 반도체 기판(FC-BGA/PCB/MLB 등)",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "490470",
+      "name": "세미파이브",
+      "market": "KQ",
+      "price": 16920,
+      "pct": 10.95,
+      "sess": "KRX",
+      "regClose": 16720,
+      "regPct": 9.64,
+      "afterPrice": 16920,
+      "afterPct": 10.95,
+      "afterAdd": 1.2,
+      "afterSess": "KRX",
+      "value": 83873000000,
+      "cap": 5806,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 시스템반도체",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "170920",
+      "name": "엘티씨",
+      "market": "KQ",
+      "price": 39600,
+      "pct": 10.61,
+      "sess": "KRX",
+      "regClose": 39600,
+      "regPct": 10.61,
+      "afterPrice": 39600,
+      "afterPct": 10.61,
+      "afterAdd": 0.0,
+      "afterSess": "KRX",
+      "value": 16561000000,
+      "cap": 4183,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "092870",
+      "name": "엑시콘",
+      "market": "KQ",
+      "price": 63700,
+      "pct": 10.59,
+      "sess": "KRX",
+      "regClose": 63600,
+      "regPct": 10.42,
+      "afterPrice": 63700,
+      "afterPct": 10.59,
+      "afterAdd": 0.16,
+      "afterSess": "KRX",
+      "value": 40717000000,
+      "cap": 8313,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: CXL(컴퓨트익스프레스링크)",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "098120",
+      "name": "마이크로컨텍솔",
+      "market": "KQ",
+      "price": 35500,
+      "pct": 10.59,
+      "sess": "KRX",
+      "regClose": 35700,
+      "regPct": 11.21,
+      "afterPrice": 35500,
+      "afterPct": 10.59,
+      "afterAdd": -0.56,
+      "afterSess": "KRX",
+      "value": 6470000000,
+      "cap": 2951,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "071090",
+      "name": "하이스틸",
+      "market": "KS",
+      "price": 3220,
+      "pct": 10.27,
+      "sess": "KRX",
+      "regClose": 3185,
+      "regPct": 9.08,
+      "afterPrice": 3220,
+      "afterPct": 10.27,
+      "afterAdd": 1.1,
+      "afterSess": "KRX",
+      "value": 28852000000,
+      "cap": 650,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 남-북-러 가스관사업 · 강관업체(Steel pipe)",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "100790",
+      "name": "미래에셋벤처투자",
+      "market": "KQ",
+      "price": 22250,
+      "pct": 10.15,
+      "sess": "KRX",
+      "regClose": 22050,
+      "regPct": 9.16,
+      "afterPrice": 22250,
+      "afterPct": 10.15,
+      "afterAdd": 0.91,
+      "afterSess": "KRX",
+      "value": 194559000000,
+      "cap": 11819,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "232140",
+      "name": "와이씨",
+      "market": "KQ",
+      "price": 16110,
+      "pct": 10.04,
+      "sess": "KRX",
+      "regClose": 15840,
+      "regPct": 8.2,
+      "afterPrice": 16110,
+      "afterPct": 10.04,
+      "afterAdd": 1.7,
+      "afterSess": "KRX",
+      "value": 35994000000,
+      "cap": 13217,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    }
+  ],
+  "prev_limit_brokers": {
+    "mode": "compare",
+    "prevDate": "2026-12-15",
+    "compareDate": "2026-12-16",
+    "asof": "2026-12-16T20:20:51+09:00",
+    "stocks": [
+      {
+        "code": "004545",
+        "name": "깨끗한나라우",
+        "market": "KS",
+        "prevDate": "2026-12-15",
+        "prevPrice": 6410,
+        "prevPct": 29.89,
+        "regPct": 29.89,
+        "price": 8330,
+        "pct": 29.95,
+        "prevBuy": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 6820,
+            "bid": 21511,
+            "net": 14691
+          },
+          {
+            "no": "46",
+            "name": "하이투자증권(주)",
+            "short": "하이",
+            "ask": 0,
+            "bid": 6863,
+            "net": 6863
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 369,
+            "bid": 6128,
+            "net": 5759
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 0,
+            "bid": 2285,
+            "net": 2285
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 0,
+            "bid": 864,
+            "net": 864
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 415,
+            "net": 415
+          }
+        ],
+        "prevSell": [
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 27968,
+            "bid": 16365,
+            "net": -11603
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 6141,
+            "bid": 0,
+            "net": -6141
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 6422,
+            "bid": 3084,
+            "net": -3338
+          }
+        ],
+        "foreign": null,
+        "flows": [
+          {
+            "short": "미래",
+            "name": "미래에셋증권 주식회사",
+            "prevNet": 14691,
+            "nowNet": 10158,
+            "state": "hold"
+          },
+          {
+            "short": "하이",
+            "name": "하이투자증권(주)",
+            "prevNet": 6863,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "대신",
+            "name": "대신증권(주)",
+            "prevNet": 5759,
+            "nowNet": 1904,
+            "state": "hold"
+          },
+          {
+            "short": "LS",
+            "name": "엘에스증권 주식회사",
+            "prevNet": 2285,
+            "nowNet": -1209,
+            "state": "flip"
+          },
+          {
+            "short": "한국",
+            "name": "한국투자증권(주)",
+            "prevNet": 864,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "유안타",
+            "name": "유안타증권(주)",
+            "prevNet": 415,
+            "nowNet": null,
+            "state": "gone"
+          }
+        ],
+        "state": "flip",
+        "morning_snaps": []
+      },
+      {
+        "code": "053580",
+        "name": "웹케시",
+        "market": "KQ",
+        "prevDate": "2026-12-15",
+        "prevPrice": 8460,
+        "prevPct": 29.95,
+        "regPct": 29.95,
+        "price": 9680,
+        "pct": 14.42,
+        "prevBuy": [
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 852727,
+            "bid": 993165,
+            "net": 140438
+          },
+          {
+            "no": "10",
+            "name": "메리츠증권 주식회사",
+            "short": "메리츠",
+            "ask": 0,
+            "bid": 3000,
+            "net": 3000
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 47952,
+            "bid": 48405,
+            "net": 453
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 0,
+            "bid": 59,
+            "net": 59
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 0,
+            "bid": 10,
+            "net": 10
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 0,
+            "bid": 5,
+            "net": 5
+          }
+        ],
+        "prevSell": [
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 169355,
+            "bid": 140730,
+            "net": -28625
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 208386,
+            "bid": 181043,
+            "net": -27343
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 389003,
+            "bid": 364458,
+            "net": -24545
+          }
+        ],
+        "foreign": 64,
+        "flows": [
+          {
+            "short": "키움",
+            "name": "키움증권(주)",
+            "prevNet": 140438,
+            "nowNet": -80403,
+            "state": "flip"
+          },
+          {
+            "short": "메리츠",
+            "name": "메리츠증권 주식회사",
+            "prevNet": 3000,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "LS",
+            "name": "엘에스증권 주식회사",
+            "prevNet": 453,
+            "nowNet": -20297,
+            "state": "flip"
+          },
+          {
+            "short": "JP모간",
+            "name": "제이피모간증권회사 서울지점",
+            "prevNet": 59,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "대신",
+            "name": "대신증권(주)",
+            "prevNet": 10,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "모간서울",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "prevNet": 5,
+            "nowNet": null,
+            "state": "gone"
+          }
+        ],
+        "state": "flip",
+        "morning_snaps": []
+      },
+      {
+        "code": "078860",
+        "name": "아이오케이이엔엠",
+        "market": "KQ",
+        "prevDate": "2026-12-15",
+        "prevPrice": 5070,
+        "prevPct": 29.83,
+        "regPct": null,
+        "price": 5220,
+        "pct": 2.96,
+        "prevBuy": [
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 0,
+            "bid": 30700,
+            "net": 30700
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 0,
+            "bid": 13717,
+            "net": 13717
+          }
+        ],
+        "prevSell": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 24215,
+            "bid": 14317,
+            "net": -9898
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 16432,
+            "bid": 7668,
+            "net": -8764
+          },
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 7811,
+            "bid": 0,
+            "net": -7811
+          }
+        ],
+        "foreign": null,
+        "flows": [
+          {
+            "short": "유진",
+            "name": "유진투자증권(주)",
+            "prevNet": 30700,
+            "nowNet": 72652,
+            "state": "hold"
+          },
+          {
+            "short": "NH",
+            "name": "엔에이치투자증권(주)",
+            "prevNet": 13717,
+            "nowNet": -23041,
+            "state": "flip"
+          }
+        ],
+        "state": "flip",
+        "morning_snaps": [
+          {
+            "at": "2026-12-16T09:05:53+09:00",
+            "t": "09:05",
+            "state": "mix",
+            "label": "일부매도",
+            "net": 12038,
+            "flips": [
+              "미래",
+              "키움"
+            ],
+            "by_broker": [
+              {
+                "short": "유진",
+                "state": "hold",
+                "net": 30700
+              },
+              {
+                "short": "교보",
+                "state": "gone",
+                "net": null
+              },
+              {
+                "short": "미래",
+                "state": "flip",
+                "net": -9898
+              },
+              {
+                "short": "키움",
+                "state": "flip",
+                "net": -8764
+              },
+              {
+                "short": "JP모간",
+                "state": "gone",
+                "net": null
+              }
+            ],
+            "price": null,
+            "pct": null
+          },
+          {
+            "at": "2026-12-16T09:10:32+09:00",
+            "t": "09:10",
+            "state": "mix",
+            "label": "일부매도",
+            "net": 12038,
+            "flips": [
+              "미래",
+              "키움"
+            ],
+            "by_broker": [
+              {
+                "short": "유진",
+                "state": "hold",
+                "net": 30700
+              },
+              {
+                "short": "교보",
+                "state": "gone",
+                "net": null
+              },
+              {
+                "short": "미래",
+                "state": "flip",
+                "net": -9898
+              },
+              {
+                "short": "키움",
+                "state": "flip",
+                "net": -8764
+              },
+              {
+                "short": "JP모간",
+                "state": "gone",
+                "net": null
+              }
+            ],
+            "price": null,
+            "pct": null
+          },
+          {
+            "at": "2026-12-16T09:15:38+09:00",
+            "t": "09:15",
+            "state": "mix",
+            "label": "일부매도",
+            "net": 12038,
+            "flips": [
+              "미래",
+              "키움"
+            ],
+            "by_broker": [
+              {
+                "short": "유진",
+                "state": "hold",
+                "net": 30700
+              },
+              {
+                "short": "교보",
+                "state": "gone",
+                "net": null
+              },
+              {
+                "short": "미래",
+                "state": "flip",
+                "net": -9898
+              },
+              {
+                "short": "키움",
+                "state": "flip",
+                "net": -8764
+              },
+              {
+                "short": "JP모간",
+                "state": "gone",
+                "net": null
+              }
+            ],
+            "price": null,
+            "pct": null
+          },
+          {
+            "at": "2026-12-16T09:20:40+09:00",
+            "t": "09:20",
+            "state": "mix",
+            "label": "일부매도",
+            "net": 12038,
+            "flips": [
+              "미래",
+              "키움"
+            ],
+            "by_broker": [
+              {
+                "short": "유진",
+                "state": "hold",
+                "net": 30700
+              },
+              {
+                "short": "교보",
+                "state": "gone",
+                "net": null
+              },
+              {
+                "short": "미래",
+                "state": "flip",
+                "net": -9898
+              },
+              {
+                "short": "키움",
+                "state": "flip",
+                "net": -8764
+              },
+              {
+                "short": "JP모간",
+                "state": "gone",
+                "net": null
+              }
+            ],
+            "price": null,
+            "pct": null
+          },
+          {
+            "at": "2026-12-16T09:30:30+09:00",
+            "t": "09:30",
+            "state": "hold",
+            "label": "매수유지",
+            "net": 1208,
+            "flips": [],
+            "by_broker": [
+              {
+                "short": "유진",
+                "state": "gone",
+                "net": null
+              },
+              {
+                "short": "교보",
+                "state": "gone",
+                "net": null
+              },
+              {
+                "short": "미래",
+                "state": "hold",
+                "net": 981
+              },
+              {
+                "short": "키움",
+                "state": "hold",
+                "net": 227
+              },
+              {
+                "short": "JP모간",
+                "state": "gone",
+                "net": null
+              }
+            ],
+            "price": null,
+            "pct": null
+          }
+        ]
+      },
+      {
+        "code": "462860",
+        "name": "더즌",
+        "market": "KQ",
+        "prevDate": "2026-12-15",
+        "prevPrice": 2910,
+        "prevPct": 29.91,
+        "regPct": 29.91,
+        "price": 2980,
+        "pct": 2.41,
+        "prevBuy": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 0,
+            "bid": 1015565,
+            "net": 1015565
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 5946411,
+            "bid": 6255999,
+            "net": 309588
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 0,
+            "bid": 26421,
+            "net": 26421
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 1836,
+            "net": 1836
+          }
+        ],
+        "prevSell": [
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 1414608,
+            "bid": 1311227,
+            "net": -103381
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 1379254,
+            "bid": 1309333,
+            "net": -69921
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 899197,
+            "bid": 858374,
+            "net": -40823
+          }
+        ],
+        "foreign": -13147,
+        "flows": [
+          {
+            "short": "미래",
+            "name": "미래에셋증권 주식회사",
+            "prevNet": 1015565,
+            "nowNet": -756056,
+            "state": "flip"
+          },
+          {
+            "short": "키움",
+            "name": "키움증권(주)",
+            "prevNet": 309588,
+            "nowNet": 1217,
+            "state": "hold"
+          },
+          {
+            "short": "대신",
+            "name": "대신증권(주)",
+            "prevNet": 26421,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "유안타",
+            "name": "유안타증권(주)",
+            "prevNet": 1836,
+            "nowNet": -75249,
+            "state": "flip"
+          }
+        ],
+        "state": "flip",
+        "morning_snaps": []
+      },
+      {
+        "code": "294570",
+        "name": "쿠콘",
+        "market": "KQ",
+        "prevDate": "2026-12-15",
+        "prevPrice": 35350,
+        "prevPct": 29.96,
+        "regPct": 29.96,
+        "price": 36000,
+        "pct": 1.84,
+        "prevBuy": [
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 192589,
+            "bid": 294829,
+            "net": 102240
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 826518,
+            "bid": 871432,
+            "net": 44914
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 6001,
+            "net": 6001
+          },
+          {
+            "no": "71",
+            "name": "다올투자증권 주식회사",
+            "short": "다올",
+            "ask": 0,
+            "bid": 4181,
+            "net": 4181
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 0,
+            "bid": 2322,
+            "net": 2322
+          }
+        ],
+        "prevSell": [
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 237955,
+            "bid": 215719,
+            "net": -22236
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 223289,
+            "bid": 209529,
+            "net": -13760
+          },
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 4836,
+            "bid": 0,
+            "net": -4836
+          }
+        ],
+        "foreign": 2322,
+        "flows": [
+          {
+            "short": "NH",
+            "name": "엔에이치투자증권(주)",
+            "prevNet": 102240,
+            "nowNet": -1492,
+            "state": "flip"
+          },
+          {
+            "short": "키움",
+            "name": "키움증권(주)",
+            "prevNet": 44914,
+            "nowNet": 9568,
+            "state": "hold"
+          },
+          {
+            "short": "유안타",
+            "name": "유안타증권(주)",
+            "prevNet": 6001,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "다올",
+            "name": "다올투자증권 주식회사",
+            "prevNet": 4181,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "JP모간",
+            "name": "제이피모간증권회사 서울지점",
+            "prevNet": 2322,
+            "nowNet": -17890,
+            "state": "flip"
+          }
+        ],
+        "state": "flip",
+        "morning_snaps": []
+      },
+      {
+        "code": "005745",
+        "name": "크라운해태홀딩스우",
+        "market": "KS",
+        "prevDate": "2026-12-15",
+        "prevPrice": 6440,
+        "prevPct": 29.84,
+        "regPct": 29.84,
+        "price": 6370,
+        "pct": -1.09,
+        "prevBuy": [
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 13420,
+            "bid": 25867,
+            "net": 12447
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 322,
+            "bid": 3694,
+            "net": 3372
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 6013,
+            "bid": 8281,
+            "net": 2268
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 0,
+            "bid": 1400,
+            "net": 1400
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 9527,
+            "bid": 10075,
+            "net": 548
+          },
+          {
+            "no": "71",
+            "name": "다올투자증권 주식회사",
+            "short": "다올",
+            "ask": 0,
+            "bid": 313,
+            "net": 313
+          }
+        ],
+        "prevSell": [
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 25912,
+            "bid": 7136,
+            "net": -18776
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 15649,
+            "bid": 4611,
+            "net": -11038
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 1254,
+            "bid": 511,
+            "net": -743
+          }
+        ],
+        "foreign": null,
+        "flows": [
+          {
+            "short": "키움",
+            "name": "키움증권(주)",
+            "prevNet": 12447,
+            "nowNet": 15933,
+            "state": "hold"
+          },
+          {
+            "short": "삼성",
+            "name": "삼성증권(주)",
+            "prevNet": 3372,
+            "nowNet": 1286,
+            "state": "hold"
+          },
+          {
+            "short": "대신",
+            "name": "대신증권(주)",
+            "prevNet": 2268,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "LS",
+            "name": "엘에스증권 주식회사",
+            "prevNet": 1400,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "미래",
+            "name": "미래에셋증권 주식회사",
+            "prevNet": 548,
+            "nowNet": -4647,
+            "state": "flip"
+          },
+          {
+            "short": "다올",
+            "name": "다올투자증권 주식회사",
+            "prevNet": 313,
+            "nowNet": null,
+            "state": "gone"
+          }
+        ],
+        "state": "flip",
+        "morning_snaps": []
+      },
+      {
+        "code": "0161M0",
+        "name": "네오사피엔스",
+        "market": "KQ",
+        "prevDate": "2026-12-15",
+        "prevPrice": 6560,
+        "prevPct": 29.9,
+        "regPct": 29.9,
+        "price": 6270,
+        "pct": -4.42,
+        "prevBuy": [
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 0,
+            "bid": 126793,
+            "net": 126793
+          },
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 0,
+            "bid": 35427,
+            "net": 35427
+          },
+          {
+            "no": "1",
+            "name": "교보증권(주)",
+            "short": "교보",
+            "ask": 0,
+            "bid": 16485,
+            "net": 16485
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 48016,
+            "bid": 52568,
+            "net": 4552
+          },
+          {
+            "no": "36",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "short": "모간서울",
+            "ask": 0,
+            "bid": 4235,
+            "net": 4235
+          },
+          {
+            "no": "68",
+            "name": "IBK투자증권(주)",
+            "short": "IBK",
+            "ask": 0,
+            "bid": 3000,
+            "net": 3000
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 0,
+            "bid": 2483,
+            "net": 2483
+          },
+          {
+            "no": "10",
+            "name": "메리츠증권 주식회사",
+            "short": "메리츠",
+            "ask": 0,
+            "bid": 1370,
+            "net": 1370
+          }
+        ],
+        "prevSell": [
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 167374,
+            "bid": 128393,
+            "net": -38981
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 36571,
+            "bid": 1126,
+            "net": -35445
+          },
+          {
+            "no": "69",
+            "name": "주식회사 카카오페이증권",
+            "short": "카카오페이",
+            "ask": 29407,
+            "bid": 790,
+            "net": -28617
+          }
+        ],
+        "foreign": 3033,
+        "flows": [
+          {
+            "short": "대신",
+            "name": "대신증권(주)",
+            "prevNet": 126793,
+            "nowNet": -141886,
+            "state": "flip"
+          },
+          {
+            "short": "유진",
+            "name": "유진투자증권(주)",
+            "prevNet": 35427,
+            "nowNet": -34777,
+            "state": "flip"
+          },
+          {
+            "short": "교보",
+            "name": "교보증권(주)",
+            "prevNet": 16485,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "신한",
+            "name": "신한투자증권 주식회사",
+            "prevNet": 4552,
+            "nowNet": -41737,
+            "state": "flip"
+          },
+          {
+            "short": "모간서울",
+            "name": "모간스탠리인터내셔날증권회사 서울지점",
+            "prevNet": 4235,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "IBK",
+            "name": "IBK투자증권(주)",
+            "prevNet": 3000,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "미래",
+            "name": "미래에셋증권 주식회사",
+            "prevNet": 2483,
+            "nowNet": 126566,
+            "state": "hold"
+          },
+          {
+            "short": "메리츠",
+            "name": "메리츠증권 주식회사",
+            "prevNet": 1370,
+            "nowNet": null,
+            "state": "gone"
+          }
+        ],
+        "state": "flip",
+        "morning_snaps": []
+      },
+      {
+        "code": "002630",
+        "name": "오리엔트바이오",
+        "market": "KS",
+        "prevDate": "2026-12-15",
+        "prevPrice": 1420,
+        "prevPct": 17.74,
+        "regPct": 29.93,
+        "price": 1293,
+        "pct": -17.49,
+        "prevBuy": [
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 0,
+            "bid": 249258,
+            "net": 249258
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 1053198,
+            "bid": 1215622,
+            "net": 162424
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 94829,
+            "bid": 126362,
+            "net": 31533
+          },
+          {
+            "no": "24",
+            "name": "유안타증권(주)",
+            "short": "유안타",
+            "ask": 0,
+            "bid": 23439,
+            "net": 23439
+          },
+          {
+            "no": "33",
+            "name": "제이피모간증권회사 서울지점",
+            "short": "JP모간",
+            "ask": 0,
+            "bid": 7522,
+            "net": 7522
+          },
+          {
+            "no": "69",
+            "name": "주식회사 카카오페이증권",
+            "short": "카카오페이",
+            "ask": 0,
+            "bid": 3863,
+            "net": 3863
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 346565,
+            "bid": 349237,
+            "net": 2672
+          },
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 0,
+            "bid": 1988,
+            "net": 1988
+          }
+        ],
+        "prevSell": [
+          {
+            "no": "17",
+            "name": "KB증권(주)",
+            "short": "KB",
+            "ask": 198520,
+            "bid": 0,
+            "net": -198520
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 397474,
+            "bid": 282569,
+            "net": -114905
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 353024,
+            "bid": 306260,
+            "net": -46764
+          }
+        ],
+        "foreign": 7522,
+        "flows": [
+          {
+            "short": "대신",
+            "name": "대신증권(주)",
+            "prevNet": 249258,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "키움",
+            "name": "키움증권(주)",
+            "prevNet": 162424,
+            "nowNet": -114670,
+            "state": "flip"
+          },
+          {
+            "short": "한국",
+            "name": "한국투자증권(주)",
+            "prevNet": 31533,
+            "nowNet": 35080,
+            "state": "hold"
+          },
+          {
+            "short": "유안타",
+            "name": "유안타증권(주)",
+            "prevNet": 23439,
+            "nowNet": -2209,
+            "state": "flip"
+          },
+          {
+            "short": "JP모간",
+            "name": "제이피모간증권회사 서울지점",
+            "prevNet": 7522,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "카카오페이",
+            "name": "주식회사 카카오페이증권",
+            "prevNet": 3863,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "NH",
+            "name": "엔에이치투자증권(주)",
+            "prevNet": 2672,
+            "nowNet": -10304,
+            "state": "flip"
+          },
+          {
+            "short": "LS",
+            "name": "엘에스증권 주식회사",
+            "prevNet": 1988,
+            "nowNet": null,
+            "state": "gone"
+          }
+        ],
+        "state": "flip",
+        "morning_snaps": []
+      },
+      {
+        "code": "000700",
+        "name": "유수홀딩스",
+        "market": "KS",
+        "prevDate": "2026-12-15",
+        "prevPrice": 10640,
+        "prevPct": 29.91,
+        "regPct": 29.91,
+        "price": 12830,
+        "pct": 20.58,
+        "prevBuy": [
+          {
+            "no": "63",
+            "name": "엘에스증권 주식회사",
+            "short": "LS",
+            "ask": 0,
+            "bid": 9600,
+            "net": 9600
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 0,
+            "bid": 7800,
+            "net": 7800
+          },
+          {
+            "no": "1",
+            "name": "교보증권(주)",
+            "short": "교보",
+            "ask": 0,
+            "bid": 7300,
+            "net": 7300
+          },
+          {
+            "no": "8",
+            "name": "유진투자증권(주)",
+            "short": "유진",
+            "ask": 0,
+            "bid": 1900,
+            "net": 1900
+          },
+          {
+            "no": "4",
+            "name": "대신증권(주)",
+            "short": "대신",
+            "ask": 0,
+            "bid": 900,
+            "net": 900
+          }
+        ],
+        "prevSell": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 11826,
+            "bid": 0,
+            "net": -11826
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 9042,
+            "bid": 0,
+            "net": -9042
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 5589,
+            "bid": 2440,
+            "net": -3149
+          }
+        ],
+        "foreign": null,
+        "flows": [
+          {
+            "short": "LS",
+            "name": "엘에스증권 주식회사",
+            "prevNet": 9600,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "키움",
+            "name": "키움증권(주)",
+            "prevNet": 7800,
+            "nowNet": 726964,
+            "state": "hold"
+          },
+          {
+            "short": "교보",
+            "name": "교보증권(주)",
+            "prevNet": 7300,
+            "nowNet": 468161,
+            "state": "hold"
+          },
+          {
+            "short": "유진",
+            "name": "유진투자증권(주)",
+            "prevNet": 1900,
+            "nowNet": null,
+            "state": "gone"
+          },
+          {
+            "short": "대신",
+            "name": "대신증권(주)",
+            "prevNet": 900,
+            "nowNet": null,
+            "state": "gone"
+          }
+        ],
+        "state": "hold",
+        "morning_snaps": [
+          {
+            "at": "2026-12-16T09:05:53+09:00",
+            "t": "09:05",
+            "state": "mix",
+            "label": "일부매도",
+            "net": 9623,
+            "flips": [
+              "NH",
+              "KB",
+              "미래"
+            ],
+            "by_broker": [
+              {
+                "short": "LS",
+                "state": "hold",
+                "net": 9600
+              },
+              {
+                "short": "키움",
+                "state": "hold",
+                "net": 7800
+              },
+              {
+                "short": "교보",
+                "state": "hold",
+                "net": 7300
+              },
+              {
+                "short": "NH",
+                "state": "flip",
+                "net": -3149
+              },
+              {
+                "short": "KB",
+                "state": "flip",
+                "net": -102
+              },
+              {
+                "short": "미래",
+                "state": "flip",
+                "net": -11826
+              }
+            ],
+            "price": null,
+            "pct": null
+          },
+          {
+            "at": "2026-12-16T09:10:32+09:00",
+            "t": "09:10",
+            "state": "mix",
+            "label": "일부매도",
+            "net": 9623,
+            "flips": [
+              "NH",
+              "KB",
+              "미래"
+            ],
+            "by_broker": [
+              {
+                "short": "LS",
+                "state": "hold",
+                "net": 9600
+              },
+              {
+                "short": "키움",
+                "state": "hold",
+                "net": 7800
+              },
+              {
+                "short": "교보",
+                "state": "hold",
+                "net": 7300
+              },
+              {
+                "short": "NH",
+                "state": "flip",
+                "net": -3149
+              },
+              {
+                "short": "KB",
+                "state": "flip",
+                "net": -102
+              },
+              {
+                "short": "미래",
+                "state": "flip",
+                "net": -11826
+              }
+            ],
+            "price": null,
+            "pct": null
+          },
+          {
+            "at": "2026-12-16T09:15:38+09:00",
+            "t": "09:15",
+            "state": "mix",
+            "label": "일부매도",
+            "net": 9623,
+            "flips": [
+              "NH",
+              "KB",
+              "미래"
+            ],
+            "by_broker": [
+              {
+                "short": "LS",
+                "state": "hold",
+                "net": 9600
+              },
+              {
+                "short": "키움",
+                "state": "hold",
+                "net": 7800
+              },
+              {
+                "short": "교보",
+                "state": "hold",
+                "net": 7300
+              },
+              {
+                "short": "NH",
+                "state": "flip",
+                "net": -3149
+              },
+              {
+                "short": "KB",
+                "state": "flip",
+                "net": -102
+              },
+              {
+                "short": "미래",
+                "state": "flip",
+                "net": -11826
+              }
+            ],
+            "price": null,
+            "pct": null
+          },
+          {
+            "at": "2026-12-16T09:20:40+09:00",
+            "t": "09:20",
+            "state": "mix",
+            "label": "일부매도",
+            "net": 9623,
+            "flips": [
+              "NH",
+              "KB",
+              "미래"
+            ],
+            "by_broker": [
+              {
+                "short": "LS",
+                "state": "hold",
+                "net": 9600
+              },
+              {
+                "short": "키움",
+                "state": "hold",
+                "net": 7800
+              },
+              {
+                "short": "교보",
+                "state": "hold",
+                "net": 7300
+              },
+              {
+                "short": "NH",
+                "state": "flip",
+                "net": -3149
+              },
+              {
+                "short": "KB",
+                "state": "flip",
+                "net": -102
+              },
+              {
+                "short": "미래",
+                "state": "flip",
+                "net": -11826
+              }
+            ],
+            "price": null,
+            "pct": null
+          },
+          {
+            "at": "2026-12-16T09:30:30+09:00",
+            "t": "09:30",
+            "state": "mix",
+            "label": "일부매도",
+            "net": 1096364,
+            "flips": [
+              "NH",
+              "미래"
+            ],
+            "by_broker": [
+              {
+                "short": "LS",
+                "state": "gone",
+                "net": null
+              },
+              {
+                "short": "키움",
+                "state": "hold",
+                "net": 977012
+              },
+              {
+                "short": "교보",
+                "state": "gone",
+                "net": null
+              },
+              {
+                "short": "NH",
+                "state": "flip",
+                "net": -28353
+              },
+              {
+                "short": "KB",
+                "state": "hold",
+                "net": 210581
+              },
+              {
+                "short": "미래",
+                "state": "flip",
+                "net": -62876
+              }
+            ],
+            "price": null,
+            "pct": null
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "stocks": 9,
+      "flip": 8,
+      "hold": 1,
+      "gone": 0
+    },
+    "note": "2026-12-15 상한가 9종목의 매수 상위 창구가 2026-12-16 어떻게 됐는지 — 매도 전환 8 · 매수 유지 1 · 상위 이탈 0"
+  },
+  "after": [
+    {
+      "code": "002710",
+      "name": "TCC스틸",
+      "market": "KS",
+      "regClose": 10280,
+      "afterPrice": 11750,
+      "afterAdd": 14.3,
+      "afterPct": 16.22,
+      "dayPct": 1.68,
+      "afterValue": 8841933100,
+      "afterVol": 776971,
+      "thin": false,
+      "dayValue": 10925000000,
+      "sess": "KRX",
+      "nxt": true,
+      "nok": true,
+      "cap": 3080,
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "053800",
+      "name": "안랩",
+      "market": "KQ",
+      "regClose": 245000,
+      "afterPrice": 275000,
+      "afterAdd": 12.24,
+      "afterPct": 0.0,
+      "dayPct": -10.91,
+      "afterValue": 512540000,
+      "afterVol": 2092,
+      "thin": false,
+      "dayValue": 291583000000,
+      "sess": "NXT",
+      "nxt": true,
+      "nok": false,
+      "cap": 27259,
+      "material": {
+        "text": "AI 암호체계 위협에 따른 정보보호 투자 확대 기대에 거래대금 3,062억 원 몰리며 +23.95%(266,500원).",
+        "source": "연합뉴스·매일경제",
+        "url": "https://www.yna.co.kr/view/AKR20261214063651008",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "code": "084010",
+      "name": "대한제강",
+      "market": "KS",
+      "regClose": 8190,
+      "afterPrice": 8800,
+      "afterAdd": 7.45,
+      "afterPct": 9.59,
+      "dayPct": 1.99,
+      "afterValue": 1639643840,
+      "afterVol": 190700,
+      "thin": false,
+      "dayValue": 2695000000,
+      "sess": "NXT",
+      "nxt": true,
+      "nok": true,
+      "cap": 3024,
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "396270",
+      "name": "넥스트칩",
+      "market": "KQ",
+      "regClose": 1840,
+      "afterPrice": 1937,
+      "afterAdd": 5.27,
+      "afterPct": 30.0,
+      "dayPct": 23.49,
+      "afterValue": 1164815053,
+      "afterVol": 610271,
+      "thin": false,
+      "dayValue": 12421000000,
+      "sess": "KRX",
+      "nxt": false,
+      "nok": false,
+      "cap": 637,
+      "material": {
+        "text": "테마: 자율주행차 · 시스템반도체",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "023790",
+      "name": "동일스틸럭스",
+      "market": "KQ",
+      "regClose": 1420,
+      "afterPrice": 1480,
+      "afterAdd": 4.23,
+      "afterPct": 9.31,
+      "dayPct": 4.87,
+      "afterValue": 123951487,
+      "afterVol": 85578,
+      "thin": true,
+      "dayValue": 2007000000,
+      "sess": "KRX",
+      "nxt": false,
+      "nok": false,
+      "cap": 193,
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "067280",
+      "name": "멀티캠퍼스",
+      "market": "KQ",
+      "regClose": 28950,
+      "afterPrice": 30050,
+      "afterAdd": 3.8,
+      "afterPct": 3.98,
+      "dayPct": 0.17,
+      "afterValue": 1089164150,
+      "afterVol": 35823,
+      "thin": false,
+      "dayValue": 1219000000,
+      "sess": "KRX",
+      "nxt": false,
+      "nok": false,
+      "cap": 1780,
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "338840",
+      "name": "와이바이오로직스",
+      "market": "KQ",
+      "regClose": 12780,
+      "afterPrice": 13260,
+      "afterAdd": 3.76,
+      "afterPct": -10.59,
+      "dayPct": -13.82,
+      "afterValue": 123925850,
+      "afterVol": 9401,
+      "thin": true,
+      "dayValue": 2766000000,
+      "sess": "KRX",
+      "nxt": true,
+      "nok": true,
+      "cap": 2042,
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "059090",
+      "name": "미코",
+      "market": "KQ",
+      "regClose": 21350,
+      "afterPrice": 22100,
+      "afterAdd": 3.51,
+      "afterPct": 13.74,
+      "dayPct": 9.88,
+      "afterValue": 2584471300,
+      "afterVol": 117908,
+      "thin": false,
+      "dayValue": 13549000000,
+      "sess": "KRX",
+      "nxt": true,
+      "nok": true,
+      "cap": 7385,
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "383220",
+      "name": "F&F",
+      "market": "KS",
+      "regClose": 60700,
+      "afterPrice": 62700,
+      "afterAdd": 3.29,
+      "afterPct": 1.95,
+      "dayPct": -1.3,
+      "afterValue": 131397300,
+      "afterVol": 2115,
+      "thin": true,
+      "dayValue": 4642000000,
+      "sess": "KRX",
+      "nxt": true,
+      "nok": true,
+      "cap": 24018,
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "025890",
+      "name": "한국주강",
+      "market": "KS",
+      "regClose": 2385,
+      "afterPrice": 2460,
+      "afterAdd": 3.14,
+      "afterPct": -6.29,
+      "dayPct": -9.14,
+      "afterValue": 161108155,
+      "afterVol": 66623,
+      "thin": true,
+      "dayValue": 2351000000,
+      "sess": "KRX",
+      "nxt": false,
+      "nok": false,
+      "cap": 274,
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "282720",
+      "name": "금양그린파워",
+      "market": "KQ",
+      "regClose": 9190,
+      "afterPrice": 9470,
+      "afterAdd": 3.05,
+      "afterPct": 1.61,
+      "dayPct": -1.39,
+      "afterValue": 4437405200,
+      "afterVol": 451141,
+      "thin": false,
+      "dayValue": 5098000000,
+      "sess": "KRX",
+      "nxt": false,
+      "nok": false,
+      "cap": 1147,
+      "material": {
+        "text": "",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    },
+    {
+      "code": "294570",
+      "name": "쿠콘",
+      "market": "KQ",
+      "regClose": 34950,
+      "afterPrice": 36000,
+      "afterAdd": 3.0,
+      "afterPct": 1.84,
+      "dayPct": -1.13,
+      "afterValue": 1887147700,
+      "afterVol": 53193,
+      "thin": false,
+      "dayValue": 32782000000,
+      "sess": "NXT",
+      "nxt": true,
+      "nok": true,
+      "cap": 3633,
+      "material": {
+        "text": "테마: 지역화폐",
+        "source": "",
+        "url": "",
+        "date": ""
+      }
+    }
+  ],
+  "summary": {
+    "limitup": 9,
+    "regLimit": 7,
+    "feature": 31,
+    "after": 12,
+    "after_open": false
+  },
+  "nxt": {
+    "total": 600,
+    "tradable": 596,
+    "quote_time": "2018",
+    "agg_date": "20261216",
+    "stale": false,
+    "error": ""
+  },
+  "note": "시세는 네이버 증권·넥스트레이드 공개 자료입니다. 참고용 정보이며 투자 판단·매수 권유가 아닙니다."
+}
