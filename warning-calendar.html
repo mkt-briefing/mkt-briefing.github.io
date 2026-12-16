@@ -853,10 +853,10 @@
             }
             if(ht){
               cards += '<div class="pcalc-box">' +
-                '<div class="pcalc-k"><span style="color:var(--warn)">⏸️ 거래정지 예고</span></div>' +
-                '<div class="pcalc-v">' + num(ht.price) + '원 이상</div>' +
-                gapLine(ht.gapPct) +
-                '<div class="pcalc-sub">내일 +30% 시 전일 대비 +40%↑<br>내일 정지선: ' + num(ht.execPrice) + '원</div>' +
+                '<div class="pcalc-k"><span style="color:var(--warn)">⏸️ 매매거래정지 기준</span></div>' +
+                '<div class="pcalc-v">' + num(ht.todayExecPrice || ht.execPrice) + '원 이상</div>' +
+                gapLine(ht.todayExecGapPct != null ? ht.todayExecGapPct : ht.gapPct) +
+                '<div class="pcalc-sub">오늘 넘으면 내일 정지(2일전 ' + num(ht.t2Close) + '원 +40%)<br>정지예고: ' + num(ht.price) + '원 이상 (내일 정지선 ' + num(ht.execPrice) + '원)</div>' +
               '</div>';
             }
             if(r){
