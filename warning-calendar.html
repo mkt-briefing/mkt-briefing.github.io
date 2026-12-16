@@ -634,13 +634,11 @@
     }
 
     var lim = rel.limit, cl = s.close;
-    var danger = null;
-    if(up.limit!=null && halt.limit!=null) danger = Math.min(up.limit, halt.limit);
-    else danger = (up.limit!=null?up.limit:halt.limit);
     h += '<div class="k3">'+
       krow("해제 판단일", mmdd(s.judgeDate||""), "D+"+s.dplus+"일째 · "+(s.judgeDate?wd(s.judgeDate)+"요일":""), "")+
       krow("해제 기준가", (lim?num(lim):"-")+"원 미만", "판단일 종가가 이 아래면 해제 요건 충족", "rel")+
-      krow("위험·정지 기준가", (danger?num(danger):"-")+"원 이상", "넘으면 투자위험 전환·1일 매매정지 요건", "up")+
+      krow("투자위험 기준가", (up.limit!=null?num(up.limit):"-")+"원 이상", "넘으면 투자위험 전환 요건", "up")+
+      (halt.limit!=null ? krow("매매정지 기준가", num(halt.limit)+"원 이상", "넘으면 1일 매매거래정지 요건", "up") : "")+
       '</div>';
 
     var ratio = (lim && cl) ? Math.max(0, Math.min(1, cl/lim)) : null;
