@@ -106,6 +106,12 @@ def yahoo_daily(sym, timeout=12):
         if d > today or (d == today and mins < 16 * 60):
             continue
         out.append((d, float(c)))
+    rmt = meta.get("regularMarketTime")
+    rmp = meta.get("regularMarketPrice")
+    if rmt and rmp is not None:
+        rd = datetime.datetime.fromtimestamp(int(rmt), tz=NY).date()
+        if (rd < today or (rd == today and mins >= 16 * 60)) and (not out or rd > out[-1][0]):
+            out.append((rd, float(rmp)))
     return {"sessions": out, "currency": meta.get("currency") or "USD"}
 
 
