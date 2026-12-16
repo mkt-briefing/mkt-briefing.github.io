@@ -74,7 +74,7 @@
   .etag{font-size:calc(12px * var(--fs,1));font-weight:800;line-height:1.2;padding:1px 0;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.02em;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit}
   .etag.warn{color:var(--warn)} .etag.risk{color:var(--risk)}
   .etag.notice{color:var(--notice)} .etag.release{color:var(--release)}
-  .etag.heat{color:var(--heat)} .etag.heatEnd{color:var(--heat);opacity:.8} .etag.heatHeal{color:var(--heat);opacity:.62}
+  .etag.heat{color:var(--heat)} .etag.heatEnd{color:var(--heat);opacity:.8} .etag.heatHeal{color:var(--release);opacity:1}
   .etag.heatNotice{color:var(--heat);opacity:.95}
   .etag.haltNotice{color:var(--notice)} .etag.halt{color:var(--warn)}
   .more{font-size:calc(12px * var(--fs,1));color:var(--muted);font-weight:700;padding:0 2px;line-height:1.2}
@@ -398,7 +398,7 @@
     return {warn:"🚨 경고지정", risk:"⛔ 위험지정", notice:"🟠 경고예고", release:"🔓 해제심사", heat:"🔥 과열발동", heatEnd:"🔥 과열종료", heatHeal:"🔥 과열해제", heatNotice:"🌡️ 과열예고", haltNotice:"⏸️ 정지예고", halt:"🛑 거래정지"}[e.kind]||e.kind;
   }
   function evShort(e){
-    return {warn:"🚨 ", risk:"⛔ ", notice:"🟠 ", release:"🔓 ", heat:"🔥 ", heatEnd:"🔥 ", heatHeal:"🔥 ", heatNotice:"🌡️ ", haltNotice:"⏸️ ", halt:"🛑 "}[e.kind]||"";
+    return {warn:"🚨 ", risk:"⛔ ", notice:"🟠 ", release:"🔓 ", heat:"🔥 ", heatEnd:"🔥종료 ", heatHeal:"🔓해제 ", heatNotice:"🌡️ ", haltNotice:"⏸️ ", halt:"🛑 "}[e.kind]||"";
   }
   function byCode(code){
     var all = (D.stocks||[]).concat(D.preNotice||[]).concat(D.overheat||[]).concat(D.overheatNotice||[]);
