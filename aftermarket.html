@@ -199,6 +199,18 @@
   .msnap .ms.mix{color:var(--gold); background:var(--gold-bg)}
   .msnap .ms.gone{color:var(--caution); background:var(--caution-soft)}
   .msnap .ar{color:var(--muted); opacity:.55; font-weight:400}
+  .mbrok{margin-top:6px; padding:7px 9px; border-radius:10px; background:var(--chip); border:1px solid var(--line);
+    display:flex; flex-direction:column; gap:5px}
+  .mb-row{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; font-size:calc(12.5px * var(--fs,1)); line-height:1.45}
+  .mb-name{min-width:44px; font-weight:900; color:var(--ink); white-space:nowrap}
+  .mb-seq{display:flex; flex-wrap:wrap; align-items:center; gap:3px 4px; flex:1 1 auto; min-width:0}
+  .mb-pt{white-space:nowrap; padding:1px 6px; border-radius:6px; font-family:"JetBrains Mono",Pretendard,monospace;
+    font-weight:700; font-size:calc(12px * var(--fs,1)); background:var(--card); border:1px solid var(--line)}
+  .mb-pt b{font-weight:800; opacity:.72; margin-right:2px}
+  .mb-pt.hold{color:var(--up); background:var(--up-soft); border-color:transparent}
+  .mb-pt.flip{color:var(--down); background:var(--down-soft); border-color:transparent}
+  .mb-pt.gone{color:var(--caution); background:var(--caution-soft); border-color:transparent}
+  .mb-ar{color:var(--muted); opacity:.55; font-size:calc(11px * var(--fs,1))}
 
   .empty{padding:26px 14px; border:1px dashed var(--line); border-radius:14px; color:var(--muted);
     font-size:calc(16px * var(--fs,1)); text-align:center; line-height:1.7; background:var(--card)}
@@ -416,13 +428,32 @@
     if(!buy&&!sell&&!frn) return "";
     return '<div class="brk">'+buy+sell+frn+'</div>';
   }
-  // 장초반 창구 흐름: 09:03 매수유지 → 09:11 일부매도 → 09:20 매도전환
+  // 장초반 창구 흐름 + 창구별 시간대 수량 추이 표
   function morningLine(snaps){
     if(!snaps||!snaps.length) return "";
     var parts=snaps.map(function(s){
       return '<span class="ms '+esc(s.state||"")+'"><b>'+esc(s.t||"")+'</b> '+esc(s.label||"")+'</span>';
     }).join('<span class="ar">→</span>');
-    return '<div class="msnap"><span class="ml">창구 흐름</span>'+parts+'</div>';
+    var h='<div class="msnap"><span class="ml">창구 흐름</span>'+parts+'</div>';
+    var order=[], byB={};
+    snaps.forEach(function(s){
+      (s.by_broker||[]).forEach(function(b){
+        var sh=b.short||"";
+        if(!sh) return;
+        if(!byB[sh]){ byB[sh]=[]; order.push(sh); }
+        byB[sh].push({t:s.t||"", state:b.state||"gone", net:b.net});
+      });
+    });
+    if(order.length){
+      h+='<div class="mbrok">'+order.map(function(sh){
+        var seq=byB[sh].map(function(pt){
+          var txt=pt.state==="gone" ? "이탈" : volTxt(pt.net);
+          return '<span class="mb-pt '+esc(pt.state)+'"><b>'+esc(pt.t)+'</b>'+esc(txt)+'</span>';
+        }).join('<span class="mb-ar">→</span>');
+        return '<div class="mb-row"><span class="mb-name">'+esc(sh)+'</span><div class="mb-seq">'+seq+'</div></div>';
+      }).join("")+'</div>';
+    }
+    return h;
   }
   function prevRow(r, compare){
     var headPct = compare ? r.pct : r.prevPct;
