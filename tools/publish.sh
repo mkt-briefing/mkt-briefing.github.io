@@ -25,6 +25,11 @@ if [ -f data/charts/index.json ]; then
   python3 -c "import json,sys; json.load(open(sys.argv[1],encoding='utf-8'))" data/charts/index.json
 fi
 
+# 4-1) 전 앱·페이지 통합 검증 게이트 (실패 시 푸시 차단)
+if [ -f /workspace/tools/verify_all.py ]; then
+  python3 /workspace/tools/verify_all.py --mode site
+fi
+
 # 5) 커밋 & 푸시
 git add -A
 if git diff --cached --quiet; then
