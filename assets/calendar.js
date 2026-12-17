@@ -160,7 +160,8 @@
   function init(cfg) {
     var root = document.getElementById("app");
     if (!root) return;
-    var state = { data: applyToday(cfg.fallback), mode: cfg.fallback.weeks ? "week" : "month", weekIdx: 0, selected: null, cat: "all" };
+    var _initData = applyToday(cfg.fallback);
+    var state = { data: _initData, mode: _initData.weeks ? "week" : "month", weekIdx: 0, selected: (_initData.today > 0 ? Number(_initData.today) : null), cat: "all" };
     var HS = cfg.holidaySet || "";
     var MOS = cfg.marketOffSet || "";   /* 공휴일 아닌 증시 휴장일 표시를 쓰는 페이지에서만 지정 */
 
