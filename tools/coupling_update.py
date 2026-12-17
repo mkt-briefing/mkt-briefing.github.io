@@ -89,29 +89,43 @@ def latest_snapshot_date():
 def fetch_yahoo_window(sym, date_str):
     """야후 5분봉/1분봉에서 기준 종가 대비 KST 18:00~20:00 시계열과 슬롯별 % 반환."""
     target_date = datetime.date.fromisoformat(date_str)
-    # 전일(직전) 정규장 마감가 구하기
+    # 전일(직전) 정규장 마감가 구하기 (선물은 당일 1d5m chartPreviousClose 사용)
     prev_close = None
-    try:
-        r_d = requests.get(
-            f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1mo&interval=1d",
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=10,
-        )
-        if r_d.status_code == 200:
-            res = (r_d.json().get("chart") or {}).get("result") or []
-            if res:
-                ts = res[0].get("timestamp") or []
-                closes = ((res[0].get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
-                for i, t in enumerate(ts):
-                    c = closes[i] if i < len(closes) else None
-                    if c is None:
-                        continue
-                    dt_kst = datetime.datetime.fromtimestamp(int(t), tz=KST)
-                    # 해당 한국날짜 18:00 이전에 끝난 정규장 종가
-                    if dt_kst < datetime.datetime(target_date.year, target_date.month, target_date.day, 18, 0, tzinfo=KST):
-                        prev_close = float(c)
-    except Exception:
-        pass
+    if sym.endswith("=F"):
+        try:
+            r_1d = requests.get(
+                f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=5m",
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=10,
+            )
+            if r_1d.status_code == 200:
+                res1 = (r_1d.json().get("chart") or {}).get("result") or []
+                if res1:
+                    prev_close = fnum((res1[0].get("meta") or {}).get("chartPreviousClose"))
+        except Exception:
+            pass
+    if prev_close is None:
+        try:
+            r_d = requests.get(
+                f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1mo&interval=1d",
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=10,
+            )
+            if r_d.status_code == 200:
+                res = (r_d.json().get("chart") or {}).get("result") or []
+                if res:
+                    ts = res[0].get("timestamp") or []
+                    closes = ((res[0].get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
+                    for i, t in enumerate(ts):
+                        c = closes[i] if i < len(closes) else None
+                        if c is None:
+                            continue
+                        dt_kst = datetime.datetime.fromtimestamp(int(t), tz=KST)
+                        # 해당 한국날짜 18:00 이전에 끝난 정규장 종가
+                        if dt_kst < datetime.datetime(target_date.year, target_date.month, target_date.day, 18, 0, tzinfo=KST):
+                            prev_close = float(c)
+        except Exception:
+            pass
 
     pts = []
     try:
