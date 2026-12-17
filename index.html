@@ -458,9 +458,9 @@
     });
     return best === null ? -Infinity : best;
   }
-  // 미국 테마만 등락률 내림차순으로 — 가장 강했던 테마가 맨 위
+  // 거래대금 가중 순위로 정리된 JSON 배열 순서를 그대로 유지
   function buildThemes(list){
-    return (list || []).slice().sort(function(a, z){ return themeKey(z) - themeKey(a); });
+    return (list || []).slice();
   }
   // 국내 종목(6자리 코드·.KS/.KQ)은 표에 내보내지 않음
   function usStocks(list){
