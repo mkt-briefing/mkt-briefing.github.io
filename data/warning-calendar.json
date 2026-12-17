@@ -7,9 +7,9 @@
  "asOf": "2026-12-17 기준 · 종가 반영",
  "updated": "2026-12-17",
  "stats": {
-  "warning": 29,
+  "warning": 28,
   "risk": 1,
-  "notice": 0,
+  "notice": 2,
   "overheat": 4,
   "heatNotice": 13,
   "haltNotice": 0,
@@ -158,53 +158,6 @@
    },
    "suspended": false,
    "status": "해제 가능 조건 충족"
-  },
-  {
-   "code": "053800",
-   "name": "안랩",
-   "market": "코스닥",
-   "level": "경고",
-   "designated": "2026-12-02",
-   "disclosure": "2026-12-01",
-   "note": "",
-   "levelLabel": "투자경고",
-   "bars": 146,
-   "close": 312000,
-   "closeDate": "2026-12-17",
-   "chg": 27.35,
-   "dplus": 12,
-   "judgeDate": "2026-12-15",
-   "reason": {
-    "disclosure": "2026-12-01",
-    "close": 184800,
-    "r5": 52.1,
-    "r15": 61.7,
-    "at_high": true,
-    "base5": 121500,
-    "base15": 114300
-   },
-   "rel": {
-    "base5": 215000,
-    "base15": 174000,
-    "high15": 312000,
-    "lim5": 344000.0,
-    "lim15": 348000.0,
-    "limit": 312000,
-    "close": 312000
-   },
-   "up": {
-    "limit": 344000,
-    "close": 312000,
-    "pct": 10.256410256410264
-   },
-   "halt": {
-    "base2": 245000,
-    "prev_close": 184800,
-    "limit": 343000,
-    "pct": 9.935897435897445
-   },
-   "suspended": false,
-   "status": "심사 중 (D+12일째)"
   },
   {
    "code": "487400",
@@ -1429,7 +1382,52 @@
    "status": "심사 대기 (D+4일째)"
   }
  ],
- "preNotice": [],
+ "preNotice": [
+  {
+   "code": "0091L0",
+   "name": "엔키화이트햇",
+   "market": "코스닥",
+   "noticeDate": "2026-12-17",
+   "note": "상장 5일째(직전 4거래일) · 공모가(16,500원) 대비 5일 +60% 및 +45%+불건전요건 지정예고",
+   "level": "예고",
+   "levelLabel": "투자경고 지정예고",
+   "bars": 5,
+   "close": 81500,
+   "closeDate": "2026-12-17",
+   "chg": 23.11,
+   "status": "지정예고 중",
+   "judgeIfDesignated": "2027-01-05",
+   "reason": {},
+   "text": "2026-12-17 지정예고 · 2026-12-18 지정 심사",
+   "noticeNext": "2026-12-18"
+  },
+  {
+   "code": "053800",
+   "name": "안랩",
+   "market": "코스닥",
+   "noticeDate": "2026-12-17",
+   "note": "12/16 경고 해제 후 12/17 초장기상승(1년 지수초과 +200%)+불건전요건 지정예고",
+   "level": "예고",
+   "levelLabel": "투자경고 지정예고",
+   "bars": 137,
+   "close": 318500,
+   "closeDate": "2026-12-17",
+   "chg": 30.0,
+   "status": "지정예고 중",
+   "judgeIfDesignated": "2027-01-05",
+   "reason": {
+    "disclosure": "2026-12-16",
+    "close": 245000,
+    "r5": 26.7,
+    "r15": 55.2,
+    "at_high": false,
+    "base5": 193300,
+    "base15": 157900
+   },
+   "text": "2026-12-17 지정예고 · 2026-12-18 지정 심사",
+   "noticeNext": "2026-12-18"
+  }
+ ],
  "overheat": [
   {
    "code": "041460",
@@ -1964,12 +1962,6 @@
   {
    "date": "2026-12-02",
    "kind": "warn",
-   "code": "053800",
-   "name": "안랩"
-  },
-  {
-   "date": "2026-12-02",
-   "kind": "warn",
    "code": "487400",
    "name": "케이앤에스아이앤씨"
   },
@@ -2252,12 +2244,6 @@
   {
    "date": "2026-12-15",
    "kind": "release",
-   "code": "053800",
-   "name": "안랩"
-  },
-  {
-   "date": "2026-12-15",
-   "kind": "release",
    "code": "487400",
    "name": "케이앤에스아이앤씨"
   },
@@ -2296,6 +2282,18 @@
    "kind": "release",
    "code": "060900",
    "name": "에이전트AI"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "notice",
+   "code": "053800",
+   "name": "안랩"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "notice",
+   "code": "0091L0",
+   "name": "엔키화이트햇"
   },
   {
    "date": "2026-12-17",
