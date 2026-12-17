@@ -93,9 +93,25 @@
         if (r.move) h += '<span class="res-move' + dirCls + '">' + esc(r.move) + "</span>";
         h += "</div>";
         if (r.lines && r.lines.length) {
-          h += '<ul class="res-lines">';
-          r.lines.forEach(function (t) { h += "<li>" + esc(t) + "</li>"; });
-          h += "</ul>";
+          var bullets = [], secs = [];
+          r.lines.forEach(function (t) {
+            var m = String(t).match(/^\[(컨콜 예상|컨콜 결과[^\]]*|Q&A 핵심)\]\s*(.*)$/);
+            if (m) { secs.push({ lb: m[1], tx: m[2] }); }
+            else { bullets.push(t); }
+          });
+          if (bullets.length) {
+            h += '<ul class="res-lines">';
+            bullets.forEach(function (t) { h += "<li>" + esc(t) + "</li>"; });
+            h += "</ul>";
+          }
+          if (secs.length) {
+            h += '<div class="res-secs">';
+            secs.forEach(function (s) {
+              var sc = s.lb.indexOf("Q&A") >= 0 ? " qa" : (s.lb.indexOf("결과") >= 0 ? " diff" : "");
+              h += '<div class="res-sec' + sc + '"><span class="res-sec-lb">' + esc(s.lb) + '</span><div class="res-sec-tx">' + esc(s.tx) + "</div></div>";
+            });
+            h += "</div>";
+          }
         }
         h += "</div>";
       }
