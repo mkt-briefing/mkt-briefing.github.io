@@ -412,6 +412,9 @@ def build_coupling(date_str, slot):
             if slots_out[s] is not None:
                 latest = slots_out[s]
                 break
+        if slot == "2000" and slots_out.get("2000") is not None:
+            if not series or series[-1]["t"] < "20:00":
+                series.append({"t": "20:00", "pct": slots_out["2000"]["pct"]})
 
         rows.append({
             "id": iid,
