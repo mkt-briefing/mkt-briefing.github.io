@@ -199,18 +199,26 @@
   .msnap .ms.mix{color:var(--gold); background:var(--gold-bg)}
   .msnap .ms.gone{color:var(--caution); background:var(--caution-soft)}
   .msnap .ar{color:var(--muted); opacity:.55; font-weight:400}
-  .mbrok{margin-top:6px; padding:7px 9px; border-radius:10px; background:var(--chip); border:1px solid var(--line);
-    display:flex; flex-direction:column; gap:5px}
-  .mb-row{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; font-size:calc(12.5px * var(--fs,1)); line-height:1.45}
-  .mb-name{min-width:44px; font-weight:900; color:var(--ink); white-space:nowrap}
-  .mb-seq{display:flex; flex-wrap:wrap; align-items:center; gap:3px 4px; flex:1 1 auto; min-width:0}
-  .mb-pt{white-space:nowrap; padding:1px 6px; border-radius:6px; font-family:"JetBrains Mono",Pretendard,monospace;
-    font-weight:700; font-size:calc(12px * var(--fs,1)); background:var(--card); border:1px solid var(--line)}
-  .mb-pt b{font-weight:800; opacity:.72; margin-right:2px}
-  .mb-pt.hold{color:var(--up); background:var(--up-soft); border-color:transparent}
-  .mb-pt.flip{color:var(--down); background:var(--down-soft); border-color:transparent}
-  .mb-pt.gone{color:var(--caution); background:var(--caution-soft); border-color:transparent}
-  .mb-ar{color:var(--muted); opacity:.55; font-size:calc(11px * var(--fs,1))}
+  .fhead-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .fbadge{font-size:calc(12px * var(--fs,1)); font-weight:900; padding:2px 8px; border-radius:999px; white-space:nowrap}
+  .fbadge.hold{color:var(--up); background:var(--up-soft)}
+  .fbadge.flip{color:var(--down); background:var(--down-soft)}
+  .fbadge.mix{color:var(--gold); background:var(--gold-bg)}
+  .fbadge.gone{color:var(--caution); background:var(--caution-soft)}
+  .btbl-wrap{margin-top:7px; border:1px solid var(--line); border-radius:10px; background:var(--chip); overflow-x:auto}
+  .btbl{width:100%; border-collapse:collapse; font-size:calc(12px * var(--fs,1)); font-variant-numeric:tabular-nums}
+  .btbl th{padding:5px 7px; text-align:right; font-size:calc(11px * var(--fs,1)); font-weight:800; color:var(--muted);
+    border-bottom:1px solid var(--line); white-space:nowrap}
+  .btbl th:first-child{text-align:left; padding-left:9px}
+  .btbl td{padding:5px 7px; text-align:right; border-top:1px solid var(--line); white-space:nowrap;
+    font-family:"JetBrains Mono",Pretendard,monospace; font-weight:700}
+  .btbl tbody tr:first-child td{border-top:0}
+  .btbl td:first-child{text-align:left; padding-left:9px; font-family:Pretendard,sans-serif; font-weight:900; color:var(--ink)}
+  .btbl .bcell{display:inline-block; padding:1px 5px; border-radius:5px; font-size:calc(11.5px * var(--fs,1))}
+  .btbl .bcell.hold{color:var(--up); background:var(--up-soft)}
+  .btbl .bcell.flip{color:var(--down); background:var(--down-soft)}
+  .btbl .bcell.gone{color:var(--caution); background:var(--caution-soft)}
+  .btbl .bcell.prev{color:var(--up); background:transparent; padding:0}
 
   .empty{padding:26px 14px; border:1px dashed var(--line); border-radius:14px; color:var(--muted);
     font-size:calc(16px * var(--fs,1)); text-align:center; line-height:1.7; background:var(--card)}
@@ -428,32 +436,59 @@
     if(!buy&&!sell&&!frn) return "";
     return '<div class="brk">'+buy+sell+frn+'</div>';
   }
-  // 장초반 창구 흐름 + 창구별 시간대 수량 추이 표
-  function morningLine(snaps){
-    if(!snaps||!snaps.length) return "";
-    var parts=snaps.map(function(s){
-      return '<span class="ms '+esc(s.state||"")+'"><b>'+esc(s.t||"")+'</b> '+esc(s.label||"")+'</span>';
-    }).join('<span class="ar">→</span>');
-    var h='<div class="msnap"><span class="ml">창구 흐름</span>'+parts+'</div>';
-    var order=[], byB={};
+  // 전일 순매수 창구 → 장초반(09:05~09:30) → 오늘 마감 비교 표 + 장초반 요약 줄
+  function brokerCompareTable(r, compare){
+    var snaps = r.morning_snaps || [];
+    var flows = r.flows || [];
+    var prevBuy = r.prevBuy || [];
+    var h = "";
+    if(snaps.length){
+      var parts = snaps.map(function(s){
+        return '<span class="ms '+esc(s.state||"")+'"><b>'+esc(s.t||"")+'</b> '+esc(s.label||"")+'</span>';
+      }).join('<span class="ar">→</span>');
+      h += '<div class="msnap"><span class="ml">장초반</span>'+parts+'</div>';
+    }
+    if(!compare && !snaps.length){
+      return h + brokerLine({buy:r.prevBuy, sell:r.prevSell});
+    }
+    var order = [], rows = {};
+    function ensure(sh){
+      if(!sh) return null;
+      if(!rows[sh]){ rows[sh] = {prev:null, snaps:{}, flow:null}; order.push(sh); }
+      return rows[sh];
+    }
+    prevBuy.forEach(function(b){ var o=ensure(b.short); if(o) o.prev=b.net; });
+    flows.forEach(function(f){ var o=ensure(f.short); if(o){ o.flow=f; if(o.prev==null && f.prevNet!=null) o.prev=f.prevNet; } });
     snaps.forEach(function(s){
       (s.by_broker||[]).forEach(function(b){
-        var sh=b.short||"";
-        if(!sh) return;
-        if(!byB[sh]){ byB[sh]=[]; order.push(sh); }
-        byB[sh].push({t:s.t||"", state:b.state||"gone", net:b.net});
+        var o=ensure(b.short);
+        if(o) o.snaps[s.t||""] = {state:b.state||"gone", net:b.net};
       });
     });
-    if(order.length){
-      h+='<div class="mbrok">'+order.map(function(sh){
-        var seq=byB[sh].map(function(pt){
-          var txt=pt.state==="gone" ? "이탈" : volTxt(pt.net);
-          return '<span class="mb-pt '+esc(pt.state)+'"><b>'+esc(pt.t)+'</b>'+esc(txt)+'</span>';
-        }).join('<span class="mb-ar">→</span>');
-        return '<div class="mb-row"><span class="mb-name">'+esc(sh)+'</span><div class="mb-seq">'+seq+'</div></div>';
-      }).join("")+'</div>';
-    }
-    return h;
+    if(!order.length) return h;
+    var times = snaps.map(function(s){ return s.t||""; }).filter(Boolean);
+    var head = '<thead><tr><th>창구</th><th>전일 순매수</th>'+
+      times.map(function(t){ return '<th>'+esc(t)+'</th>'; }).join("")+
+      (compare ? '<th>오늘 마감</th>' : '')+'</tr></thead>';
+    var body = '<tbody>' + order.map(function(sh){
+      var o = rows[sh];
+      var pCell = o.prev!=null ? '<span class="bcell prev">'+volTxt(o.prev)+'</span>' : '-';
+      var sCells = times.map(function(t){
+        var pt = o.snaps[t];
+        if(!pt) return '<td>-</td>';
+        var txt = pt.state==="gone" ? "이탈" : volTxt(pt.net);
+        return '<td><span class="bcell '+esc(pt.state)+'">'+esc(txt)+'</span></td>';
+      }).join("");
+      var fCell = "";
+      if(compare){
+        var f = o.flow;
+        if(!f) fCell = '<td>-</td>';
+        else if(f.state==="gone") fCell = '<td><span class="bcell gone">이탈</span></td>';
+        else fCell = '<td><span class="bcell '+esc(f.state)+'">'+(f.state==="flip"?"매도 ":"유지 ")+volTxt(f.nowNet)+'</span></td>';
+      }
+      return '<tr><td>'+esc(sh)+'</td><td>'+pCell+'</td>'+sCells+fCell+'</tr>';
+    }).join("") + '</tbody>';
+    return h + '<div class="btbl-wrap"><table class="btbl">'+head+body+'</table></div>';
   }
   function prevRow(r, compare){
     var headPct = compare ? r.pct : r.prevPct;
@@ -462,22 +497,23 @@
       ? ("전일 상한가 "+comma(r.prevPrice)+"원 ("+pct(r.prevPct)+")")
       : (esc(mdShort(r.prevDate))+" 상한가 마감");
     if(r.foreign!=null) sub += " · 외국계 "+volTxt(r.foreign);
-    var chips="";
-    if(compare && (r.flows||[]).length){
-      chips='<div class="fchips">'+r.flows.map(function(f){
-        var t=(f.state==="flip") ? (esc(f.short)+" 매도 전환 "+volTxt(f.nowNet))
-          : (f.state==="hold") ? (esc(f.short)+" 매수 유지 "+volTxt(f.nowNet))
-          : (esc(f.short)+" 상위 이탈");
-        return '<span class="fchip '+esc(f.state)+'">'+t+'</span>';
-      }).join("")+'</div>';
-    } else {
-      chips=brokerLine({buy:r.prevBuy, sell:r.prevSell});
+    var snaps = r.morning_snaps || [];
+    var lastSnap = snaps.length ? snaps[snaps.length-1] : null;
+    var stBadge = "";
+    if(lastSnap && lastSnap.label){
+      stBadge = '<span class="fbadge '+esc(lastSnap.state||"")+'">'+esc(lastSnap.t+" "+lastSnap.label)+'</span>';
+    } else if(compare && (r.flows||[]).length){
+      var hasFlip = r.flows.some(function(f){ return f.state==="flip"; });
+      var hasHold = r.flows.some(function(f){ return f.state==="hold"; });
+      var lbl = hasFlip && hasHold ? "일부매도" : hasFlip ? "매도전환" : hasHold ? "매수유지" : "상위이탈";
+      var clsS = hasFlip && hasHold ? "mix" : hasFlip ? "flip" : hasHold ? "hold" : "gone";
+      stBadge = '<span class="fbadge '+clsS+'">'+lbl+'</span>';
     }
     var tk = tickerOf(r);
     return '<div class="frow"'+(tk?' data-ticker="'+esc(tk)+'" data-name="'+esc(r.name)+'"':"")+'>'+
-      '<div class="fname">'+esc(r.name)+' <span class="fpct '+cls(headPct)+'">'+pct(headPct)+'</span> '+
-        '<span class="fpx">'+won(headPx)+'</span></div>'+
-      '<div class="fsub">'+sub+'</div>'+chips+morningLine(r.morning_snaps)+'</div>';
+      '<div class="fhead-row"><div class="fname">'+esc(r.name)+' <span class="fpct '+cls(headPct)+'">'+pct(headPct)+'</span> '+
+        '<span class="fpx">'+won(headPx)+'</span></div>'+stBadge+'</div>'+
+      '<div class="fsub">'+sub+'</div>'+brokerCompareTable(r, compare)+'</div>';
   }
   function prevBlock(p, flat){
     if(!p||!(p.stocks||[]).length) return "";
