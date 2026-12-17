@@ -219,6 +219,7 @@
   .btbl .bcell.flip{color:var(--down); background:var(--down-soft)}
   .btbl .bcell.gone{color:var(--caution); background:var(--caution-soft)}
   .btbl .bcell.prev{color:var(--up); background:transparent; padding:0}
+  .btbl .bpct{display:block; font-size:calc(10px * var(--fs,1)); font-weight:800; opacity:.85; margin-top:1px}
 
   .empty{padding:26px 14px; border:1px dashed var(--line); border-radius:14px; color:var(--muted);
     font-size:calc(16px * var(--fs,1)); text-align:center; line-height:1.7; background:var(--card)}
@@ -470,6 +471,14 @@
     var head = '<thead><tr><th>창구</th><th>전일 순매수</th>'+
       times.map(function(t){ return '<th>'+esc(t)+'</th>'; }).join("")+
       (compare ? '<th>오늘 마감</th>' : '')+'</tr></thead>';
+    function fmtRatio(net, prev, st){
+      if(!prev || prev <= 0 || net == null || st === "gone") return "";
+      var pct = Math.round((Math.abs(Number(net)) / Number(prev)) * 100);
+      if(!isFinite(pct) || pct <= 0) return "";
+      if(st === "flip") return '<span class="bpct">'+(pct >= 100 ? "전량(" : "")+pct+'%매도'+(pct >= 100 ? ")" : "")+'</span>';
+      if(st === "hold") return '<span class="bpct">+'+pct+'%추매</span>';
+      return "";
+    }
     var body = '<tbody>' + order.map(function(sh){
       var o = rows[sh];
       var pCell = o.prev!=null ? '<span class="bcell prev">'+volTxt(o.prev)+'</span>' : '-';
@@ -477,14 +486,14 @@
         var pt = o.snaps[t];
         if(!pt) return '<td>-</td>';
         var txt = pt.state==="gone" ? "이탈" : volTxt(pt.net);
-        return '<td><span class="bcell '+esc(pt.state)+'">'+esc(txt)+'</span></td>';
+        return '<td><span class="bcell '+esc(pt.state)+'">'+esc(txt)+'</span>'+fmtRatio(pt.net, o.prev, pt.state)+'</td>';
       }).join("");
       var fCell = "";
       if(compare){
         var f = o.flow;
         if(!f) fCell = '<td>-</td>';
         else if(f.state==="gone") fCell = '<td><span class="bcell gone">이탈</span></td>';
-        else fCell = '<td><span class="bcell '+esc(f.state)+'">'+(f.state==="flip"?"매도 ":"유지 ")+volTxt(f.nowNet)+'</span></td>';
+        else fCell = '<td><span class="bcell '+esc(f.state)+'">'+(f.state==="flip"?"매도 ":"유지 ")+volTxt(f.nowNet)+'</span>'+fmtRatio(f.nowNet, o.prev, f.state)+'</td>';
       }
       return '<tr><td>'+esc(sh)+'</td><td>'+pCell+'</td>'+sCells+fCell+'</tr>';
     }).join("") + '</tbody>';
