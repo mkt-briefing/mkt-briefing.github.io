@@ -322,7 +322,7 @@ def build_coupling(date_str, slot):
 
         elif iid == "YAGAN":
             today_str = datetime.datetime.now(KST).strftime("%Y-%m-%d")
-            yag_live = fetch_yagan_live() if (date_str == today_str and slot == "2000") else None
+            yag_live = fetch_yagan_live() if date_str == today_str else None
             best_snap = None
             if yag_live and yag_live.get("points"):
                 best_snap = yag_live
@@ -426,6 +426,15 @@ def build_coupling(date_str, slot):
             "slots": slots_out,
             "series": series,
         })
+
+    # 9개 시계열 끝 시각을 공통 끝점(가장 최신 시각)으로 정렬해 선 길이를 맞춘다
+    end_times = [r["series"][-1]["t"] for r in rows if r.get("series")]
+    if end_times:
+        common_end = max(end_times)
+        for r in rows:
+            ser = r.get("series") or []
+            if ser and ser[-1]["t"] < common_end:
+                ser.append({"t": common_end, "pct": ser[-1]["pct"]})
 
     return {
         "date": date_str,
