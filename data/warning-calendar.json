@@ -9,7 +9,7 @@
  "stats": {
   "warning": 28,
   "risk": 1,
-  "notice": 2,
+  "notice": 1,
   "overheat": 4,
   "heatNotice": 12,
   "haltNotice": 0,
@@ -1400,32 +1400,6 @@
    "reason": {},
    "text": "2026-12-17 지정예고 · 2026-12-18 지정 심사",
    "noticeNext": "2026-12-18"
-  },
-  {
-   "code": "053800",
-   "name": "안랩",
-   "market": "코스닥",
-   "noticeDate": "2026-12-17",
-   "note": "12/16 경고 해제 후 12/17 초장기상승(1년 지수초과 +200%)+불건전요건 지정예고",
-   "level": "예고",
-   "levelLabel": "투자경고 지정예고",
-   "bars": 138,
-   "close": 322500,
-   "closeDate": "2026-12-18",
-   "chg": 1.26,
-   "status": "지정예고 중",
-   "judgeIfDesignated": "2027-01-05",
-   "reason": {
-    "disclosure": "2026-12-16",
-    "close": 245000,
-    "r5": 26.7,
-    "r15": 55.2,
-    "at_high": false,
-    "base5": 193300,
-    "base15": 157900
-   },
-   "text": "2026-12-17 지정예고 · 2026-12-18 지정 심사",
-   "noticeNext": "2026-12-18"
   }
  ],
  "overheat": [
@@ -2244,12 +2218,6 @@
    "kind": "release",
    "code": "060900",
    "name": "에이전트AI"
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "notice",
-   "code": "053800",
-   "name": "안랩"
   },
   {
    "date": "2026-12-17",
