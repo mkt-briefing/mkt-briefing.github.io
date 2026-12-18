@@ -7,9 +7,9 @@
  "asOf": "2026-12-18 기준 · 종가 반영",
  "updated": "2026-12-18",
  "stats": {
-  "warning": 28,
+  "warning": 33,
   "risk": 1,
-  "notice": 1,
+  "notice": 4,
   "overheat": 4,
   "heatNotice": 12,
   "haltNotice": 0,
@@ -1380,6 +1380,241 @@
    },
    "suspended": false,
    "status": "심사 대기 (D+5일째)"
+  },
+  {
+   "code": "041460",
+   "name": "한국전자인증",
+   "market": "코스닥",
+   "level": "경고",
+   "designated": "2026-12-18",
+   "disclosure": "2026-12-17",
+   "note": "12/17 장 마감 후 투자경고종목 지정 (12/18 지정, 해제 최초 판단일 2027-01-05)",
+   "levelLabel": "투자경고",
+   "bars": 138,
+   "close": 5460,
+   "closeDate": "2026-12-18",
+   "chg": -11.65,
+   "dplus": 1,
+   "judgeDate": "2027-01-05",
+   "reason": {
+    "disclosure": "2026-12-17",
+    "close": 6180,
+    "r5": 17.7,
+    "r15": 100.6,
+    "at_high": true,
+    "base5": 5250,
+    "base15": 3080
+   },
+   "rel": {
+    "base5": 6150,
+    "base15": 3275,
+    "high15": 6180,
+    "lim5": 9840.0,
+    "lim15": 6550.0,
+    "limit": 6180,
+    "close": 5460
+   },
+   "up": {
+    "limit": 8300,
+    "close": 5460,
+    "pct": 52.01465201465201
+   },
+   "halt": {
+    "base2": 6180,
+    "prev_close": 6180,
+    "limit": 8660,
+    "pct": 58.6080586080586
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
+  },
+  {
+   "code": "273060",
+   "name": "와이즈버즈",
+   "market": "코스닥",
+   "level": "경고",
+   "designated": "2026-12-18",
+   "disclosure": "2026-12-17",
+   "note": "12/17 장 마감 후 투자경고종목 지정 (12/18 지정)",
+   "levelLabel": "투자경고",
+   "bars": 138,
+   "close": 9090,
+   "closeDate": "2026-12-18",
+   "chg": 3.89,
+   "dplus": 1,
+   "judgeDate": "2027-01-05",
+   "reason": {
+    "disclosure": "2026-12-17",
+    "close": 8750,
+    "r5": 46.3,
+    "r15": 127.0,
+    "at_high": true,
+    "base5": 5980,
+    "base15": 3855
+   },
+   "rel": {
+    "base5": 6120,
+    "base15": 4335,
+    "high15": 9090,
+    "lim5": 9792.0,
+    "lim15": 8670.0,
+    "limit": 8670.0,
+    "close": 9090
+   },
+   "up": {
+    "limit": 9800,
+    "close": 9090,
+    "pct": 7.81078107810782
+   },
+   "halt": {
+    "base2": 8750,
+    "prev_close": 8750,
+    "limit": 12250,
+    "pct": 34.76347634763477
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
+  },
+  {
+   "code": "092870",
+   "name": "엑시콘",
+   "market": "코스닥",
+   "level": "경고",
+   "designated": "2026-12-18",
+   "disclosure": "2026-12-17",
+   "note": "12/17 장 마감 후 투자경고종목 지정 (12/18 지정)",
+   "levelLabel": "투자경고",
+   "bars": 138,
+   "close": 64900,
+   "closeDate": "2026-12-18",
+   "chg": -9.48,
+   "dplus": 1,
+   "judgeDate": "2027-01-05",
+   "reason": {
+    "disclosure": "2026-12-17",
+    "close": 71700,
+    "r5": 24.0,
+    "r15": 44.8,
+    "at_high": true,
+    "base5": 57800,
+    "base15": 49500
+   },
+   "rel": {
+    "base5": 56200,
+    "base15": 62000,
+    "high15": 71700,
+    "lim5": 89920.0,
+    "lim15": 124000.0,
+    "limit": 71700,
+    "close": 64900
+   },
+   "up": {
+    "limit": 90000,
+    "close": 64900,
+    "pct": 38.674884437596305
+   },
+   "halt": {
+    "base2": 71700,
+    "prev_close": 71700,
+    "limit": 100400,
+    "pct": 54.699537750385204
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
+  },
+  {
+   "code": "0147B0",
+   "name": "래블업",
+   "market": "코스닥",
+   "level": "경고",
+   "designated": "2026-12-21",
+   "disclosure": "2026-12-18",
+   "note": "12/18 장 마감 후 투자경고종목 지정 (12/21 지정)",
+   "levelLabel": "투자경고",
+   "bars": 34,
+   "close": 17840,
+   "closeDate": "2026-12-18",
+   "chg": 1.25,
+   "dplus": 0,
+   "judgeDate": "2027-01-06",
+   "reason": {
+    "disclosure": "2026-12-18",
+    "close": 17840,
+    "r5": 56.8,
+    "r15": 46.5,
+    "at_high": true,
+    "base5": 11380,
+    "base15": 12180
+   },
+   "rel": {
+    "base5": 12140,
+    "base15": 12880,
+    "high15": 17840,
+    "lim5": 19424.0,
+    "lim15": 25760.0,
+    "limit": 17840,
+    "close": 17840
+   },
+   "up": {
+    "limit": 19430,
+    "close": 17840,
+    "pct": 8.912556053811649
+   },
+   "halt": {
+    "base2": 17620,
+    "prev_close": 17840,
+    "limit": 24700,
+    "pct": 38.45291479820627
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+0일째)"
+  },
+  {
+   "code": "196700",
+   "name": "웹스",
+   "market": "코스닥",
+   "level": "경고",
+   "designated": "2026-12-21",
+   "disclosure": "2026-12-18",
+   "note": "12/18 장 마감 후 투자경고종목 지정 (12/21 지정)",
+   "levelLabel": "투자경고",
+   "bars": 136,
+   "close": 1771,
+   "closeDate": "2026-12-18",
+   "chg": 9.19,
+   "dplus": 0,
+   "judgeDate": "2027-01-06",
+   "reason": {
+    "disclosure": "2026-12-18",
+    "close": 1771,
+    "r5": 66.8,
+    "r15": 122.8,
+    "at_high": true,
+    "base5": 1062,
+    "base15": 795
+   },
+   "rel": {
+    "base5": 1168,
+    "base15": 1033,
+    "high15": 1771,
+    "lim5": 1868.8,
+    "lim15": 2066.0,
+    "limit": 1771,
+    "close": 1771
+   },
+   "up": {
+    "limit": 1869,
+    "close": 1771,
+    "pct": 5.533596837944654
+   },
+   "halt": {
+    "base2": 1622,
+    "prev_close": 1771,
+    "limit": 2275,
+    "pct": 28.458498023715407
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+0일째)"
   }
  ],
  "preNotice": [
@@ -1398,6 +1633,84 @@
    "status": "지정예고 중",
    "judgeIfDesignated": "2027-01-05",
    "reason": {},
+   "text": "2026-12-17 지정예고 · 2026-12-18 지정 심사",
+   "noticeNext": "2026-12-18"
+  },
+  {
+   "code": "294570",
+   "name": "쿠콘",
+   "market": "코스닥",
+   "noticeDate": "2026-12-17",
+   "note": "12/17 장 마감 후 투자경고종목 지정예고 (12/18 예고)",
+   "level": "예고",
+   "levelLabel": "투자경고 지정예고",
+   "bars": 138,
+   "close": 35400,
+   "closeDate": "2026-12-18",
+   "chg": -4.07,
+   "status": "지정예고 중",
+   "judgeIfDesignated": "2027-01-05",
+   "reason": {
+    "disclosure": "2026-12-16",
+    "close": 36000,
+    "r5": 62.5,
+    "r15": 88.5,
+    "at_high": true,
+    "base5": 22150,
+    "base15": 19100
+   },
+   "text": "2026-12-17 지정예고 · 2026-12-18 지정 심사",
+   "noticeNext": "2026-12-18"
+  },
+  {
+   "code": "323350",
+   "name": "다원넥스뷰",
+   "market": "코스닥",
+   "noticeDate": "2026-12-17",
+   "note": "12/17 장 마감 후 투자경고종목 지정예고 (12/18 예고)",
+   "level": "예고",
+   "levelLabel": "투자경고 지정예고",
+   "bars": 138,
+   "close": 15500,
+   "closeDate": "2026-12-18",
+   "chg": -8.23,
+   "status": "지정예고 중",
+   "judgeIfDesignated": "2027-01-05",
+   "reason": {
+    "disclosure": "2026-12-16",
+    "close": 15710,
+    "r5": 6.1,
+    "r15": 16.0,
+    "at_high": false,
+    "base5": 14810,
+    "base15": 13540
+   },
+   "text": "2026-12-17 지정예고 · 2026-12-18 지정 심사",
+   "noticeNext": "2026-12-18"
+  },
+  {
+   "code": "420610",
+   "name": "인텔리빅스",
+   "market": "코스닥",
+   "noticeDate": "2026-12-17",
+   "note": "12/17 장 마감 후 투자경고종목 지정예고 (12/18 예고)",
+   "level": "예고",
+   "levelLabel": "투자경고 지정예고",
+   "bars": 36,
+   "close": 12060,
+   "closeDate": "2026-12-18",
+   "chg": -6.87,
+   "status": "지정예고 중",
+   "judgeIfDesignated": "2027-01-05",
+   "reason": {
+    "disclosure": "2026-12-16",
+    "close": 13140,
+    "r5": 69.5,
+    "r15": 106.9,
+    "at_high": true,
+    "base5": 7750,
+    "base15": 6350
+   },
    "text": "2026-12-17 지정예고 · 2026-12-18 지정 심사",
    "noticeNext": "2026-12-18"
   }
@@ -2222,8 +2535,26 @@
   {
    "date": "2026-12-17",
    "kind": "notice",
+   "code": "323350",
+   "name": "다원넥스뷰"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "notice",
    "code": "0091L0",
    "name": "엔키화이트햇"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "notice",
+   "code": "420610",
+   "name": "인텔리빅스"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "notice",
+   "code": "294570",
+   "name": "쿠콘"
   },
   {
    "date": "2026-12-17",
@@ -2280,6 +2611,24 @@
    "name": "엑스게이트"
   },
   {
+   "date": "2026-12-18",
+   "kind": "warn",
+   "code": "092870",
+   "name": "엑시콘"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "warn",
+   "code": "273060",
+   "name": "와이즈버즈"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "warn",
+   "code": "041460",
+   "name": "한국전자인증"
+  },
+  {
    "date": "2026-12-21",
    "kind": "release",
    "code": "317120",
@@ -2302,6 +2651,18 @@
    "kind": "release",
    "code": "150900",
    "name": "파수AI"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "warn",
+   "code": "0147B0",
+   "name": "래블업"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "warn",
+   "code": "196700",
+   "name": "웹스"
   },
   {
    "date": "2026-12-22",
@@ -2356,6 +2717,36 @@
    "kind": "release",
    "code": "290270",
    "name": "휴네시온"
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "release",
+   "code": "092870",
+   "name": "엑시콘"
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "release",
+   "code": "273060",
+   "name": "와이즈버즈"
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "release",
+   "code": "041460",
+   "name": "한국전자인증"
+  },
+  {
+   "date": "2027-01-06",
+   "kind": "release",
+   "code": "0147B0",
+   "name": "래블업"
+  },
+  {
+   "date": "2027-01-06",
+   "kind": "release",
+   "code": "196700",
+   "name": "웹스"
   }
  ],
  "holidays": {
