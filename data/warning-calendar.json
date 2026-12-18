@@ -7,11 +7,11 @@
  "asOf": "2026-12-18 기준 · 종가 반영",
  "updated": "2026-12-18",
  "stats": {
-  "warning": 33,
+  "warning": 35,
   "risk": 1,
   "notice": 4,
   "overheat": 4,
-  "heatNotice": 12,
+  "heatNotice": 14,
   "haltNotice": 0,
   "halt": 0,
   "releaseReady": 9,
@@ -1615,6 +1615,100 @@
    },
    "suspended": false,
    "status": "심사 대기 (D+0일째)"
+  },
+  {
+   "code": "042000",
+   "name": "카페24",
+   "market": "코스닥",
+   "level": "경고",
+   "designated": "2026-12-16",
+   "disclosure": "2026-12-15",
+   "note": "공시 기반 자동 승격(투자경고종목 지정)",
+   "levelLabel": "투자경고",
+   "bars": 138,
+   "close": 22400,
+   "closeDate": "2026-12-18",
+   "chg": 3.94,
+   "dplus": 3,
+   "judgeDate": "2026-12-30",
+   "reason": {
+    "disclosure": "2026-12-15",
+    "close": 25500,
+    "r5": 15.4,
+    "r15": 109.0,
+    "at_high": true,
+    "base5": 22100,
+    "base15": 12200
+   },
+   "rel": {
+    "base5": 24700,
+    "base15": 14650,
+    "high15": 25500,
+    "lim5": 39520.0,
+    "lim15": 29300.0,
+    "limit": 25500,
+    "close": 22400
+   },
+   "up": {
+    "limit": 31050,
+    "close": 22400,
+    "pct": 38.616071428571416
+   },
+   "halt": {
+    "base2": 21550,
+    "prev_close": 25500,
+    "limit": 30200,
+    "pct": 34.821428571428584
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+3일째)"
+  },
+  {
+   "code": "331740",
+   "name": "아우토크립트",
+   "market": "코스닥",
+   "level": "경고",
+   "designated": "2026-12-16",
+   "disclosure": "2026-12-15",
+   "note": "공시 기반 자동 승격(투자경고종목 지정)",
+   "levelLabel": "투자경고",
+   "bars": 138,
+   "close": 10210,
+   "closeDate": "2026-12-18",
+   "chg": 5.26,
+   "dplus": 3,
+   "judgeDate": "2026-12-30",
+   "reason": {
+    "disclosure": "2026-12-15",
+    "close": 9540,
+    "r5": 14.4,
+    "r15": 111.3,
+    "at_high": true,
+    "base5": 8340,
+    "base15": 4515
+   },
+   "rel": {
+    "base5": 9110,
+    "base15": 5330,
+    "high15": 10210,
+    "lim5": 14576.0,
+    "lim15": 10660.0,
+    "limit": 10210,
+    "close": 10210
+   },
+   "up": {
+    "limit": 12580,
+    "close": 10210,
+    "pct": 23.212536728697366
+   },
+   "halt": {
+    "base2": 9700,
+    "prev_close": 9540,
+    "limit": 13580,
+    "pct": 33.00685602350637
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+3일째)"
   }
  ],
  "preNotice": [
@@ -2191,6 +2285,70 @@
    "needMode": "이하",
    "needText": "종가 13,440원 이하이면 단일가 안 걸림",
    "text": "2026-12-08 지정예고 · 2026-12-21까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
+   "name": "쿠콘",
+   "code": "294570",
+   "noticeDate": "2026-12-18",
+   "until": "2027-01-05",
+   "market": "코스닥",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 35400,
+   "closeDate": "2026-12-18",
+   "chg": -4.07,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 35400,
+    "noticePrev": 36900,
+    "avg40": 22947.0,
+    "base130": 29831.1,
+    "need": 36900,
+    "needMode": "이하",
+    "needPct": 4.2
+   },
+   "cond23": {
+    "volRatio": 5.82,
+    "volOk": false,
+    "ivRatio": 1.52,
+    "ivOk": true
+   },
+   "need": 36900,
+   "needMode": "이하",
+   "needText": "종가 36,900원 이하이면 단일가 안 걸림",
+   "text": "2026-12-18 지정예고 · 2027-01-05까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
+   "name": "크라운해태홀딩스우",
+   "code": "005745",
+   "noticeDate": "2026-12-21",
+   "until": "2027-01-06",
+   "market": "코스피",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 7590,
+   "closeDate": "2026-12-18",
+   "chg": -7.55,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 7590,
+    "noticePrev": 7590,
+    "avg40": 4987.4,
+    "base130": 6483.6,
+    "need": 7590,
+    "needMode": "이하",
+    "needPct": 0.0
+   },
+   "cond23": {
+    "volRatio": 10.92,
+    "volOk": true,
+    "ivRatio": 3.16,
+    "ivOk": true
+   },
+   "need": 7590,
+   "needMode": "이하",
+   "needText": "종가 7,590원 이하이면 단일가 안 걸림",
+   "text": "2026-12-21 지정예고 · 2027-01-06까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   }
  ],
  "haltNotice": [],
@@ -2533,6 +2691,18 @@
    "name": "에이전트AI"
   },
   {
+   "date": "2026-12-16",
+   "kind": "warn",
+   "code": "331740",
+   "name": "아우토크립트"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "warn",
+   "code": "042000",
+   "name": "카페24"
+  },
+  {
    "date": "2026-12-17",
    "kind": "notice",
    "code": "0091L0",
@@ -2582,6 +2752,12 @@
   },
   {
    "date": "2026-12-18",
+   "kind": "heatNotice",
+   "code": "294570",
+   "name": "쿠콘"
+  },
+  {
+   "date": "2026-12-18",
    "kind": "notice",
    "code": "323350",
    "name": "다원넥스뷰"
@@ -2627,6 +2803,12 @@
    "kind": "warn",
    "code": "041460",
    "name": "한국전자인증"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "heatNotice",
+   "code": "005745",
+   "name": "크라운해태홀딩스우"
   },
   {
    "date": "2026-12-21",
@@ -2717,6 +2899,18 @@
    "kind": "release",
    "code": "290270",
    "name": "휴네시온"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "release",
+   "code": "331740",
+   "name": "아우토크립트"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "release",
+   "code": "042000",
+   "name": "카페24"
   },
   {
    "date": "2027-01-05",
