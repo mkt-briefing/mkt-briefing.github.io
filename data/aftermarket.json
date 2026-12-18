@@ -2098,46 +2098,6 @@
             "ask": 491,
             "bid": 5400,
             "net": 4909
-          },
-          {
-            "no": "50",
-            "name": "키움증권(주)",
-            "short": "키움",
-            "ask": 712,
-            "bid": 3421,
-            "net": 2709
-          },
-          {
-            "no": "30",
-            "name": "삼성증권(주)",
-            "short": "삼성",
-            "ask": 0,
-            "bid": 900,
-            "net": 900
-          },
-          {
-            "no": "63",
-            "name": "엘에스증권 주식회사",
-            "short": "LS",
-            "ask": 0,
-            "bid": 400,
-            "net": 400
-          },
-          {
-            "no": "1",
-            "name": "교보증권(주)",
-            "short": "교보",
-            "ask": 0,
-            "bid": 300,
-            "net": 300
-          },
-          {
-            "no": "4",
-            "name": "대신증권(주)",
-            "short": "대신",
-            "ask": 0,
-            "bid": 100,
-            "net": 100
           }
         ],
         "prevSell": [
@@ -2190,31 +2150,6 @@
                 "short": "미래",
                 "state": "hold",
                 "net": 5927
-              },
-              {
-                "short": "키움",
-                "state": "hold",
-                "net": 3228
-              },
-              {
-                "short": "삼성",
-                "state": "hold",
-                "net": 1800
-              },
-              {
-                "short": "LS",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "교보",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "대신",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
@@ -2232,31 +2167,6 @@
                 "short": "미래",
                 "state": "hold",
                 "net": 5927
-              },
-              {
-                "short": "키움",
-                "state": "hold",
-                "net": 3228
-              },
-              {
-                "short": "삼성",
-                "state": "hold",
-                "net": 1800
-              },
-              {
-                "short": "LS",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "교보",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "대신",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
@@ -2274,31 +2184,6 @@
                 "short": "미래",
                 "state": "hold",
                 "net": 5927
-              },
-              {
-                "short": "키움",
-                "state": "hold",
-                "net": 3228
-              },
-              {
-                "short": "삼성",
-                "state": "hold",
-                "net": 1800
-              },
-              {
-                "short": "LS",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "교보",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "대신",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
@@ -2340,14 +2225,6 @@
             "ask": 83151,
             "bid": 86699,
             "net": 3548
-          },
-          {
-            "no": "30",
-            "name": "삼성증권(주)",
-            "short": "삼성",
-            "ask": 4875,
-            "bid": 8016,
-            "net": 3141
           }
         ],
         "prevSell": [
@@ -2424,11 +2301,6 @@
                 "short": "NH",
                 "state": "hold",
                 "net": 3419
-              },
-              {
-                "short": "삼성",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
@@ -2456,11 +2328,6 @@
                 "short": "NH",
                 "state": "hold",
                 "net": 13240
-              },
-              {
-                "short": "삼성",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
@@ -2488,11 +2355,6 @@
                 "short": "NH",
                 "state": "hold",
                 "net": 7131
-              },
-              {
-                "short": "삼성",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
@@ -2782,30 +2644,6 @@
             "ask": 0,
             "bid": 4775,
             "net": 4775
-          },
-          {
-            "no": "12",
-            "name": "엔에이치투자증권(주)",
-            "short": "NH",
-            "ask": 266556,
-            "bid": 268421,
-            "net": 1865
-          },
-          {
-            "no": "17",
-            "name": "KB증권(주)",
-            "short": "KB",
-            "ask": 138817,
-            "bid": 139578,
-            "net": 761
-          },
-          {
-            "no": "63",
-            "name": "엘에스증권 주식회사",
-            "short": "LS",
-            "ask": 0,
-            "bid": 1,
-            "net": 1
           }
         ],
         "prevSell": [
@@ -2891,21 +2729,6 @@
                 "short": "JP모간",
                 "state": "gone",
                 "net": null
-              },
-              {
-                "short": "NH",
-                "state": "flip",
-                "net": -4425
-              },
-              {
-                "short": "KB",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "LS",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
@@ -2941,21 +2764,6 @@
                 "short": "JP모간",
                 "state": "gone",
                 "net": null
-              },
-              {
-                "short": "NH",
-                "state": "flip",
-                "net": -32714
-              },
-              {
-                "short": "KB",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "LS",
-                "state": "hold",
-                "net": 122
               }
             ],
             "price": null,
@@ -2991,21 +2799,6 @@
                 "short": "JP모간",
                 "state": "gone",
                 "net": null
-              },
-              {
-                "short": "NH",
-                "state": "flip",
-                "net": -26819
-              },
-              {
-                "short": "KB",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "LS",
-                "state": "hold",
-                "net": 25561
               }
             ],
             "price": null,
@@ -3221,62 +3014,6 @@
             "ask": 19396,
             "bid": 26124,
             "net": 6728
-          },
-          {
-            "no": "4",
-            "name": "대신증권(주)",
-            "short": "대신",
-            "ask": 1856,
-            "bid": 5332,
-            "net": 3476
-          },
-          {
-            "no": "3",
-            "name": "한국투자증권(주)",
-            "short": "한국",
-            "ask": 17668,
-            "bid": 19917,
-            "net": 2249
-          },
-          {
-            "no": "30",
-            "name": "삼성증권(주)",
-            "short": "삼성",
-            "ask": 1100,
-            "bid": 2590,
-            "net": 1490
-          },
-          {
-            "no": "50",
-            "name": "키움증권(주)",
-            "short": "키움",
-            "ask": 47995,
-            "bid": 49204,
-            "net": 1209
-          },
-          {
-            "no": "36",
-            "name": "모간스탠리인터내셔날증권회사 서울지점",
-            "short": "모간서울",
-            "ask": 0,
-            "bid": 1208,
-            "net": 1208
-          },
-          {
-            "no": "33",
-            "name": "제이피모간증권회사 서울지점",
-            "short": "JP모간",
-            "ask": 0,
-            "bid": 509,
-            "net": 509
-          },
-          {
-            "no": "63",
-            "name": "엘에스증권 주식회사",
-            "short": "LS",
-            "ask": 10247,
-            "bid": 10366,
-            "net": 119
           }
         ],
         "prevSell": [
@@ -3345,41 +3082,6 @@
                 "short": "신한",
                 "state": "flip",
                 "net": -7072
-              },
-              {
-                "short": "대신",
-                "state": "hold",
-                "net": 13047
-              },
-              {
-                "short": "한국",
-                "state": "flip",
-                "net": -53
-              },
-              {
-                "short": "삼성",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "키움",
-                "state": "hold",
-                "net": 13421
-              },
-              {
-                "short": "모간서울",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "JP모간",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "LS",
-                "state": "flip",
-                "net": -2182
               }
             ],
             "price": null,
@@ -3405,41 +3107,6 @@
                 "short": "신한",
                 "state": "flip",
                 "net": -14566
-              },
-              {
-                "short": "대신",
-                "state": "hold",
-                "net": 18823
-              },
-              {
-                "short": "한국",
-                "state": "hold",
-                "net": 7174
-              },
-              {
-                "short": "삼성",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "키움",
-                "state": "hold",
-                "net": 16040
-              },
-              {
-                "short": "모간서울",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "JP모간",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "LS",
-                "state": "flip",
-                "net": -132
               }
             ],
             "price": null,
@@ -3466,41 +3133,6 @@
                 "short": "신한",
                 "state": "flip",
                 "net": -14566
-              },
-              {
-                "short": "대신",
-                "state": "hold",
-                "net": 18823
-              },
-              {
-                "short": "한국",
-                "state": "hold",
-                "net": 6088
-              },
-              {
-                "short": "삼성",
-                "state": "flip",
-                "net": -37279
-              },
-              {
-                "short": "키움",
-                "state": "hold",
-                "net": 16833
-              },
-              {
-                "short": "모간서울",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "JP모간",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "LS",
-                "state": "flip",
-                "net": -115
               }
             ],
             "price": null,
@@ -3739,22 +3371,6 @@
             "ask": 6602,
             "bid": 131365,
             "net": 124763
-          },
-          {
-            "no": "44",
-            "name": "메릴린치인터내셔날엘엘씨증권 서울지점",
-            "short": "메릴린치",
-            "ask": 0,
-            "bid": 5791,
-            "net": 5791
-          },
-          {
-            "no": "17",
-            "name": "KB증권(주)",
-            "short": "KB",
-            "ask": 0,
-            "bid": 826,
-            "net": 826
           }
         ],
         "prevSell": [
@@ -3809,16 +3425,6 @@
                 "short": "JP모간",
                 "state": "flip",
                 "net": -5291
-              },
-              {
-                "short": "메릴린치",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "KB",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
@@ -3838,16 +3444,6 @@
                 "short": "JP모간",
                 "state": "flip",
                 "net": -10219
-              },
-              {
-                "short": "메릴린치",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "KB",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
@@ -3867,16 +3463,6 @@
                 "short": "JP모간",
                 "state": "flip",
                 "net": -15108
-              },
-              {
-                "short": "메릴린치",
-                "state": "gone",
-                "net": null
-              },
-              {
-                "short": "KB",
-                "state": "gone",
-                "net": null
               }
             ],
             "price": null,
