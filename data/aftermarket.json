@@ -292,14 +292,6 @@
             "ask": 0,
             "bid": 23374,
             "net": 23374
-          },
-          {
-            "no": "8",
-            "name": "유진투자증권(주)",
-            "short": "유진",
-            "ask": 149543,
-            "bid": 151823,
-            "net": 2280
           }
         ],
         "sell": [
@@ -508,30 +500,6 @@
             "ask": 392090,
             "bid": 408566,
             "net": 16476
-          },
-          {
-            "no": "33",
-            "name": "제이피모간증권회사 서울지점",
-            "short": "JP모간",
-            "ask": 240,
-            "bid": 4760,
-            "net": 4520
-          },
-          {
-            "no": "1",
-            "name": "교보증권(주)",
-            "short": "교보",
-            "ask": 0,
-            "bid": 200,
-            "net": 200
-          },
-          {
-            "no": "21",
-            "name": "한화투자증권(주)",
-            "short": "한화",
-            "ask": 0,
-            "bid": 181,
-            "net": 181
           }
         ],
         "sell": [
@@ -732,14 +700,6 @@
             "ask": 116273,
             "bid": 142059,
             "net": 25786
-          },
-          {
-            "no": "63",
-            "name": "엘에스증권 주식회사",
-            "short": "LS",
-            "ask": 0,
-            "bid": 1981,
-            "net": 1981
           }
         ],
         "sell": [
@@ -925,14 +885,6 @@
             "ask": 1530,
             "bid": 5789,
             "net": 4259
-          },
-          {
-            "no": "8",
-            "name": "유진투자증권(주)",
-            "short": "유진",
-            "ask": 0,
-            "bid": 900,
-            "net": 900
           }
         ],
         "sell": [
@@ -1107,14 +1059,6 @@
             "ask": 40231,
             "bid": 44924,
             "net": 4693
-          },
-          {
-            "no": "22",
-            "name": "현대차증권주식회사",
-            "short": "현대차",
-            "ask": 0,
-            "bid": 240,
-            "net": 240
           }
         ],
         "sell": [
@@ -2230,41 +2174,6 @@
             "prevNet": 4909,
             "nowNet": -19288,
             "state": "flip"
-          },
-          {
-            "short": "키움",
-            "name": "키움증권(주)",
-            "prevNet": 2709,
-            "nowNet": 29900,
-            "state": "hold"
-          },
-          {
-            "short": "삼성",
-            "name": "삼성증권(주)",
-            "prevNet": 900,
-            "nowNet": -1202,
-            "state": "flip"
-          },
-          {
-            "short": "LS",
-            "name": "엘에스증권 주식회사",
-            "prevNet": 400,
-            "nowNet": null,
-            "state": "gone"
-          },
-          {
-            "short": "교보",
-            "name": "교보증권(주)",
-            "prevNet": 300,
-            "nowNet": 10100,
-            "state": "hold"
-          },
-          {
-            "short": "대신",
-            "name": "대신증권(주)",
-            "prevNet": 100,
-            "nowNet": 8555,
-            "state": "hold"
           }
         ],
         "state": "flip",
@@ -2489,13 +2398,6 @@
             "prevNet": 3548,
             "nowNet": 41843,
             "state": "hold"
-          },
-          {
-            "short": "삼성",
-            "name": "삼성증권(주)",
-            "prevNet": 3141,
-            "nowNet": -31828,
-            "state": "flip"
           }
         ],
         "state": "flip",
@@ -2953,27 +2855,6 @@
             "prevNet": 4775,
             "nowNet": null,
             "state": "gone"
-          },
-          {
-            "short": "NH",
-            "name": "엔에이치투자증권(주)",
-            "prevNet": 1865,
-            "nowNet": -14076,
-            "state": "flip"
-          },
-          {
-            "short": "KB",
-            "name": "KB증권(주)",
-            "prevNet": 761,
-            "nowNet": -83967,
-            "state": "flip"
-          },
-          {
-            "short": "LS",
-            "name": "엘에스증권 주식회사",
-            "prevNet": 1,
-            "nowNet": -9465,
-            "state": "flip"
           }
         ],
         "state": "flip",
@@ -3439,55 +3320,6 @@
             "prevNet": 6728,
             "nowNet": -14566,
             "state": "flip"
-          },
-          {
-            "short": "대신",
-            "name": "대신증권(주)",
-            "prevNet": 3476,
-            "nowNet": 18823,
-            "state": "hold"
-          },
-          {
-            "short": "한국",
-            "name": "한국투자증권(주)",
-            "prevNet": 2249,
-            "nowNet": 14258,
-            "state": "hold"
-          },
-          {
-            "short": "삼성",
-            "name": "삼성증권(주)",
-            "prevNet": 1490,
-            "nowNet": -27344,
-            "state": "flip"
-          },
-          {
-            "short": "키움",
-            "name": "키움증권(주)",
-            "prevNet": 1209,
-            "nowNet": 6777,
-            "state": "hold"
-          },
-          {
-            "short": "모간서울",
-            "name": "모간스탠리인터내셔날증권회사 서울지점",
-            "prevNet": 1208,
-            "nowNet": null,
-            "state": "gone"
-          },
-          {
-            "short": "JP모간",
-            "name": "제이피모간증권회사 서울지점",
-            "prevNet": 509,
-            "nowNet": null,
-            "state": "gone"
-          },
-          {
-            "short": "LS",
-            "name": "엘에스증권 주식회사",
-            "prevNet": 119,
-            "nowNet": 2182,
-            "state": "hold"
           }
         ],
         "state": "flip",
@@ -3959,20 +3791,6 @@
             "prevNet": 124763,
             "nowNet": 39100,
             "state": "hold"
-          },
-          {
-            "short": "메릴린치",
-            "name": "메릴린치인터내셔날엘엘씨증권 서울지점",
-            "prevNet": 5791,
-            "nowNet": null,
-            "state": "gone"
-          },
-          {
-            "short": "KB",
-            "name": "KB증권(주)",
-            "prevNet": 826,
-            "nowNet": null,
-            "state": "gone"
           }
         ],
         "state": "hold",
