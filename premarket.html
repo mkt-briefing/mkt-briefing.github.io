@@ -690,7 +690,13 @@ const COUPLING_DATA = {"date": "2026-12-15", "slot": "2000", "updated": "2026-12
     });
   });
   var rf = document.getElementById("cpRefresh");
-  if(rf) rf.addEventListener("click", refreshCoupling);
+  if(rf){
+    if(isApp){
+      rf.addEventListener("click", refreshCoupling);
+    }else{
+      rf.style.display = "none";
+    }
+  }
   document.addEventListener("visibilitychange", function(){
     if(document.visibilityState === "visible" && cpState.tab === "coupling") refreshCoupling();
   });
