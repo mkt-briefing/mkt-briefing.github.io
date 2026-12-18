@@ -2217,14 +2217,6 @@
             "ask": 70618,
             "bid": 97819,
             "net": 27201
-          },
-          {
-            "no": "12",
-            "name": "엔에이치투자증권(주)",
-            "short": "NH",
-            "ask": 83151,
-            "bid": 86699,
-            "net": 3548
           }
         ],
         "prevSell": [
@@ -2267,13 +2259,6 @@
             "name": "미래에셋증권 주식회사",
             "prevNet": 27201,
             "nowNet": 13811,
-            "state": "hold"
-          },
-          {
-            "short": "NH",
-            "name": "엔에이치투자증권(주)",
-            "prevNet": 3548,
-            "nowNet": 41843,
             "state": "hold"
           }
         ],
@@ -2620,30 +2605,6 @@
             "ask": 93473,
             "bid": 140954,
             "net": 47481
-          },
-          {
-            "no": "50",
-            "name": "키움증권(주)",
-            "short": "키움",
-            "ask": 445567,
-            "bid": 468576,
-            "net": 23009
-          },
-          {
-            "no": "2",
-            "name": "신한투자증권 주식회사",
-            "short": "신한",
-            "ask": 14139,
-            "bid": 34220,
-            "net": 20081
-          },
-          {
-            "no": "33",
-            "name": "제이피모간증권회사 서울지점",
-            "short": "JP모간",
-            "ask": 0,
-            "bid": 4775,
-            "net": 4775
           }
         ],
         "prevSell": [
@@ -2672,27 +2633,6 @@
             "prevNet": 47481,
             "nowNet": 3273,
             "state": "hold"
-          },
-          {
-            "short": "키움",
-            "name": "키움증권(주)",
-            "prevNet": 23009,
-            "nowNet": 26210,
-            "state": "hold"
-          },
-          {
-            "short": "신한",
-            "name": "신한투자증권 주식회사",
-            "prevNet": 20081,
-            "nowNet": 27565,
-            "state": "hold"
-          },
-          {
-            "short": "JP모간",
-            "name": "제이피모간증권회사 서울지점",
-            "prevNet": 4775,
-            "nowNet": null,
-            "state": "gone"
           }
         ],
         "state": "flip",
@@ -3006,14 +2946,6 @@
             "ask": 528,
             "bid": 9168,
             "net": 8640
-          },
-          {
-            "no": "2",
-            "name": "신한투자증권 주식회사",
-            "short": "신한",
-            "ask": 19396,
-            "bid": 26124,
-            "net": 6728
           }
         ],
         "prevSell": [
@@ -3050,13 +2982,6 @@
             "prevNet": 8640,
             "nowNet": 19412,
             "state": "hold"
-          },
-          {
-            "short": "신한",
-            "name": "신한투자증권 주식회사",
-            "prevNet": 6728,
-            "nowNet": -14566,
-            "state": "flip"
           }
         ],
         "state": "flip",
@@ -3158,30 +3083,6 @@
             "ask": 0,
             "bid": 142525,
             "net": 142525
-          },
-          {
-            "no": "50",
-            "name": "키움증권(주)",
-            "short": "키움",
-            "ask": 50590,
-            "bid": 86287,
-            "net": 35697
-          },
-          {
-            "no": "4",
-            "name": "대신증권(주)",
-            "short": "대신",
-            "ask": 0,
-            "bid": 28850,
-            "net": 28850
-          },
-          {
-            "no": "63",
-            "name": "엘에스증권 주식회사",
-            "short": "LS",
-            "ask": 30295,
-            "bid": 38852,
-            "net": 8557
           }
         ],
         "prevSell": [
@@ -3217,27 +3118,6 @@
             "name": "교보증권(주)",
             "prevNet": 142525,
             "nowNet": -143118,
-            "state": "flip"
-          },
-          {
-            "short": "키움",
-            "name": "키움증권(주)",
-            "prevNet": 35697,
-            "nowNet": -26623,
-            "state": "flip"
-          },
-          {
-            "short": "대신",
-            "name": "대신증권(주)",
-            "prevNet": 28850,
-            "nowNet": -24934,
-            "state": "flip"
-          },
-          {
-            "short": "LS",
-            "name": "엘에스증권 주식회사",
-            "prevNet": 8557,
-            "nowNet": -4760,
             "state": "flip"
           }
         ],
