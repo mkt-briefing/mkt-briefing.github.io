@@ -58,6 +58,43 @@
     ],
     "themes": [
       {
+        "name": "⚛️ 양자컴퓨팅",
+        "summary": "RGTI +17.42% · QBTS +11.80% · IONQ +11.10% · IBM +2.13%",
+        "stocks": [
+          {
+            "ticker": "RGTI",
+            "name": "리게티 컴퓨팅",
+            "price": "$13.21",
+            "change": "+17.42%",
+            "tone": "up",
+            "reason": "과매도 낙폭과대주 순환매·FOMO 매수세 집중(거래대금 $4.7억)"
+          },
+          {
+            "ticker": "QBTS",
+            "name": "디웨이브 퀀텀",
+            "price": "$10.42",
+            "change": "+11.80%",
+            "tone": "up",
+            "reason": "양자 테마 급반등 동반 강세(거래대금 $3.2억)"
+          },
+          {
+            "ticker": "IONQ",
+            "name": "아이온큐",
+            "price": "$36.72",
+            "change": "+11.10%",
+            "tone": "up",
+            "reason": "양자 대표주 저가 매수세 유입으로 11%대 급등(거래대금 $15.1억)"
+          },
+          {
+            "ticker": "IBM",
+            "name": "IBM",
+            "price": "$276.58",
+            "change": "+2.13%",
+            "tone": "up"
+          }
+        ]
+      },
+      {
         "name": "🛡️ 사이버보안 · 엔터프라이즈 AI/SW",
         "summary": "CRWD +5.82% · FTNT +5.76% · PLTR +4.86% · PANW +4.61%",
         "stocks": [
@@ -103,38 +140,38 @@
         ]
       },
       {
-        "name": "⚛️ 양자컴퓨팅",
-        "summary": "RGTI +17.42% · QBTS +11.80% · IONQ +11.10% · IBM +2.13%",
+        "name": "🚀 방산 · 항공우주",
+        "summary": "ASTS +8.32% · RKLB +5.60% · LMT +3.18% · RTX +2.60%",
         "stocks": [
           {
-            "ticker": "RGTI",
-            "name": "리게티 컴퓨팅",
-            "price": "$13.21",
-            "change": "+17.42%",
+            "ticker": "ASTS",
+            "name": "AST 스페이스모바일",
+            "price": "$28.12",
+            "change": "+8.32%",
             "tone": "up",
-            "reason": "과매도 낙폭과대주 순환매·FOMO 매수세 집중(거래대금 $4.7억)"
+            "reason": "위성통신·우주 테마 강세(거래대금 $5.2억)"
           },
           {
-            "ticker": "QBTS",
-            "name": "디웨이브 퀀텀",
-            "price": "$10.42",
-            "change": "+11.80%",
+            "ticker": "RKLB",
+            "name": "로켓랩",
+            "price": "$59.93",
+            "change": "+5.60%",
             "tone": "up",
-            "reason": "양자 테마 급반등 동반 강세(거래대금 $3.2억)"
+            "reason": "우주 발사체·방산 수주 기대 속 반등(거래대금 $14.7억)"
           },
           {
-            "ticker": "IONQ",
-            "name": "아이온큐",
-            "price": "$36.72",
-            "change": "+11.10%",
+            "ticker": "LMT",
+            "name": "록히드마틴",
+            "price": "$601.16",
+            "change": "+3.18%",
             "tone": "up",
-            "reason": "양자 대표주 저가 매수세 유입으로 11%대 급등(거래대금 $15.1억)"
+            "reason": "방산 대형주 동반 강세(거래대금 $13.5억)"
           },
           {
-            "ticker": "IBM",
-            "name": "IBM",
-            "price": "$276.58",
-            "change": "+2.13%",
+            "ticker": "RTX",
+            "name": "RTX",
+            "price": "$201.70",
+            "change": "+2.60%",
             "tone": "up"
           }
         ]
@@ -179,43 +216,6 @@
             "name": "GE 버노바",
             "price": "$817.66",
             "change": "+1.55%",
-            "tone": "up"
-          }
-        ]
-      },
-      {
-        "name": "🚀 방산 · 항공우주",
-        "summary": "ASTS +8.32% · RKLB +5.60% · LMT +3.18% · RTX +2.60%",
-        "stocks": [
-          {
-            "ticker": "ASTS",
-            "name": "AST 스페이스모바일",
-            "price": "$28.12",
-            "change": "+8.32%",
-            "tone": "up",
-            "reason": "위성통신·우주 테마 강세(거래대금 $5.2억)"
-          },
-          {
-            "ticker": "RKLB",
-            "name": "로켓랩",
-            "price": "$59.93",
-            "change": "+5.60%",
-            "tone": "up",
-            "reason": "우주 발사체·방산 수주 기대 속 반등(거래대금 $14.7억)"
-          },
-          {
-            "ticker": "LMT",
-            "name": "록히드마틴",
-            "price": "$601.16",
-            "change": "+3.18%",
-            "tone": "up",
-            "reason": "방산 대형주 동반 강세(거래대금 $13.5억)"
-          },
-          {
-            "ticker": "RTX",
-            "name": "RTX",
-            "price": "$201.70",
-            "change": "+2.60%",
             "tone": "up"
           }
         ]
