@@ -368,7 +368,42 @@
       'stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
   }
 
-  function render(d){
+
+  function normalizeKr(raw){
+    if(!raw || typeof raw !== "object") return raw;
+    if(raw.theme && raw.theme.name) return raw;
+    var out = Object.assign({}, raw);
+    out.theme = {
+      rank: 1,
+      name: raw.themeName || "미국 1위 테마 국내 관련주",
+      summary: raw.usRef || "",
+      desc: raw.note || "",
+      leaders: (raw.usRef || "").split("·").map(function(part){
+        part = part.trim();
+        var m = part.match(/^(.+?)\s+([+\-]?[0-9.]+%)$/);
+        return m ? {name: m[1].trim(), change: m[2]} : (part ? {name: part, change: ""} : null);
+      }).filter(Boolean)
+    };
+    out.kr_indices = (raw.indices || []).map(function(x){
+      return {label: x.name || x.label, symbol: x.ticker || x.symbol, value: x.value, change: x.change};
+    });
+    out.stocks = (raw.stocks || []).map(function(s){
+      var pctNum = typeof s.pct === "number" ? s.pct : (parseFloat(String(s.pct||"").replace(/[^0-9.\-]/g,"")) || 0);
+      var closeNum = typeof s.close === "number" ? s.close : (parseInt(String(s.price||"").replace(/[^0-9]/g,""), 10) || 0);
+      return Object.assign({}, s, {
+        pct: pctNum,
+        change: s.change || (typeof s.pct === "string" ? s.pct : ((pctNum>0?"+":"")+pctNum.toFixed(2)+"%")),
+        close: closeNum,
+        market: s.market || "코스닥",
+        symbol: s.symbol || s.code
+      });
+    });
+    out.why = raw.why && raw.why.length ? raw.why : (raw.note ? [raw.note] : []);
+    return out;
+  }
+
+  function render(raw){
+    var d = normalizeKr(raw);
     if(!d || !d.stocks || !d.stocks.length) return;
     var th = d.theme || {};
     var stocks = d.stocks.slice().sort(function(a,b){ return (b.pct||0)-(a.pct||0); });
