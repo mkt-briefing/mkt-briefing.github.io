@@ -11,6 +11,7 @@
 import argparse
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -43,6 +44,20 @@ def main():
         return 1
 
     obj = json.loads(data_path.read_text(encoding="utf-8"))
+    # 시장경보 배지 — warning/data/base.json 의 활성 경보를 data/premarket.json 과 페이지에 함께 싣는다(2026-12-20).
+    try:
+        sys.path.insert(0, str(ROOT.parent / "premarket"))
+        from warnmap import active_warnings
+        w = active_warnings()
+        # 페이지 분량을 아끼려고 이 프리마켓 자료의 국내 관련주(이름(코드))에 해당하는 경보만 싣는다.
+        # (실시간 api/live 응답에는 활성 경보 전체가 실려 새로 추가된 관련주도 바로 배지가 붙는다.)
+        ref = set(re.findall(r"\(([0-9A-Z]{6})\)", json.dumps(obj.get("themes") or [], ensure_ascii=False)))
+        w["items"] = {k: v for k, v in (w.get("items") or {}).items() if k in ref}
+        w["count"] = len(w["items"])
+        obj["warnings"] = w
+        data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"warnings 동기화 실패(기존 값 유지): {e}", file=sys.stderr)
     text = page_path.read_text(encoding="utf-8")
     i = text.find(MARK)
     if i < 0:
