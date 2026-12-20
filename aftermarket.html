@@ -61,7 +61,7 @@
   .board .sm2{font-size:calc(14px * var(--fs,1)); color:var(--board-muted)}
   .board .rt{margin-left:auto; text-align:right; font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); color:var(--board-muted)}
 
-  .tabs{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr); gap:6px; margin:14px 0 0}
+  .tabs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:14px 0 0}
   .tab{min-width:0; display:flex; flex-direction:column; justify-content:space-between;
     border:1px solid var(--line); background:var(--card); color:var(--chip-ink);
     border-radius:14px; padding:8px 9px 7px; cursor:pointer; text-align:left; font-family:inherit;
@@ -286,13 +286,11 @@
   <div class="board" id="board"></div>
 
   <div class="tabs" id="tabs" role="tablist">
-    <button class="tab on" data-tab="today" role="tab" aria-selected="true"><b><i>🔥</i>오늘 상한가·특징주</b><small><span class="n" id="nToday">0</span> · 09:00~</small></button>
-    <button class="tab" data-tab="flip" role="tab" aria-selected="false"><b><i>🔁</i>상한가 창구분석</b><small><span class="n" id="nFlip">0</span> · 전일 상한가</small></button>
+    <button class="tab on" data-tab="today" role="tab" aria-selected="true"><b><i>🔥</i>오늘 상한가·특징주</b><small><span class="n" id="nToday">0</span> · 창구 <span class="n" id="nFlip">0</span></small></button>
     <button class="tab" data-tab="after" role="tab" aria-selected="false"><b><i>🌙</i>애프터마켓 급등</b><small><span class="n" id="nAfter">0</span> · 15:40~</small></button>
   </div>
 
   <section id="paneToday" role="tabpanel"></section>
-  <section id="paneFlip" role="tabpanel" style="display:none"></section>
   <section id="paneAfter" role="tabpanel" style="display:none"></section>
 
   <footer class="foot" id="foot"></footer>
@@ -634,9 +632,11 @@
       }).join("")+'</div>';
     }
     if(!items.length){
-      return h+'<div class="empty"><b>오늘은 아직 상한가·특징주가 없습니다</b>다음 정리(19:40)에 다시 채워집니다.</div>';
+      h += '<div class="empty"><b>오늘은 아직 상한가·특징주가 없습니다</b>다음 정리(19:40)에 다시 채워집니다.</div>';
+    } else {
+      h += '<div class="rows'+(items.length>3?" two":"")+'">'+items.map(rowToday).join("")+'</div>';
     }
-    h += '<div class="rows'+(items.length>3?" two":"")+'">'+items.map(rowToday).join("")+'</div>';
+    h += '<div style="margin-top:24px">' + paneFlip(d) + '</div>';
     return h;
   }
   function paneAfter(d){
@@ -697,10 +697,8 @@
     document.getElementById("nFlip").textContent =
       ((flip.counts&&flip.counts.stocks!=null) ? flip.counts.stocks : (flip.stocks||[]).length)||0;
     document.getElementById("paneToday").innerHTML = paneToday(d);
-    document.getElementById("paneFlip").innerHTML = paneFlip(d);
     document.getElementById("paneAfter").innerHTML = paneAfter(d);
     document.getElementById("paneToday").style.display = TAB==="today"?"":"none";
-    document.getElementById("paneFlip").style.display = TAB==="flip"?"":"none";
     document.getElementById("paneAfter").style.display = TAB==="after"?"":"none";
 
     document.getElementById("foot").innerHTML =
@@ -708,7 +706,7 @@
       "큰 숫자는 실시간 현재가(애프터마켓 체결가)와 전일 대비 등락률, 정규장 종가와 다르면 '정규'(15:30 종가)와 '현재'를 나란히 표시합니다. '정규장 대비'는 15:30 종가 기준입니다. " +
       "애프터 거래대금은 15:30 이후 1분봉 체결만 합산한 값(정규장+애프터 누적 아님)입니다. " +
       "🔥 탭의 창구 = 네이버 증권 당일 누적 상위 거래원으로, 매수는 순매수(+) 창구 전부·매도는 상위 3곳입니다. " +
-      "🔁 상한가 창구분석 탭은 전일 상한가 종목의 매수 창구가 다음 날 매도로 돌아섰는지, 장초반 09:00~09:25 3분 간격 창구 흐름과 함께 보여 줍니다. " +
+      "🔥 탭 아래 🔁 상한가 창구분석은 전일 상한가 종목의 매수 창구가 다음 날 매도로 돌아섰는지, 장초반 창구 흐름과 함께 보여 줍니다. " +
       "🌙 탭은 정규장 종가 대비 +3% 더 오르고 애프터 대금 1억↑·하루 누적 10억↑인 종목만 담습니다(상한가 예외). " +
       "NXT 애프터마켓 15:40~20:00 · KRX 애프터마켓 16:00~20:00, 다음 날 08:00 NXT 프리마켓은 NXT 매매체결대상만 거래됩니다.";
   }
