@@ -377,13 +377,33 @@
       return (x === null ? -Infinity : x) - (y === null ? -Infinity : y);
     });
   }
+  function themeStats(t){
+    var num = 0, den = 0, sum = 0, cnt = 0;
+    (t.stocks||[]).forEach(function(s){
+      var v = latestVal(s);
+      if(v === null) return;
+      sum += v; cnt += 1;
+      var dv = Number((s.cur && s.cur.dollar_vol) || s.dollar_vol || s.pre_dollar_vol || 0);
+      if(dv > 0){ num += v * dv; den += dv; }
+    });
+    return {
+      cnt: cnt,
+      den: den,
+      avg: !cnt ? -Infinity : (den > 0 ? (num / den) : (sum / cnt))
+    };
+  }
   function themeKey(t){
-    var best = null;
-    (t.stocks||[]).forEach(function(s){ var v = latestVal(s); if(v !== null && (best === null || v > best)) best = v; });
-    return best === null ? -Infinity : best;
+    return themeStats(t).avg;
   }
   function sortThemes(list){
-    return (list||[]).slice().sort(function(a,z){ return themeKey(z) - themeKey(a); });
+    var PRE_MIN_DV = 50000000;
+    return (list||[]).slice().sort(function(a,z){
+      var sa = themeStats(a), sz = themeStats(z);
+      var aPass = sa.den === 0 || sa.den >= PRE_MIN_DV ? 1 : 0;
+      var zPass = sz.den === 0 || sz.den >= PRE_MIN_DV ? 1 : 0;
+      if(zPass !== aPass) return zPass - aPass;
+      return sz.avg - sa.avg;
+    });
   }
 
   /* ── 세션별 등락 추이 ────────────────────────────────────────────
@@ -417,7 +437,7 @@
     document.getElementById("asof").textContent = d.asof || "";
     var sumHtml = "";
     if(d.insight){
-      sumHtml += '<div style="margin-bottom:6px;line-height:1.55"><strong>💡 순환매 · 오버나이트 관점</strong><br>' + esc(d.insight) + '</div>';
+      sumHtml += '<div style="margin-bottom:6px;line-height:1.55;white-space:pre-line"><strong>💡 순환매 · 오버나이트 관점</strong><br>' + esc(d.insight) + '</div>';
       if(d.summary) sumHtml += '<div style="font-size:0.88em;color:var(--muted)">' + esc(d.summary) + '</div>';
     } else if(d.summary){
       sumHtml = "<strong>안내</strong> · " + esc(d.summary);
