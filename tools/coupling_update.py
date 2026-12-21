@@ -247,8 +247,22 @@ def fetch_yagan_live():
         r = requests.get("https://yagan.picjjang.com/api/quotes.php?action=nightfutures", headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
         if r.status_code == 200:
             d = r.json()
-            if isinstance(d, dict) and d.get("changePct") is not None:
+            if isinstance(d, dict) and (d.get("price") is not None or d.get("changePct") is not None):
                 return d
+    except Exception:
+        pass
+    return None
+
+
+def fetch_yagan_day_close():
+    """주간 코스피200 선물 종가(영웅문·KRX·sonmul.co.kr 공식 기준가) 조회."""
+    try:
+        r = requests.get("https://yagan.picjjang.com/api/quotes.php?action=kis_futures&type=kospi200", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+        if r.status_code == 200:
+            d = r.json()
+            px = fnum((d or {}).get("price"))
+            if px and px > 100:
+                return px
     except Exception:
         pass
     return None
@@ -323,6 +337,7 @@ def build_coupling(date_str, slot):
         elif iid == "YAGAN":
             today_str = datetime.datetime.now(KST).strftime("%Y-%m-%d")
             yag_live = fetch_yagan_live() if date_str == today_str else None
+            day_close = fetch_yagan_day_close() if date_str == today_str else None
             best_snap = None
             if yag_live and yag_live.get("points"):
                 best_snap = yag_live
@@ -331,28 +346,35 @@ def build_coupling(date_str, slot):
                     if s in snaps and ((snaps[s].get("yagan_futures") or {}).get("data") or {}).get("points"):
                         best_snap = snaps[s]["yagan_futures"]["data"]
                         break
+            base_c = day_close or fnum((best_snap or {}).get("prevClose"))
             for s in allowed_slots:
                 val = None
                 if s in snaps:
-                    val = fnum(((snaps[s].get("yagan_futures") or {}).get("data") or {}).get("changePct"))
-                elif s == "2000":
-                    if best_snap and best_snap.get("points"):
-                        pc = fnum(best_snap.get("prevClose"))
-                        td = datetime.date.fromisoformat(date_str)
-                        cut = datetime.datetime(td.year, td.month, td.day, 20, 0, tzinfo=KST)
-                        for pt in best_snap["points"]:
-                            ts_ms = pt.get("t")
-                            px = fnum(pt.get("v") if pt.get("v") is not None else (pt.get("c") if pt.get("c") is not None else pt.get("p")))
-                            if ts_ms and px is not None and pc:
-                                dt = datetime.datetime.fromtimestamp(ts_ms / 1000.0 if ts_ms > 1e12 else ts_ms, tz=KST)
-                                if dt <= cut:
-                                    val = (px / pc - 1.0) * 100.0
-                    if val is None and "1950" in snaps:
-                        val = fnum(((snaps["1950"].get("yagan_futures") or {}).get("data") or {}).get("changePct"))
+                    sd = ((snaps[s].get("yagan_futures") or {}).get("data") or {})
+                    s_px = fnum(sd.get("price"))
+                    if s_px is not None and base_c:
+                        val = (s_px / base_c - 1.0) * 100.0
+                    else:
+                        val = fnum(sd.get("changePct"))
+                if val is None and best_snap and best_snap.get("points") and base_c:
+                    td = datetime.date.fromisoformat(date_str)
+                    hh, mm = int(s[:2]), int(s[2:])
+                    cut = datetime.datetime(td.year, td.month, td.day, hh, mm, tzinfo=KST)
+                    for pt in best_snap["points"]:
+                        ts_ms = pt.get("t")
+                        px = fnum(pt.get("v") if pt.get("v") is not None else (pt.get("c") if pt.get("c") is not None else pt.get("p")))
+                        if ts_ms and px is not None:
+                            dt = datetime.datetime.fromtimestamp(ts_ms / 1000.0 if ts_ms > 1e12 else ts_ms, tz=KST)
+                            if dt <= cut:
+                                val = (px / base_c - 1.0) * 100.0
+                if val is None and s == "2000" and "1950" in snaps:
+                    sd19 = ((snaps["1950"].get("yagan_futures") or {}).get("data") or {})
+                    s_px = fnum(sd19.get("price"))
+                    val = ((s_px / base_c - 1.0) * 100.0) if (s_px is not None and base_c) else fnum(sd19.get("changePct"))
                 slots_out[s] = fmt_pct(val)
 
             if best_snap:
-                prev_c = fnum(best_snap.get("prevClose"))
+                prev_c = base_c or fnum(best_snap.get("prevClose"))
                 target_date = datetime.date.fromisoformat(date_str)
                 t_start = datetime.datetime(target_date.year, target_date.month, target_date.day, 18, 0, tzinfo=KST)
                 t_end = datetime.datetime(target_date.year, target_date.month, target_date.day, 20 if slot == "2000" else 19, 0 if slot == "2000" else 35, tzinfo=KST)
