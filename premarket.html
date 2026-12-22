@@ -378,18 +378,26 @@
     });
   }
   function themeStats(t){
-    var num = 0, den = 0, sum = 0, cnt = 0;
+    var items = [], rawDen = 0, sum = 0, cnt = 0;
     (t.stocks||[]).forEach(function(s){
       var v = latestVal(s);
       if(v === null) return;
       sum += v; cnt += 1;
       var dv = Number((s.cur && s.cur.dollar_vol) || s.dollar_vol || s.pre_dollar_vol || 0);
-      if(dv > 0){ num += v * dv; den += dv; }
+      if(dv > 0) rawDen += dv;
+      items.push({v:v, dv:dv});
+    });
+    var num = 0, wDen = 0, cap = rawDen * 0.5;
+    items.forEach(function(it){
+      if(it.dv > 0){
+        var w = Math.min(it.dv, cap);
+        num += it.v * w; wDen += w;
+      }
     });
     return {
       cnt: cnt,
-      den: den,
-      avg: !cnt ? -Infinity : (den > 0 ? (num / den) : (sum / cnt))
+      den: rawDen,
+      avg: !cnt ? -Infinity : (wDen > 0 ? (num / wDen) : (sum / cnt))
     };
   }
   function themeKey(t){
@@ -475,7 +483,7 @@
           '<p class="reason">'+esc(s.reason)+'</p>' + trendRow(s) + '</div>';
       }).join("");
       return '<section class="card"><div class="card-head"><h2 class="theme-title">'+esc(t.name)+'</h2>' +
-        '<span class="theme-badge">'+esc((function(){var st=themeStats(t),p=(st.avg>=0?"+":"")+st.avg.toFixed(1)+"%",c=String(t.badge||"").replace(/^(프리마켓\s*)?순환매\s*1위[^·]*·?\s*/g,"").trim();var fu=themes.find(function(x){return themeStats(x).avg>0;});return (fu&&t.id===fu.id)?("순환매 1위 · "+p):p;})())+'</span>' + '</div>' +
+        '<span class="theme-badge">'+esc((function(){var st=themeStats(t),p=(st.avg>=0?"+":"")+st.avg.toFixed(1)+"%",c=String(t.badge||"").replace(/^(프리마켓\s*)?순환매\s*1위[^·]*·?\s*/g,"").trim();var fu=themes.find(function(x){return themeStats(x).avg>0;});var su=themes.find(function(x){var s=themeStats(x);return s.avg>0&&s.den>=30000000;});var tu=themes.filter(function(x){return themeStats(x).avg>0;}).slice(0,2).map(function(x){return x.id;});return su?(t.id===su.id?"순환매 1위 · "+p:p):(tu.indexOf(t.id)>=0?"순환매 혼조 · "+p:p);})())+'</span>' + '</div>' +
         (t.catalyst?'<p class="catalyst">'+esc(t.catalyst)+'</p>':'') +
         krBoxHtml(t) +
         '<div class="stocks">'+stocks+'</div>' +
