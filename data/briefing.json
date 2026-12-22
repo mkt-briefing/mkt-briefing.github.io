@@ -1,456 +1,510 @@
 {
-  "date": "2026-12-22",
-  "dateLabel": "2026년 12월 22일 화요일",
-  "title": "미 증시 4일 연속 랠리 · 우주·원전·보안 강세 속 반도체 장비 약세",
-  "subtitle": "다우 +0.45% · S&P +0.66% · 나스닥 +0.52% · ASTS +16.75% · 상원 수출통제법 통과",
+  "date": "2026-12-23",
+  "dateLabel": "2026년 12월 23일 (수)",
+  "updated": "2026-12-23 07:15 KST",
+  "title": "☀️ 아침 브리핑",
+  "subtitle": "미 반도체 수출규제·엔비디아 강등에 나스닥 -1.08% · 유가 +3.08%로 에너지 1위",
   "market": {
-    "note": "지수 7칸은 직전 마감 확정 종가 (미국·유럽·아시아 12/21 마감)",
+    "note": "지수 7칸은 직전 마감 확정 종가 · 12/22(화) 마감 기준",
     "items": [
       {
         "name": "다우",
         "ticker": "^DJI",
-        "value": "49,799.83",
-        "change": "+0.45%",
-        "tone": "up"
+        "value": "49,781.23",
+        "change": "-0.04%",
+        "tone": "down"
       },
       {
         "name": "S&P 500",
         "ticker": "^GSPC",
-        "value": "7,349.16",
-        "change": "+0.66%",
-        "tone": "up"
+        "value": "7,318.07",
+        "change": "-0.42%",
+        "tone": "down"
       },
       {
         "name": "나스닥",
         "ticker": "^IXIC",
-        "value": "25,017.28",
-        "change": "+0.52%",
-        "tone": "up"
+        "value": "24,745.98",
+        "change": "-1.08%",
+        "tone": "down"
       },
       {
         "name": "필라델피아 반도체",
         "ticker": "^SOX",
-        "value": "10,125.62",
-        "change": "-0.67%",
+        "value": "9,662.64",
+        "change": "-4.57%",
         "tone": "down"
       },
       {
         "name": "유로스톡스50",
         "ticker": "^STOXX50E",
-        "value": "6,160.26",
-        "change": "+0.65%",
+        "value": "6,173.03",
+        "change": "+0.21%",
         "tone": "up"
       },
       {
         "name": "닛케이225",
         "ticker": "^N225",
-        "value": "61,438.76",
-        "change": "+1.58%",
-        "tone": "up"
+        "value": "61,013.60",
+        "change": "-0.69%",
+        "tone": "down"
       },
       {
         "name": "상해종합",
         "ticker": "000001.SS",
-        "value": "3,624.26",
-        "change": "+0.12%",
-        "tone": "up"
+        "value": "3,603.06",
+        "change": "-0.58%",
+        "tone": "down"
       }
     ],
     "themes": [
       {
-        "name": "🛰️ 우주 · 위성 · 방산",
-        "summary": "ASTS +16.75% · PL +6.88% · LUNR +3.51% · RKLB +1.99% · RTX +1.84%",
+        "name": "🛢️ 전통 에너지 · 유조선",
+        "summary": "FRO +4.26% · OXY +2.73% · COP +2.17% · CVX +1.96% · XOM +1.78%",
         "stocks": [
           {
-            "ticker": "ASTS",
-            "name": "AST 스페이스모바일",
-            "price": "$32.83",
-            "change": "+16.75%",
+            "ticker": "FRO",
+            "name": "프론트라인",
+            "price": "$50.45",
+            "change": "+4.26%",
             "tone": "up",
-            "reason": "AT&T·버라이즌·T-모바일 미국 3대 통신사 합작사가 스페이스X 대신 첫 D2D 위성통신 전략 파트너로 선정"
+            "reason": "호르무즈 해협 선박 공격 등 중동 군사 긴장 고조로 원유 운임·WTI(+3.08%) 동반 급등"
           },
           {
-            "ticker": "PL",
-            "name": "플래닛 랩스",
-            "price": "$14.14",
-            "change": "+6.88%",
-            "tone": "up",
-            "reason": "미국 3대 통신사 위성통신 계약 소식에 우주·위성 데이터 섹터 동반 강세"
-          },
-          {
-            "ticker": "LUNR",
-            "name": "인튜이티브 머신즈",
-            "price": "$11.20",
-            "change": "+3.51%",
-            "tone": "up",
-            "reason": "ASTS발 우주·위성 테마 매수세 유입에 +3.5%대 상승"
-          },
-          {
-            "ticker": "RKLB",
-            "name": "로켓 랩",
-            "price": "$61.12",
-            "change": "+1.99%",
+            "ticker": "OXY",
+            "name": "옥시덴탈 페트롤리움",
+            "price": "$52.37",
+            "change": "+2.73%",
             "tone": "up"
           },
           {
-            "ticker": "RTX",
-            "name": "RTX(레이시온)",
-            "price": "$205.41",
-            "change": "+1.84%",
+            "ticker": "COP",
+            "name": "코노코필립스",
+            "price": "$135.24",
+            "change": "+2.17%",
             "tone": "up"
           },
           {
-            "ticker": "LMT",
-            "name": "록히드 마틴",
-            "price": "$609.81",
-            "change": "+1.44%",
+            "ticker": "CVX",
+            "name": "셰브론",
+            "price": "$208.29",
+            "change": "+1.96%",
             "tone": "up"
           },
           {
-            "ticker": "NOC",
-            "name": "노스롭 그루먼",
-            "price": "$566.83",
-            "change": "+1.10%",
+            "ticker": "XOM",
+            "name": "엑슨모빌",
+            "price": "$158.67",
+            "change": "+1.78%",
+            "tone": "up"
+          },
+          {
+            "ticker": "MPC",
+            "name": "마라톤 페트롤리움",
+            "price": "$367.24",
+            "change": "+1.31%",
+            "tone": "up"
+          },
+          {
+            "ticker": "VLO",
+            "name": "발레로 에너지",
+            "price": "$365.69",
+            "change": "+1.30%",
+            "tone": "up"
+          },
+          {
+            "ticker": "SLB",
+            "name": "슐럼버거",
+            "price": "$46.27",
+            "change": "+1.11%",
             "tone": "up"
           }
         ]
       },
       {
-        "name": "⚡ 원전 · 전력 인프라",
-        "summary": "VST +6.46% · CEG +2.58% · GEV +0.55% · ETN +0.51%",
+        "name": "🧬 바이오 · 헬스케어",
+        "summary": "GILD +3.76% · NVO +1.65% · MRNA +1.49% · PFE +0.61% · LLY +0.55%",
         "stocks": [
           {
-            "ticker": "VST",
-            "name": "비스트라 에너지",
-            "price": "$148.90",
-            "change": "+6.46%",
+            "ticker": "GILD",
+            "name": "길리어드 사이언스",
+            "price": "$161.51",
+            "change": "+3.76%",
             "tone": "up",
-            "reason": "아마존 지원 X-에너지와 비버밸리 원전에 SMR 12기(약 1GW) 공동 개발 및 20년 전력공급계약 체결"
+            "reason": "미 FDA, 진행성 혈액암 환자 대상 세포치료제 승인으로 바이오 업종 강세 주도"
           },
           {
-            "ticker": "CEG",
-            "name": "컨스텔레이션 에너지",
-            "price": "$280.73",
-            "change": "+2.58%",
+            "ticker": "NVO",
+            "name": "노보 노디스크",
+            "price": "$38.77",
+            "change": "+1.65%",
             "tone": "up"
           },
           {
-            "ticker": "GEV",
-            "name": "GE 버노바",
-            "price": "$822.17",
-            "change": "+0.55%",
+            "ticker": "MRNA",
+            "name": "모더나",
+            "price": "$249.31",
+            "change": "+1.49%",
             "tone": "up"
           },
           {
-            "ticker": "ETN",
-            "name": "이튼",
-            "price": "$337.04",
-            "change": "+0.51%",
-            "tone": "up"
-          },
-          {
-            "ticker": "OKLO",
-            "name": "오클로",
-            "price": "$21.88",
-            "change": "-0.05%",
-            "tone": "down"
-          },
-          {
-            "ticker": "CCJ",
-            "name": "카메코",
-            "price": "$67.38",
-            "change": "-0.62%",
-            "tone": "down"
-          }
-        ]
-      },
-      {
-        "name": "🛡️ 사이버보안 · 네트워크",
-        "summary": "NET +6.18% · FTNT +2.80% · PANW +1.19% · ZS +0.61% · CRWD +0.38%",
-        "stocks": [
-          {
-            "ticker": "NET",
-            "name": "클라우드플레어",
-            "price": "$398.00",
-            "change": "+6.18%",
-            "tone": "up",
-            "reason": "7년 86억 달러 AI 인프라 계약 여진과 월가 목표가 줄상향·양자내성암호 조기화 발표로 52주 신고가"
-          },
-          {
-            "ticker": "FTNT",
-            "name": "포티넷",
-            "price": "$195.13",
-            "change": "+2.80%",
-            "tone": "up"
-          },
-          {
-            "ticker": "PANW",
-            "name": "팔로알토 네트웍스",
-            "price": "$493.26",
-            "change": "+1.19%",
-            "tone": "up"
-          },
-          {
-            "ticker": "ZS",
-            "name": "지스케일러",
-            "price": "$286.19",
+            "ticker": "PFE",
+            "name": "화이자",
+            "price": "$26.27",
             "change": "+0.61%",
             "tone": "up"
           },
           {
-            "ticker": "CRWD",
-            "name": "크라우드스트라이크",
-            "price": "$256.12",
-            "change": "+0.38%",
+            "ticker": "LLY",
+            "name": "일라이 릴리",
+            "price": "$1,321.72",
+            "change": "+0.55%",
             "tone": "up"
           },
           {
-            "ticker": "OKTA",
-            "name": "옥타",
-            "price": "$224.23",
-            "change": "+0.16%",
+            "ticker": "REGN",
+            "name": "리제네론",
+            "price": "$1,032.19",
+            "change": "+0.23%",
             "tone": "up"
           },
           {
-            "ticker": "S",
-            "name": "센티넬원",
-            "price": "$34.05",
-            "change": "+0.12%",
+            "ticker": "AMGN",
+            "name": "암젠",
+            "price": "$466.96",
+            "change": "-0.67%",
+            "tone": "down"
+          }
+        ]
+      },
+      {
+        "name": "🛒 소비재 · 리테일 방어주",
+        "summary": "COST +1.66% · SBUX +1.24% · WMT +1.05% · TGT +0.91% · HD +0.88%",
+        "stocks": [
+          {
+            "ticker": "COST",
+            "name": "코스트코",
+            "price": "$1,047.70",
+            "change": "+1.66%",
+            "tone": "up"
+          },
+          {
+            "ticker": "SBUX",
+            "name": "스타벅스",
+            "price": "$104.72",
+            "change": "+1.24%",
+            "tone": "up"
+          },
+          {
+            "ticker": "WMT",
+            "name": "월마트",
+            "price": "$122.94",
+            "change": "+1.05%",
+            "tone": "up"
+          },
+          {
+            "ticker": "TGT",
+            "name": "타겟",
+            "price": "$160.64",
+            "change": "+0.91%",
+            "tone": "up"
+          },
+          {
+            "ticker": "HD",
+            "name": "홈디포",
+            "price": "$330.44",
+            "change": "+0.88%",
+            "tone": "up"
+          },
+          {
+            "ticker": "NKE",
+            "name": "나이키",
+            "price": "$32.62",
+            "change": "+0.71%",
+            "tone": "up"
+          },
+          {
+            "ticker": "KO",
+            "name": "코카콜라",
+            "price": "$93.28",
+            "change": "+0.54%",
             "tone": "up"
           }
         ]
       },
       {
-        "name": "🤖 AI 클라우드 · 빅테크",
-        "summary": "GOOGL +2.72% · AMZN +1.98% · MSFT +1.46% · META +1.41% · NBIS -6.40%",
+        "name": "🏛️ 빅테크 (Big Tech)",
+        "summary": "META +1.32% · AMZN +1.19% · NFLX +0.21% · TSLA +0.16% · AAPL -0.14%",
         "stocks": [
           {
-            "ticker": "GOOGL",
-            "name": "알파벳",
-            "price": "$290.16",
-            "change": "+2.72%",
+            "ticker": "META",
+            "name": "메타",
+            "price": "$732.04",
+            "change": "+1.32%",
             "tone": "up"
           },
           {
             "ticker": "AMZN",
             "name": "아마존",
-            "price": "$269.62",
-            "change": "+1.98%",
+            "price": "$272.83",
+            "change": "+1.19%",
             "tone": "up"
           },
           {
-            "ticker": "SMCI",
-            "name": "슈퍼마이크로컴퓨터",
-            "price": "$26.45",
-            "change": "+1.50%",
-            "tone": "up"
-          },
-          {
-            "ticker": "MSFT",
-            "name": "마이크로소프트",
-            "price": "$458.76",
-            "change": "+1.46%",
-            "tone": "up"
-          },
-          {
-            "ticker": "META",
-            "name": "메타",
-            "price": "$722.49",
-            "change": "+1.41%",
-            "tone": "up"
-          },
-          {
-            "ticker": "PLTR",
-            "name": "팔란티어",
-            "price": "$207.04",
-            "change": "+1.36%",
-            "tone": "up"
-          },
-          {
-            "ticker": "AAPL",
-            "name": "애플",
-            "price": "$342.01",
-            "change": "+1.26%",
-            "tone": "up"
-          },
-          {
-            "ticker": "SNOW",
-            "name": "스노우플레이크",
-            "price": "$296.92",
-            "change": "+0.69%",
-            "tone": "up"
-          },
-          {
-            "ticker": "ORCL",
-            "name": "오라클",
-            "price": "$120.98",
-            "change": "+0.43%",
+            "ticker": "NFLX",
+            "name": "넷플릭스",
+            "price": "$63.20",
+            "change": "+0.21%",
             "tone": "up"
           },
           {
             "ticker": "TSLA",
             "name": "테슬라",
-            "price": "$391.54",
-            "change": "-0.46%",
+            "price": "$392.16",
+            "change": "+0.16%",
+            "tone": "up"
+          },
+          {
+            "ticker": "MSFT",
+            "name": "마이크로소프트",
+            "price": "$458.91",
+            "change": "+0.03%",
+            "tone": "up"
+          },
+          {
+            "ticker": "GOOGL",
+            "name": "알파벳",
+            "price": "$289.92",
+            "change": "-0.08%",
             "tone": "down"
           },
           {
-            "ticker": "CRWV",
-            "name": "코어위브",
-            "price": "$54.86",
-            "change": "-1.17%",
-            "tone": "down"
-          },
-          {
-            "ticker": "IREN",
-            "name": "아이렌",
-            "price": "$13.50",
-            "change": "-4.80%",
-            "tone": "down"
-          },
-          {
-            "ticker": "NBIS",
-            "name": "네비우스 그룹",
-            "price": "$99.37",
-            "change": "-6.40%",
+            "ticker": "AAPL",
+            "name": "애플",
+            "price": "$341.54",
+            "change": "-0.14%",
             "tone": "down"
           }
         ]
       },
       {
-        "name": "💾 AI 반도체 · 메모리",
-        "summary": "AVGO +2.24% · TSM +0.84% · NVDA +0.16% · SOX -0.67% · MU -0.79% · KLAC -3.78%",
+        "name": "☁️ AI · 클라우드 · 사이버보안",
+        "summary": "FTNT +0.82% · NOW +0.39% · PANW -0.08% · PLTR -0.62% · ORCL -2.41%",
         "stocks": [
           {
-            "ticker": "AVGO",
-            "name": "브로드컴",
-            "price": "$399.79",
-            "change": "+2.24%",
+            "ticker": "FTNT",
+            "name": "포티넷",
+            "price": "$196.73",
+            "change": "+0.82%",
             "tone": "up"
           },
           {
-            "ticker": "ARM",
-            "name": "ARM 홀딩스",
-            "price": "$197.20",
-            "change": "+1.00%",
+            "ticker": "NOW",
+            "name": "서비스나우",
+            "price": "$78.90",
+            "change": "+0.39%",
             "tone": "up"
+          },
+          {
+            "ticker": "PANW",
+            "name": "팔로알토 네트웍스",
+            "price": "$492.88",
+            "change": "-0.08%",
+            "tone": "down"
+          },
+          {
+            "ticker": "CRM",
+            "name": "세일즈포스",
+            "price": "$154.69",
+            "change": "-0.42%",
+            "tone": "down"
+          },
+          {
+            "ticker": "PLTR",
+            "name": "팔란티어",
+            "price": "$205.75",
+            "change": "-0.62%",
+            "tone": "down"
+          },
+          {
+            "ticker": "SNOW",
+            "name": "스노우플레이크",
+            "price": "$294.59",
+            "change": "-0.78%",
+            "tone": "down"
+          },
+          {
+            "ticker": "CRWD",
+            "name": "크라우드스트라이크",
+            "price": "$253.46",
+            "change": "-1.04%",
+            "tone": "down"
+          },
+          {
+            "ticker": "ORCL",
+            "name": "오라클",
+            "price": "$118.06",
+            "change": "-2.41%",
+            "tone": "down"
+          }
+        ]
+      },
+      {
+        "name": "💾 반도체 (수출규제 · 강등 약세)",
+        "summary": "SOX -4.57% · QCOM -2.03% · AVGO -2.71% · TSM -3.06% · MU -3.26% · SKHY -4.59% · NVDA -4.60% · SNDK -6.00%",
+        "stocks": [
+          {
+            "ticker": "QCOM",
+            "name": "퀄컴",
+            "price": "$161.79",
+            "change": "-2.03%",
+            "tone": "down"
+          },
+          {
+            "ticker": "AVGO",
+            "name": "브로드컴",
+            "price": "$388.94",
+            "change": "-2.71%",
+            "tone": "down"
           },
           {
             "ticker": "TSM",
             "name": "TSMC",
-            "price": "$358.04",
-            "change": "+0.84%",
-            "tone": "up"
+            "price": "$347.09",
+            "change": "-3.06%",
+            "tone": "down"
+          },
+          {
+            "ticker": "MU",
+            "name": "마이크론 테크놀로지",
+            "price": "$773.91",
+            "change": "-3.26%",
+            "tone": "down"
           },
           {
             "ticker": "INTC",
             "name": "인텔",
-            "price": "$59.20",
-            "change": "+0.68%",
-            "tone": "up"
-          },
-          {
-            "ticker": "NVDA",
-            "name": "엔비디아",
-            "price": "$141.44",
-            "change": "+0.16%",
-            "tone": "up"
-          },
-          {
-            "ticker": "SNDK",
-            "name": "샌디스크",
-            "price": "$91.85",
-            "change": "-0.51%",
-            "tone": "down"
-          },
-          {
-            "ticker": "^SOX",
-            "name": "필라델피아 반도체지수",
-            "price": "10,125.62",
-            "change": "-0.67%",
+            "price": "$56.87",
+            "change": "-3.94%",
             "tone": "down"
           },
           {
             "ticker": "SKHY",
             "name": "SK하이닉스 ADR",
-            "price": "$131.37",
-            "change": "-0.67%",
+            "price": "$125.34",
+            "change": "-4.59%",
             "tone": "down"
           },
           {
-            "ticker": "MU",
-            "name": "마이크론",
-            "price": "$800.00",
-            "change": "-0.79%",
+            "ticker": "NVDA",
+            "name": "엔비디아",
+            "price": "$134.93",
+            "change": "-4.60%",
             "tone": "down"
           },
           {
             "ticker": "AMD",
             "name": "AMD",
-            "price": "$504.94",
-            "change": "-1.54%",
+            "price": "$475.64",
+            "change": "-5.80%",
             "tone": "down"
           },
           {
-            "ticker": "ASML",
-            "name": "ASML",
-            "price": "$1,408.56",
-            "change": "-1.80%",
+            "ticker": "SNDK",
+            "name": "샌디스크",
+            "price": "$86.34",
+            "change": "-6.00%",
             "tone": "down"
           },
           {
-            "ticker": "LRCX",
-            "name": "램리서치",
-            "price": "$191.13",
-            "change": "-3.07%",
-            "tone": "down"
-          },
-          {
-            "ticker": "AMAT",
-            "name": "어플라이드 머티리얼즈",
-            "price": "$317.75",
-            "change": "-3.20%",
-            "tone": "down"
-          },
-          {
-            "ticker": "KLAC",
-            "name": "KLA",
-            "price": "$147.04",
-            "change": "-3.78%",
+            "ticker": "^SOX",
+            "name": "필라델피아 반도체지수",
+            "price": "9,662.64",
+            "change": "-4.57%",
             "tone": "down"
           }
         ]
       },
       {
-        "name": "⚛️ 양자컴퓨팅 ($50억 미만)",
-        "summary": "QBTS +0.67% · IONQ -1.33% · QUBT -1.78% · RGTI -3.26%",
+        "name": "🪨 희토류 · 소재 ($50억 미만 · 개별 재료)",
+        "summary": "MP +13.95% · AMRZ +4.34% · NEM -0.17% · FCX -1.42%",
         "stocks": [
           {
-            "ticker": "QBTS",
-            "name": "디웨이브 퀀텀",
-            "price": "$10.49",
-            "change": "+0.67%",
+            "ticker": "MP",
+            "name": "MP 머티리얼즈",
+            "price": "$40.83",
+            "change": "+13.95%",
+            "tone": "up",
+            "reason": "미·중 전략광물 수출통제 갈등 재부각 및 프리마켓(+1.73%) 수급이 본장(거래량 4배)으로 확대"
+          },
+          {
+            "ticker": "AMRZ",
+            "name": "암라이즈",
+            "price": "$45.22",
+            "change": "+4.34%",
+            "tone": "up",
+            "reason": "행동주의 엘리엇 지분 확보 소식에 장중 강세 지속"
+          },
+          {
+            "ticker": "NEM",
+            "name": "뉴몬트",
+            "price": "$106.51",
+            "change": "-0.17%",
+            "tone": "down"
+          },
+          {
+            "ticker": "FCX",
+            "name": "프리포트 맥모란",
+            "price": "$50.80",
+            "change": "-1.42%",
+            "tone": "down"
+          }
+        ]
+      },
+      {
+        "name": "🛡️ 방산 · 우주 ($50억 미만 · 혼조)",
+        "summary": "NOC +1.86% · GD +0.91% · LMT +0.81% · RKLB -7.98% · ASTS -8.25%",
+        "stocks": [
+          {
+            "ticker": "NOC",
+            "name": "노스롭그루먼",
+            "price": "$577.40",
+            "change": "+1.86%",
             "tone": "up"
           },
           {
-            "ticker": "IONQ",
-            "name": "아이온큐",
-            "price": "$36.23",
-            "change": "-1.33%",
+            "ticker": "GD",
+            "name": "제너럴 다이내믹스",
+            "price": "$378.31",
+            "change": "+0.91%",
+            "tone": "up"
+          },
+          {
+            "ticker": "LMT",
+            "name": "록히드마틴",
+            "price": "$614.74",
+            "change": "+0.81%",
+            "tone": "up"
+          },
+          {
+            "ticker": "RTX",
+            "name": "RTX",
+            "price": "$206.84",
+            "change": "+0.70%",
+            "tone": "up"
+          },
+          {
+            "ticker": "RKLB",
+            "name": "로켓랩",
+            "price": "$56.24",
+            "change": "-7.98%",
             "tone": "down"
           },
           {
-            "ticker": "QUBT",
-            "name": "퀀텀 컴퓨팅",
-            "price": "$6.07",
-            "change": "-1.78%",
-            "tone": "down"
-          },
-          {
-            "ticker": "RGTI",
-            "name": "리게티 컴퓨팅",
-            "price": "$12.78",
-            "change": "-3.26%",
+            "ticker": "ASTS",
+            "name": "AST 스페이스모바일",
+            "price": "$30.12",
+            "change": "-8.25%",
             "tone": "down"
           }
         ]
@@ -458,44 +512,60 @@
     ],
     "points": [
       {
-        "title": "📈 4일 연속 랠리 · 빅테크가 지수 견인",
+        "title": "📉 반도체 급락에 나흘 랠리 종료",
         "lines": [
-          "다우 **49,800(+0.45%)**, S&P500 **7,349(+0.66%)**, 나스닥 **25,017(+0.52%)**로 4거래일 연속 상승하며 S&P 11개 업종 중 10개가 올랐습니다.",
-          "커뮤니케이션(+1.95%)·에너지·빅테크(**알파벳 +2.72% · 아마존 +1.98% · 마이크로소프트 +1.46% · 메타 +1.41%**)가 시장을 끌었고, VIX는 **17.00(-2.24%)**으로 더 내려왔습니다."
+          "다우 **49,781(-0.04%)**, S&P500 **7,318(-0.42%)**, 나스닥 **24,746(-1.08%)**로 4거래일 연속 상승세를 마감했습니다.",
+          "미·중 AI 칩 수출통제와 유가 급등, 11월 PCE 경계감이 겹치며 기술주 중심 차익실현이 나왔습니다."
         ]
       },
       {
-        "title": "🛰️ 우주·원전·보안 개별 모멘텀 폭발",
+        "title": "🚨 미 하원 AI 칩 수출규제 통과 · 엔비디아 신용강등",
         "lines": [
-          "**AST 스페이스모바일 +16.75%**: AT&T·버라이즌·T-모바일 미국 3대 통신사 합작사가 스페이스X 대신 ASTS를 첫 D2D 위성통신 파트너로 선택하며 우주·위성 테마가 급등했습니다.",
-          "**비스트라 +6.46% · 클라우드플레어 +6.18%**: 비스트라는 아마존 지원 X-에너지와 SMR 12기·20년 전력계약으로, 클라우드플레어는 86억 달러 AI 인프라 계약 여진과 양자내성암호 조기화로 52주 신고가를 썼습니다."
+          "미 하원이 최첨단 AI 칩의 대중 수출을 최소 18개월 차단하고 동맹국 장비 규제까지 담은 법안을 통과시켜 트럼프 대통령 서명을 앞두고 있습니다.",
+          "S&P글로벌이 잠재적 수출통제 위반 조사와 경영진 감독 결함을 이유로 엔비디아 신용등급을 `AA`에서 `AA-`로 낮추면서 **엔비디아 -4.60% · AMD -5.80% · SK하이닉스 ADR -4.59% · 마이크론 -3.26% · 샌디스크 -6.00%** 등 **필라델피아 반도체(SOX 9,663)가 -4.57%** 급락했습니다.",
+          "젠슨 황 CEO는 팟캐스트에 출연해 AI 칩 렌탈 방식으로 수출 제약을 완화하겠다고 진화에 나섰습니다."
         ]
       },
       {
-        "title": "💾 상원 대중 수출통제법 만장일치 통과 · 반도체 장비주 약세",
+        "title": "🛢️ 중동 유가 급등 · 프리마켓 순환매 본장 확대",
         "lines": [
-          "미국 상원이 주말 사이 **AI 칩 대중 수출통제 강화 패키지(Chip Security Act 등)**를 만장일치로 통과시켜 하원으로 넘기면서 반도체 장비주(**KLA -3.78% · 어플라이드 -3.20% · 램리서치 -3.07%**)가 흔들렸습니다.",
-          "필라델피아 반도체지수는 **10,126(-0.67%)**으로 쉬었으나, **브로드컴 +2.24% · TSMC +0.84% · 엔비디아 +0.16%**는 플러스 마감했고 **마이크론 -0.79% · 샌디스크 -0.51% · SK하이닉스 ADR -0.67%**는 소폭 약세에 그쳤습니다."
+          "호르무즈 해협 선박 공격 등 중동 긴장 고조로 **WTI 유가가 84.46달러(+3.08%)**까지 뛰며 **전통 에너지(+1.79%)**가 자금 유입 1위 테마에 올랐습니다.",
+          "어제 프리마켓에서 잡혔던 **바이오(+1.08%, 길리어드 +3.76%)**·**리테일 방어주(+1.00%)**가 본장까지 강세를 지켰고, 개별 재료주 **MP 머티리얼즈(+13.95%)**도 거래량이 평소의 4배로 터지며 급등 마감했습니다."
         ]
       },
       {
-        "title": "🏛️ 오늘 국회 본회의 · 내일 밤 미국 11월 PCE 대기",
+        "title": "📊 소비심리 급랭 · 오늘 밤 11월 PCE 물가 주시",
         "lines": [
-          "국내 어제(12/21) 코스피는 기관(+303만 주 삼성전자 등) 매수에 힘입어 **5,290(+2.72%)**으로 강세 마감했지만, 간밤 코스피200 야간선물은 미국 반도체 약세 영향으로 **800.10(-0.98%)**으로 마감했습니다.",
-          "오늘은 **국회 본회의(기촉법·예보법·주택공급 3법 등, 필리버스터 변수)**가 예정돼 있고, 내일 밤(**12/23 22:30 KST**)에는 **미국 11월 PCE 물가·3분기 GDP 확정치**가 발표됩니다. 성탄절 주간으로 **12/24(목) 미국 증시 조기 폐장(13:00 ET)**·**12/25(금) 한·미 휴장**입니다."
+          "12월 콘퍼런스보드 소비자신뢰지수가 **92.2**(전월 102.4 · 예상 103.3)로 2020년 4월 이후 최대 낙폭을 기록했습니다.",
+          "미 10년물 국채금리는 **5.011%**로 5%대를 유지했고, CME 페드워치는 내년 1월 25bp 금리 인상 확률을 **85%** 반영 중이며 오늘 밤 **22:30 11월 PCE 물가·3Q GDP 확정치**를 대기하고 있습니다."
+        ]
+      },
+      {
+        "title": "🇰🇷 전일(12/22) 코스피 · 코스닥 마감",
+        "lines": [
+          "어제 국내 증시는 삼성전자·SK하이닉스 등 반도체 약세 영향으로 **코스피 5,173(-2.21%) · 코스닥 744.27(-1.97%)**로 하락 마감했습니다."
         ]
       }
     ]
   },
   "calendar": [
     {
-      "title": "🏛️ 국회 본회의 (예정) — 연말 일몰·민생법안",
-      "detail": "기촉법(12/26 만료)·예보법 특별계정(12/31)·주택공급 3법 등 · 야당 필리버스터 예고로 여야 협의 진행"
+      "tag": "오늘 22:30",
+      "tone": "hot",
+      "title": "🇺🇸 미국 11월 근원 PCE 물가 · 3Q GDP 확정치",
+      "detail": "전년비 3.7% 예상 · 연준 1월 금리인상(85% 반영) 가늠자"
     },
     {
-      "title": "⏰ 내일(12/23) 22:30 미국 11월 PCE · 3Q GDP 확정치",
-      "detail": "오늘(12/22)은 지표 발표 D-1 · 외국인 현물·선물 선행 방향 주시"
+      "tag": "오늘 상장",
+      "tone": "info",
+      "title": "🇰🇷 엠디에스코리아 코스닥 신규상장",
+      "detail": "확정공모가 11,500원(상단) · 일반청약 1,796:1"
+    },
+    {
+      "tag": "내일(12/24)",
+      "tone": "info",
+      "title": "🇺🇸 미 증시 조기폐장(13:00 ET) · 🇰🇷 제논 상장",
+      "detail": "성탄 이브 미 증시 새벽 03:00 KST 조기 마감 · 12/25 성탄절 휴장"
     }
-  ],
-  "updated": "2026-12-22 07:15 KST"
+  ]
 }
