@@ -475,7 +475,7 @@
           '<p class="reason">'+esc(s.reason)+'</p>' + trendRow(s) + '</div>';
       }).join("");
       return '<section class="card"><div class="card-head"><h2 class="theme-title">'+esc(t.name)+'</h2>' +
-        (t.badge?'<span class="theme-badge">'+esc(t.badge)+'</span>':'') + '</div>' +
+        '<span class="theme-badge">'+esc((function(){var st=themeStats(t),p=(st.avg>=0?"+":"")+st.avg.toFixed(1)+"%",c=String(t.badge||"").replace(/^(프리마켓\s*)?순환매\s*1위[^·]*·?\s*/g,"").trim();var fu=themes.find(function(x){return themeStats(x).avg>0;});return (fu&&t.id===fu.id)?("순환매 1위 · "+p+(c?" · "+c:"")):(c?c+" · "+p:p);})())+'</span>' + '</div>' +
         (t.catalyst?'<p class="catalyst">'+esc(t.catalyst)+'</p>':'') +
         krBoxHtml(t) +
         '<div class="stocks">'+stocks+'</div>' +
