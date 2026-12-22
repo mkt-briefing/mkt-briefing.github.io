@@ -4,7 +4,7 @@
 18:05 · 18:30 · 19:00 · 19:30 · 20:00 다섯 시점의 등락률(%)과
 18:00~20:00 선차트 시계열을 아래 9개 순서로 생성한다.
   1. 나스닥 선물 (NQ=F)
-  2. 코스피 야간선물 (yagan.picjjang.com)
+  2. 코스피 야간선물 (alphapulse.co.kr 1차 · yagan.picjjang.com 1분봉·백업)
   3. SK하이닉스 (000660 · 국내 NXT 애프터)
   4. 삼성전자 (005930 · 국내 NXT 애프터)
   5. 마이크론 (MU)
@@ -268,6 +268,34 @@ def fetch_yagan_day_close():
     return None
 
 
+ALPHAPULSE_FLOW = "https://alphapulse.co.kr/api/smart-flow"   # 야선레이더 — KOSPI200 야간선물(KIS OpenAPI)·선물 수급 실시간
+
+
+def fetch_alphapulse_night():
+    """야선레이더(alphapulse) derivativeMatrix[KOSPI200_NIGHT] — 야간선물 현재가·등락률 1차."""
+    try:
+        r = requests.get(ALPHAPULSE_FLOW, headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+        if r.status_code == 200:
+            d = r.json()
+            for it in (d.get("derivativeMatrix") or []):
+                if isinstance(it, dict) and it.get("id") == "KOSPI200_NIGHT":
+                    px = fnum(it.get("price"))
+                    if px is None:
+                        return None
+                    chg = fnum(it.get("netChange"))
+                    pct = fnum(it.get("pctChange"))
+                    base = round(px - chg, 2) if chg is not None else None   # 주간선물 종가 기준
+                    if pct is None and base:
+                        pct = round((px / base - 1.0) * 100.0, 2)
+                    upd = str(it.get("updatedAtKst") or d.get("updatedAtKst") or "").strip()
+                    if upd.endswith("KST"):
+                        upd = upd[:-3].strip()
+                    return {"price": px, "pct": pct, "chg": chg, "base": base, "updated": upd or None}
+    except Exception:
+        pass
+    return None
+
+
 def build_coupling(date_str, slot):
     import os; _pm_p = "/workspace/mkt-briefing.github.io/data/premarket.json"; pm_data = json.load(open(_pm_p, encoding="utf-8")) if os.path.exists(_pm_p) else {}
     pm_trends = {}
@@ -303,6 +331,7 @@ def build_coupling(date_str, slot):
         iid = it["id"]
         slots_out = {s: None for s in SLOTS}
         series = []
+        y_meta = None
 
         if it["yahoo"]:
             _prev, pts = yahoo_data.get(it["yahoo"], (None, []))
@@ -336,8 +365,13 @@ def build_coupling(date_str, slot):
 
         elif iid == "YAGAN":
             today_str = datetime.datetime.now(KST).strftime("%Y-%m-%d")
-            yag_live = fetch_yagan_live() if date_str == today_str else None
-            day_close = fetch_yagan_day_close() if date_str == today_str else None
+            is_today = date_str == today_str
+            # 현재가·등락률 1차 — 야선레이더(alphapulse) KOSPI200_NIGHT (주간선물 종가 기준).
+            # 1분봉 points와 실패 시 폴백은 기존 yagan + 주간종가 기준 재계산.
+            ap = fetch_alphapulse_night() if is_today else None
+            ap_pct = fnum((ap or {}).get("pct"))
+            yag_live = fetch_yagan_live() if is_today else None
+            day_close = fetch_yagan_day_close() if is_today else None
             best_snap = None
             if yag_live and yag_live.get("points"):
                 best_snap = yag_live
@@ -346,7 +380,7 @@ def build_coupling(date_str, slot):
                     if s in snaps and ((snaps[s].get("yagan_futures") or {}).get("data") or {}).get("points"):
                         best_snap = snaps[s]["yagan_futures"]["data"]
                         break
-            base_c = day_close or fnum((best_snap or {}).get("prevClose"))
+            base_c = fnum((ap or {}).get("base")) or day_close or fnum((best_snap or {}).get("prevClose"))
             for s in allowed_slots:
                 val = None
                 if s in snaps:
@@ -371,6 +405,8 @@ def build_coupling(date_str, slot):
                     sd19 = ((snaps["1950"].get("yagan_futures") or {}).get("data") or {})
                     s_px = fnum(sd19.get("price"))
                     val = ((s_px / base_c - 1.0) * 100.0) if (s_px is not None and base_c) else fnum(sd19.get("changePct"))
+                if val is None and s == slot and ap_pct is not None:
+                    val = ap_pct
                 slots_out[s] = fmt_pct(val)
 
             if best_snap:
@@ -391,10 +427,20 @@ def build_coupling(date_str, slot):
                         if hm not in seen_hm:
                             seen_hm.add(hm)
                             series.append({"t": hm, "pct": round((px / prev_c - 1.0) * 100.0, 2)})
+            if ap_pct is not None and is_today:
+                now_kst = datetime.datetime.now(KST)
+                hm_now = now_kst.hour * 60 + now_kst.minute
+                if 18 * 60 <= hm_now <= 20 * 60 + 15:
+                    cur_hm = "20:00" if (slot == "2000" or hm_now >= 20 * 60) else now_kst.strftime("%H:%M")
+                    if not series or series[-1]["t"] < cur_hm:
+                        series.append({"t": cur_hm, "pct": round(float(ap_pct), 2)})
             if not series:
                 for s in allowed_slots:
                     if slots_out[s] is not None:
                         series.append({"t": f"{s[:2]}:{s[2:]}", "pct": slots_out[s]["pct"]})
+            _ap_px = fnum((ap or {}).get("price"))
+            y_meta = {"price": _ap_px if _ap_px is not None else fnum((yag_live or {}).get("price")),
+                      "src": ("alphapulse" if (ap_pct is not None and _ap_px is not None) else ("yagan" if yag_live else "snapshot"))}
 
         elif iid in ("000660", "005930"):
             for s in allowed_slots:
@@ -447,6 +493,7 @@ def build_coupling(date_str, slot):
             "latest": latest,
             "slots": slots_out,
             "series": series,
+            **({"price": y_meta.get("price"), "src": y_meta.get("src")} if y_meta else {}),
         })
 
     # 9개 시계열 끝 시각을 공통 끝점(가장 최신 시각)으로 정렬해 선 길이를 맞춘다
