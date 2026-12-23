@@ -409,12 +409,12 @@
 
     el("mBody").innerHTML = '<svg class="m-chart" viewBox="0 0 ' + W + ' ' + H + '" id="candleSvg" role="img" aria-label="캔들 차트">' +
       sessBg + grid + dayLines + bars +
-      (ma5.length ? '<polyline fill="none" stroke="#f59e0b" stroke-width="1.4" points="' + ma5.join(" ") + '"/>' : "") +
-      (ma10.length ? '<polyline fill="none" stroke="#10b981" stroke-width="1.3" points="' + ma10.join(" ") + '"/>' : "") +
-      (ma20.length ? '<polyline fill="none" stroke="#8b5cf6" stroke-width="1.4" points="' + ma20.join(" ") + '"/>' : "") +
-      (ma60.length ? '<polyline fill="none" stroke="#ec4899" stroke-width="1.3" points="' + ma60.join(" ") + '"/>' : "") +
-      (ma120.length ? '<polyline fill="none" stroke="#06b6d4" stroke-width="1.2" points="' + ma120.join(" ") + '"/>' : "") +
-      (ma300.length ? '<polyline fill="none" stroke="#64748b" stroke-width="1.2" points="' + ma300.join(" ") + '"/>' : "") +
+      (ma5.length ? '<polyline fill="none" stroke="#ef4444" stroke-width="1.4" points="' + ma5.join(" ") + '"/>' : "") +
+      (ma10.length ? '<polyline fill="none" stroke="#3b82f6" stroke-width="1.3" points="' + ma10.join(" ") + '"/>' : "") +
+      (ma20.length ? '<polyline fill="none" stroke="#eab308" stroke-width="1.4" points="' + ma20.join(" ") + '"/>' : "") +
+      (ma60.length ? '<polyline fill="none" stroke="#16a34a" stroke-width="1.3" points="' + ma60.join(" ") + '"/>' : "") +
+      (ma120.length ? '<polyline fill="none" stroke="#94a3b8" stroke-width="1.2" points="' + ma120.join(" ") + '"/>' : "") +
+      (ma300.length ? '<polyline fill="none" stroke="var(--ink,#111827)" stroke-width="1.2" points="' + ma300.join(" ") + '"/>' : "") +
       xLabels +
       '<line id="crossX" x1="0" y1="' + padT + '" x2="0" y2="' + (H - padB) + '" stroke="var(--accent,#4c9a3f)" stroke-width="1" stroke-dasharray="3,2" visibility="hidden"/>' +
       '<line id="crossY" x1="' + padL + '" y1="0" x2="' + (W - padR) + '" y2="0" stroke="var(--accent,#4c9a3f)" stroke-width="1" stroke-dasharray="3,2" visibility="hidden"/>' +
