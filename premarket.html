@@ -177,6 +177,13 @@
   .kr-bar.up{background:linear-gradient(90deg, var(--up) 72%, var(--line) 72%)}
   .kr-bar.down{background:linear-gradient(90deg, var(--down) 30%, var(--line) 30%)}
   .kr-reason{font-size:calc(13.5px * var(--fs,1)); color:var(--muted); line-height:1.45}
+  .kr-gtag{
+    display:inline-block; margin-right:5px; padding:1px 6px; border-radius:6px;
+    font-size:calc(11.5px * var(--fs,1)); font-weight:800; color:var(--accent);
+    background:color-mix(in srgb, var(--accent) 12%, transparent);
+    border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    vertical-align:1px; white-space:nowrap;
+  }
   /* ── 시장경보 배지 (🚨 투자경고 · ⛔ 투자위험 · 🚨 단기과열 · 🚨 과열예고) ── */
   .wbadge{
     display:inline-block; margin-left:4px; padding:1px 6px; border-radius:999px;
@@ -431,7 +438,7 @@
           '<div class="kr-card-right"><div class="kr-pct '+cls+'">'+esc(pctStr)+'</div><div class="kr-spark">'+_krSparkSvg(c.spark, c.pct)+'</div></div>' +
         '</div>' +
         '<div class="kr-bar '+cls+'"></div>' +
-        '<div class="kr-reason">'+esc(c.reason || "")+'</div>' +
+        '<div class="kr-reason">'+(c.tag ? '<span class="kr-gtag">'+esc(c.tag)+'</span>' : '')+esc(c.reason || "")+'</div>' +
       '</div>';
     }).join("");
     return '<div class="kr-toggle-wrap">' +
