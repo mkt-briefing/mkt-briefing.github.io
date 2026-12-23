@@ -329,6 +329,11 @@ def collect():
             tk = ticker_from_stock(st)
             if tk:
                 add(tk, st.get("name") or tk)
+        for kc in theme.get("kr_cards") or []:
+            cd = (kc.get("code") or "").strip()
+            if cd:
+                suf = ".KS" if kc.get("market") == "코스피" else ".KQ"
+                add(cd + suf, kc.get("name") or cd)
 
     # 국내 테마 브리핑 — 6자리 코드 + 시장 접미사(.KS/.KQ)를 그대로 티커로 쓴다
     kr_theme = load_json(os.path.join(DATA_DIR, "kr-theme.json")) or {}

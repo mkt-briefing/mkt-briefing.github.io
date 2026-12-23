@@ -58,6 +58,55 @@ def main():
         data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         print(f"warnings 동기화 실패(기존 값 유지): {e}", file=sys.stderr)
+    # 국내 관련주 카드(kr_cards)가 없는 테마가 있으면 네이버 시세·20일 스파크라인을 자동 보강한다(2026-12-23).
+    try:
+        need = [t for t in (obj.get("themes") or []) if t.get("kr") and not t.get("kr_cards")]
+        if need:
+            from concurrent.futures import ThreadPoolExecutor
+            import requests as _req
+            def _fetch_kr(cd):
+                try:
+                    rb = _req.get(f"https://m.stock.naver.com/api/stock/{cd}/basic", headers={"User-Agent": "Mozilla/5.0"}, timeout=5)
+                    if rb.status_code != 200:
+                        return None
+                    b = rb.json()
+                    cp = b.get("closePrice") or "0"
+                    pn = int(str(cp).replace(",", "")) if str(cp).replace(",", "").isdigit() else 0
+                    pct = float(b.get("fluctuationsRatio") or 0.0)
+                    mkt = "코스피" if "KOSPI" in str((b.get("stockExchangeType") or {}).get("code") or b.get("market") or "") else "코스닥"
+                    sp = []
+                    rf = _req.get(f"https://fchart.stock.naver.com/sise.nhn?symbol={cd}&timeframe=day&count=20&requestType=0", headers={"User-Agent": "Mozilla/5.0"}, timeout=5)
+                    if rf.status_code == 200:
+                        for m in re.finditer(r'data="([^"]+)"', rf.text):
+                            ps = m.group(1).split("|")
+                            if len(ps) >= 5 and ps[4]:
+                                sp.append(float(ps[4]))
+                    return {"code": cd, "name": b.get("stockName") or "", "price": f"{pn:,}원" if pn else str(cp), "pct": round(pct, 2), "pct_str": f"{'+' if pct > 0 else ''}{pct:.2f}%", "market": mkt, "spark": sp[-20:]}
+                except Exception:
+                    return None
+            meta_map, codes = {}, set()
+            for t in need:
+                lst, seen = [], set()
+                for ln in (t.get("kr") if isinstance(t.get("kr"), list) else [t.get("kr")]):
+                    txt = ln.get("name", "") if isinstance(ln, dict) else str(ln)
+                    left, reason = (txt.split("—", 1)[0], txt.split("—", 1)[1].strip()) if "—" in txt else (txt, "테마 관련주")
+                    for m in re.finditer(r"([가-힣A-Za-z0-9&]+)\(([0-9A-Za-z]{6})\)", left):
+                        nm, cd = m.group(1).strip(), m.group(2).strip().upper()
+                        if cd not in seen:
+                            seen.add(cd); codes.add(cd); lst.append((cd, nm, reason))
+                meta_map[t.get("id") or id(t)] = lst
+            with ThreadPoolExecutor(max_workers=10) as ex:
+                qmap = {c: f.result() for c, f in {c: ex.submit(_fetch_kr, c) for c in codes}.items()}
+            for t in need:
+                cards = []
+                for cd, nm, reason in meta_map.get(t.get("id") or id(t), []):
+                    q = qmap.get(cd) or {}
+                    cards.append({"code": cd, "name": q.get("name") or nm, "price": q.get("price") or "-", "pct": q.get("pct") or 0.0, "pct_str": q.get("pct_str") or "0.00%", "market": q.get("market") or "", "reason": reason, "spark": q.get("spark") or []})
+                cards.sort(key=lambda x: x["pct"], reverse=True)
+                t["kr_cards"] = cards
+            data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"kr_cards 동기화 실패(무시): {e}", file=sys.stderr)
     text = page_path.read_text(encoding="utf-8")
     i = text.find(MARK)
     if i < 0:
