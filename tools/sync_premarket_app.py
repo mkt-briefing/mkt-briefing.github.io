@@ -73,7 +73,8 @@ def main():
                     cp = b.get("closePrice") or "0"
                     pn = int(str(cp).replace(",", "")) if str(cp).replace(",", "").isdigit() else 0
                     pct = float(b.get("fluctuationsRatio") or 0.0)
-                    mkt = "코스피" if "KOSPI" in str((b.get("stockExchangeType") or {}).get("code") or b.get("market") or "") else "코스닥"
+                    ex_code = str((b.get("stockExchangeType") or {}).get("code") or b.get("market") or "").upper()
+                    mkt = "코스피" if ex_code in ("KS", "KOSPI") or "KOSPI" in ex_code else "코스닥"
                     sp = []
                     rf = _req.get(f"https://fchart.stock.naver.com/sise.nhn?symbol={cd}&timeframe=day&count=20&requestType=0", headers={"User-Agent": "Mozilla/5.0"}, timeout=5)
                     if rf.status_code == 200:
