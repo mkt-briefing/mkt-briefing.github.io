@@ -590,7 +590,7 @@
           '<p class="reason">'+esc(s.reason)+'</p>' + trendRow(s) + '</div>';
       }).join("");
       return '<section class="card"><div class="card-head"><h2 class="theme-title">'+esc(t.name)+'</h2>' +
-        '<span class="theme-badge">'+esc((function(){var st=themeStats(t),p=(st.avg>=0?"+":"")+st.avg.toFixed(1)+"%";var su=themes.find(function(x){var s=themeStats(x);return s.avg>=1.0&&s.den>=30000000;});var tu=themes.filter(function(x){return themeStats(x).avg>0;}).slice(0,2).map(function(x){return x.id;});return su?(t.id===su.id?"실시간 1위 · "+p:p):(tu.indexOf(t.id)>=0?"순환매 혼조 · "+p:p);})())+'</span>' + '</div>' +
+        '<span class="theme-badge">'+esc((function(){var st=themeStats(t),p=(st.avg>=0?"+":"")+st.avg.toFixed(1)+"%";var su=themes.find(function(x){var s=themeStats(x);return s.avg>=1.0&&s.den>=30000000;});var tu=themes.filter(function(x){return themeStats(x).avg>0;}).slice(0,2).map(function(x){return x.id;});var b=su?(t.id===su.id?"실시간 1위 · "+p:p):(tu.indexOf(t.id)>=0?"순환매 혼조 · "+p:p);var a=(t.stocks||[]).filter(function(x){return x.pb_type==="5"||x.pb_type==="20";});if(a.length){var n5=a.filter(function(x){return x.pb_type==="5";}).length,n20=a.length-n5;var pp=[];if(n5)pp.push("5일 "+n5);if(n20)pp.push("20일 "+n20);b+=" · 💎 "+pp.join("·")+" 눌림";}return b;})())+'</span>' + '</div>' +
         (t.catalyst?'<p class="catalyst">'+esc(t.catalyst)+'</p>':'') +
         krBoxHtml(t) +
         '<div class="stocks">'+stocks+'</div>' +
