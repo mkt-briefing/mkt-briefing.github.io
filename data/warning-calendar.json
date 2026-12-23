@@ -3,19 +3,19 @@
  "title": "시장경보 캘린더",
  "year": 2026,
  "month": 12,
- "today": 23,
- "asOf": "2026-12-23 기준 · 종가 반영",
- "updated": "2026-12-23",
+ "today": 24,
+ "asOf": "2026-12-24 기준 · 종가 반영",
+ "updated": "2026-12-24",
  "stats": {
   "warning": 25,
   "risk": 1,
   "notice": 11,
   "overheat": 6,
-  "heatNotice": 24,
-  "haltNotice": 2,
+  "heatNotice": 25,
+  "haltNotice": 0,
   "halt": 0,
-  "releaseReady": 3,
-  "judgeToday": 1
+  "releaseReady": 5,
+  "judgeToday": 2
  },
  "stocks": [
   {
@@ -31,7 +31,7 @@
    "close": 2970,
    "closeDate": "2026-12-23",
    "chg": -7.76,
-   "dplus": 15,
+   "dplus": 16,
    "judgeDate": "2026-12-16",
    "reason": {
     "disclosure": "2026-12-02",
@@ -78,7 +78,7 @@
    "close": 321,
    "closeDate": "2026-12-23",
    "chg": -1.23,
-   "dplus": 15,
+   "dplus": 16,
    "judgeDate": "2026-12-16",
    "reason": {
     "disclosure": "2026-12-02",
@@ -125,7 +125,7 @@
    "close": 24800,
    "closeDate": "2026-12-23",
    "chg": 0.0,
-   "dplus": 10,
+   "dplus": 11,
    "judgeDate": "2026-12-23",
    "reason": {
     "disclosure": "2026-12-09",
@@ -172,7 +172,7 @@
    "close": 7970,
    "closeDate": "2026-12-23",
    "chg": -4.21,
-   "dplus": 9,
+   "dplus": 10,
    "judgeDate": "2026-12-24",
    "reason": {
     "disclosure": "2026-12-10",
@@ -204,7 +204,7 @@
     "pct": 46.17314930991216
    },
    "suspended": false,
-   "status": "심사 대기 (D+9일째)"
+   "status": "해제 가능 조건 충족"
   },
   {
    "code": "263860",
@@ -219,7 +219,7 @@
    "close": 65800,
    "closeDate": "2026-12-23",
    "chg": 5.11,
-   "dplus": 9,
+   "dplus": 10,
    "judgeDate": "2026-12-24",
    "reason": {
     "disclosure": "2026-12-10",
@@ -251,7 +251,7 @@
     "pct": 33.28267477203648
    },
    "suspended": false,
-   "status": "심사 대기 (D+9일째)"
+   "status": "해제 가능 조건 충족"
   },
   {
    "code": "289220",
@@ -266,7 +266,7 @@
    "close": 1649,
    "closeDate": "2026-12-23",
    "chg": -2.02,
-   "dplus": 8,
+   "dplus": 9,
    "judgeDate": "2026-12-28",
    "reason": {
     "disclosure": "2026-12-11",
@@ -298,7 +298,7 @@
     "pct": 43.11704063068527
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "170790",
@@ -313,7 +313,7 @@
    "close": 23200,
    "closeDate": "2026-12-23",
    "chg": 1.31,
-   "dplus": 8,
+   "dplus": 9,
    "judgeDate": "2026-12-28",
    "reason": {
     "disclosure": "2026-12-11",
@@ -345,7 +345,7 @@
     "pct": 38.36206896551724
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "290270",
@@ -360,7 +360,7 @@
    "close": 4590,
    "closeDate": "2026-12-23",
    "chg": -6.61,
-   "dplus": 8,
+   "dplus": 9,
    "judgeDate": "2026-12-28",
    "reason": {
     "disclosure": "2026-12-11",
@@ -392,7 +392,7 @@
     "pct": 50.10893246187364
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "331740",
@@ -407,7 +407,7 @@
    "close": 8090,
    "closeDate": "2026-12-23",
    "chg": 7.01,
-   "dplus": 6,
+   "dplus": 7,
    "judgeDate": "2026-12-30",
    "reason": {
     "disclosure": "2026-12-15",
@@ -439,7 +439,7 @@
     "pct": 30.902348578491967
    },
    "suspended": false,
-   "status": "심사 대기 (D+6일째)"
+   "status": "심사 대기 (D+7일째)"
   },
   {
    "code": "042000",
@@ -454,7 +454,7 @@
    "close": 22300,
    "closeDate": "2026-12-23",
    "chg": -3.25,
-   "dplus": 6,
+   "dplus": 7,
    "judgeDate": "2026-12-30",
    "reason": {
     "disclosure": "2026-12-15",
@@ -486,7 +486,7 @@
     "pct": 44.84304932735426
    },
    "suspended": false,
-   "status": "심사 대기 (D+6일째)"
+   "status": "심사 대기 (D+7일째)"
   },
   {
    "code": "131290",
@@ -501,7 +501,7 @@
    "close": 158100,
    "closeDate": "2026-12-23",
    "chg": -5.39,
-   "dplus": 6,
+   "dplus": 7,
    "judgeDate": "2026-12-30",
    "reason": {
     "disclosure": "2026-12-15",
@@ -533,7 +533,7 @@
     "pct": 48.00759013282732
    },
    "suspended": false,
-   "status": "심사 대기 (D+6일째)"
+   "status": "심사 대기 (D+7일째)"
   },
   {
    "code": "004545",
@@ -548,7 +548,7 @@
    "close": 6380,
    "closeDate": "2026-12-23",
    "chg": -8.07,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2027-01-04",
    "reason": {
     "disclosure": "2026-12-16",
@@ -580,7 +580,7 @@
     "pct": 52.35109717868338
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "179720",
@@ -595,7 +595,7 @@
    "close": 6790,
    "closeDate": "2026-12-23",
    "chg": -6.73,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2027-01-04",
    "reason": {
     "disclosure": "2026-12-16",
@@ -627,7 +627,7 @@
     "pct": 50.220913107511045
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "027040",
@@ -642,7 +642,7 @@
    "close": 2720,
    "closeDate": "2026-12-23",
    "chg": 2.84,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2027-01-04",
    "reason": {
     "disclosure": "2026-12-16",
@@ -674,7 +674,7 @@
     "pct": 36.21323529411764
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "078860",
@@ -689,7 +689,7 @@
    "close": 6200,
    "closeDate": "2026-12-23",
    "chg": 1.97,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2027-01-04",
    "reason": {
     "disclosure": "2026-12-16",
@@ -721,7 +721,7 @@
     "pct": 37.41935483870969
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "000700",
@@ -736,7 +736,7 @@
    "close": 12850,
    "closeDate": "2026-12-23",
    "chg": 0.0,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2027-01-04",
    "reason": {
     "disclosure": "2026-12-16",
@@ -768,7 +768,7 @@
     "pct": 39.99999999999999
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "448900",
@@ -783,7 +783,7 @@
    "close": 81000,
    "closeDate": "2026-12-23",
    "chg": -1.34,
-   "dplus": 5,
+   "dplus": 6,
    "judgeDate": "2027-01-04",
    "reason": {
     "disclosure": "2026-12-16",
@@ -815,7 +815,7 @@
     "pct": 41.97530864197532
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "092870",
@@ -830,7 +830,7 @@
    "close": 62100,
    "closeDate": "2026-12-23",
    "chg": 3.85,
-   "dplus": 4,
+   "dplus": 5,
    "judgeDate": "2027-01-05",
    "reason": {
     "disclosure": "2026-12-17",
@@ -862,7 +862,7 @@
     "pct": 34.94363929146538
    },
    "suspended": false,
-   "status": "심사 대기 (D+4일째)"
+   "status": "심사 대기 (D+5일째)"
   },
   {
    "code": "273060",
@@ -877,7 +877,7 @@
    "close": 9520,
    "closeDate": "2026-12-23",
    "chg": -2.46,
-   "dplus": 4,
+   "dplus": 5,
    "judgeDate": "2027-01-05",
    "reason": {
     "disclosure": "2026-12-17",
@@ -909,7 +909,7 @@
     "pct": 43.59243697478992
    },
    "suspended": false,
-   "status": "심사 대기 (D+4일째)"
+   "status": "심사 대기 (D+5일째)"
   },
   {
    "code": "041460",
@@ -924,7 +924,7 @@
    "close": 4840,
    "closeDate": "2026-12-23",
    "chg": -7.46,
-   "dplus": 4,
+   "dplus": 5,
    "judgeDate": "2027-01-05",
    "reason": {
     "disclosure": "2026-12-17",
@@ -956,7 +956,7 @@
     "pct": 51.446280991735534
    },
    "suspended": false,
-   "status": "심사 대기 (D+4일째)"
+   "status": "심사 대기 (D+5일째)"
   },
   {
    "code": "0147B0",
@@ -971,7 +971,7 @@
    "close": 16630,
    "closeDate": "2026-12-23",
    "chg": -1.66,
-   "dplus": 3,
+   "dplus": 4,
    "judgeDate": "2027-01-06",
    "reason": {
     "disclosure": "2026-12-18",
@@ -1003,7 +1003,7 @@
     "pct": 42.51352976548406
    },
    "suspended": false,
-   "status": "심사 대기 (D+3일째)"
+   "status": "심사 대기 (D+4일째)"
   },
   {
    "code": "196700",
@@ -1018,7 +1018,7 @@
    "close": 1870,
    "closeDate": "2026-12-23",
    "chg": 0.11,
-   "dplus": 3,
+   "dplus": 4,
    "judgeDate": "2027-01-06",
    "reason": {
     "disclosure": "2026-12-18",
@@ -1050,7 +1050,7 @@
     "pct": 40.106951871657756
    },
    "suspended": false,
-   "status": "심사 대기 (D+3일째)"
+   "status": "심사 대기 (D+4일째)"
   },
   {
    "code": "498150",
@@ -1065,7 +1065,7 @@
    "close": 6550,
    "closeDate": "2026-12-23",
    "chg": -5.35,
-   "dplus": 2,
+   "dplus": 3,
    "judgeDate": "2027-01-07",
    "reason": {
     "disclosure": "2026-12-21",
@@ -1097,7 +1097,7 @@
     "pct": 47.93893129770992
    },
    "suspended": false,
-   "status": "심사 대기 (D+2일째)"
+   "status": "심사 대기 (D+3일째)"
   },
   {
    "code": "217880",
@@ -1112,7 +1112,7 @@
    "close": 1859,
    "closeDate": "2026-12-23",
    "chg": 0.87,
-   "dplus": 2,
+   "dplus": 3,
    "judgeDate": "2027-01-07",
    "reason": {
     "disclosure": "2026-12-21",
@@ -1144,7 +1144,7 @@
     "pct": 39.053254437869825
    },
    "suspended": false,
-   "status": "심사 대기 (D+2일째)"
+   "status": "심사 대기 (D+3일째)"
   },
   {
    "code": "461030",
@@ -1159,7 +1159,7 @@
    "close": 3405,
    "closeDate": "2026-12-23",
    "chg": -19.79,
-   "dplus": 1,
+   "dplus": 2,
    "judgeDate": "2027-01-08",
    "reason": {
     "disclosure": "2026-12-22",
@@ -1191,7 +1191,7 @@
     "pct": 74.74302496328929
    },
    "suspended": false,
-   "status": "심사 대기 (D+1일째)"
+   "status": "심사 대기 (D+2일째)"
   },
   {
    "code": "389030",
@@ -1206,7 +1206,7 @@
    "close": 2380,
    "closeDate": "2026-12-23",
    "chg": -16.78,
-   "dplus": 1,
+   "dplus": 2,
    "judgeDate": "2027-01-08",
    "reason": {
     "disclosure": "2026-12-22",
@@ -1238,7 +1238,7 @@
     "pct": 68.27731092436974
    },
    "suspended": false,
-   "status": "심사 대기 (D+1일째)"
+   "status": "심사 대기 (D+2일째)"
   }
  ],
  "preNotice": [
@@ -1269,9 +1269,9 @@
    "level": "예고",
    "levelLabel": "투자경고 지정예고",
    "bars": 141,
-   "close": 30900,
+   "close": 30850,
    "closeDate": "2026-12-23",
-   "chg": -7.62,
+   "chg": -7.77,
    "status": "지정예고 중",
    "judgeIfDesignated": "2027-01-06",
    "reason": {
@@ -1523,6 +1523,24 @@
  ],
  "overheat": [
   {
+   "code": "?다우데이타",
+   "name": "다우데이타",
+   "market": "코스닥",
+   "start": "2026-12-24",
+   "heal": "2026-12-30",
+   "kind": "확인 필요",
+   "common": null,
+   "h": {
+    "start": "2026-12-24",
+    "end": "2026-12-29",
+    "heal": "2026-12-30",
+    "tradingDays": 3
+   },
+   "close": null,
+   "avg40": null,
+   "text": "2026-12-24 발동 · 2026-12-29 종료 · 2026-12-30 해제"
+  },
+  {
    "code": "136540",
    "name": "윈스테크넷",
    "market": "코스닥",
@@ -1633,30 +1651,105 @@
    "gap": 50.8,
    "extRule": "종료일 종가 기준 우선주-보통주 가격괴리율이 50%를 넘으면 3거래일 연장 (지금 괴리율 +50.8%)",
    "text": "2026-12-23 발동 · 2026-12-28 종료 · 2026-12-29 해제"
-  },
-  {
-   "code": "382150",
-   "name": "온코크로스",
-   "market": "코스닥",
-   "start": "2026-12-24",
-   "heal": "2026-12-30",
-   "kind": "보통주",
-   "common": null,
-   "h": {
-    "start": "2026-12-24",
-    "end": "2026-12-29",
-    "heal": "2026-12-30",
-    "tradingDays": 3
-   },
-   "close": 5390,
-   "chg": 4.05,
-   "avg40": 3213.9,
-   "ratio130": 4178.0,
-   "vs130": 29.0,
-   "text": "2026-12-24 발동 · 2026-12-29 종료 · 2026-12-30 해제"
   }
  ],
  "overheatNotice": [
+  {
+   "code": "046120",
+   "name": "오르비텍",
+   "market": "코스닥",
+   "noticeDate": "2026-12-24",
+   "until": "2027-01-11",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 4895,
+   "closeDate": "2026-12-23",
+   "chg": 12.01,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 4895,
+    "noticePrev": 4895,
+    "avg40": 3377.4,
+    "base130": 4390.6,
+    "need": 4895,
+    "needMode": "이하",
+    "needPct": 0.0
+   },
+   "cond23": {
+    "volRatio": 9.69,
+    "volOk": true,
+    "ivRatio": 2.68,
+    "ivOk": true
+   },
+   "need": 4895,
+   "needMode": "이하",
+   "needText": "종가 4,895원 이하이면 단일가 안 걸림",
+   "text": "2026-12-24 지정예고 · 2027-01-11까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
+   "code": "950200",
+   "name": "소마젠",
+   "market": "코스닥",
+   "noticeDate": "2026-12-24",
+   "until": "2027-01-11",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 4185,
+   "closeDate": "2026-12-23",
+   "chg": 7.86,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 4185,
+    "noticePrev": 4185,
+    "avg40": 2693.9,
+    "base130": 3502.1,
+    "need": 4185,
+    "needMode": "이하",
+    "needPct": 0.0
+   },
+   "cond23": {
+    "volRatio": 12.74,
+    "volOk": true,
+    "ivRatio": 2.5,
+    "ivOk": true
+   },
+   "need": 4185,
+   "needMode": "이하",
+   "needText": "종가 4,185원 이하이면 단일가 안 걸림",
+   "text": "2026-12-24 지정예고 · 2027-01-11까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
+   "code": "051780",
+   "name": "큐로홀딩스",
+   "market": "코스닥",
+   "noticeDate": "2026-12-23",
+   "until": "2027-01-08",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 2810,
+   "closeDate": "2026-12-23",
+   "chg": 0.9,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 2810,
+    "noticePrev": 2785,
+    "avg40": 2052.8,
+    "base130": 2668.6,
+    "need": 2810,
+    "needMode": "이하",
+    "needPct": 0.0
+   },
+   "cond23": {
+    "volRatio": 11.75,
+    "volOk": true,
+    "ivRatio": 1.97,
+    "ivOk": true
+   },
+   "need": 2810,
+   "needMode": "이하",
+   "needText": "종가 2,810원 이하이면 단일가 안 걸림",
+   "text": "2026-12-23 지정예고 · 2027-01-08까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
   {
    "code": "002870",
    "name": "신풍",
@@ -1672,8 +1765,8 @@
    "lim": {
     "close": 1174,
     "noticePrev": 1282,
-    "avg40": 976.8,
-    "base130": 1269.8,
+    "avg40": 981.8,
+    "base130": 1276.3,
     "need": 1282,
     "needMode": "이하",
     "needPct": 9.2
@@ -1704,8 +1797,8 @@
    "lim": {
     "close": 20050,
     "noticePrev": 21550,
-    "avg40": 12141.0,
-    "base130": 15783.3,
+    "avg40": 12361.2,
+    "base130": 16069.6,
     "need": 21550,
     "needMode": "이하",
     "needPct": 7.5
@@ -1736,8 +1829,8 @@
    "lim": {
     "close": 4010,
     "noticePrev": 4045,
-    "avg40": 2890.2,
-    "base130": 3757.3,
+    "avg40": 2923.1,
+    "base130": 3800.0,
     "need": 4045,
     "needMode": "이하",
     "needPct": 0.9
@@ -1754,70 +1847,6 @@
    "text": "2026-12-23 지정예고 · 2027-01-08까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
-   "code": "051780",
-   "name": "큐로홀딩스",
-   "market": "코스닥",
-   "noticeDate": "2026-12-23",
-   "until": "2027-01-08",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 2810,
-   "closeDate": "2026-12-23",
-   "chg": 0.9,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 2810,
-    "noticePrev": 2785,
-    "avg40": 2043.7,
-    "base130": 2656.8,
-    "need": 2810,
-    "needMode": "이하",
-    "needPct": 0.0
-   },
-   "cond23": {
-    "volRatio": 11.75,
-    "volOk": true,
-    "ivRatio": 1.97,
-    "ivOk": true
-   },
-   "need": 2810,
-   "needMode": "이하",
-   "needText": "종가 2,810원 이하이면 단일가 안 걸림",
-   "text": "2026-12-23 지정예고 · 2027-01-08까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
-   "code": "122350",
-   "name": "삼기",
-   "market": "코스닥",
-   "noticeDate": "2026-12-22",
-   "until": "2027-01-07",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 2270,
-   "closeDate": "2026-12-23",
-   "chg": -0.66,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 2270,
-    "noticePrev": 2280,
-    "avg40": 1526.3,
-    "base130": 1984.2,
-    "need": 2280,
-    "needMode": "이하",
-    "needPct": 0.4
-   },
-   "cond23": {
-    "volRatio": 2.56,
-    "volOk": false,
-    "ivRatio": 0.99,
-    "ivOk": false
-   },
-   "need": 2280,
-   "needMode": "이하",
-   "needText": "종가 2,280원 이하이면 단일가 안 걸림",
-   "text": "2026-12-22 지정예고 · 2027-01-07까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
    "code": "115440",
    "name": "우리넷",
    "market": "코스닥",
@@ -1832,8 +1861,8 @@
    "lim": {
     "close": 14290,
     "noticePrev": 15470,
-    "avg40": 9120.0,
-    "base130": 11856.0,
+    "avg40": 9250.8,
+    "base130": 12026.0,
     "need": 15470,
     "needMode": "이하",
     "needPct": 8.3
@@ -1864,8 +1893,8 @@
    "lim": {
     "close": 2520,
     "noticePrev": 2430,
-    "avg40": 1709.5,
-    "base130": 2222.3,
+    "avg40": 1721.7,
+    "base130": 2238.2,
     "need": 2520,
     "needMode": "이하",
     "needPct": 0.0
@@ -1882,6 +1911,38 @@
    "text": "2026-12-22 지정예고 · 2027-01-07까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
+   "code": "122350",
+   "name": "삼기",
+   "market": "코스닥",
+   "noticeDate": "2026-12-22",
+   "until": "2027-01-07",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 2270,
+   "closeDate": "2026-12-23",
+   "chg": -0.66,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 2270,
+    "noticePrev": 2280,
+    "avg40": 1543.7,
+    "base130": 2006.8,
+    "need": 2280,
+    "needMode": "이하",
+    "needPct": 0.4
+   },
+   "cond23": {
+    "volRatio": 2.56,
+    "volOk": false,
+    "ivRatio": 0.99,
+    "ivOk": false
+   },
+   "need": 2280,
+   "needMode": "이하",
+   "needText": "종가 2,280원 이하이면 단일가 안 걸림",
+   "text": "2026-12-22 지정예고 · 2027-01-07까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
    "code": "294570",
    "name": "쿠콘",
    "market": "코스닥",
@@ -1889,18 +1950,18 @@
    "until": "2027-01-05",
    "level": "과열예고",
    "levelLabel": "단기과열 지정예고",
-   "close": 30900,
+   "close": 30850,
    "closeDate": "2026-12-23",
-   "chg": -7.62,
+   "chg": -7.77,
    "status": "지정예고 중 (단일가 아직 아님)",
    "lim": {
-    "close": 30900,
+    "close": 30850,
     "noticePrev": 36900,
-    "avg40": 23719.5,
-    "base130": 30835.4,
+    "avg40": 23869.5,
+    "base130": 31030.4,
     "need": 36900,
     "needMode": "이하",
-    "needPct": 19.4
+    "needPct": 19.6
    },
    "cond23": {
     "volRatio": 1.59,
@@ -1928,8 +1989,8 @@
    "lim": {
     "close": 6200,
     "noticePrev": 8210,
-    "avg40": 5162.0,
-    "base130": 6710.6,
+    "avg40": 5194.5,
+    "base130": 6752.9,
     "need": 8210,
     "needMode": "이하",
     "needPct": 32.4
@@ -1960,8 +2021,8 @@
    "lim": {
     "close": 3265,
     "noticePrev": 2980,
-    "avg40": 2172.1,
-    "base130": 2823.7,
+    "avg40": 2196.3,
+    "base130": 2855.2,
     "need": 3265,
     "needMode": "이하",
     "needPct": 0.0
@@ -1992,8 +2053,8 @@
    "lim": {
     "close": 8860,
     "noticePrev": 9680,
-    "avg40": 6760.0,
-    "base130": 8788.0,
+    "avg40": 6805.8,
+    "base130": 8847.5,
     "need": 9680,
     "needMode": "이하",
     "needPct": 9.3
@@ -2024,8 +2085,8 @@
    "lim": {
     "close": 31050,
     "noticePrev": 34450,
-    "avg40": 22816.7,
-    "base130": 29661.7,
+    "avg40": 23026.2,
+    "base130": 29934.1,
     "need": 34450,
     "needMode": "이하",
     "needPct": 11.0
@@ -2056,8 +2117,8 @@
    "lim": {
     "close": 9910,
     "noticePrev": 12250,
-    "avg40": 8560.8,
-    "base130": 11129.0,
+    "avg40": 8618.5,
+    "base130": 11204.1,
     "need": 12250,
     "needMode": "이하",
     "needPct": 23.6
@@ -2088,8 +2149,8 @@
    "lim": {
     "close": 3850,
     "noticePrev": 4170,
-    "avg40": 2934.6,
-    "base130": 3815.0,
+    "avg40": 2952.8,
+    "base130": 3838.6,
     "need": 4170,
     "needMode": "이하",
     "needPct": 8.3
@@ -2120,11 +2181,11 @@
    "lim": {
     "close": 2480,
     "noticePrev": 2770,
-    "avg40": 2245.8,
-    "base130": 2919.5,
-    "need": 2919.5,
+    "avg40": 2255.7,
+    "base130": 2932.4,
+    "need": 2932.4,
     "needMode": "미만",
-    "needPct": 17.7
+    "needPct": 18.2
    },
    "cond23": {
     "volRatio": 0.48,
@@ -2132,9 +2193,9 @@
     "ivRatio": 0.8,
     "ivOk": false
    },
-   "need": 2919.5,
+   "need": 2932.4,
    "needMode": "미만",
-   "needText": "종가 2,920원 미만이면 단일가 안 걸림",
+   "needText": "종가 2,932원 미만이면 단일가 안 걸림",
    "text": "2026-12-14 지정예고 · 2026-12-28까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
@@ -2152,8 +2213,8 @@
    "lim": {
     "close": 2800,
     "noticePrev": 3250,
-    "avg40": 1984.3,
-    "base130": 2579.6,
+    "avg40": 2010.0,
+    "base130": 2613.0,
     "need": 3250,
     "needMode": "이하",
     "needPct": 16.1
@@ -2184,8 +2245,8 @@
    "lim": {
     "close": 14590,
     "noticePrev": 14350,
-    "avg40": 10483.2,
-    "base130": 13628.2,
+    "avg40": 10621.2,
+    "base130": 13807.6,
     "need": 14590,
     "needMode": "이하",
     "needPct": 0.0
@@ -2216,11 +2277,11 @@
    "lim": {
     "close": 4540,
     "noticePrev": 4740,
-    "avg40": 3648.0,
-    "base130": 4742.4,
-    "need": 4742.4,
+    "avg40": 3667.1,
+    "base130": 4767.2,
+    "need": 4767.2,
     "needMode": "미만",
-    "needPct": 4.5
+    "needPct": 5.0
    },
    "cond23": {
     "volRatio": 0.51,
@@ -2228,42 +2289,10 @@
     "ivRatio": 0.66,
     "ivOk": false
    },
-   "need": 4742.4,
+   "need": 4767.2,
    "needMode": "미만",
-   "needText": "종가 4,742원 미만이면 단일가 안 걸림",
+   "needText": "종가 4,767원 미만이면 단일가 안 걸림",
    "text": "2026-12-14 지정예고 · 2026-12-28까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
-   "code": "010280",
-   "name": "아이티센엔텍",
-   "market": "코스닥",
-   "noticeDate": "2026-12-11",
-   "until": "2026-12-24",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 7990,
-   "closeDate": "2026-12-23",
-   "chg": -4.08,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 7990,
-    "noticePrev": 10880,
-    "avg40": 6475.8,
-    "base130": 8418.5,
-    "need": 10880,
-    "needMode": "이하",
-    "needPct": 36.2
-   },
-   "cond23": {
-    "volRatio": 0.84,
-    "volOk": false,
-    "ivRatio": 0.88,
-    "ivOk": false
-   },
-   "need": 10880,
-   "needMode": "이하",
-   "needText": "종가 10,880원 이하이면 단일가 안 걸림",
-   "text": "2026-12-11 지정예고 · 2026-12-24까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
    "code": "488280",
@@ -2280,8 +2309,8 @@
    "lim": {
     "close": 15430,
     "noticePrev": 17310,
-    "avg40": 11669.5,
-    "base130": 15170.4,
+    "avg40": 11765.5,
+    "base130": 15295.1,
     "need": 17310,
     "needMode": "이하",
     "needPct": 12.2
@@ -2295,6 +2324,70 @@
    "need": 17310,
    "needMode": "이하",
    "needText": "종가 17,310원 이하이면 단일가 안 걸림",
+   "text": "2026-12-11 지정예고 · 2026-12-24까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
+   "code": "047560",
+   "name": "이스트소프트",
+   "market": "코스닥",
+   "noticeDate": "2026-12-11",
+   "until": "2026-12-24",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 8580,
+   "closeDate": "2026-12-23",
+   "chg": -4.56,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 8580,
+    "noticePrev": 9740,
+    "avg40": 7246.0,
+    "base130": 9419.8,
+    "need": 9740,
+    "needMode": "이하",
+    "needPct": 13.5
+   },
+   "cond23": {
+    "volRatio": 1.11,
+    "volOk": false,
+    "ivRatio": 0.98,
+    "ivOk": false
+   },
+   "need": 9740,
+   "needMode": "이하",
+   "needText": "종가 9,740원 이하이면 단일가 안 걸림",
+   "text": "2026-12-11 지정예고 · 2026-12-24까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
+   "code": "010280",
+   "name": "아이티센엔텍",
+   "market": "코스닥",
+   "noticeDate": "2026-12-11",
+   "until": "2026-12-24",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 7990,
+   "closeDate": "2026-12-23",
+   "chg": -4.08,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 7990,
+    "noticePrev": 10880,
+    "avg40": 6543.0,
+    "base130": 8505.9,
+    "need": 10880,
+    "needMode": "이하",
+    "needPct": 36.2
+   },
+   "cond23": {
+    "volRatio": 0.84,
+    "volOk": false,
+    "ivRatio": 0.88,
+    "ivOk": false
+   },
+   "need": 10880,
+   "needMode": "이하",
+   "needText": "종가 10,880원 이하이면 단일가 안 걸림",
    "text": "2026-12-11 지정예고 · 2026-12-24까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
@@ -2312,8 +2405,8 @@
    "lim": {
     "close": 21000,
     "noticePrev": 17310,
-    "avg40": 14302.8,
-    "base130": 18593.6,
+    "avg40": 14498.2,
+    "base130": 18847.7,
     "need": 21000,
     "needMode": "이하",
     "needPct": 0.0
@@ -2344,8 +2437,8 @@
    "lim": {
     "close": 24100,
     "noticePrev": 27050,
-    "avg40": 19268.2,
-    "base130": 25048.7,
+    "avg40": 19490.5,
+    "base130": 25337.7,
     "need": 27050,
     "needMode": "이하",
     "needPct": 12.2
@@ -2360,90 +2453,9 @@
    "needMode": "이하",
    "needText": "종가 27,050원 이하이면 단일가 안 걸림",
    "text": "2026-12-11 지정예고 · 2026-12-24까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
-   "code": "047560",
-   "name": "이스트소프트",
-   "market": "코스닥",
-   "noticeDate": "2026-12-11",
-   "until": "2026-12-24",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 8580,
-   "closeDate": "2026-12-23",
-   "chg": -4.56,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 8580,
-    "noticePrev": 9740,
-    "avg40": 7198.8,
-    "base130": 9358.4,
-    "need": 9740,
-    "needMode": "이하",
-    "needPct": 13.5
-   },
-   "cond23": {
-    "volRatio": 1.11,
-    "volOk": false,
-    "ivRatio": 0.98,
-    "ivOk": false
-   },
-   "need": 9740,
-   "needMode": "이하",
-   "needText": "종가 9,740원 이하이면 단일가 안 걸림",
-   "text": "2026-12-11 지정예고 · 2026-12-24까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
-   "code": "046120",
-   "name": "오르비텍",
-   "market": "KQ",
-   "noticeDate": "2026-12-24",
-   "until": "2027-01-11",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 4895,
-   "closeDate": "2026-12-23",
-   "chg": 12.01,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 4895,
-    "noticePrev": 4895,
-    "avg40": 3349.2,
-    "base130": 4354.0,
-    "need": 4895,
-    "needMode": "이하",
-    "needPct": 0.0
-   },
-   "cond23": {
-    "volRatio": 9.69,
-    "volOk": true,
-    "ivRatio": 2.68,
-    "ivOk": true
-   },
-   "need": 4895,
-   "needMode": "이하",
-   "needText": "종가 4,895원 이하이면 단일가 안 걸림",
-   "text": "2026-12-24 지정예고 · 2027-01-11까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   }
  ],
- "haltNotice": [
-  {
-   "code": "390110",
-   "name": "애니메디솔루션",
-   "market": "코스닥",
-   "noticeDate": "2026-12-23",
-   "baseDate": "2026-12-21",
-   "note": "12/23 종가가 12/21 종가 대비 +40% 이상이고 지정전일 초과 시 익일 1일 매매거래정지"
-  },
-  {
-   "code": "498150",
-   "name": "엠비디",
-   "market": "코스닥",
-   "noticeDate": "2026-12-23",
-   "baseDate": "2026-12-21",
-   "note": "12/23 종가가 12/21 종가 대비 +40% 이상이고 지정전일 초과 시 익일 1일 매매거래정지"
-  }
- ],
+ "haltNotice": [],
  "halt": [],
  "events": [
   {
@@ -2790,20 +2802,6 @@
   },
   {
    "date": "2026-12-23",
-   "kind": "haltNotice",
-   "code": "390110",
-   "name": "애니메디솔루션",
-   "note": "12/23 종가가 12/21 종가 대비 +40% 이상이고 지정전일 초과 시 익일 1일 매매거래정지"
-  },
-  {
-   "date": "2026-12-23",
-   "kind": "haltNotice",
-   "code": "498150",
-   "name": "엠비디",
-   "note": "12/23 종가가 12/21 종가 대비 +40% 이상이고 지정전일 초과 시 익일 1일 매매거래정지"
-  },
-  {
-   "date": "2026-12-23",
    "kind": "heat",
    "code": "004835",
    "name": "덕성우"
@@ -2871,8 +2869,14 @@
   {
    "date": "2026-12-24",
    "kind": "heat",
-   "code": "382150",
-   "name": "온코크로스"
+   "code": "?다우데이타",
+   "name": "다우데이타"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "heatNotice",
+   "code": "950200",
+   "name": "소마젠"
   },
   {
    "date": "2026-12-24",
@@ -2943,8 +2947,8 @@
   {
    "date": "2026-12-30",
    "kind": "heatHeal",
-   "code": "382150",
-   "name": "온코크로스"
+   "code": "?다우데이타",
+   "name": "다우데이타"
   },
   {
    "date": "2026-12-30",
