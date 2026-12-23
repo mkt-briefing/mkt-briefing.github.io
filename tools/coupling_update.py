@@ -124,6 +124,12 @@ def fetch_yahoo_window(sym, date_str):
                         # 해당 한국날짜 18:00 이전에 끝난 정규장 종가
                         if dt_kst < datetime.datetime(target_date.year, target_date.month, target_date.day, 18, 0, tzinfo=KST):
                             prev_close = float(c)
+                    meta1 = res[0].get("meta") or {}
+                    rmt = meta1.get("regularMarketTime")
+                    rmp = _fnum(meta1.get("regularMarketPrice"))
+                    cutoff_dt = datetime.datetime(target_date.year, target_date.month, target_date.day, 18, 0, tzinfo=KST)
+                    if rmt and rmp and datetime.datetime.fromtimestamp(int(rmt), tz=KST) < cutoff_dt:
+                        prev_close = rmp
         except Exception:
             pass
 
