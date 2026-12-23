@@ -28,6 +28,115 @@ def find_object_end(text, start):
     return _match_brace(text, start)
 
 
+def _backfill_us_pb_types(obj):
+    """미국 종목 pullback:true 인데 pb_type 이 비면 야후 일봉 5일선·20일선 위치로 '5'/'20' 을 채운다(2026-12-24)."""
+    import datetime as _dt
+    import zoneinfo as _zi
+    from concurrent.futures import ThreadPoolExecutor
+    import requests as _req
+
+    need = [s for t in (obj.get("themes") or []) for s in (t.get("stocks") or [])
+            if s.get("pullback") and not s.get("pb_type") and s.get("ticker") and s.get("price")]
+    if not need:
+        return False
+    ym = re.search(r"(20\d\d)", str(obj.get("asof") or ""))
+    year = int(ym.group(1)) if ym else _dt.date.today().year
+    ny = _zi.ZoneInfo("America/New_York")
+
+    def _one(s):
+        try:
+            tk = str(s.get("ticker"))
+            r = _req.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{tk}?interval=1d&range=3mo",
+                         headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
+            if r.status_code != 200:
+                return None
+            j = r.json()["chart"]["result"][0]
+            ts = j["timestamp"]
+            q = j["indicators"]["quote"][0]
+            rows = []
+            for t, c in zip(ts, q.get("close") or []):
+                if c is not None:
+                    rows.append((_dt.datetime.fromtimestamp(t, ny).strftime("%Y-%m-%d"), float(c)))
+            m = re.match(r"(\d{1,2})/(\d{1,2})", str(s.get("close_date") or ""))
+            if not m:
+                return None
+            cutoff = f"{year}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+            price = float(str(s.get("price")).replace("$", "").replace(",", ""))
+            # data price = 직전 정규장(close_date) 종가 기준. Yahoo에 그 날 봉이 비면 직전 봉들 + price 로 잇는다.
+            closes = [c for d, c in rows if d < cutoff] + [price]
+            if len(closes) < 20:
+                return None
+            ma5 = sum(closes[-5:]) / 5.0
+            ma20 = sum(closes[-20:]) / 20.0
+            above5 = price >= ma5
+            above20 = price >= ma20
+            d5 = abs(price - ma5) / ma5 if ma5 else 9e9
+            d20 = abs(price - ma20) / ma20 if ma20 else 9e9
+            if above5 and above20:
+                pb = "5" if d5 <= d20 else "20"
+            elif above20:
+                pb = "20"
+            elif above5:
+                pb = "5"
+            else:
+                pb = "5" if d5 <= d20 else "20"
+            return s, pb
+        except Exception:
+            return None
+
+    changed = False
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for res in ex.map(_one, need):
+            if not res:
+                continue
+            s, pb = res
+            s["pb_type"] = pb
+            s["reason"] = re.sub(r",\s*눌림\)", f", {int(pb)}일 눌림)", s.get("reason") or "")
+            changed = True
+    return changed
+
+
+def _backfill_kr_pb_types(obj):
+    """국내 관련주(kr_cards)에 pb_type 이 없으면 네이버 일봉·거래량으로 5일/20일 눌림을 판별해 채운다(2026-12-24)."""
+    from concurrent.futures import ThreadPoolExecutor
+    import requests as _req
+
+    cards = [c for t in (obj.get("themes") or []) for c in (t.get("kr_cards") or []) if "pb_type" not in c]
+    if not cards:
+        return False
+
+    def _rows(code):
+        try:
+            r = _req.get(f"https://fchart.stock.naver.com/sise.nhn?symbol={code}&timeframe=day&count=60&requestType=0",
+                         headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
+            out = []
+            for mm in re.finditer(r'data="([^"]+)"', r.text):
+                p = mm.group(1).split("|")
+                if len(p) >= 6 and p[4]:
+                    out.append((float(p[4]), float(p[5] or 0)))
+            return code, out
+        except Exception:
+            return code, []
+
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        rmap = dict(ex.map(_rows, [c["code"] for c in cards]))
+    for c in cards:
+        rows = rmap.get(c["code"]) or []
+        pb = ""
+        if len(rows) >= 20:
+            closes = [x[0] for x in rows]
+            vols = [x[1] for x in rows]
+            last = closes[-1]
+            ma5 = sum(closes[-5:]) / 5.0
+            ma20 = sum(closes[-20:]) / 20.0
+            v20 = sum(vols[-20:]) / 20.0
+            vl = vols[-1]
+            if v20 > 0 and vl < v20 * 0.95 and last >= ma5 * 0.99 and last >= ma20 * 0.99 and last <= ma5 * 1.035:
+                pb = "5" if abs(last - ma5) / ma5 <= abs(last - ma20) / ma20 else "20"
+        c["pb_type"] = pb
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser(description="프리마켓 JSON → 미니앱 페이지 PREMARKET_DATA 동기화")
     ap.add_argument("--data", default=str(DEFAULT_DATA))
@@ -58,6 +167,14 @@ def main():
         data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         print(f"warnings 동기화 실패(기존 값 유지): {e}", file=sys.stderr)
+    # 눌림 5일/20일 구분(pb_type) 자동 보강 — 미국 pullback 종목 + 국내 kr_cards(2026-12-24).
+    try:
+        changed_pb = _backfill_us_pb_types(obj)
+        changed_pb = _backfill_kr_pb_types(obj) or changed_pb
+        if changed_pb:
+            data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"pb_type 보강 실패(무시): {e}", file=sys.stderr)
     # 국내 관련주 카드(kr_cards)가 없는 테마가 있으면 네이버 시세·20일 스파크라인을 자동 보강한다(2026-12-23).
     try:
         need = [t for t in (obj.get("themes") or []) if t.get("kr") and not t.get("kr_cards")]
