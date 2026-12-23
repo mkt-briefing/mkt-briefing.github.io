@@ -30,7 +30,7 @@ INTERVALS = ("1d", "30m", "15m", "3m")
 
 # 미니앱(briefing/app.py)과 동일: (range, yahoo interval, includePrePost, ttl, 시간 포맷, 최대 봉 수)
 INTERVAL_CFG = {
-    "1d": ("1y", "1d", "false", 900, "%Y-%m-%d", 250),
+    "1d": ("2y", "1d", "false", 900, "%Y-%m-%d", 520),
     "30m": ("1mo", "30m", "true", 180, "%m-%d %H:%M", 240),
     "15m": ("5d", "15m", "true", 120, "%m-%d %H:%M", 240),
     "3m": ("2d", "1m", "true", 60, "%m-%d %H:%M", 240),

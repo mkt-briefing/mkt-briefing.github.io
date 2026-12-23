@@ -1,57 +1,57 @@
 {
   "date": "2026-12-23",
-  "updated": "2026-12-23T19:15:08+09:00",
+  "updated": "2026-12-23T20:19:04+09:00",
   "session": {
-    "clock": "19:15",
+    "clock": "20:19",
     "date": "2026-12-23",
     "weekend": false,
     "krx": {
-      "state": "after",
-      "label": "KRX 애프터마켓"
+      "state": "closed",
+      "label": "장 마감"
     },
     "nxt": {
-      "state": "after",
-      "label": "NXT 애프터마켓"
+      "state": "closed",
+      "label": "마감"
     },
-    "after_open": true,
+    "after_open": false,
     "after_label": "NXT 15:40~ · KRX 16:00~20:00"
   },
   "themes": [
     {
       "no": 504,
       "name": "요소수",
-      "pct": 13.95,
+      "pct": 14.1,
       "count": 5
     },
     {
       "no": 298,
       "name": "희귀금속(희토류 등)",
-      "pct": 12.98,
+      "pct": 12.91,
       "count": 17
     },
     {
       "no": 178,
       "name": "전선",
-      "pct": 5.71,
+      "pct": 5.88,
       "count": 8
     },
     {
       "no": 534,
       "name": "페라이트",
-      "pct": 5.4,
+      "pct": 5.56,
       "count": 14
     },
     {
       "no": 44,
       "name": "시멘트/레미콘",
-      "pct": 5.27,
+      "pct": 5.26,
       "count": 15
     },
     {
-      "no": 511,
-      "name": "니켈",
-      "pct": 4.84,
-      "count": 14
+      "no": 401,
+      "name": "원자력발전소 해체",
+      "pct": 4.87,
+      "count": 15
     }
   ],
   "today": [
@@ -91,7 +91,7 @@
       "brokers": {
         "code": "047400",
         "date": "2026-12-23",
-        "at": "2026-12-23T19:15:44+09:00",
+        "at": "2026-12-23T20:13:29+09:00",
         "buy": [
           {
             "no": "50",
@@ -265,15 +265,15 @@
         }
       ],
       "material": {
-        "text": "보유 비트코인 551.5개(약 349억 원) 전량 매각·USDT 전환 공시 속 2연속 상한가 (관리종목 지정 유의).",
-        "source": "이투데이·공시",
-        "url": "https://www.etoday.co.kr/news/view/2664739",
+        "text": "보유 비트코인(551.5개) 연말 매각·USDT 전환 및 460억 제3자배정 유증 결정 모멘텀으로 연속 상한가.",
+        "source": "토큰포스트",
+        "url": "",
         "date": "2026-12-23"
       },
       "brokers": {
         "code": "377030",
         "date": "2026-12-23",
-        "at": "2026-12-23T19:15:44+09:00",
+        "at": "2026-12-23T20:13:29+09:00",
         "buy": [
           {
             "no": "63",
@@ -408,7 +408,7 @@
       "afterPct": 29.91,
       "afterAdd": 0.0,
       "afterSess": "KRX",
-      "value": 210829000000,
+      "value": 210876000000,
       "cap": 1514,
       "nxt": false,
       "nok": false,
@@ -428,15 +428,15 @@
         }
       ],
       "material": {
-        "text": "삼성전자 주도 '제조 AX 상생 지원사업' 공급기업 선정 및 전일 급락(-28.6%) 뒤 반등 상한가.",
-        "source": "서울경제·멀스톡",
-        "url": "https://www.market-ink.co.kr/news/articleView.html?idxno=17437",
+        "text": "제조 AI·자율공장 솔루션 기술력 부각 속 12월 코스닥 상장 직후 수급 집중으로 상한가.",
+        "source": "한경유레카",
+        "url": "",
         "date": "2026-12-23"
       },
       "brokers": {
         "code": "480200",
         "date": "2026-12-23",
-        "at": "2026-12-23T19:15:44+09:00",
+        "at": "2026-12-23T20:13:29+09:00",
         "buy": [
           {
             "no": "30",
@@ -450,9 +450,9 @@
             "no": "3",
             "name": "한국투자증권(주)",
             "short": "한국",
-            "ask": 1265028,
+            "ask": 1265086,
             "bid": 1353983,
-            "net": 88955
+            "net": 88897
           }
         ],
         "sell": [
@@ -468,17 +468,17 @@
             "no": "50",
             "name": "키움증권(주)",
             "short": "키움",
-            "ask": 9876434,
+            "ask": 9876853,
             "bid": 9735136,
-            "net": -141298
+            "net": -141717
           },
           {
             "no": "12",
             "name": "엔에이치투자증권(주)",
             "short": "NH",
-            "ask": 1466988,
+            "ask": 1467358,
             "bid": 1335567,
-            "net": -131421
+            "net": -131791
           }
         ],
         "all": [
@@ -494,25 +494,25 @@
             "no": "3",
             "name": "한국투자증권(주)",
             "short": "한국",
-            "ask": 1265028,
+            "ask": 1265086,
             "bid": 1353983,
-            "net": 88955
+            "net": 88897
           },
           {
             "no": "5",
             "name": "미래에셋증권 주식회사",
             "short": "미래",
-            "ask": 1554289,
+            "ask": 1554819,
             "bid": 1508025,
-            "net": -46264
+            "net": -46794
           },
           {
             "no": "12",
             "name": "엔에이치투자증권(주)",
             "short": "NH",
-            "ask": 1466988,
+            "ask": 1467358,
             "bid": 1335567,
-            "net": -131421
+            "net": -131791
           },
           {
             "no": "30",
@@ -534,9 +534,9 @@
             "no": "50",
             "name": "키움증권(주)",
             "short": "키움",
-            "ask": 9876434,
+            "ask": 9876853,
             "bid": 9735136,
-            "net": -141298
+            "net": -141717
           },
           {
             "no": "63",
@@ -588,15 +588,15 @@
         }
       ],
       "material": {
-        "text": "뚜렷한 공시 없이 전일 급락(-18%) 뒤 단기 반등 상한가 (소수계좌 거래집중 투자주의 지정).",
-        "source": "한국거래소·멀스톡",
-        "url": "https://mulstock.com",
+        "text": "전날 -18% 급락 뒤 저가 반발 매수 유입 및 종속회사 부동산 취득 정정 공시 속 상한가(투자주의).",
+        "source": "멀스톡",
+        "url": "",
         "date": "2026-12-23"
       },
       "brokers": {
         "code": "069920",
         "date": "2026-12-23",
-        "at": "2026-12-23T19:15:44+09:00",
+        "at": "2026-12-23T20:13:29+09:00",
         "buy": [
           {
             "no": "50",
@@ -720,7 +720,7 @@
       "afterPct": 29.89,
       "afterAdd": 0.0,
       "afterSess": "KRX",
-      "value": 2947000000,
+      "value": 2950000000,
       "cap": 423,
       "nxt": false,
       "nok": false,
@@ -735,15 +735,15 @@
         }
       ],
       "material": {
-        "text": "실물자산 토큰증권(STO) 시장 개설 기대감 부각 속 상한가.",
-        "source": "멀스톡",
-        "url": "https://mulstock.com",
+        "text": "실물자산 토큰증권(STO) 시장 개설 기대감 및 코어뱅킹·디지털 금융 플랫폼 모멘텀으로 상한가.",
+        "source": "한경유레카",
+        "url": "",
         "date": "2026-12-23"
       },
       "brokers": {
         "code": "199480",
         "date": "2026-12-23",
-        "at": "2026-12-23T19:15:44+09:00",
+        "at": "2026-12-23T20:13:29+09:00",
         "buy": [
           {
             "no": "30",
@@ -767,9 +767,9 @@
             "no": "50",
             "name": "키움증권(주)",
             "short": "키움",
-            "ask": 179965,
+            "ask": 180463,
             "bid": 76039,
-            "net": -103926
+            "net": -104424
           },
           {
             "no": "56",
@@ -783,9 +783,9 @@
             "no": "5",
             "name": "미래에셋증권 주식회사",
             "short": "미래",
-            "ask": 118565,
+            "ask": 118567,
             "bid": 67141,
-            "net": -51424
+            "net": -51426
           }
         ],
         "all": [
@@ -817,9 +817,9 @@
             "no": "5",
             "name": "미래에셋증권 주식회사",
             "short": "미래",
-            "ask": 118565,
+            "ask": 118567,
             "bid": 67141,
-            "net": -51424
+            "net": -51426
           },
           {
             "no": "8",
@@ -865,9 +865,9 @@
             "no": "50",
             "name": "키움증권(주)",
             "short": "키움",
-            "ask": 179965,
+            "ask": 180463,
             "bid": 76039,
-            "net": -103926
+            "net": -104424
           },
           {
             "no": "56",
@@ -890,6 +890,144 @@
       }
     },
     {
+      "code": "000910",
+      "name": "유니온",
+      "market": "KS",
+      "price": 3630,
+      "pct": 29.87,
+      "sess": "KRX",
+      "regClose": 3440,
+      "regPct": 23.08,
+      "afterPrice": 3630,
+      "afterPct": 29.87,
+      "afterAdd": 5.52,
+      "afterSess": "KRX",
+      "value": 20093000000,
+      "cap": 536,
+      "nxt": false,
+      "nok": false,
+      "limitUp": true,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "alimit",
+          "t": "애프터 상한가"
+        },
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 요소수 · 희귀금속(희토류 등)",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "brokers": {
+        "code": "000910",
+        "date": "2026-12-23",
+        "at": "2026-12-23T20:13:29+09:00",
+        "buy": [
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 756166,
+            "bid": 837007,
+            "net": 80841
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 448992,
+            "bid": 513231,
+            "net": 64239
+          }
+        ],
+        "sell": [
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 574624,
+            "bid": 470416,
+            "net": -104208
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 1473825,
+            "bid": 1419487,
+            "net": -54338
+          },
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 458840,
+            "bid": 434401,
+            "net": -24439
+          }
+        ],
+        "all": [
+          {
+            "no": "2",
+            "name": "신한투자증권 주식회사",
+            "short": "신한",
+            "ask": 458840,
+            "bid": 434401,
+            "net": -24439
+          },
+          {
+            "no": "3",
+            "name": "한국투자증권(주)",
+            "short": "한국",
+            "ask": 442953,
+            "bid": 449023,
+            "net": 6070
+          },
+          {
+            "no": "5",
+            "name": "미래에셋증권 주식회사",
+            "short": "미래",
+            "ask": 756166,
+            "bid": 837007,
+            "net": 80841
+          },
+          {
+            "no": "12",
+            "name": "엔에이치투자증권(주)",
+            "short": "NH",
+            "ask": 448992,
+            "bid": 513231,
+            "net": 64239
+          },
+          {
+            "no": "30",
+            "name": "삼성증권(주)",
+            "short": "삼성",
+            "ask": 574624,
+            "bid": 470416,
+            "net": -104208
+          },
+          {
+            "no": "50",
+            "name": "키움증권(주)",
+            "short": "키움",
+            "ask": 1473825,
+            "bid": 1419487,
+            "net": -54338
+          }
+        ],
+        "foreign": null
+      }
+    },
+    {
       "code": "229640",
       "name": "LS에코에너지",
       "market": "KS",
@@ -902,7 +1040,7 @@
       "afterPct": 29.8,
       "afterAdd": 0.0,
       "afterSess": "NXT",
-      "value": 67313000000,
+      "value": 67323000000,
       "cap": 14669,
       "nxt": true,
       "nok": true,
@@ -930,31 +1068,31 @@
       "brokers": {
         "code": "229640",
         "date": "2026-12-23",
-        "at": "2026-12-23T19:15:44+09:00",
+        "at": "2026-12-23T20:13:29+09:00",
         "buy": [
           {
             "no": "50",
             "name": "키움증권(주)",
             "short": "키움",
-            "ask": 413664,
+            "ask": 413719,
             "bid": 486737,
-            "net": 73073
+            "net": 73018
           },
           {
             "no": "5",
             "name": "미래에셋증권 주식회사",
             "short": "미래",
-            "ask": 97499,
+            "ask": 97505,
             "bid": 114321,
-            "net": 16822
+            "net": 16816
           },
           {
             "no": "3",
             "name": "한국투자증권(주)",
             "short": "한국",
-            "ask": 96167,
+            "ask": 96267,
             "bid": 106020,
-            "net": 9853
+            "net": 9753
           },
           {
             "no": "63",
@@ -968,9 +1106,9 @@
             "no": "12",
             "name": "엔에이치투자증권(주)",
             "short": "NH",
-            "ask": 94129,
+            "ask": 94145,
             "bid": 100064,
-            "net": 5935
+            "net": 5919
           },
           {
             "no": "44",
@@ -1020,25 +1158,25 @@
             "no": "3",
             "name": "한국투자증권(주)",
             "short": "한국",
-            "ask": 96167,
+            "ask": 96267,
             "bid": 106020,
-            "net": 9853
+            "net": 9753
           },
           {
             "no": "5",
             "name": "미래에셋증권 주식회사",
             "short": "미래",
-            "ask": 97499,
+            "ask": 97505,
             "bid": 114321,
-            "net": 16822
+            "net": 16816
           },
           {
             "no": "12",
             "name": "엔에이치투자증권(주)",
             "short": "NH",
-            "ask": 94129,
+            "ask": 94145,
             "bid": 100064,
-            "net": 5935
+            "net": 5919
           },
           {
             "no": "30",
@@ -1092,9 +1230,9 @@
             "no": "50",
             "name": "키움증권(주)",
             "short": "키움",
-            "ask": 413664,
+            "ask": 413719,
             "bid": 486737,
-            "net": 73073
+            "net": 73018
           },
           {
             "no": "63",
@@ -1114,157 +1252,19 @@
       }
     },
     {
-      "code": "000910",
-      "name": "유니온",
-      "market": "KS",
-      "price": 3625,
-      "pct": 29.7,
-      "sess": "KRX",
-      "regClose": 3440,
-      "regPct": 23.08,
-      "afterPrice": 3625,
-      "afterPct": 29.7,
-      "afterAdd": 5.38,
-      "afterSess": "KRX",
-      "value": 19878000000,
-      "cap": 536,
-      "nxt": false,
-      "nok": false,
-      "limitUp": true,
-      "tags": [
-        "feature"
-      ],
-      "badges": [
-        {
-          "k": "alimit",
-          "t": "애프터 상한가"
-        },
-        {
-          "k": "feat",
-          "t": "특징주"
-        }
-      ],
-      "material": {
-        "text": "테마: 요소수 · 희귀금속(희토류 등)",
-        "source": "",
-        "url": "",
-        "date": ""
-      },
-      "brokers": {
-        "code": "000910",
-        "date": "2026-12-23",
-        "at": "2026-12-23T19:15:44+09:00",
-        "buy": [
-          {
-            "no": "5",
-            "name": "미래에셋증권 주식회사",
-            "short": "미래",
-            "ask": 739548,
-            "bid": 808812,
-            "net": 69264
-          },
-          {
-            "no": "12",
-            "name": "엔에이치투자증권(주)",
-            "short": "NH",
-            "ask": 436663,
-            "bid": 470881,
-            "net": 34218
-          }
-        ],
-        "sell": [
-          {
-            "no": "30",
-            "name": "삼성증권(주)",
-            "short": "삼성",
-            "ask": 553075,
-            "bid": 461688,
-            "net": -91387
-          },
-          {
-            "no": "50",
-            "name": "키움증권(주)",
-            "short": "키움",
-            "ask": 1431519,
-            "bid": 1400986,
-            "net": -30533
-          },
-          {
-            "no": "2",
-            "name": "신한투자증권 주식회사",
-            "short": "신한",
-            "ask": 445515,
-            "bid": 434401,
-            "net": -11114
-          }
-        ],
-        "all": [
-          {
-            "no": "2",
-            "name": "신한투자증권 주식회사",
-            "short": "신한",
-            "ask": 445515,
-            "bid": 434401,
-            "net": -11114
-          },
-          {
-            "no": "3",
-            "name": "한국투자증권(주)",
-            "short": "한국",
-            "ask": 436818,
-            "bid": 445574,
-            "net": 8756
-          },
-          {
-            "no": "5",
-            "name": "미래에셋증권 주식회사",
-            "short": "미래",
-            "ask": 739548,
-            "bid": 808812,
-            "net": 69264
-          },
-          {
-            "no": "12",
-            "name": "엔에이치투자증권(주)",
-            "short": "NH",
-            "ask": 436663,
-            "bid": 470881,
-            "net": 34218
-          },
-          {
-            "no": "30",
-            "name": "삼성증권(주)",
-            "short": "삼성",
-            "ask": 553075,
-            "bid": 461688,
-            "net": -91387
-          },
-          {
-            "no": "50",
-            "name": "키움증권(주)",
-            "short": "키움",
-            "ask": 1431519,
-            "bid": 1400986,
-            "net": -30533
-          }
-        ],
-        "foreign": null
-      }
-    },
-    {
       "code": "127120",
       "name": "제이에스링크",
       "market": "KQ",
-      "price": 28550,
-      "pct": 29.48,
-      "sess": "NXT",
+      "price": 28500,
+      "pct": 29.25,
+      "sess": "KRX",
       "regClose": 27500,
       "regPct": 24.72,
-      "afterPrice": 28550,
-      "afterPct": 29.48,
-      "afterAdd": 3.82,
-      "afterSess": "NXT",
-      "value": 41076000000,
+      "afterPrice": 28500,
+      "afterPct": 29.25,
+      "afterAdd": 3.64,
+      "afterSess": "KRX",
+      "value": 41876000000,
       "cap": 9557,
       "nxt": true,
       "nok": true,
@@ -1286,53 +1286,19 @@
       }
     },
     {
-      "code": "012030",
-      "name": "DB",
-      "market": "KS",
-      "price": 2790,
-      "pct": 24.28,
-      "sess": "KRX",
-      "regClose": 2440,
-      "regPct": 8.69,
-      "afterPrice": 2790,
-      "afterPct": 24.28,
-      "afterAdd": 14.34,
-      "afterSess": "KRX",
-      "value": 28950000000,
-      "cap": 4526,
-      "nxt": false,
-      "nok": false,
-      "limitUp": false,
-      "tags": [
-        "feature"
-      ],
-      "badges": [
-        {
-          "k": "feat",
-          "t": "특징주"
-        }
-      ],
-      "material": {
-        "text": "뚜렷한 공시 없이 애프터마켓(KRX) 수급 쏠림으로 +14.34% 추가 급등(거래대금 213억 원).",
-        "source": "KRX 애프터",
-        "url": "https://mkt-briefing.github.io/aftermarket.html",
-        "date": "2026-12-23"
-      }
-    },
-    {
       "code": "038500",
       "name": "삼표시멘트",
       "market": "KQ",
-      "price": 7290,
-      "pct": 24.19,
+      "price": 7180,
+      "pct": 22.32,
       "sess": "KRX",
       "regClose": 7360,
       "regPct": 25.38,
-      "afterPrice": 7290,
-      "afterPct": 24.19,
-      "afterAdd": -0.95,
+      "afterPrice": 7180,
+      "afterPct": 22.32,
+      "afterAdd": -2.45,
       "afterSess": "KRX",
-      "value": 142979000000,
+      "value": 146312000000,
       "cap": 6528,
       "nxt": false,
       "nok": false,
@@ -1357,16 +1323,16 @@
       "code": "0159M0",
       "name": "엠디에스코리아",
       "market": "KQ",
-      "price": 14120,
-      "pct": 22.78,
+      "price": 14060,
+      "pct": 22.26,
       "sess": "KRX",
       "regClose": 14700,
       "regPct": 27.83,
-      "afterPrice": 14120,
-      "afterPct": 22.78,
-      "afterAdd": -3.95,
+      "afterPrice": 14060,
+      "afterPct": 22.26,
+      "afterAdd": -4.35,
       "afterSess": "KRX",
-      "value": 856288000000,
+      "value": 859321000000,
       "cap": 1761,
       "nxt": false,
       "nok": false,
@@ -1381,9 +1347,77 @@
         }
       ],
       "material": {
-        "text": "12월 23일 코스닥 신규상장 첫날 공모가(11,500원) 대비 강세 출발 및 급등.",
-        "source": "여의도스토리",
-        "url": "https://t.me/YeouidoStory2",
+        "text": "12월 23일 코스닥 신규 상장 첫날 수급이 몰리며 +22.26% 급등 마감.",
+        "source": "KRX 공시",
+        "url": "",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "code": "012030",
+      "name": "DB",
+      "market": "KS",
+      "price": 2730,
+      "pct": 21.6,
+      "sess": "KRX",
+      "regClose": 2440,
+      "regPct": 8.69,
+      "afterPrice": 2730,
+      "afterPct": 21.6,
+      "afterAdd": 11.89,
+      "afterSess": "KRX",
+      "value": 32356000000,
+      "cap": 4526,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "지주사·IT서비스 강세 및 장 마감 후 KRX 애프터마켓 매수세 유입으로 +11.89% 추가 급등.",
+        "source": "KRX·NXT",
+        "url": "",
+        "date": "2026-12-23"
+      }
+    },
+    {
+      "code": "114190",
+      "name": "강원에너지",
+      "market": "KQ",
+      "price": 8380,
+      "pct": 19.03,
+      "sess": "NXT",
+      "regClose": 8010,
+      "regPct": 13.78,
+      "afterPrice": 8380,
+      "afterPct": 19.03,
+      "afterAdd": 4.62,
+      "afterSess": "NXT",
+      "value": 15948000000,
+      "cap": 2006,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "원자력발전소 해체·SMR·전력설비 테마 강세 속 정규장 +19.03% 및 애프터 +4.62% 동반 급등.",
+        "source": "네이버 금융",
+        "url": "",
         "date": "2026-12-23"
       }
     },
@@ -1391,16 +1425,16 @@
       "code": "004560",
       "name": "현대비앤지스틸",
       "market": "KS",
-      "price": 13790,
-      "pct": 21.5,
+      "price": 13500,
+      "pct": 18.94,
       "sess": "KRX",
       "regClose": 13390,
       "regPct": 17.97,
-      "afterPrice": 13790,
-      "afterPct": 21.5,
-      "afterAdd": 2.99,
+      "afterPrice": 13500,
+      "afterPct": 18.94,
+      "afterAdd": 0.82,
       "afterSess": "KRX",
-      "value": 19214000000,
+      "value": 19981000000,
       "cap": 1954,
       "nxt": false,
       "nok": false,
@@ -1425,16 +1459,16 @@
       "code": "011230",
       "name": "삼화전자",
       "market": "KS",
-      "price": 2290,
-      "pct": 20.02,
+      "price": 2245,
+      "pct": 17.66,
       "sess": "KRX",
       "regClose": 2165,
       "regPct": 13.47,
-      "afterPrice": 2290,
-      "afterPct": 20.02,
-      "afterAdd": 5.77,
+      "afterPrice": 2245,
+      "afterPct": 17.66,
+      "afterAdd": 3.7,
       "afterSess": "KRX",
-      "value": 9646000000,
+      "value": 9950000000,
       "cap": 428,
       "nxt": false,
       "nok": false,
@@ -1456,53 +1490,19 @@
       }
     },
     {
-      "code": "114190",
-      "name": "강원에너지",
-      "market": "KQ",
-      "price": 8150,
-      "pct": 15.77,
-      "sess": "KRX",
-      "regClose": 8010,
-      "regPct": 13.78,
-      "afterPrice": 8150,
-      "afterPct": 15.77,
-      "afterAdd": 1.75,
-      "afterSess": "KRX",
-      "value": 14249000000,
-      "cap": 2006,
-      "nxt": true,
-      "nok": true,
-      "limitUp": false,
-      "tags": [
-        "feature"
-      ],
-      "badges": [
-        {
-          "k": "feat",
-          "t": "특징주"
-        }
-      ],
-      "material": {
-        "text": "EU 체코 원전 금융지원 승인 등 원전·에너지 테마 강세 속 동반 급등(+15.77%).",
-        "source": "멀스톡·KOSPIMAP",
-        "url": "https://kospimap.com/movers",
-        "date": "2026-12-23"
-      }
-    },
-    {
       "code": "052690",
       "name": "한전기술",
       "market": "KS",
-      "price": 87700,
-      "pct": 15.09,
+      "price": 88100,
+      "pct": 15.62,
       "sess": "NXT",
       "regClose": 84000,
       "regPct": 10.24,
-      "afterPrice": 87700,
-      "afterPct": 15.09,
-      "afterAdd": 4.4,
+      "afterPrice": 88100,
+      "afterPct": 15.62,
+      "afterAdd": 4.88,
       "afterSess": "NXT",
-      "value": 55166000000,
+      "value": 58296000000,
       "cap": 30117,
       "nxt": true,
       "nok": true,
@@ -1527,16 +1527,16 @@
       "code": "0015G0",
       "name": "그린광학",
       "market": "KQ",
-      "price": 12830,
-      "pct": 15.07,
+      "price": 12800,
+      "pct": 14.8,
       "sess": "KRX",
       "regClose": 12970,
       "regPct": 16.32,
-      "afterPrice": 12830,
-      "afterPct": 15.07,
-      "afterAdd": -1.08,
+      "afterPrice": 12800,
+      "afterPct": 14.8,
+      "afterAdd": -1.31,
       "afterSess": "KRX",
-      "value": 29389000000,
+      "value": 29751000000,
       "cap": 1396,
       "nxt": false,
       "nok": false,
@@ -1551,9 +1551,9 @@
         }
       ],
       "material": {
-        "text": "미 국방부 방산 공급망 사이버보안 인증 'CMMC 레벨1' 최종 적합 지위 확보.",
-        "source": "파이낸셜뉴스",
-        "url": "https://n.news.naver.com/mnews/article/014/0005623451?sid=001",
+        "text": "미 국방부 사이버보안 성숙도 모델 인증(CMMC) 레벨1 확보 소식 속 방산·광학 모멘텀으로 급등.",
+        "source": "전자공시·뉴스",
+        "url": "",
         "date": "2026-12-23"
       }
     },
@@ -1561,16 +1561,16 @@
       "code": "046120",
       "name": "오르비텍",
       "market": "KQ",
-      "price": 4960,
-      "pct": 14.68,
+      "price": 4895,
+      "pct": 13.18,
       "sess": "KRX",
       "regClose": 4900,
       "regPct": 13.29,
-      "afterPrice": 4960,
-      "afterPct": 14.68,
-      "afterAdd": 1.22,
+      "afterPrice": 4895,
+      "afterPct": 13.18,
+      "afterAdd": -0.1,
       "afterSess": "KRX",
-      "value": 44434000000,
+      "value": 44737000000,
       "cap": 1572,
       "nxt": false,
       "nok": false,
@@ -1595,16 +1595,16 @@
       "code": "0091L0",
       "name": "엔키화이트햇",
       "market": "KQ",
-      "price": 97500,
-      "pct": 14.17,
+      "price": 96600,
+      "pct": 13.11,
       "sess": "KRX",
       "regClose": 96700,
       "regPct": 13.23,
-      "afterPrice": 97500,
-      "afterPct": 14.17,
-      "afterAdd": 0.83,
+      "afterPrice": 96600,
+      "afterPct": 13.11,
+      "afterAdd": -0.1,
       "afterSess": "KRX",
-      "value": 900093000000,
+      "value": 917862000000,
       "cap": 8754,
       "nxt": false,
       "nok": false,
@@ -1629,16 +1629,16 @@
       "code": "047050",
       "name": "포스코인터내셔널",
       "market": "KS",
-      "price": 55300,
-      "pct": 12.28,
-      "sess": "NXT",
+      "price": 55600,
+      "pct": 12.89,
+      "sess": "KRX",
       "regClose": 54700,
       "regPct": 11.07,
-      "afterPrice": 55300,
-      "afterPct": 12.28,
-      "afterAdd": 1.1,
-      "afterSess": "NXT",
-      "value": 61590000000,
+      "afterPrice": 55600,
+      "afterPct": 12.89,
+      "afterAdd": 1.65,
+      "afterSess": "KRX",
+      "value": 63552000000,
       "cap": 93063,
       "nxt": true,
       "nok": true,
@@ -1653,7 +1653,7 @@
         }
       ],
       "material": {
-        "text": "테마: 니켈 · 셰일가스(Shale Gas)",
+        "text": "테마: 셰일가스(Shale Gas) · 니켈",
         "source": "",
         "url": "",
         "date": ""
@@ -1663,16 +1663,16 @@
       "code": "285490",
       "name": "노바텍",
       "market": "KQ",
-      "price": 14460,
-      "pct": 12.01,
+      "price": 14520,
+      "pct": 12.47,
       "sess": "KRX",
       "regClose": 14120,
       "regPct": 9.37,
-      "afterPrice": 14460,
-      "afterPct": 12.01,
-      "afterAdd": 2.41,
+      "afterPrice": 14520,
+      "afterPct": 12.47,
+      "afterAdd": 2.83,
       "afterSess": "KRX",
-      "value": 14058000000,
+      "value": 14475000000,
       "cap": 1466,
       "nxt": false,
       "nok": false,
@@ -1694,19 +1694,53 @@
       }
     },
     {
+      "code": "048430",
+      "name": "유라테크",
+      "market": "KQ",
+      "price": 5750,
+      "pct": 11.65,
+      "sess": "KRX",
+      "regClose": 5830,
+      "regPct": 13.2,
+      "afterPrice": 5750,
+      "afterPct": 11.65,
+      "afterAdd": -1.37,
+      "afterSess": "KRX",
+      "value": 11580000000,
+      "cap": 616,
+      "nxt": false,
+      "nok": false,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "정부의 2차 공공기관 지방이전(174개 기관) 발표에 따른 세종시 소재 기업 부각으로 +11.65% 급등.",
+        "source": "멀스톡",
+        "url": "",
+        "date": "2026-12-23"
+      }
+    },
+    {
       "code": "042510",
       "name": "라온시큐어",
       "market": "KQ",
-      "price": 28250,
-      "pct": 11.88,
+      "price": 28150,
+      "pct": 11.49,
       "sess": "KRX",
       "regClose": 28100,
       "regPct": 11.29,
-      "afterPrice": 28250,
-      "afterPct": 11.88,
-      "afterAdd": 0.53,
+      "afterPrice": 28150,
+      "afterPct": 11.49,
+      "afterAdd": 0.18,
       "afterSess": "KRX",
-      "value": 76254000000,
+      "value": 77639000000,
       "cap": 2687,
       "nxt": false,
       "nok": false,
@@ -1728,53 +1762,19 @@
       }
     },
     {
-      "code": "048430",
-      "name": "유라테크",
-      "market": "KQ",
-      "price": 5730,
-      "pct": 11.26,
-      "sess": "KRX",
-      "regClose": 5830,
-      "regPct": 13.2,
-      "afterPrice": 5730,
-      "afterPct": 11.26,
-      "afterAdd": -1.72,
-      "afterSess": "KRX",
-      "value": 11521000000,
-      "cap": 616,
-      "nxt": false,
-      "nok": false,
-      "limitUp": false,
-      "tags": [
-        "feature"
-      ],
-      "badges": [
-        {
-          "k": "feat",
-          "t": "특징주"
-        }
-      ],
-      "material": {
-        "text": "정부 공공기관 174곳 2차 지방이전 계획 발표 속 세종시 소재 수혜 기대 부각.",
-        "source": "여의도스토리·멀스톡",
-        "url": "https://n.news.naver.com/mnews/article/022/0004185253",
-        "date": "2026-12-23"
-      }
-    },
-    {
       "code": "010130",
       "name": "고려아연",
       "market": "KS",
-      "price": 1085000,
-      "pct": 10.71,
+      "price": 1088000,
+      "pct": 11.02,
       "sess": "NXT",
       "regClose": 1070000,
       "regPct": 9.18,
-      "afterPrice": 1085000,
-      "afterPct": 10.71,
-      "afterAdd": 1.4,
+      "afterPrice": 1088000,
+      "afterPct": 11.02,
+      "afterAdd": 1.68,
       "afterSess": "NXT",
-      "value": 60432000000,
+      "value": 61380000000,
       "cap": 222923,
       "nxt": true,
       "nok": true,
@@ -1823,26 +1823,60 @@
         }
       ],
       "material": {
-        "text": "내년 1월 초 FDA 미팅 및 신장질환 임상 3상 기대감 속 반등(+10.53%).",
-        "source": "멀스톡",
-        "url": "https://mulstock.com",
+        "text": "단심실증(폰탄) 치료제 유데나필 신약 모멘텀 및 바이오 수급 유입으로 +10.53% 강세.",
+        "source": "네이버 금융",
+        "url": "",
         "date": "2026-12-23"
+      }
+    },
+    {
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "market": "KS",
+      "price": 57200,
+      "pct": 10.21,
+      "sess": "NXT",
+      "regClose": 55900,
+      "regPct": 7.71,
+      "afterPrice": 57200,
+      "afterPct": 10.21,
+      "afterAdd": 2.33,
+      "afterSess": "NXT",
+      "value": 355913000000,
+      "cap": 347184,
+      "nxt": true,
+      "nok": true,
+      "limitUp": false,
+      "tags": [
+        "feature"
+      ],
+      "badges": [
+        {
+          "k": "feat",
+          "t": "특징주"
+        }
+      ],
+      "material": {
+        "text": "테마: 원자력발전소 해체 · 셰일가스(Shale Gas)",
+        "source": "",
+        "url": "",
+        "date": ""
       }
     },
     {
       "code": "013580",
       "name": "계룡건설",
       "market": "KS",
-      "price": 29250,
-      "pct": 8.94,
+      "price": 29050,
+      "pct": 8.19,
       "sess": "KRX",
       "regClose": 29800,
       "regPct": 10.99,
-      "afterPrice": 29250,
-      "afterPct": 8.94,
-      "afterAdd": -1.85,
+      "afterPrice": 29050,
+      "afterPct": 8.19,
+      "afterAdd": -2.52,
       "afterSess": "KRX",
-      "value": 30016000000,
+      "value": 30320000000,
       "cap": 2488,
       "nxt": false,
       "nok": false,
@@ -1857,9 +1891,9 @@
         }
       ],
       "material": {
-        "text": "삼성전자 기흥캠퍼스 3,958억 신축 수주 공시 + 공공기관 2차 지방이전 건설주 강세.",
-        "source": "멀스톡·공시",
-        "url": "https://mulstock.com",
+        "text": "삼성전자 기흥캠퍼스 3,958억 신축 수주 공시 + 정부 2차 공공기관 지방이전 발표 겹치며 건설주 강세.",
+        "source": "연합뉴스",
+        "url": "",
         "date": "2026-12-23"
       }
     }
@@ -1868,7 +1902,7 @@
     "mode": "compare",
     "prevDate": "2026-12-22",
     "compareDate": "2026-12-23",
-    "asof": "2026-12-23T19:15:08+09:00",
+    "asof": "2026-12-23T20:19:04+09:00",
     "stocks": [
       {
         "code": "070300",
@@ -2069,8 +2103,8 @@
         "prevPrice": 13530,
         "prevPct": 29.97,
         "regPct": 29.97,
-        "price": 14000,
-        "pct": 3.47,
+        "price": 14030,
+        "pct": 3.7,
         "prevBuy": [
           {
             "no": "50",
@@ -2129,14 +2163,14 @@
             "short": "키움",
             "name": "키움증권(주)",
             "prevNet": 121262,
-            "nowNet": 74203,
+            "nowNet": 79983,
             "state": "hold"
           },
           {
             "short": "신한",
             "name": "신한투자증권 주식회사",
             "prevNet": 110605,
-            "nowNet": -128841,
+            "nowNet": -130664,
             "state": "flip"
           },
           {
@@ -2148,7 +2182,7 @@
           }
         ],
         "state": "flip",
-        "sell5": 21798,
+        "sell5": 22832,
         "morning_snaps": [
           {
             "at": "2026-12-23T09:25:04+09:00",
@@ -2371,8 +2405,8 @@
         "prevPrice": 7920,
         "prevPct": 32.0,
         "regPct": 44.5,
-        "price": 8910,
-        "pct": 2.77,
+        "price": 8740,
+        "pct": 0.81,
         "prevBuy": [
           {
             "no": "63",
@@ -2430,19 +2464,19 @@
             "short": "키움",
             "name": "키움증권(주)",
             "prevNet": 962149,
-            "nowNet": -2509,
-            "state": "flip"
+            "nowNet": 5501,
+            "state": "hold"
           },
           {
             "short": "NH",
             "name": "엔에이치투자증권(주)",
             "prevNet": 412550,
-            "nowNet": -60767,
+            "nowNet": -81814,
             "state": "flip"
           }
         ],
         "state": "flip",
-        "sell5": 2509,
+        "sell5": 30654,
         "morning_snaps": [
           {
             "at": "2026-12-23T09:25:04+09:00",
@@ -2856,8 +2890,8 @@
         "prevPrice": 3500,
         "prevPct": 29.87,
         "regPct": 29.87,
-        "price": 3185,
-        "pct": -9.0,
+        "price": 3235,
+        "pct": -7.57,
         "prevBuy": [
           {
             "no": "50",
@@ -2900,7 +2934,7 @@
             "short": "키움",
             "name": "키움증권(주)",
             "prevNet": 28354,
-            "nowNet": 8576,
+            "nowNet": 8755,
             "state": "hold"
           }
         ],
@@ -3043,8 +3077,8 @@
         "prevPrice": 2590,
         "prevPct": 29.95,
         "regPct": 29.95,
-        "price": 2210,
-        "pct": -14.67,
+        "price": 2215,
+        "pct": -14.48,
         "prevBuy": [
           {
             "no": "30",
@@ -3087,7 +3121,7 @@
             "short": "삼성",
             "name": "삼성증권(주)",
             "prevNet": 97306,
-            "nowNet": 2563,
+            "nowNet": 2790,
             "state": "hold"
           }
         ],
@@ -3243,72 +3277,54 @@
       "name": "DB",
       "market": "KS",
       "regClose": 2440,
-      "afterPrice": 2790,
-      "afterAdd": 14.34,
-      "afterPct": 24.28,
+      "afterPrice": 2730,
+      "afterAdd": 11.89,
+      "afterPct": 21.6,
       "dayPct": 8.69,
-      "afterValue": 21283084885,
-      "afterVol": 7679281,
+      "afterValue": 24700916525,
+      "afterVol": 8914600,
       "thin": false,
-      "dayValue": 28950000000,
+      "dayValue": 32356000000,
+      "value": 32356000000,
       "sess": "KRX",
       "nxt": false,
       "nok": false,
       "cap": 4526,
+      "tags": [],
       "material": {
-        "text": "뚜렷한 공시 없이 애프터마켓(KRX) 수급 쏠림으로 +14.34% 추가 급등(거래대금 213억 원).",
-        "source": "KRX 애프터",
-        "url": "https://mkt-briefing.github.io/aftermarket.html",
+        "text": "지주사·IT서비스 강세 및 장 마감 후 KRX 애프터마켓 매수세 유입으로 +11.89% 추가 급등.",
+        "source": "KRX·NXT",
+        "url": "",
         "date": "2026-12-23"
-      }
+      },
+      "badges": []
     },
     {
       "code": "069540",
       "name": "빛과전자",
       "market": "KQ",
       "regClose": 3185,
-      "afterPrice": 3375,
-      "afterAdd": 5.97,
-      "afterPct": 2.9,
+      "afterPrice": 3390,
+      "afterAdd": 6.44,
+      "afterPct": 3.35,
       "dayPct": -2.9,
-      "afterValue": 8527070790,
-      "afterVol": 2529369,
+      "afterValue": 9525090400,
+      "afterVol": 2824453,
       "thin": false,
-      "dayValue": 16418000000,
+      "dayValue": 17414000000,
+      "value": 17414000000,
       "sess": "KRX",
       "nxt": false,
       "nok": false,
       "cap": 3673,
+      "tags": [],
       "material": {
-        "text": "KRX 애프터마켓 수급 유입으로 정규장 대비 +5.97% 추가 상승(별도 신규 공시 없음).",
+        "text": "광트랜시버·통신부품 테마 속 정규장 조정 뒤 KRX 애프터마켓에서 +6.44% 반등.",
         "source": "KRX 애프터",
-        "url": "https://mkt-briefing.github.io/aftermarket.html",
-        "date": "2026-12-23"
-      }
-    },
-    {
-      "code": "011230",
-      "name": "삼화전자",
-      "market": "KS",
-      "regClose": 2165,
-      "afterPrice": 2290,
-      "afterAdd": 5.77,
-      "afterPct": 20.02,
-      "dayPct": 13.47,
-      "afterValue": 559369380,
-      "afterVol": 248900,
-      "thin": false,
-      "dayValue": 9646000000,
-      "sess": "KRX",
-      "nxt": false,
-      "nok": false,
-      "cap": 428,
-      "material": {
-        "text": "테마: 희귀금속(희토류 등) · 페라이트",
-        "source": "",
         "url": "",
-        "date": ""
-      }
+        "date": "2026-12-23"
+      },
+      "badges": []
     },
     {
       "code": "002780",
@@ -3319,68 +3335,55 @@
       "afterAdd": 5.71,
       "afterPct": 11.33,
       "dayPct": 5.32,
-      "afterValue": 2100834840,
-      "afterVol": 364201,
+      "afterValue": 2229842690,
+      "afterVol": 387293,
       "thin": false,
-      "dayValue": 2351000000,
+      "dayValue": 2479000000,
+      "value": 2479000000,
       "sess": "KRX",
       "nxt": false,
       "nok": false,
       "cap": 736,
+      "tags": [],
       "material": {
-        "text": "정부 공공기관 174곳 지방이전 발표 속 건설주 동반 강세 및 애프터 +5.71% 상승.",
-        "source": "KRX 애프터",
-        "url": "https://n.news.naver.com/mnews/article/022/0004185253",
+        "text": "정부 2차 공공기관 지방이전 계획 발표에 따른 건설업 전반 강세로 정규장·애프터(+5.71%) 동반 상승.",
+        "source": "연합뉴스",
+        "url": "",
         "date": "2026-12-23"
-      }
+      },
+      "badges": []
     },
     {
       "code": "000910",
       "name": "유니온",
       "market": "KS",
       "regClose": 3440,
-      "afterPrice": 3625,
-      "afterAdd": 5.38,
-      "afterPct": 29.7,
+      "afterPrice": 3630,
+      "afterAdd": 5.52,
+      "afterPct": 29.87,
       "dayPct": 23.08,
-      "afterValue": 1744299395,
-      "afterVol": 493280,
+      "afterValue": 1961803735,
+      "afterVol": 553204,
       "thin": false,
-      "dayValue": 19878000000,
+      "dayValue": 20093000000,
+      "value": 20093000000,
       "sess": "KRX",
       "nxt": false,
       "nok": false,
       "cap": 536,
+      "tags": [],
       "material": {
         "text": "테마: 요소수 · 희귀금속(희토류 등)",
         "source": "",
         "url": "",
         "date": ""
-      }
-    },
-    {
-      "code": "016610",
-      "name": "DB증권",
-      "market": "KS",
-      "regClose": 8870,
-      "afterPrice": 9330,
-      "afterAdd": 5.19,
-      "afterPct": 5.54,
-      "dayPct": 0.34,
-      "afterValue": 2461409690,
-      "afterVol": 251432,
-      "thin": false,
-      "dayValue": 3534000000,
-      "sess": "NXT",
-      "nxt": true,
-      "nok": true,
-      "cap": 3764,
-      "material": {
-        "text": "금융·증권주 순환매 속 NXT 애프터마켓 +5.19% 추가 상승(별도 신규 공시 없음).",
-        "source": "NXT 애프터",
-        "url": "https://mkt-briefing.github.io/aftermarket.html",
-        "date": "2026-12-23"
-      }
+      },
+      "badges": [
+        {
+          "k": "alimit",
+          "t": "애프터 상한가"
+        }
+      ]
     },
     {
       "code": "138080",
@@ -3391,201 +3394,333 @@
       "afterAdd": 4.92,
       "afterPct": 4.73,
       "dayPct": -0.19,
-      "afterValue": 3821778600,
-      "afterVol": 138442,
+      "afterValue": 4094341800,
+      "afterVol": 148285,
       "thin": false,
-      "dayValue": 7113000000,
+      "dayValue": 7386000000,
+      "value": 7386000000,
       "sess": "KRX",
       "nxt": false,
       "nok": false,
       "cap": 3242,
+      "tags": [],
       "material": {
-        "text": "광트랜시버·통신장비 수급 유입으로 애프터마켓 +4.92% 상승(별도 신규 공시 없음).",
+        "text": "5G·6G 광트랜시버 통신장비주 장 마감 후 KRX 애프터마켓 매수세 유입으로 +4.92% 상승.",
         "source": "KRX 애프터",
-        "url": "https://mkt-briefing.github.io/aftermarket.html",
+        "url": "",
         "date": "2026-12-23"
-      }
+      },
+      "badges": []
     },
     {
       "code": "052690",
       "name": "한전기술",
       "market": "KS",
       "regClose": 84000,
-      "afterPrice": 87700,
-      "afterAdd": 4.4,
-      "afterPct": 15.09,
+      "afterPrice": 88100,
+      "afterAdd": 4.88,
+      "afterPct": 15.62,
       "dayPct": 10.24,
-      "afterValue": 6420902600,
-      "afterVol": 74141,
+      "afterValue": 9576275700,
+      "afterVol": 110028,
       "thin": false,
-      "dayValue": 55166000000,
+      "dayValue": 58296000000,
+      "value": 58296000000,
       "sess": "NXT",
       "nxt": true,
       "nok": true,
       "cap": 30117,
+      "tags": [],
       "material": {
         "text": "테마: 원자력발전소 해체",
         "source": "",
         "url": "",
         "date": ""
-      }
+      },
+      "badges": []
     },
     {
-      "code": "127120",
-      "name": "제이에스링크",
+      "code": "114190",
+      "name": "강원에너지",
       "market": "KQ",
-      "regClose": 27500,
-      "afterPrice": 28550,
-      "afterAdd": 3.82,
-      "afterPct": 29.48,
-      "dayPct": 24.72,
-      "afterValue": 2132482300,
-      "afterVol": 76096,
+      "regClose": 8010,
+      "afterPrice": 8380,
+      "afterAdd": 4.62,
+      "afterPct": 19.03,
+      "dayPct": 13.78,
+      "afterValue": 3152083810,
+      "afterVol": 385390,
       "thin": false,
-      "dayValue": 41076000000,
+      "dayValue": 15948000000,
+      "value": 15948000000,
       "sess": "NXT",
       "nxt": true,
       "nok": true,
-      "cap": 9557,
+      "cap": 2006,
+      "tags": [],
       "material": {
-        "text": "테마: 희귀금속(희토류 등)",
-        "source": "",
+        "text": "원자력발전소 해체·SMR·전력설비 테마 강세 속 정규장 +19.03% 및 애프터 +4.62% 동반 급등.",
+        "source": "네이버 금융",
         "url": "",
-        "date": ""
-      }
-    },
-    {
-      "code": "090460",
-      "name": "비에이치",
-      "market": "KS",
-      "regClose": 16210,
-      "afterPrice": 16800,
-      "afterAdd": 3.64,
-      "afterPct": 2.44,
-      "dayPct": -1.16,
-      "afterValue": 1183116410,
-      "afterVol": 70491,
-      "thin": false,
-      "dayValue": 4143000000,
-      "sess": "KRX",
-      "nxt": true,
-      "nok": true,
-      "cap": 5538,
-      "material": {
-        "text": "IT 부품 저가 매수세 유입으로 KRX 애프터마켓 +3.64% 상승.",
-        "source": "KRX 애프터",
-        "url": "https://mkt-briefing.github.io/aftermarket.html",
         "date": "2026-12-23"
-      }
-    },
-    {
-      "code": "005960",
-      "name": "동부건설",
-      "market": "KS",
-      "regClose": 7130,
-      "afterPrice": 7380,
-      "afterAdd": 3.51,
-      "afterPct": 13.54,
-      "dayPct": 9.69,
-      "afterValue": 109011170,
-      "afterVol": 15138,
-      "thin": true,
-      "dayValue": 2459000000,
-      "sess": "KRX",
-      "nxt": false,
-      "nok": false,
-      "cap": 1587,
-      "material": {
-        "text": "앰코테크놀로지 광주사업장 4,446억 증축 수주 공시 및 공공기관 지방이전 기대감.",
-        "source": "공시·멀스톡",
-        "url": "https://mulstock.com",
-        "date": "2026-12-23"
-      }
+      },
+      "badges": []
     },
     {
       "code": "059090",
       "name": "미코",
       "market": "KQ",
       "regClose": 22200,
-      "afterPrice": 22950,
-      "afterAdd": 3.38,
-      "afterPct": 0.66,
+      "afterPrice": 23200,
+      "afterAdd": 4.5,
+      "afterPct": 1.75,
       "dayPct": -2.63,
-      "afterValue": 574188200,
-      "afterVol": 25424,
+      "afterValue": 1105145100,
+      "afterVol": 48305,
       "thin": false,
-      "dayValue": 7622000000,
+      "dayValue": 8152000000,
+      "value": 8152000000,
       "sess": "NXT",
       "nxt": true,
       "nok": true,
       "cap": 7535,
+      "tags": [],
       "material": {
-        "text": "반도체 세라믹 부품·SOFC 에너지 수급 유입으로 NXT 애프터 +3.38% 상승.",
+        "text": "반도체 세라믹 히터·고체산화물연료전지(SOFC) 부품주 NXT 애프터마켓 +4.50% 강세.",
         "source": "NXT 애프터",
-        "url": "https://mkt-briefing.github.io/aftermarket.html",
+        "url": "",
         "date": "2026-12-23"
-      }
+      },
+      "badges": []
     },
     {
-      "code": "044820",
-      "name": "코스맥스비티아이",
+      "code": "090460",
+      "name": "비에이치",
       "market": "KS",
-      "regClose": 31350,
-      "afterPrice": 32300,
-      "afterAdd": 3.03,
-      "afterPct": 11.96,
-      "dayPct": 8.67,
-      "afterValue": 174642200,
-      "afterVol": 5443,
-      "thin": true,
-      "dayValue": 2809000000,
-      "sess": "KRX",
-      "nxt": false,
-      "nok": false,
-      "cap": 2761,
+      "regClose": 16210,
+      "afterPrice": 16870,
+      "afterAdd": 4.07,
+      "afterPct": 2.87,
+      "dayPct": -1.16,
+      "afterValue": 1408383200,
+      "afterVol": 83866,
+      "thin": false,
+      "dayValue": 4367000000,
+      "value": 4367000000,
+      "sess": "NXT",
+      "nxt": true,
+      "nok": true,
+      "cap": 5538,
+      "tags": [],
       "material": {
-        "text": "K-뷰티 중국 직매입 확대 기대감 속 화장품주 동반 강세(+11.96%, 애프터 +3.03%).",
-        "source": "뉴스웨이",
-        "url": "https://www.newsway.co.kr/news/view?ud=2026122211210101980",
+        "text": "스마트폰·전장 FPCB 부품주 장 마감 후 NXT 애프터마켓 +4.07% 상승.",
+        "source": "NXT 애프터",
+        "url": "",
         "date": "2026-12-23"
-      }
+      },
+      "badges": []
     },
     {
-      "code": "273940",
-      "name": "데스틴파워",
-      "market": "KQ",
-      "regClose": 8650,
-      "afterPrice": 8910,
-      "afterAdd": 3.01,
-      "afterPct": 2.77,
-      "dayPct": -0.23,
-      "afterValue": 16205336830,
-      "afterVol": 1809472,
+      "code": "011230",
+      "name": "삼화전자",
+      "market": "KS",
+      "regClose": 2165,
+      "afterPrice": 2245,
+      "afterAdd": 3.7,
+      "afterPct": 17.66,
+      "dayPct": 13.47,
+      "afterValue": 862938005,
+      "afterVol": 382349,
       "thin": false,
-      "dayValue": 221539000000,
+      "dayValue": 9950000000,
+      "value": 9950000000,
       "sess": "KRX",
       "nxt": false,
       "nok": false,
-      "cap": 1167,
+      "cap": 428,
+      "tags": [],
       "material": {
-        "text": "12월 22일 코스닥 신규상장 이후 변동성 장세 속 KRX 애프터 +3.01%(대금 162억).",
+        "text": "테마: 희귀금속(희토류 등) · 페라이트",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "badges": []
+    },
+    {
+      "code": "127120",
+      "name": "제이에스링크",
+      "market": "KQ",
+      "regClose": 27500,
+      "afterPrice": 28500,
+      "afterAdd": 3.64,
+      "afterPct": 29.25,
+      "dayPct": 24.72,
+      "afterValue": 2934086250,
+      "afterVol": 104315,
+      "thin": false,
+      "dayValue": 41876000000,
+      "value": 41876000000,
+      "sess": "KRX",
+      "nxt": true,
+      "nok": true,
+      "cap": 9557,
+      "tags": [],
+      "material": {
+        "text": "테마: 희귀금속(희토류 등)",
+        "source": "",
+        "url": "",
+        "date": ""
+      },
+      "badges": []
+    },
+    {
+      "code": "016610",
+      "name": "DB증권",
+      "market": "KS",
+      "regClose": 8870,
+      "afterPrice": 9190,
+      "afterAdd": 3.61,
+      "afterPct": 3.96,
+      "dayPct": 0.34,
+      "afterValue": 2802586460,
+      "afterVol": 288479,
+      "thin": false,
+      "dayValue": 3875000000,
+      "value": 3875000000,
+      "sess": "KRX",
+      "nxt": true,
+      "nok": true,
+      "cap": 3764,
+      "tags": [],
+      "material": {
+        "text": "코스피 +0.97% 강세 속 증권주 및 지주(DB) 급등과 맞물려 애프터 +3.61% 상승.",
         "source": "KRX 애프터",
-        "url": "https://mkt-briefing.github.io/aftermarket.html",
+        "url": "",
         "date": "2026-12-23"
-      }
+      },
+      "badges": []
+    },
+    {
+      "code": "044490",
+      "name": "태웅",
+      "market": "KQ",
+      "regClose": 20500,
+      "afterPrice": 21200,
+      "afterAdd": 3.41,
+      "afterPct": 1.92,
+      "dayPct": -1.44,
+      "afterValue": 417283900,
+      "afterVol": 19863,
+      "thin": false,
+      "dayValue": 4288000000,
+      "value": 4288000000,
+      "sess": "NXT",
+      "nxt": true,
+      "nok": true,
+      "cap": 4181,
+      "tags": [],
+      "material": {
+        "text": "원자력·풍력 단조 부품(SMR) 테마 강세 속 장 마감 후 NXT 애프터마켓 +3.41% 상승.",
+        "source": "NXT 애프터",
+        "url": "",
+        "date": "2026-12-23"
+      },
+      "badges": []
+    },
+    {
+      "code": "163730",
+      "name": "핑거",
+      "market": "KQ",
+      "regClose": 9810,
+      "afterPrice": 10130,
+      "afterAdd": 3.26,
+      "afterPct": -0.3,
+      "dayPct": -3.44,
+      "afterValue": 130969860,
+      "afterVol": 13277,
+      "thin": true,
+      "dayValue": 1400000000,
+      "value": 1400000000,
+      "sess": "KRX",
+      "nxt": false,
+      "nok": false,
+      "cap": 1264,
+      "tags": [],
+      "material": {
+        "text": "토큰증권(STO)·핀테크 테마 주목 속 장 마감 후 KRX 애프터마켓 +3.26% 반등.",
+        "source": "KRX 애프터",
+        "url": "",
+        "date": "2026-12-23"
+      },
+      "badges": []
+    },
+    {
+      "code": "002020",
+      "name": "코오롱",
+      "market": "KS",
+      "regClose": 22400,
+      "afterPrice": 23100,
+      "afterAdd": 3.12,
+      "afterPct": 5.96,
+      "dayPct": 2.75,
+      "afterValue": 770899550,
+      "afterVol": 33661,
+      "thin": false,
+      "dayValue": 5692000000,
+      "value": 5692000000,
+      "sess": "NXT",
+      "nxt": true,
+      "nok": true,
+      "cap": 2813,
+      "tags": [],
+      "material": {
+        "text": "지주사 테마 전반 강세(코스피 +0.97%) 속 정규장 +5.96%·애프터 +3.12% 상승.",
+        "source": "NXT 애프터",
+        "url": "",
+        "date": "2026-12-23"
+      },
+      "badges": []
+    },
+    {
+      "code": "005960",
+      "name": "동부건설",
+      "market": "KS",
+      "regClose": 7130,
+      "afterPrice": 7350,
+      "afterAdd": 3.09,
+      "afterPct": 13.08,
+      "dayPct": 9.69,
+      "afterValue": 268937890,
+      "afterVol": 36912,
+      "thin": false,
+      "dayValue": 2611000000,
+      "value": 2611000000,
+      "sess": "KRX",
+      "nxt": false,
+      "nok": false,
+      "cap": 1587,
+      "tags": [],
+      "material": {
+        "text": "앰코 광주 4,446억 수주 공시 + 정부 2차 공공기관 지방이전 발표에 따른 건설주 동반 강세(애프터 +3.09%).",
+        "source": "연합뉴스",
+        "url": "",
+        "date": "2026-12-23"
+      },
+      "badges": []
     }
   ],
   "summary": {
     "limitup": 7,
     "regLimit": 6,
-    "feature": 18,
-    "after": 14,
-    "after_open": true
+    "feature": 19,
+    "after": 16,
+    "after_open": false
   },
   "nxt": {
     "total": 598,
     "tradable": 593,
-    "quote_time": "1915",
+    "quote_time": "2019",
     "agg_date": "20261223",
     "stale": false,
     "error": ""

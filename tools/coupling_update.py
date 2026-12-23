@@ -126,7 +126,7 @@ def fetch_yahoo_window(sym, date_str):
                             prev_close = float(c)
                     meta1 = res[0].get("meta") or {}
                     rmt = meta1.get("regularMarketTime")
-                    rmp = _fnum(meta1.get("regularMarketPrice"))
+                    rmp = fnum(meta1.get("regularMarketPrice"))
                     cutoff_dt = datetime.datetime(target_date.year, target_date.month, target_date.day, 18, 0, tzinfo=KST)
                     if rmt and rmp and datetime.datetime.fromtimestamp(int(rmt), tz=KST) < cutoff_dt:
                         prev_close = rmp

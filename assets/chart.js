@@ -304,7 +304,7 @@
       legSess.style.display = (state.iv === "1d" || !hasSess) ? "none" : "inline-flex";
     }
 
-    var grid = "", bars = "", ma5 = [], ma20 = [], dayLines = "", sessBg = "", prevDay = "";
+    var grid = "", bars = "", ma5 = [], ma10 = [], ma20 = [], ma60 = [], ma120 = [], ma300 = [], dayLines = "", sessBg = "", prevDay = "";
     /* 눈금은 10의 자리로 떨어지는 값에만 그린다 (1·2·5·10 배수) */
     var span = rangeP;
     var rawStep = span / 6;
@@ -360,8 +360,16 @@
       var gIdx = startOffset + idx;
       var m5 = ma(allCandles, gIdx, 5);
       if (m5 !== null) ma5.push(x.toFixed(1) + "," + yP(m5).toFixed(1));
+      var m10 = ma(allCandles, gIdx, 10);
+      if (m10 !== null) ma10.push(x.toFixed(1) + "," + yP(m10).toFixed(1));
       var m20 = ma(allCandles, gIdx, 20);
       if (m20 !== null) ma20.push(x.toFixed(1) + "," + yP(m20).toFixed(1));
+      var m60 = ma(allCandles, gIdx, 60);
+      if (m60 !== null) ma60.push(x.toFixed(1) + "," + yP(m60).toFixed(1));
+      var m120 = ma(allCandles, gIdx, 120);
+      if (m120 !== null) ma120.push(x.toFixed(1) + "," + yP(m120).toFixed(1));
+      var m300 = ma(allCandles, gIdx, 300);
+      if (m300 !== null) ma300.push(x.toFixed(1) + "," + yP(m300).toFixed(1));
     });
 
     var xLabels = "";
@@ -402,7 +410,11 @@
     el("mBody").innerHTML = '<svg class="m-chart" viewBox="0 0 ' + W + ' ' + H + '" id="candleSvg" role="img" aria-label="캔들 차트">' +
       sessBg + grid + dayLines + bars +
       (ma5.length ? '<polyline fill="none" stroke="#f59e0b" stroke-width="1.4" points="' + ma5.join(" ") + '"/>' : "") +
+      (ma10.length ? '<polyline fill="none" stroke="#10b981" stroke-width="1.3" points="' + ma10.join(" ") + '"/>' : "") +
       (ma20.length ? '<polyline fill="none" stroke="#8b5cf6" stroke-width="1.4" points="' + ma20.join(" ") + '"/>' : "") +
+      (ma60.length ? '<polyline fill="none" stroke="#ec4899" stroke-width="1.3" points="' + ma60.join(" ") + '"/>' : "") +
+      (ma120.length ? '<polyline fill="none" stroke="#06b6d4" stroke-width="1.2" points="' + ma120.join(" ") + '"/>' : "") +
+      (ma300.length ? '<polyline fill="none" stroke="#64748b" stroke-width="1.2" points="' + ma300.join(" ") + '"/>' : "") +
       xLabels +
       '<line id="crossX" x1="0" y1="' + padT + '" x2="0" y2="' + (H - padB) + '" stroke="var(--accent,#4c9a3f)" stroke-width="1" stroke-dasharray="3,2" visibility="hidden"/>' +
       '<line id="crossY" x1="' + padL + '" y1="0" x2="' + (W - padR) + '" y2="0" stroke="var(--accent,#4c9a3f)" stroke-width="1" stroke-dasharray="3,2" visibility="hidden"/>' +
