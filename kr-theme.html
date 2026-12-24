@@ -454,7 +454,13 @@
     return out;
   }
 
-  var curTheme = 0, lastData = null;
+  // URL 쿼리(?rank=1|2|3)의 순위 서브탭을 기본 선택 — 없거나 범위 밖이면 1위 기본
+  var initRank = 0;
+  try{
+    var _rankQ = new URLSearchParams(location.search || "").get("rank");
+    if(_rankQ === "1" || _rankQ === "2" || _rankQ === "3") initRank = Number(_rankQ) - 1;
+  }catch(e){}
+  var curTheme = initRank, lastData = null;
   function usRefPct(s){ var m = String(s||"").match(/([+\-][0-9.]+%)/); return m ? m[1] : ""; }
   function usRefPctNum(s){ var m = String(s||"").match(/([+\-][0-9.]+)%/); return m ? Number(m[1]) : 0; }
 

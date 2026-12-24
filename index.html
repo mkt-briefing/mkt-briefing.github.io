@@ -518,7 +518,7 @@
     if(th.desc) h += '<p class="theme-desc">'+esc(th.desc)+'</p>';
     var us = usStocks(th.stocks);
     if(us.length) h += '<div class="trows">' + sortStocks(us).map(stockRow).join("") + '</div>';
-    if(ti === 0) h += '<a class="theme-jump" href="./kr-theme.html"><span>🇰🇷 이 테마의 국내 관련주 바로 보기</span><span class="arw">→</span></a>';
+    if(ti < 3) h += '<a class="theme-jump" href="./kr-theme.html?rank=' + (ti + 1) + '"><span>🇰🇷 이 테마의 국내 관련주 바로 보기</span><span class="arw">→</span></a>';
     return h + '</article>';
   }
   // points: {title, lines:[...]} 객체 · 기존 문자열 둘 다 지원
