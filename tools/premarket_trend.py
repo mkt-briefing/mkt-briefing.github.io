@@ -392,6 +392,59 @@ def restore_same_day(data, session):
     return n
 
 
+# 실제 프리마켓 체결 거래대금(pre_dollar_vol)을 기록할 슬롯 — 2026-12-24 CNBC 실측 연결
+PREMARKET_DV_SLOTS = ("1805", "1830", "1900", "1930", "2000")
+CNBC_QUOTE_URL = "https://quote.cnbc.com/quote-html-webservice/quote.htm"
+
+
+def cnbc_premarket_dollar_vols(syms, timeout=8):
+    """실제 장전 체결 거래대금 = 프리마켓 누적 체결량 × 프리마켓 현재가 (CNBC 확장시간 시세).
+
+    · ExtendedMktQuote.type == 'PRE_MKT' 이고 last_time 이 오늘(ET)인 종목만 인정(어제·애터마켓 값 배제).
+    · volume 은 CTA 통합 테이프 기준 프리마켓 누적 주식 수, last 는 프리마켓 현재가.
+    · 실패하면 {}를 돌려주고 기존 pre_dollar_vol(추정치)을 덮어쓰지 않는다.
+    """
+    import requests
+    ticks = [t for t in dict.fromkeys([str(x or "").strip().upper() for x in syms])
+             if t and US_TICKER.match(t)]
+    out = {}
+    if not ticks:
+        return out
+    today_et = datetime.datetime.now(NY).date().isoformat()
+    hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+           "Accept": "application/json"}
+    for i in range(0, len(ticks), 25):
+        chunk = ticks[i:i + 25]
+        try:
+            r = requests.get(CNBC_QUOTE_URL, params={
+                "symbols": "|".join(chunk), "requestMethod": "itv", "noform": "1",
+                "partnerId": "2", "fund": "1", "exthrs": "1", "output": "json",
+            }, headers=hdr, timeout=timeout)
+            if r.status_code != 200:
+                continue
+            qs = ((r.json().get("ITVQuoteResult") or {}).get("ITVQuote")) or []
+        except Exception:
+            continue
+        for q in qs:
+            ext = q.get("ExtendedMktQuote") or {}
+            if str(ext.get("type") or "").upper() != "PRE_MKT":
+                continue
+            sym = str(q.get("symbol") or "").upper()
+            lt = str(ext.get("last_time") or "")
+            if not lt.startswith(today_et):
+                continue
+            try:
+                vol = int(float(str(ext.get("volume") or "0").replace(",", "")))
+                px = float(str(ext.get("last") or "0").replace(",", ""))
+            except Exception:
+                continue
+            if vol <= 0 or px <= 0:
+                continue
+            out[sym] = {"vol": vol, "price": px, "dollar_vol": int(round(vol * px)),
+                        "at": lt[11:16] + " ET", "src": "cnbc_cta"}
+    return out
+
+
 def apply_slot(data, slot):
     """지금 시세의 '전일 정규장 종가 대비' 등락률을 그 칸에 적는다.
 
@@ -425,8 +478,14 @@ def apply_slot(data, slot):
                 got[sym] = None
         pool.shutdown(wait=True)
 
+    # 실제 프리마켓 체결 거래대금(pre_dollar_vol) — 프리마켓 시간대 슬롯에서만, 받은 종목만 갱신
+    pre_dv = {}
+    if slot in PREMARKET_DV_SLOTS:
+        pre_dv = cnbc_premarket_dollar_vols([sym for _, sym in todo])
+
     n = 0
     filled = 0
+    dv_n = 0
     for s in stocks_of(data):
         tr = s.get("trend")
         if not isinstance(tr, dict):
@@ -435,6 +494,13 @@ def apply_slot(data, slot):
         for k in SLOTS:
             tr.setdefault(k, None)
         sym = symbol_of(s)
+        pv = pre_dv.get(sym) if sym else None
+        if pv:
+            s["pre_dollar_vol"] = int(pv["dollar_vol"])
+            s["pre_vol"] = int(pv["vol"])
+            s["pre_dv_at"] = pv["at"]
+            s["pre_dv_src"] = pv["src"]
+            dv_n += 1
         payload = got.get(sym) if sym else None
         v = (payload or {}).get("live")
         if v is None:
@@ -453,7 +519,7 @@ def apply_slot(data, slot):
             if pv is not None and tr.get(k) is None:
                 tr[k] = cell(pv)
                 filled += 1
-    return n, filled
+    return n, filled, dv_n
 
 
 def table(data):
@@ -559,11 +625,13 @@ def main():
         if not args.no_after:
             ref = (datetime.date.fromisoformat(args.ref_date) if args.ref_date else None)
             fill_after(data, only_missing=True, ref_date=ref)
-        n, filled = apply_slot(data, args.slot)
+        n, filled, dv_n = apply_slot(data, args.slot)
         cleared = " (1830·1900·1930 비움)" if args.slot == "1805" else ""
         print(f"{LABELS[args.slot]} 등락률 {n}건 기록{cleared}")
         if filled:
             print(f"앞선 시각 슬롯(15:00·18:30) 자동 복원 {filled}칸")
+        if dv_n:
+            print(f"실제 프리마켓 거래대금(pre_dollar_vol) {dv_n}종목 실측 갱신 (CNBC 확장시간 체결량×현재가)")
 
     print(table(data))
     if args.dry_run:
