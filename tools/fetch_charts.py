@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 
 import requests
@@ -184,8 +185,161 @@ def day_bar_from_intraday(sym, bar_day):
     return (rows[0][0], max(r[1] for r in rows), min(r[2] for r in rows), rows[-1][3])
 
 
+# ── 한국 개별 종목 분봉 — 네이버 1분봉(api.stock.naver.com) 1차 소스 ──────────────
+# 야후(.KS/.KQ) 분봉은 KRX 정규장(09:00~15:30)만 준다. 네이버는 09:00~19:59(NXT 애프터마켓 20:00 마감)를
+# 준다(2026-12-25 확인, 최근 약 6거래일까지). briefing/app.py 와 같은 규칙으로 리샘플링한다.
+NAVER_MIN_URL = "https://api.stock.naver.com/chart/domestic/item/{code}/minute"
+_KR_MIN_RE = re.compile(r"^([0-9][0-9A-Z]{5})(?:\.(?:KS|KQ))?$")
+_NAVER_ROWS = {}
+_NAVER_LOCK = threading.Lock()
+_NAVER_TTL = 60.0
+
+
+def _kr_code_of(sym):
+    m = _KR_MIN_RE.match((sym or "").strip().upper())
+    return m.group(1) if m else None
+
+
+def _naver_fetch_rows(code):
+    now = datetime.datetime.now(KST)
+    end = now.strftime("%Y%m%d") + "2000"
+    start = (now - datetime.timedelta(days=18)).strftime("%Y%m%d") + "0800"
+    try:
+        r = requests.get(NAVER_MIN_URL.format(code=code),
+                         params={"startDateTime": start, "endDateTime": end},
+                         headers=UA, timeout=10)
+        if r.status_code != 200:
+            return None
+        data = r.json()
+    except Exception:  # noqa: BLE001
+        return None
+    if not isinstance(data, list) or not data:
+        return None
+    rows = []
+    for x in data:
+        if not isinstance(x, dict):
+            continue
+        ld = str(x.get("localDateTime") or "")
+        if len(ld) < 12:
+            continue
+        try:
+            dt = datetime.datetime(int(ld[0:4]), int(ld[4:6]), int(ld[6:8]),
+                                   int(ld[8:10]), int(ld[10:12]))
+        except ValueError:
+            continue
+        try:
+            o = float(x.get("openPrice")); h = float(x.get("highPrice"))
+            l = float(x.get("lowPrice")); c = float(x.get("currentPrice"))
+        except (TypeError, ValueError):
+            continue
+        if not o:
+            o = c
+        if not h:
+            h = c
+        if not l:
+            l = c
+        try:
+            v = float(x.get("accumulatedTradingVolume") or 0)
+        except (TypeError, ValueError):
+            v = 0.0
+        rows.append((dt, o, h, l, c, v))
+    if not rows:
+        return None
+    rows.sort(key=lambda b: b[0])
+    return rows
+
+
+def _naver_rows(code):
+    now = time.time()
+    with _NAVER_LOCK:
+        hit = _NAVER_ROWS.get(code)
+        if hit and now - hit[0] < _NAVER_TTL:
+            return hit[1]
+    rows = _naver_fetch_rows(code)
+    if rows:
+        with _NAVER_LOCK:
+            _NAVER_ROWS[code] = (time.time(), rows)
+    return rows
+
+
+def _naver_session(hhmm):
+    if 800 <= hhmm < 900:
+        return "pre"
+    if 900 <= hhmm <= 1530:
+        return "reg"
+    if 1530 < hhmm <= 2000:
+        return "post"
+    return "reg"
+
+
+def fetch_naver_minute(sym, interval):
+    """한국 개별 종목 분봉 캔들 — 네이버 1분봉을 3m/15m/30m 으로 리샘플."""
+    code = _kr_code_of(sym)
+    if not code or interval not in ("3m", "15m", "30m"):
+        return None
+    rows = _naver_rows(code)
+    if not rows:
+        return None
+    step = {"3m": 3, "15m": 15, "30m": 30}[interval]
+    limit = INTERVAL_CFG[interval][5]
+    buckets = {}
+    by_day, order_days = {}, []
+    for b in rows:
+        d = b[0].date()
+        if d not in by_day:
+            by_day[d] = []
+            order_days.append(d)
+        by_day[d].append(b)
+    for d in order_days:
+        day_rows = by_day[d]
+        vals = [float(b[5] or 0) for b in day_rows]
+        nondec = all(vals[i] >= vals[i - 1] for i in range(1, len(vals)))
+        if nondec and len(vals) > 2 and vals[-1] > 0:      # 누적값으로 오면 차분
+            vols, prev = [], 0.0
+            for v in vals:
+                vols.append(max(0.0, v - prev)); prev = v
+        else:                                               # 실제로는 1분 체결량
+            vols = vals
+        for (dt, o, h, l, c, _v), v in zip(day_rows, vols):
+            bm = (dt.hour * 60 + dt.minute) // step * step
+            bdt = datetime.datetime(dt.year, dt.month, dt.day, bm // 60, bm % 60)
+            key = (d, bm)
+            if key not in buckets:
+                buckets[key] = [bdt, o, h, l, c, v]
+            else:
+                bk = buckets[key]
+                bk[2] = max(bk[2], h); bk[3] = min(bk[3], l)
+                bk[4] = c; bk[5] += v
+    candles = []
+    for key in sorted(buckets):
+        bdt, o, h, l, c, v = buckets[key]
+        candles.append({
+            "d": bdt.strftime("%m-%d %H:%M"),
+            "s": _naver_session(bdt.hour * 100 + bdt.minute),
+            "o": round(o, 2), "h": round(h, 2), "l": round(l, 2), "c": round(c, 2),
+            "v": int(round(v)),
+        })
+    candles = candles[-limit:]
+    if not candles:
+        return None
+    return {
+        "symbol": sym,
+        "interval": interval,
+        "currency": "KRW",
+        "price": candles[-1]["c"],
+        "candles": candles,
+        "src": "naver",
+        "fetched_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    }
+
+
 def fetch_yahoo_candles(sym, interval):
     """briefing/app.py 와 같은 규칙으로 캔들 목록을 만든다."""
+    # 한국 개별 종목 분봉(3m·15m·30m)은 네이버 1분봉(NXT 애프터마켓 20:00까지)을 1차 소스로 쓴다
+    if interval in ("3m", "15m", "30m") and _kr_code_of(sym):
+        nv = fetch_naver_minute(sym, interval)
+        if nv and nv.get("candles"):
+            return nv
     rng, y_iv, prepost, _ttl, fmt, limit = INTERVAL_CFG[interval]
     payload = get_json(
         "https://query1.finance.yahoo.com/v8/finance/chart/" + requests.utils.quote(sym, safe=""),
@@ -424,6 +578,7 @@ def write_chart(sym, interval, res):
 
 def main():
     started = time.time()
+    only_kr_minute = "--kr-minute" in sys.argv
     targets = collect()
     if not targets:
         print("차트 대상 종목이 없습니다.")
@@ -436,28 +591,42 @@ def main():
     for display, info in targets.items():
         code = info.get("kr_code")
         if code and not info.get("symbol"):
-            try:
-                sym = resolve_kr(code)
-            except Exception as e:  # noqa: BLE001
-                log(f"  ! {code} 시장 판별 실패: {e}")
-                sym = None
-            if not sym:
+            if only_kr_minute:
+                # 분봉만 갱신할 때는 시장 판별(야후 호출) 없이 지난 발행의 심볼을 그대로 쓴다
                 prev = old_tickers.get(display) or {}
                 sym = prev.get("symbol")
+            else:
+                try:
+                    sym = resolve_kr(code)
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! {code} 시장 판별 실패: {e}")
+                    sym = None
+                if not sym:
+                    prev = old_tickers.get(display) or {}
+                    sym = prev.get("symbol")
             if sym:
                 info["symbol"] = sym
                 log(f"  · {code} → {sym}")
             else:
                 log(f"  ! {code} 시세 없음")
 
-    symbols = sorted({i["symbol"] for i in targets.values() if i.get("symbol")})
-    tasks = [(sym, iv) for sym in symbols for iv in INTERVALS]
-    print(f"차트 생성: 종목 {len(symbols)}개 × 주기 {len(INTERVALS)}개 = {len(tasks)}건")
+    if only_kr_minute:
+        # 한국 종목 분봉(3m·15m·30m)만 네이버 1분봉으로 빠르게 다시 만든다
+        kr_symbols = sorted({i["symbol"] for i in targets.values()
+                             if i.get("symbol") and _kr_code_of(i["symbol"])})
+        tasks = [(sym, iv) for sym in kr_symbols for iv in ("3m", "15m", "30m")]
+        workers = 8
+        print(f"한국 종목 분봉 생성: 종목 {len(kr_symbols)}개 × 주기 3개 = {len(tasks)}건")
+    else:
+        symbols = sorted({i["symbol"] for i in targets.values() if i.get("symbol")})
+        tasks = [(sym, iv) for sym in symbols for iv in INTERVALS]
+        workers = 6
+        print(f"차트 생성: 종목 {len(symbols)}개 × 주기 {len(INTERVALS)}개 = {len(tasks)}건")
 
     results = {}   # (symbol, interval) -> res | None
     lock_errors = []
     done = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(fetch_yahoo_candles_safe, sym, iv): (sym, iv) for sym, iv in tasks}
         for fut in concurrent.futures.as_completed(futures):
             sym, iv = futures[fut]

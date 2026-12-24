@@ -284,6 +284,77 @@
   }
 
   /* ── SVG 렌더 ────────────────────────────────────── */
+  /* 분봉(3m·15m·30m) x축 눈금 — 보이는 구간 폭에 맞춰 촘촘한 HH:MM 눈금을 찍고,
+     보고 있는 맨 오른쪽 봉의 시각은 직전 눈금을 양보해서라도 반드시 표시한다. */
+  function minuteXLabels(cs, iv, step, padL, padB, W, padR, H, fs){
+    var n = cs.length;
+    if(!n) return "";
+    fs = fs || 9.5;
+    function hmOf(c){
+      if(!c) return null;
+      var s = (c.t != null ? String(c.t) : "") + " " + (c.d != null ? String(c.d) : "");
+      var m = s.match(/(\d{1,2}):(\d{2})/);
+      if(!m) return null;
+      var hh = +m[1], mi = +m[2];
+      if(hh > 23 || mi > 59) return null;
+      return {t: (hh < 10 ? "0" : "") + hh + ":" + (mi < 10 ? "0" : "") + mi, mi: mi, mins: hh * 60 + mi};
+    }
+    var lastI = n - 1, lastHm = hmOf(cs[lastI]);
+    while(lastI > 0 && !lastHm){ lastI--; lastHm = hmOf(cs[lastI]); }
+    if(!lastHm) return "";
+    var txtW = 5 * fs * 0.62;                 // "12:34" 5글자(고정폭) 폭
+    var gap = 7;
+    var minStep = txtW + gap;
+    var lastCx = padL + (n - 1) * step + step / 2;
+    var lastX = Math.min(lastCx + txtW / 2 + 1, W - 1.5);   // 오른쪽 끝에서 잘리지 않게
+    var lastLeft = lastX - txtW;
+    var ivMin = iv === "3m" ? 3 : iv === "15m" ? 15 : 30;
+    var cands = iv === "3m" ? [15, 30, 60, 120, 180, 240, 360, 720]
+              : [30, 60, 120, 180, 240, 360, 720];
+    var chosen = 0;
+    for(var k = 0; k < cands.length; k++){
+      if((cands[k] / ivMin) * step >= minStep){ chosen = cands[k]; break; }
+    }
+    function collect(clock){
+      var marks = [], labs = [], lastRight = -1e9;
+      for(var i = 0; i < lastI; i++){
+        var h = hmOf(cs[i]);
+        if(!h) continue;
+        if(clock && (h.mins % chosen) !== 0) continue;
+        var cx = padL + i * step + step / 2;
+        if(cx + txtW / 2 + gap > lastLeft) break;
+        var ok = (Math.max(cx - txtW / 2, 1.5) - lastRight >= gap);
+        if(clock || ok) marks.push('<line x1="' + cx.toFixed(1) + '" y1="' + (H - padB) + '" x2="' + cx.toFixed(1) + '" y2="' + (H - padB + 3) + '" stroke="var(--muted)" stroke-width="1" opacity="' + (clock ? (h.mi === 0 ? ".55" : ".3") : ".28") + '"/>');
+        if(!ok) continue;
+        if(cx - txtW / 2 < 1.5){
+          labs.push('<text x="1.5" y="' + (H - 5) + '" text-anchor="start" font-size="' + fs + '" fill="var(--muted)" font-family="JetBrains Mono,monospace">' + h.t + '</text>');
+          lastRight = 1.5 + txtW;
+        }else{
+          labs.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="' + fs + '" fill="var(--muted)" font-family="JetBrains Mono,monospace">' + h.t + '</text>');
+          lastRight = cx + txtW / 2;
+        }
+      }
+      return {marks: marks.join(""), labs: labs.join(""), count: labs.length};
+    }
+    // ① 시각 정렬 눈금(정시·15·30·45분 등)이 화면을 충분히 채우면 그것을 쓰고,
+    //    너무 드물면(장중 시간대 경계·크게 확대/축소) 캔들마다 간격을 보며 더 촘촘히 찍는다
+    var res = chosen ? collect(true) : {marks: "", labs: "", count: 0};
+    var room = Math.max(1, Math.floor((lastLeft - padL) / minStep));
+    if(!chosen || res.count < Math.ceil(room * 0.55)){
+      var alt = collect(false);
+      if(alt.count > res.count) res = alt;
+    }
+    var out = res.marks + res.labs;
+    if(!res.count && lastI > 0){
+      var h0 = hmOf(cs[0]);
+      if(h0) out += '<text x="1.5" y="' + (H - 5) + '" text-anchor="start" font-size="' + fs + '" fill="var(--muted)" font-family="JetBrains Mono,monospace">' + h0.t + '</text>';
+    }
+    // 맨 끝(보고 있는 시점) 봉 — 겹치더라도 반드시 표시
+    out += '<line x1="' + lastCx.toFixed(1) + '" y1="' + (H - padB) + '" x2="' + lastCx.toFixed(1) + '" y2="' + (H - padB + 3) + '" stroke="var(--muted)" stroke-width="1" opacity=".8"/>';
+    out += '<text x="' + lastX.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="end" font-size="' + fs + '" font-weight="700" fill="var(--ink,#111827)" font-family="JetBrains Mono,monospace">' + lastHm.t + '</text>';
+    return out;
+  }
+
   function renderSvg(candles, startOffset) {
     var W = 520, H = 240, padL = 8, padR = 56, padT = 14, padB = 24;
     var volH = 40, priceH = H - padT - padB - volH - 8;
@@ -390,25 +461,7 @@
           lbl + "</text>";
       }).join("");
     } else {
-      /* 분봉: 30분마다 눈금, 정시(00분)에 한국시간 라벨 — 겹치면 건너뛴다 */
-      var tickMarks = "", tickLabs = "", lastLx = -1e9;
-      for (var ci = 0; ci < candles.length; ci++) {
-        var hm = String(candles[ci].d).match(/(\d{2}):(\d{2})$/);
-        if (!hm) continue;
-        var hh = +hm[1], mi = +hm[2];
-        if (mi % 30 !== 0) continue;
-        var cx = padL + ci * step + step / 2, hourMark = (mi === 0);
-        tickMarks += '<line x1="' + cx.toFixed(1) + '" y1="' + (H - padB) + '" x2="' + cx.toFixed(1) +
-          '" y2="' + (H - padB + 3) + '" stroke="var(--muted,#6b7268)" stroke-width="1" opacity="' +
-          (hourMark ? ".55" : ".28") + '"/>';
-        if (hourMark && (cx - lastLx) >= 34 && cx > padL + 8 && cx < W - padR - 6) {
-          tickLabs += '<text x="' + cx.toFixed(1) + '" y="' + (H - 6) +
-            '" text-anchor="middle" font-size="9.5" fill="var(--muted,#6b7268)" font-family="JetBrains Mono,monospace">' +
-            (hh < 10 ? "0" : "") + hh + ":00" + "</text>";
-          lastLx = cx;
-        }
-      }
-      xLabels = tickMarks + tickLabs;
+      xLabels = minuteXLabels(candles, state.iv, step, padL, padB, W, padR, H, 9.5);
     }
 
     el("mBody").innerHTML = '<svg class="m-chart" viewBox="0 0 ' + W + ' ' + H + '" id="candleSvg" role="img" aria-label="캔들 차트">' +
