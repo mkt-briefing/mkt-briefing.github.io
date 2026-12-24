@@ -244,7 +244,6 @@
       </div>
       <button class="m-close" id="mClose" aria-label="닫기">×</button>
     </div>
-    <div class="m-scroll">
     <div class="m-tabs">
       <button class="m-tab active" data-iv="1d">일봉</button>
       <button class="m-tab" data-iv="1w">주봉</button>
@@ -274,11 +273,10 @@
     <div id="mBody"></div>
     <div class="m-links" id="mLinks"></div>
     <p class="m-note" id="mNote"></p>
-    </div>
   </div>
 </div>
 
-<script src="assets/chart.js?v=15"></script>
+<script src="assets/chart.js?v=16"></script>
 <script>
 (function(){
   /*FALLBACK_START*/
@@ -466,7 +464,7 @@
         '<span class="rk">'+(i+1)+'</span>' +
         '<span class="r-main">' +
           '<span class="r-top"><span><span class="nm">'+esc(s.name)+'</span>' +
-            '<span class="code">'+esc(s.code)+'</span>+(s.kki || String(s.reason||"").indexOf("끼 있는")>=0 ? " <span style=\"display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:rgba(239,68,68,.12);color:#dc2626;font-size:11px;font-weight:700\" title=\"최근 6개월 +20%↑ "+(s.surge20||0)+"회 · 상한가 "+(s.limit_up||0)+"회\">🔥 끼</span>" : "")+(s.nok ? " <span style=\"display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:rgba(59,130,246,.14);color:#2563eb;font-size:11px;font-weight:700\" title=\"NXT(넥스트레이드) 매매체결대상 · 거래가능\">NXT</span>" : (s.nxt ? " <span style=\"display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:rgba(148,163,184,.18);color:#64748b;font-size:11px;font-weight:700\">NXT불가</span>" : ""))+'</span>' +
+            '<span class="code">'+esc(s.code)+'</span>'+(s.kki || String(s.reason||"").indexOf("끼 있는")>=0 ? " <span style=\"display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:rgba(239,68,68,.12);color:#dc2626;font-size:11px;font-weight:700\" title=\"최근 6개월 +20%↑ "+(s.surge20||0)+"회 · 상한가 "+(s.limit_up||0)+"회\">🔥 끼</span>" : "")+(s.nok ? " <span style=\"display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:rgba(59,130,246,.14);color:#2563eb;font-size:11px;font-weight:700\" title=\"NXT(넥스트레이드) 매매체결대상 · 거래가능\">NXT</span>" : (s.nxt ? " <span style=\"display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:rgba(148,163,184,.18);color:#64748b;font-size:11px;font-weight:700\">NXT불가</span>" : ""))+'</span>' +
             '<span class="pct '+c+'">'+esc(s.change)+'</span></span>' +
           '<span class="r-sub"><span class="px">'+comma(s.close)+'원</span>' +
             '<span class="mkt">'+esc(s.market||"코스닥")+'</span>' +

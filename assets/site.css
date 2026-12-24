@@ -49,9 +49,9 @@
 .modal-bg{
   position:fixed; inset:0; background:rgba(0,0,0,.55);
   display:none; align-items:flex-end; justify-content:center;
-  z-index:120; padding:74px 10px calc(76px + env(safe-area-inset-bottom));
+  z-index:120; padding:10px;
 }
-@media (min-width:640px){ .modal-bg{align-items:center; padding:24px 12px} }
+@media (min-width:640px){ .modal-bg{align-items:center} }
 .modal-bg.open{display:flex}
 .modal{
   background:var(--card,#fff); color:var(--ink,#111);
@@ -59,11 +59,8 @@
   width:100%; max-width:620px;
   padding:14px 14px calc(16px + env(safe-area-inset-bottom));
   box-shadow:0 22px 54px rgba(0,0,0,.3);
-  display:flex; flex-direction:column; overflow:hidden;
-  max-height:100%; min-height:0;
 }
-.m-scroll{overflow-y:auto; flex:1 1 auto; min-height:0; -webkit-overflow-scrolling:touch}
-.m-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex:0 0 auto}
+.m-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
 .m-title{margin:0; font-size:calc(19.5px * var(--fs,1)); font-weight:800; letter-spacing:-.01em}
 .m-sub{margin:3px 0 0; font-size:calc(15px * var(--fs,1)); color:var(--muted,#6b7268); line-height:1.4}
 .m-close{
@@ -93,11 +90,10 @@
   background:var(--chip,#f2f5ee); font-size:calc(13px * var(--fs,1)); color:var(--muted,#6b7268);
   font-family:"JetBrains Mono",Pretendard,monospace; min-height:32px; line-height:1.5;
 }
-.m-legend{display:flex; flex-wrap:wrap; gap:4px 10px; font-size:calc(13px * var(--fs,1)); color:var(--muted,#6b7268); margin:0 0 4px}
-.m-legend > span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap; flex:0 0 auto}
-.m-legend .sw{width:9px; height:9px; border-radius:2px; display:inline-block; flex:0 0 auto}
-#legSess{flex-wrap:wrap; gap:4px 8px !important}
-#legSess span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap; flex:0 0 auto}
+.m-legend{display:flex; flex-wrap:wrap; gap:10px; font-size:calc(13px * var(--fs,1)); color:var(--muted,#6b7268); margin:0 0 4px}
+.m-legend > span{display:inline-flex; align-items:center; gap:4px}
+.m-legend .sw{width:9px; height:9px; border-radius:2px; display:inline-block}
+#legSess span{display:inline-flex; align-items:center; gap:4px}
 .m-chart{width:100%; height:auto; aspect-ratio:520 / 240; display:block; touch-action:none; margin-top:2px}
 .m-msg{
   padding:36px 12px; text-align:center; font-size:calc(16px * var(--fs,1)); color:var(--muted,#6b7268);
