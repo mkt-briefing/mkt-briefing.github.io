@@ -81,16 +81,30 @@ def main(paths):
             continue
         # 기준일이 적혀 있으면 그날까지만 쓴다 (장중 발행 시 오늘 미완성 봉 제외)
         cutoff = str(data.get("kr_date") or "").strip() or None
+        if cutoff and "/" in cutoff and "-" not in cutoff:
+            # "12/24" → "2026-12-24" (연도는 date 필드 또는 올해)
+            _y = str(data.get("date") or "").split("-")[0] or str(datetime.datetime.now(KST).year)
+            _m, _d = cutoff.split("/")[:2]
+            cutoff = f"{_y}-{int(_m):02d}-{int(_d):02d}"
+        rows = list(data.get("stocks") or [])
+        for th in data.get("themes") or []:
+            rows += [x for x in (th.get("stocks") or []) if isinstance(x, dict)]
         filled = 0
-        for st in data.get("stocks") or []:
+        for st in rows:
             sym = (st.get("symbol") or "").strip()
             if not sym:
                 code = (st.get("code") or "").strip()
                 if re.fullmatch(r"\d{6}", code):
-                    sym = code + ".KQ"
+                    kospi = str(st.get("market") or "") == "코스피"
+                    sym = code + (".KS" if kospi else ".KQ")
                 else:
                     continue
-            cs = closes_from_cache(sym, cutoff) or closes_from_yahoo(sym, cutoff)
+            cs = closes_from_cache(sym, cutoff)
+            if not cs:
+                alt = sym[:-3] + (".KQ" if sym.endswith(".KS") else ".KS")
+                cs = closes_from_cache(alt, cutoff)
+            if not cs:
+                cs = closes_from_yahoo(sym, cutoff)
             if cs:
                 st["spark"] = cs
                 filled += 1
@@ -98,7 +112,7 @@ def main(paths):
             json.dump(data, f, ensure_ascii=False, indent=2)
             f.write("\n")
         total_fill += filled
-        print(f"스파크 {filled}/{len(data.get('stocks') or [])}종목 · {path}")
+        print(f"스파크 {filled}/{len(rows)}종목 · {path}")
     return 0 if total_fill else 1
 
 

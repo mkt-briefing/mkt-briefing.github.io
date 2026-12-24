@@ -218,7 +218,7 @@
 
     function cats() { return cfg.cats || []; }
     function byDay(d) {
-      return (state.data.events || []).filter(function (e) { return Number(e.day) === Number(d); });
+      return (state.data.events || []).filter(function (e) { return !e.date && Number(e.day) === Number(d); });
     }
 
     function legendHtml() {
@@ -346,11 +346,15 @@
     }
 
     function renderList() {
-      var M = state.data.month;
+      var M = state.data.month, Y = state.data.year;
       var items = (state.data.events || []).filter(function (e) {
+        if (e.date) return false;
         if (state.selected !== null && Number(e.day) !== state.selected) return false;
         if (state.cat !== "all" && e.cat !== state.cat) return false;
         return true;
+      });
+      var nextItems = (state.data.events || []).filter(function (e) {
+        return e.date && (state.cat === "all" || e.cat === state.cat);
       });
 
       if (state.selected !== null) {
@@ -358,11 +362,11 @@
         $("listTitle").textContent = M + "월 " + state.selected + "일(" + DOW[dow] + ") 일정";
         $("clearBtn").style.display = "inline-block";
       } else {
-        $("listTitle").textContent = M + "월 주요 일정 (" + items.length + "건)";
+        $("listTitle").textContent = M + "월 주요 일정 (" + items.length + "건" + (nextItems.length ? " + 다음 달 " + nextItems.length + "건" : "") + ")";
         $("clearBtn").style.display = "none";
       }
 
-      if (!items.length) {
+      if (!items.length && !nextItems.length) {
         $("calList").innerHTML = '<p class="empty-msg">선택한 날짜·분류에 예정된 주요 일정이 없어요.</p>';
         return;
       }
@@ -377,6 +381,19 @@
         html += companiesHtml(e.companies);
         html += "</div></div>";
       });
+      if (nextItems.length) {
+        html += '<div class="ev" style="border-top:0;padding-top:14px"><div class="ev-body"><div class="ev-title" style="color:var(--muted);font-size:13px">다음 달 예정 (' + esc(nextItems[0].year) + "년 " + esc(nextItems[0].month) + "월)</div></div></div>";
+        nextItems.forEach(function (e) {
+          html += '<div class="ev"><span class="ev-badge cat-' + esc(e.cat) + '">' + esc(e.catLabel || "") + "</span>";
+          html += '<div class="ev-body"><div class="ev-title">' + esc(e.title) + "</div>";
+          html += '<div class="ev-meta">' + esc(e.year) + "/" + esc(e.month) + "/" + esc(e.day) + (e.wd ? "(" + esc(e.wd) + ")" : "") + (e.time ? " · " + esc(e.time) : "") + "</div>";
+          if (e.note) html += '<div class="ev-note">' + esc(e.note) + "</div>";
+          if (e.impact) html += '<span class="ev-impact">관련 업종 · ' + esc(e.impact) + "</span>";
+          html += stocksHtml(e.stocks);
+          html += companiesHtml(e.companies);
+          html += "</div></div>";
+        });
+      }
       $("calList").innerHTML = html;
     }
 
