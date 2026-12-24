@@ -5,7 +5,7 @@
  * 발행할 때 tools/fetch_charts.py 가 만들어 둔 같은 도메인의 정적 시세
  * (data/charts/index.json → data/charts/{SYMBOL}_{interval}.json)를 읽어 그립니다.
  *
- * - 일봉 / 3분봉 / 15분봉 / 30분봉, 한국시간 표시
+ * - 일봉 / 주봉 / 월봉 / 3분봉 / 15분봉 / 30분봉, 한국시간 표시
  * - 야간장(하늘색)·프리장(연한 노랑)·애프터장(연한 보라) 배경 음영, 일별 세로선, 야간/프리/애프터 범례
  * - 일봉은 전일 대비, 분봉은 야간장·프리장·정규장·애프터 등락률
  * - 십자 추적(버튼 또는 0.22초 길게 누르기), 드래그 이동, 핀치·휠·＋/－ 확대축소, 최근
@@ -16,7 +16,8 @@
 (function () {
   "use strict";
 
-  var IVLABEL = { "1d": "일봉", "3m": "3분봉", "15m": "15분봉", "30m": "30분봉" };
+  var IVLABEL = { "1d": "일봉", "1w": "주봉", "1mo": "월봉", "3m": "3분봉", "15m": "15분봉", "30m": "30분봉" };
+  function isDayLike(iv) { return iv === "1d" || iv === "1w" || iv === "1mo"; }
   var state = {
     ticker: "", name: "", iv: "1d",
     indexData: null, indexAt: 0, indexPromise: null,
@@ -116,6 +117,8 @@
 
   function ivLabel() {
     if (state.iv === "1d") return "일봉";
+    if (state.iv === "1w") return "주봉";
+    if (state.iv === "1mo") return "월봉";
     var kr = ((state.meta && state.meta.currency) || "USD") !== "USD";
     return (state.iv.replace("m", "") + "분봉") + (kr ? "" : " (야간·프리·애프터 포함)");
   }
@@ -136,10 +139,11 @@
   function sessionText(cs) {
     var last = cs[cs.length - 1];
     var out = "";
-    if (state.iv === "1d") {
+    if (isDayLike(state.iv)) {
       if (cs.length >= 2 && cs[cs.length - 2].c) {
         var dp = ((last.c - cs[cs.length - 2].c) / cs[cs.length - 2].c) * 100;
-        out = " · 전일 대비 " + fmtPct(dp);
+        var dbase = state.iv === "1w" ? "전주" : state.iv === "1mo" ? "전월" : "전일";
+        out = " · " + dbase + " 대비 " + fmtPct(dp);
       }
       return out;
     }
@@ -301,7 +305,7 @@
     if (legSess) {
       var hasSess = false;
       for (i = 0; i < candles.length; i++) { if (candles[i].s !== "reg") { hasSess = true; break; } }
-      legSess.style.display = (state.iv === "1d" || !hasSess) ? "none" : "inline-flex";
+      legSess.style.display = (isDayLike(state.iv) || !hasSess) ? "none" : "inline-flex";
     }
 
     var grid = "", bars = "", ma5 = [], ma10 = [], ma20 = [], ma60 = [], ma120 = [], ma300 = [], dayLines = "", sessBg = "", prevDay = "";
@@ -327,7 +331,7 @@
       var x = padL + idx * step + step / 2;
       var up = c.c >= c.o;
       var col = up ? "#e03e36" : "#2563eb";
-      if (state.iv !== "1d") {
+      if (!isDayLike(state.iv)) {
         if (c.s === "night") {
         sessBg += '<rect x="' + (padL + idx * step).toFixed(1) + '" y="' + padT + '" width="' +
           step.toFixed(2) + '" height="' + (H - padT - padB) + '" fill="rgba(14,165,233,0.10)"/>';
@@ -373,7 +377,7 @@
     });
 
     var xLabels = "";
-    if (state.iv === "1d") {
+    if (isDayLike(state.iv)) {
       xLabels = [0, Math.floor(candles.length / 2), candles.length - 1].map(function (idx) {
         var x = padL + idx * step + step / 2;
         var lbl = candles[idx].d.slice(5);
@@ -443,9 +447,9 @@
       crossTag.setAttribute("y", (cy + 3).toFixed(1));
       crossTag.textContent = txt;
       crossTag.setAttribute("visibility", "visible");
-      var st = state.iv !== "1d" ? (c.s === "night" ? "[야간] " : c.s === "pre" ? "[프리] " : c.s === "post" ? "[애프터] " : "[정규] ") : "";
+      var st = !isDayLike(state.iv) ? (c.s === "night" ? "[야간] " : c.s === "pre" ? "[프리] " : c.s === "post" ? "[애프터] " : "[정규] ") : "";
       ohlcEl.textContent = st + c.d + " | 시 " + fmtP(c.o) + " · 고 " + fmtP(c.h) +
-        " · 저 " + fmtP(c.l) + " · 종 " + fmtP(c.c) + (state.iv === "1d" ? "" : " " + currency);
+        " · 저 " + fmtP(c.l) + " · 종 " + fmtP(c.c) + (isDayLike(state.iv) ? "" : " " + currency);
     }
 
     var dragging = false, moved = false, tracking = false, holdTimer = null,

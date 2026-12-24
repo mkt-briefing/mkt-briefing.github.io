@@ -26,11 +26,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 OUT_DIR = os.path.join(DATA_DIR, "charts")
 
-INTERVALS = ("1d", "30m", "15m", "3m")
+INTERVALS = ("1d", "1w", "1mo", "30m", "15m", "3m")
 
 # 미니앱(briefing/app.py)과 동일: (range, yahoo interval, includePrePost, ttl, 시간 포맷, 최대 봉 수)
 INTERVAL_CFG = {
     "1d": ("2y", "1d", "false", 900, "%Y-%m-%d", 520),
+    "1w": ("10y", "1wk", "false", 3600, "%Y-%m-%d", 200),
+    "1mo": ("20y", "1mo", "false", 3600, "%Y-%m-%d", 120),
     "30m": ("1mo", "30m", "true", 180, "%m-%d %H:%M", 240),
     "15m": ("5d", "15m", "true", 120, "%m-%d %H:%M", 240),
     "3m": ("2d", "1m", "true", 60, "%m-%d %H:%M", 240),
@@ -228,8 +230,15 @@ def fetch_yahoo_candles(sym, interval):
             if bar_day < today_kst or (bar_day == today_kst and kr_closed_today):
                 o, h, l, day_close = day_bar_from_intraday(sym, bar_day) or (meta_price, meta_price, meta_price, meta_price)
                 c = c if c is not None else day_close
-        if None in (o, h, l, c) or not o or not h or not l:
+        if c is None:
             continue
+        # ^TNX 같은 금리 지수는 주봉·월봉 마지막 봉의 시·고·저를 0으로 보낸다 — 종가로 채운다
+        if not o:
+            o = c
+        if not h:
+            h = c
+        if not l:
+            l = c
         raw_bars.append((
             int(ts), float(o), float(h), float(l), float(c),
             int(vols[i]) if i < len(vols) and vols[i] else 0,
@@ -253,7 +262,7 @@ def fetch_yahoo_candles(sym, interval):
     for ts, o, h, l, c, v in raw_bars[-limit:]:
         dt = datetime.datetime.fromtimestamp(ts, tz=KST).strftime(fmt)
         sess = "reg"
-        if interval != "1d" and currency == "USD":
+        if interval in ("3m", "15m", "30m") and currency == "USD":
             sess = classify_session(ts, overnight)
         candles.append({
             "d": dt,
