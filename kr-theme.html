@@ -73,7 +73,7 @@
   .krtab .kt-medal{font-size:1.05em; line-height:1}
   .krtab .kt-pct{margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:calc(11.5px * var(--fs,1)); font-weight:700}
   .krtab .kt-pct.up{color:var(--up)} .krtab .kt-pct.down{color:var(--down)} .krtab .kt-pct.flat{color:var(--muted)}
-  .krtab .kt-name{display:block; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:calc(13px * var(--fs,1)); font-weight:800; letter-spacing:-.01em}
+  .krtab .kt-name{display:-webkit-box; width:100%; overflow:hidden; white-space:normal; word-break:keep-all; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.22; font-size:calc(12.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em}
   .krtab.on{background:var(--board); color:var(--board-ink); border-color:var(--board)}
   .krtab.on .kt-top{color:var(--board-muted)}
   .krtab.on .kt-pct.up{color:#ff9c9c} .krtab.on .kt-pct.down{color:#8dbcff} .krtab.on .kt-pct.flat{color:var(--board-muted)}
