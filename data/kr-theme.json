@@ -57,7 +57,12 @@
         9730.0,
         9900.0
       ],
-      "kki": true
+      "kki": true,
+      "nxt": true,
+      "nok": true,
+      "nwhy": "",
+      "surge20": 1,
+      "limit_up": 1
     },
     {
       "code": "035420",
@@ -93,7 +98,12 @@
         154900.0,
         157400.0
       ],
-      "kki": false
+      "kki": false,
+      "nxt": true,
+      "nok": true,
+      "nwhy": "",
+      "surge20": 0,
+      "limit_up": 0
     },
     {
       "code": "035720",
@@ -129,7 +139,12 @@
         30350.0,
         30700.0
       ],
-      "kki": false
+      "kki": false,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 0,
+      "limit_up": 0
     },
     {
       "code": "041020",
@@ -165,7 +180,12 @@
         3075.0,
         3105.0
       ],
-      "kki": false
+      "kki": false,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 1,
+      "limit_up": 0
     },
     {
       "code": "466410",
@@ -201,7 +221,12 @@
         8030.0,
         7960.0
       ],
-      "kki": false
+      "kki": false,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 0,
+      "limit_up": 0
     },
     {
       "code": "402030",
@@ -237,7 +262,12 @@
         15080.0,
         14900.0
       ],
-      "kki": true
+      "kki": true,
+      "nxt": true,
+      "nok": true,
+      "nwhy": "",
+      "surge20": 3,
+      "limit_up": 1
     },
     {
       "code": "304100",
@@ -273,7 +303,12 @@
         16220.0,
         16020.0
       ],
-      "kki": false
+      "kki": true,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 2,
+      "limit_up": 1
     },
     {
       "code": "377480",
@@ -309,7 +344,12 @@
         10500.0,
         10280.0
       ],
-      "kki": false
+      "kki": false,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 0,
+      "limit_up": 0
     },
     {
       "code": "108860",
@@ -345,7 +385,12 @@
         8880.0,
         8640.0
       ],
-      "kki": false
+      "kki": false,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 1,
+      "limit_up": 0
     },
     {
       "code": "096250",
@@ -381,7 +426,12 @@
         8270.0,
         8040.0
       ],
-      "kki": false
+      "kki": false,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 0,
+      "limit_up": 0
     },
     {
       "code": "030520",
@@ -417,7 +467,12 @@
         21250.0,
         20650.0
       ],
-      "kki": false
+      "kki": false,
+      "nxt": true,
+      "nok": true,
+      "nwhy": "",
+      "surge20": 1,
+      "limit_up": 0
     },
     {
       "code": "463020",
@@ -453,7 +508,12 @@
         5500.0,
         5340.0
       ],
-      "kki": false
+      "kki": true,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 1,
+      "limit_up": 1
     },
     {
       "code": "054920",
@@ -489,7 +549,12 @@
         8210.0,
         7840.0
       ],
-      "kki": true
+      "kki": true,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 4,
+      "limit_up": 3
     },
     {
       "code": "047560",
@@ -525,7 +590,12 @@
         8990.0,
         8580.0
       ],
-      "kki": false
+      "kki": false,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 1,
+      "limit_up": 0
     },
     {
       "code": "150900",
@@ -561,7 +631,12 @@
         12690.0,
         11790.0
       ],
-      "kki": true
+      "kki": true,
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 3,
+      "limit_up": 1
     }
   ],
   "why": [

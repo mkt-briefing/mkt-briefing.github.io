@@ -137,6 +137,47 @@ def _backfill_kr_pb_types(obj):
     return True
 
 
+KRBA_DATA = ROOT.parent / ".mini-apps" / "fa4c7f93-f73f-4093-8888-0b43e954175d"
+THEME_NAME_ALIAS = {"🪙 금·은·구리 · 전략원자재": "🪙 구리 · 금은 · 전략원자재"}
+
+
+def _normalize_theme_names(obj):
+    """RADAR_THEMES 20개 테마명과 어긋난 표기(글자 순서 등)를 정본 이름으로 맞춘다(2026-12-25)."""
+    changed = False
+    for t in obj.get("themes") or []:
+        nm = str(t.get("name") or "")
+        if nm in THEME_NAME_ALIAS:
+            t["name"] = THEME_NAME_ALIAS[nm]
+            changed = True
+    return changed
+
+
+def _backfill_kr_badges(obj):
+    """국내 관련주(kr_cards)·국내 선취매 픽(insight_picks)에 NXT·🔥 끼 배지를 공통 모듈 기준으로 채운다(2026-12-25).
+
+    · nxt/nok/nwhy = 넥스트레이드 매매체결대상 목록(tools/kr_badges.py, 다른 앱과 같은 기준)
+    · kki/surge20/limit_up = 최근 6개월(+120거래일) 네이버 일봉 +20%↑ 2회 또는 상한가 +29%↑ 1회
+    """
+    try:
+        sys.path.insert(0, str(ROOT.parent / "tools"))
+        import kr_badges
+        dd = str(KRBA_DATA) if KRBA_DATA.exists() else str(ROOT.parent / "premarket")
+        cards = [c for t in (obj.get("themes") or []) for c in (t.get("kr_cards") or [])]
+        picks = [x for x in (obj.get("insight_picks") or []) if isinstance(x, dict)]
+        codes = [c.get("code") for c in cards if isinstance(c, dict)] + [x.get("code") for x in picks]
+        nxt = kr_badges.fetch_nxt(dd)
+        nxt_stocks = nxt.get("stocks") or {}
+        km = kr_badges.kki_map(codes, dd)
+        for row in cards + picks:
+            if isinstance(row, dict):
+                kr_badges.apply_nxt(row, nxt_stocks)
+                kr_badges.apply_kki(row, km)
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"kr_badges(NXT·끼) 보강 실패(무시): {e}", file=sys.stderr)
+        return False
+
+
 def build_insight_scorecard(obj=None):
     """최근 프리마켓 적중률 배지 — stock-reviews/premarket-snapshots/*.json 의 outcome 을 읽어 집계(2026-12-24 추가).
 
@@ -265,6 +306,17 @@ def main():
             print(f"적중률 성적표: {sc.get('label')}")
     except Exception as e:  # noqa: BLE001
         print(f"적중률 성적표 계산 실패(무시): {e}", file=sys.stderr)
+    # 테마명 정본 통일 + 국내 관련주·선취매 픽 NXT·🔥 끼 배지(공통 모듈 단일 기준, 2026-12-25).
+    try:
+        changed_badge = False
+        if _normalize_theme_names(obj):
+            changed_badge = True
+        if _backfill_kr_badges(obj):
+            changed_badge = True
+        if changed_badge:
+            data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"테마명·배지 동기화 실패(무시): {e}", file=sys.stderr)
     # 눌림 5일/20일 구분(pb_type) 자동 보강 — 미국 pullback 종목 + 국내 kr_cards(2026-12-24).
     try:
         changed_pb = _backfill_us_pb_types(obj)

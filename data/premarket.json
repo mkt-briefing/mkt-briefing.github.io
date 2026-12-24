@@ -318,7 +318,12 @@
             104900.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "006800",
@@ -352,7 +357,12 @@
             26450.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "039490",
@@ -386,7 +396,12 @@
             256000.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "158430",
@@ -420,7 +435,12 @@
             8160.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 5,
+          "limit_up": 2
         },
         {
           "code": "294570",
@@ -454,7 +474,12 @@
             31550.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 1
         },
         {
           "code": "003530",
@@ -488,7 +513,12 @@
             3785.0
           ],
           "kki": false,
-          "pb_type": "20"
+          "pb_type": "20",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "163730",
@@ -522,7 +552,12 @@
             9900.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "060250",
@@ -556,7 +591,12 @@
             14870.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "041190",
@@ -590,7 +630,12 @@
             4150.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "112040",
@@ -624,7 +669,12 @@
             16610.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "063080",
@@ -658,7 +708,12 @@
             8850.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "042510",
@@ -691,8 +746,13 @@
             28150.0,
             28100.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "241520",
@@ -726,7 +786,12 @@
             7480.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "094480",
@@ -760,7 +825,12 @@
             5250.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "377300",
@@ -794,7 +864,12 @@
             32850.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "063170",
@@ -828,7 +903,12 @@
             4630.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "064260",
@@ -862,7 +942,12 @@
             3975.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "036090",
@@ -896,7 +981,12 @@
             1022.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "052400",
@@ -930,7 +1020,12 @@
             30700.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "049470",
@@ -963,8 +1058,13 @@
             1720.0,
             1668.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 4,
+          "limit_up": 2
         },
         {
           "code": "053580",
@@ -998,7 +1098,12 @@
             8490.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "199480",
@@ -1032,7 +1137,12 @@
             3960.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "377030",
@@ -1066,7 +1176,12 @@
             1495.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 2
         },
         {
           "code": "053300",
@@ -1100,7 +1215,12 @@
             9950.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "057680",
@@ -1134,7 +1254,12 @@
             1460.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "054920",
@@ -1168,7 +1293,12 @@
             7200.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 4,
+          "limit_up": 3
         }
       ],
       "kr": [
@@ -1602,7 +1732,12 @@
             104900.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "017670",
@@ -1636,7 +1771,12 @@
             76100.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "402340",
@@ -1669,8 +1809,13 @@
             698000.0,
             711000.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "158430",
@@ -1704,7 +1849,12 @@
             8160.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 5,
+          "limit_up": 2
         },
         {
           "code": "192250",
@@ -1738,7 +1888,12 @@
             11940.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "030200",
@@ -1772,7 +1927,12 @@
             47700.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "368770",
@@ -1806,7 +1966,12 @@
             12210.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "032640",
@@ -1840,7 +2005,12 @@
             15020.0
           ],
           "kki": false,
-          "pb_type": "20"
+          "pb_type": "20",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "208710",
@@ -1873,8 +2043,13 @@
             2090.0,
             2100.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "042510",
@@ -1907,8 +2082,13 @@
             28150.0,
             28100.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "046970",
@@ -1941,8 +2121,13 @@
             7110.0,
             6960.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "203650",
@@ -1976,7 +2161,12 @@
             3705.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 1
         },
         {
           "code": "321370",
@@ -2009,8 +2199,13 @@
             1274.0,
             1245.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "131760",
@@ -2044,7 +2239,12 @@
             1001.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 3
         },
         {
           "code": "062970",
@@ -2078,7 +2278,12 @@
             2360.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 4,
+          "limit_up": 4
         },
         {
           "code": "232830",
@@ -2112,7 +2317,12 @@
             3060.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 3
         },
         {
           "code": "115500",
@@ -2146,7 +2356,12 @@
             12870.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "115440",
@@ -2180,7 +2395,12 @@
             13790.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 1
         },
         {
           "code": "066310",
@@ -2214,7 +2434,12 @@
             8010.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "053300",
@@ -2248,7 +2473,12 @@
             9950.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "356680",
@@ -2282,7 +2512,12 @@
             27550.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 4,
+          "limit_up": 3
         },
         {
           "code": "056360",
@@ -2316,7 +2551,12 @@
             8430.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "054920",
@@ -2350,7 +2590,12 @@
             7200.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 4,
+          "limit_up": 3
         },
         {
           "code": "456010",
@@ -2384,7 +2629,12 @@
             31750.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 2
         }
       ],
       "kr": [
@@ -2464,7 +2714,7 @@
     },
     {
       "id": "precious-metals",
-      "name": "🪙 금·은·구리 · 전략원자재",
+      "name": "🪙 구리 · 금은 · 전략원자재",
       "badge": "💎 20일 눌림 4/5 · 금·은·구리 하드자산",
       "catalyst": "근원 PCE 3.4% 고착·10년물 5%대에도 금 +1.35%($3,667)·은 +2.28%($42.76)·구리 +0.71% — 하드자산 수요",
       "stocks": [
@@ -2770,8 +3020,13 @@
             11030.0,
             11260.0
           ],
-          "kki": false,
-          "pb_type": "5"
+          "kki": true,
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "060480",
@@ -2805,7 +3060,12 @@
             984.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "006260",
@@ -2839,7 +3099,12 @@
             237000.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "147830",
@@ -2873,7 +3138,12 @@
             6290.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "267260",
@@ -2907,7 +3177,12 @@
             552000.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "017510",
@@ -2941,7 +3216,12 @@
             6230.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "012800",
@@ -2975,7 +3255,12 @@
             971.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "103140",
@@ -3009,7 +3294,12 @@
             55200.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "103590",
@@ -3043,7 +3333,12 @@
             62400.0
           ],
           "kki": false,
-          "pb_type": "20"
+          "pb_type": "20",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "010120",
@@ -3077,7 +3372,12 @@
             155900.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "021050",
@@ -3111,7 +3411,12 @@
             998.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "124500",
@@ -3145,7 +3450,12 @@
             20700.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "217590",
@@ -3179,7 +3489,12 @@
             8990.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "024840",
@@ -3213,7 +3528,12 @@
             4285.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 1
         },
         {
           "code": "000500",
@@ -3246,8 +3566,13 @@
             229500.0,
             226500.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 0
         },
         {
           "code": "025820",
@@ -3281,7 +3606,12 @@
             3415.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "037950",
@@ -3315,7 +3645,12 @@
             3200.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "298040",
@@ -3349,7 +3684,12 @@
             2191000.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "020150",
@@ -3383,7 +3723,12 @@
             44500.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "001440",
@@ -3417,7 +3762,12 @@
             20800.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "015860",
@@ -3451,7 +3801,12 @@
             7310.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "033100",
@@ -3485,7 +3840,12 @@
             38400.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "000670",
@@ -3518,8 +3878,13 @@
             31600.0,
             30850.0
           ],
-          "kki": false,
-          "pb_type": "5"
+          "kki": true,
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "010130",
@@ -3553,7 +3918,12 @@
             981000.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "229640",
@@ -3587,7 +3957,12 @@
             44600.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         }
       ],
       "kr": [
@@ -4066,7 +4441,12 @@
             75000.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 4,
+          "limit_up": 2
         },
         {
           "code": "067920",
@@ -4100,7 +4480,12 @@
             13150.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "170790",
@@ -4134,7 +4519,12 @@
             25150.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "150900",
@@ -4168,7 +4558,12 @@
             12540.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 1
         },
         {
           "code": "290270",
@@ -4202,7 +4597,12 @@
             4850.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 1
         },
         {
           "code": "236200",
@@ -4236,7 +4636,12 @@
             71600.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "411080",
@@ -4270,7 +4675,12 @@
             8320.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 4,
+          "limit_up": 4
         },
         {
           "code": "0091L0",
@@ -4294,7 +4704,12 @@
             100300.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "136540",
@@ -4328,7 +4743,12 @@
             27100.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 2
         },
         {
           "code": "434480",
@@ -4362,7 +4782,12 @@
             3485.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "331740",
@@ -4396,7 +4821,12 @@
             8300.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "402340",
@@ -4429,8 +4859,13 @@
             698000.0,
             711000.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "158430",
@@ -4464,7 +4899,12 @@
             8160.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 5,
+          "limit_up": 2
         },
         {
           "code": "258790",
@@ -4498,7 +4938,12 @@
             7350.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "047560",
@@ -4532,7 +4977,12 @@
             8630.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "192250",
@@ -4566,7 +5016,12 @@
             11940.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "298830",
@@ -4600,7 +5055,12 @@
             5080.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "053800",
@@ -4634,7 +5094,12 @@
             357000.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 4,
+          "limit_up": 2
         },
         {
           "code": "0015S0",
@@ -4668,7 +5133,12 @@
             10460.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "042510",
@@ -4701,8 +5171,13 @@
             28150.0,
             28100.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "203650",
@@ -4736,7 +5211,12 @@
             3705.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 1
         },
         {
           "code": "208350",
@@ -4770,7 +5250,12 @@
             3795.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "053300",
@@ -4804,7 +5289,12 @@
             9950.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "356680",
@@ -4838,7 +5328,12 @@
             27550.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 4,
+          "limit_up": 3
         },
         {
           "code": "456010",
@@ -4872,7 +5367,12 @@
             31750.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 2
         }
       ],
       "kr": [
@@ -5323,7 +5823,12 @@
             104900.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "079940",
@@ -5356,8 +5861,13 @@
             48750.0,
             49000.0
           ],
-          "kki": false,
-          "pb_type": "20"
+          "kki": true,
+          "pb_type": "20",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "018260",
@@ -5391,7 +5901,12 @@
             305000.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "035420",
@@ -5425,7 +5940,12 @@
             158700.0
           ],
           "kki": false,
-          "pb_type": "20"
+          "pb_type": "20",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "035720",
@@ -5459,7 +5979,12 @@
             30950.0
           ],
           "kki": false,
-          "pb_type": "20"
+          "pb_type": "20",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "030200",
@@ -5493,7 +6018,12 @@
             47700.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "032640",
@@ -5527,7 +6057,12 @@
             15020.0
           ],
           "kki": false,
-          "pb_type": "20"
+          "pb_type": "20",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "0158S0",
@@ -5561,7 +6096,12 @@
             51600.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "304100",
@@ -5594,8 +6134,13 @@
             16020.0,
             16110.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "402030",
@@ -5629,7 +6174,12 @@
             14970.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 3,
+          "limit_up": 1
         },
         {
           "code": "030520",
@@ -5663,7 +6213,12 @@
             20850.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         }
       ],
       "kr": [
@@ -6056,8 +6611,13 @@
             27700.0,
             28600.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "069540",
@@ -6091,7 +6651,12 @@
             3250.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 5,
+          "limit_up": 3
         },
         {
           "code": "010170",
@@ -6125,7 +6690,12 @@
             13680.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "056360",
@@ -6159,7 +6729,12 @@
             8430.0
           ],
           "kki": true,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "251370",
@@ -6193,7 +6768,12 @@
             7440.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "009150",
@@ -6226,8 +6806,13 @@
             936000.0,
             933000.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "353200",
@@ -6260,8 +6845,13 @@
             80000.0,
             79100.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "222800",
@@ -6294,8 +6884,13 @@
             101800.0,
             100400.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "007660",
@@ -6328,8 +6923,13 @@
             74700.0,
             73800.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "031820",
@@ -6363,7 +6963,12 @@
             6240.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "0147B0",
@@ -6397,7 +7002,12 @@
             17600.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "093320",
@@ -6431,7 +7041,12 @@
             176700.0
           ],
           "kki": true,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         }
       ],
       "kr": [
@@ -6949,8 +7564,13 @@
             154700.0,
             157800.0
           ],
-          "kki": false,
-          "pb_type": "5"
+          "kki": true,
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "036540",
@@ -6984,7 +7604,12 @@
             9390.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "131290",
@@ -7017,8 +7642,13 @@
             158100.0,
             161900.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": false,
+          "nwhy": "투자경고/위험",
+          "surge20": 3,
+          "limit_up": 1
         },
         {
           "code": "005930",
@@ -7052,7 +7682,12 @@
             183800.0
           ],
           "kki": false,
-          "pb_type": "20"
+          "pb_type": "20",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "440110",
@@ -7085,8 +7720,13 @@
             34150.0,
             34300.0
           ],
-          "kki": false,
-          "pb_type": "5"
+          "kki": true,
+          "pb_type": "5",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "104830",
@@ -7120,7 +7760,12 @@
             31600.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "033640",
@@ -7154,7 +7799,12 @@
             18450.0
           ],
           "kki": false,
-          "pb_type": "20"
+          "pb_type": "20",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "086390",
@@ -7188,7 +7838,12 @@
             11280.0
           ],
           "kki": false,
-          "pb_type": "5"
+          "pb_type": "5",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "036930",
@@ -7222,7 +7877,12 @@
             141300.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "009150",
@@ -7255,8 +7915,13 @@
             936000.0,
             933000.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "005290",
@@ -7290,7 +7955,12 @@
             33750.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "357780",
@@ -7324,7 +7994,12 @@
             231500.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "000660",
@@ -7357,8 +8032,13 @@
             1187000.0,
             1176000.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "353200",
@@ -7391,8 +8071,13 @@
             80000.0,
             79100.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "074600",
@@ -7426,7 +8111,12 @@
             23950.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "014680",
@@ -7460,7 +8150,12 @@
             182800.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "000990",
@@ -7494,7 +8189,12 @@
             75700.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "403870",
@@ -7528,7 +8228,12 @@
             41950.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "222800",
@@ -7561,8 +8266,13 @@
             101800.0,
             100400.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 1
         },
         {
           "code": "039030",
@@ -7596,7 +8306,12 @@
             294500.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "007660",
@@ -7629,8 +8344,13 @@
             74700.0,
             73800.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "240810",
@@ -7663,8 +8383,13 @@
             70600.0,
             69800.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "067310",
@@ -7698,7 +8423,12 @@
             22900.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "064290",
@@ -7732,7 +8462,12 @@
             39300.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "058470",
@@ -7766,7 +8501,12 @@
             52300.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 0,
+          "limit_up": 0
         },
         {
           "code": "095340",
@@ -7800,7 +8540,12 @@
             109500.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "489790",
@@ -7834,7 +8579,12 @@
             44400.0
           ],
           "kki": false,
-          "pb_type": ""
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 1,
+          "limit_up": 0
         },
         {
           "code": "003160",
@@ -7867,8 +8617,13 @@
             30250.0,
             29600.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 0
         },
         {
           "code": "089030",
@@ -7901,8 +8656,13 @@
             31850.0,
             30950.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": false,
+          "nok": false,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         },
         {
           "code": "042700",
@@ -7935,8 +8695,13 @@
             168700.0,
             164500.0
           ],
-          "kki": false,
-          "pb_type": ""
+          "kki": true,
+          "pb_type": "",
+          "nxt": true,
+          "nok": true,
+          "nwhy": "",
+          "surge20": 2,
+          "limit_up": 1
         }
       ],
       "kr": [
@@ -8014,8 +8779,8 @@
   ],
   "insight": "🥇 **1순위: 🛡️ 사이버보안**\n• 12/23 미 테마 +1.6%로 10종목 전원 상승(20일 +29.5%·60일 +29.2%)에 이어 오늘 프리마켓도 크라우드스트라이크(+1.22%)·팔로알토(+0.92%)·센티널원(+0.79%)·포티넷(+0.74%)·클라우드플레어(+0.39%)·지스케일러(+0.17%)로 전 종목 상승 중입니다. AI·양자 위협에 대응한 양자내성암호(PQC) 전환 압박(미 하원 48개 금융기관 서한, NSA의 전환 권고)이 섹터 재료로 계속 붙습니다.\n• 오늘 국내에서 가장 강했던 테마도 사이버보안입니다: 지니언스 +13.98%·이글루 +10.52%·파이오링크 +8.41%·샌즈랩 +4.90%·엔키화이트햇 +3.52%·윈스테크넷 +3.44%. 미 프리마켓과 국내 수급이 같은 방향으로 붙는 한·미 동시 순환매 자리입니다. 다만 오늘 급등한 보안 중소형주 상당수가 투자경고·과열예고(지니언스·파이오링크 투자경고, 엔키화이트햇·윈스테크넷 예고)라 **경보 없는 이글루·안랩·라온시큐어·케이사인·모니터랩** 위주로 봐야 합니다.\n• 차트: CRWD·PANW·S·NET·ZS·OKTA는 5일선 눌림 자리(거래량 감소), FTNT는 5일선 위 — 눌림 반등과 추세 지속이 겹칩니다.\n\n🥈 **2순위: ₿ 암호화폐 · 핀테크**\n• 오늘 프리마켓 가중 1위: 스트래티지 +3.45%·코인베이스 +2.89%·로빈후드 +2.30%·라이엇 +0.95%. Anthropic이 공개한 AI 작성 양자내성 암호 연구와 미 하원의 PQC 서한 이후 비트코인이 $48,000을 돌파(+2.2%, 4시간 약 $3.4억 숏 청산)하고 이더리움(+3.4%)까지 동반 상승한 영향입니다. 스트래티지는 12/14~20일 1,500 BTC를 추가 매입(총 855,000개)했다고 공시했습니다.\n• 국내 가상화폐 테마는 오늘 -0.2%로 소외(우리기술투자 +0.36%·한화투자증권 +1.47%·핑거 +1.33%) — 미 프리마켓과의 온도차가 커서 20시 전 눌림 자리에서 반사 수혜를 노려볼 만합니다. 단 12/25(ET) 약 $120억 비트코인 옵션 동시 만기와 연말 얇은 유동성은 양방향 변동성 위험입니다.\n\n🔄 **자금 흐름 & 경계**\n• **어디서 빠져 어디로**: 미·중이 쿠알라룸푸르 합의 이행을 2027-07-10까지 6개월 연장(중국의 희토류 수출통제 중단 유지)하자, 전일 +14% 급등했던 희토류가 프리마켓에서 무너지고 있습니다(USAR -8.93%·MP -5.16%·UAMY -6.30%, 테마 -6.31%). 오늘 국내 희토류도 LS에코에너지 -13.13%·유니온머티리얼 -15.74%·유니온 -17.73%로 급락 — 이 차익실현 자금이 규제 리스크가 걷힌 보안·핀테크·클라우드로 옮겨붙는 전형적인 순환매입니다.\n• **반도체는 관망**: 마이크론 -0.55%·샌디스크 -0.78%·SK하이닉스 ADR -1.29%·엔비디아 -0.26%로 메모리·AI칩이 프리마켓에서 약합니다. 오늘 국내도 삼성전자 +1.66% vs SK하이닉스 -0.08%로 엇갈렸고 종가배팅 점수는 SK하이닉스 31점(관망)·삼성전자 70점(조건부). 미 10년물 5.03%·11월 근원 PCE 3.4%(3년 최고)로 1월 금리 인상 베팅이 커진 데다, 의회가 통과한 대중 반도체 수출통제법(S.6088)에 대한 트럼프 거부권 여부와 중국의 '단호한 보복' 경고가 남아 있어 추격 매수보다 관망이 맞습니다.\n• **오늘 밤 일정**: 크리스마스 이브 조기 폐장(13:00 ET = 내일 03:00 KST), 12/25 성탄절 한·미 휴장. 다음 국내 거래일은 12/28(월)이고 **삼성전자 배당 매수마감(12/28)·배당락(12/29)**이라 배당 수급 쏠림과 배당락 갭에 유의해야 합니다. 지수 선물은 NQ +0.28%·ES +0.21%, VIX 15.6, 달러 약세, WTI -0.55%($80.8) — 연휴 전 얇은 유동성 속 완만한 위험선호입니다.\n\n🔎 **틈새 변수**: **🪙 금·은·구리(하드자산)** — 근원 PCE 3.4% 고착과 10년물 5%대에서도 금 +1.35%($3,667)·은 +2.28%($42.76)·구리 +0.71%가 오르는 인플레·재정 헤지 수요입니다. 뉴몬트 +1.62%·애그니코이글 +1.15%·프리포트맥모란 +0.91%. 오늘 국내 고려아연이 -8.3% 급락한 터라 반발 여지가 있고, 금·은 관련 영풍·아이티센글로벌·엘컴텍과 구리·전선(LS ELECTRIC·HD현대일렉트릭·일진전기)이 연결됩니다. **⚛️ 양자컴퓨팅**도 전일 -3.3% 급락 뒤 프리마켓 반등(아이온큐 +1.57%·디웨이브 +1.51%·리게티 +1.37%) — Anthropic의 양자내성 암호 리포트가 양자·보안·암호화폐를 한 줄로 묶고 있습니다. 국내는 SK텔레콤 +3.40%·SK스퀘어 +2.59%만 강하고 양자암호 소형주는 약세(엑스게이트 -6.6%·아이씨티케이 -8.3%)입니다.",
   "warnings": {
-    "asof": "2026-12-24",
-    "count": 18,
+    "asof": "2026-12-25",
+    "count": 17,
     "items": {
       "0147B0": {
         "code": "0147B0",
@@ -8182,17 +8947,6 @@
         "until": "2027-01-04",
         "prio": 25
       },
-      "047560": {
-        "code": "047560",
-        "name": "이스트소프트",
-        "kind": "overheatNotice",
-        "badge": "🚨 과열예고",
-        "label": "단기과열 지정예고",
-        "detail": "12/11 지정예고 · 12/24까지",
-        "since": "2026-12-11",
-        "until": "2026-12-24",
-        "prio": 25
-      },
       "208350": {
         "code": "208350",
         "name": "지란지교시큐리티",
@@ -8227,7 +8981,12 @@
       "pb_type": "",
       "kki": true,
       "reason": "AI 관제(SIEM·보안관제) — 오늘 +10.77%로 1순위 테마 대장",
-      "market": "코스닥"
+      "market": "코스닥",
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 2,
+      "limit_up": 1
     },
     {
       "rank": 1,
@@ -8238,7 +8997,12 @@
       "pb_type": "",
       "kki": true,
       "reason": "V3·EDR·안랩 AI PLUS — 오늘 +0.56%, 외국인 수급 동반",
-      "market": "코스닥"
+      "market": "코스닥",
+      "nxt": true,
+      "nok": true,
+      "nwhy": "",
+      "surge20": 4,
+      "limit_up": 2
     },
     {
       "rank": 1,
@@ -8247,9 +9011,14 @@
       "code": "042510",
       "tag": "데이터보안·FIDO/DID",
       "pb_type": "",
-      "kki": false,
+      "kki": true,
       "reason": "FIDO 생체인증·DID 옴니원 — PQC·DID 인증 인프라",
-      "market": "코스닥"
+      "market": "코스닥",
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 2,
+      "limit_up": 0
     },
     {
       "rank": 1,
@@ -8260,7 +9029,12 @@
       "pb_type": "5",
       "kki": true,
       "reason": "DB 암호화·양자내성암호(PQC) — 5일 눌림 자리, 샌즈랩과 PQC 공동개발",
-      "market": "코스닥"
+      "market": "코스닥",
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 1,
+      "limit_up": 1
     },
     {
       "rank": 1,
@@ -8271,7 +9045,12 @@
       "pb_type": "5",
       "kki": true,
       "reason": "악성코드·위협 인텔리전스 CTX — 5일 눌림 자리, 오늘 +4.52%",
-      "market": "코스닥"
+      "market": "코스닥",
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 4,
+      "limit_up": 4
     },
     {
       "rank": 1,
@@ -8282,7 +9061,12 @@
       "pb_type": "",
       "kki": false,
       "reason": "웹·API 방화벽·클라우드 접속 보안 — 오늘 +2.80%",
-      "market": "코스닥"
+      "market": "코스닥",
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 0,
+      "limit_up": 0
     },
     {
       "rank": 2,
@@ -8293,7 +9077,12 @@
       "pb_type": "",
       "kki": false,
       "reason": "두나무(업비트) 지분 7.20% 직간접 대장 — 비트코인 반등 시 탄력",
-      "market": "코스닥"
+      "market": "코스닥",
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 0,
+      "limit_up": 0
     },
     {
       "rank": 2,
@@ -8304,7 +9093,12 @@
       "pb_type": "20",
       "kki": false,
       "reason": "두나무 지분 9.84% — 20일 눌림 자리",
-      "market": "코스피"
+      "market": "코스피",
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 0,
+      "limit_up": 0
     },
     {
       "rank": 2,
@@ -8315,11 +9109,16 @@
       "pb_type": "5",
       "kki": false,
       "reason": "STO 발행·유통 '오네스토' — 5일 눌림 자리",
-      "market": "코스닥"
+      "market": "코스닥",
+      "nxt": false,
+      "nok": false,
+      "nwhy": "",
+      "surge20": 1,
+      "limit_up": 0
     }
   ],
   "insight_scorecard": {
-    "asof": "2026-12-24",
+    "asof": "2026-12-25",
     "scored_days": 2,
     "hit_days": 1,
     "theme_hit_sum": "4/7",
