@@ -137,6 +137,85 @@ def _backfill_kr_pb_types(obj):
     return True
 
 
+def build_insight_scorecard(obj=None):
+    """최근 프리마켓 적중률 배지 — stock-reviews/premarket-snapshots/*.json 의 outcome 을 읽어 집계(2026-12-24 추가).
+
+    · outcome.hit 이 bool 이면 1/1 또는 0/1, 문자열이면 앞의 'n/m'(테마 방향 적중)과 '1순위 … k/j'를 읽는다.
+    · outcome 이 null 인 오늘(진행 중) 스냅샷은 아직 채점 전이라 건너뛴다.
+    """
+    import datetime as _dt
+    import glob as _glob
+    import re as _re
+
+    snaps = sorted(_glob.glob(str(ROOT.parent / "stock-reviews" / "premarket-snapshots" / "*.json")))
+    records = []
+    for f in snaps:
+        try:
+            d = json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        date = str(d.get("date") or pathlib.Path(f).stem)[:10]
+        o = d.get("outcome")
+        if not isinstance(o, dict) or not o:
+            continue
+        hit = o.get("hit")
+        hit_bool, theme_hit, top1_hit = None, None, None
+        if isinstance(hit, bool):
+            hit_bool = hit
+        elif isinstance(hit, str) and hit.strip():
+            m = _re.search(r"(\d+(?:\.\d+)?)\s*/\s*(\d+)", hit)
+            if m:
+                theme_hit = f"{m.group(1)}/{m.group(2)}"
+                try:
+                    hit_bool = float(m.group(1)) >= float(m.group(2)) / 2.0
+                except Exception:
+                    pass
+            m2 = _re.search(r"1순위.*?(\d+(?:\.\d+)?)\s*/\s*(\d+)", hit)
+            if m2:
+                top1_hit = f"{m2.group(1)}/{m2.group(2)}"
+        elif isinstance(o.get("us_regular_pct"), dict) and o["us_regular_pct"]:
+            vals = [v for v in o["us_regular_pct"].values() if isinstance(v, (int, float))]
+            if vals:
+                theme_hit = f"{sum(1 for v in vals if v > 0)}/{len(vals)}"
+                hit_bool = sum(1 for v in vals if v > 0) >= len(vals) / 2.0
+        if hit_bool is None and theme_hit is None:
+            continue
+        records.append({"date": date, "hit": hit_bool, "theme_hit": theme_hit, "top1_hit": top1_hit,
+                        "checked_at": o.get("checked_at")})
+    if not records:
+        return None
+
+    def _num(r):
+        if r.get("theme_hit") and "/" in r["theme_hit"]:
+            try:
+                a, b = r["theme_hit"].split("/", 1)
+                return float(a), float(b)
+            except Exception:
+                pass
+        return (1.0 if r.get("hit") else 0.0), 1.0
+
+    tot_a = sum(_num(r)[0] for r in records)
+    tot_b = sum(_num(r)[1] for r in records)
+    hit_days = sum(1 for r in records if r.get("hit"))
+    latest = records[-1]
+    md = latest["date"][5:].replace("-", "/")
+    parts = [f"최근 {len(records)}거래일 적중 {hit_days}일"]
+    if latest.get("theme_hit"):
+        parts.append(f"{md} 방향 {latest['theme_hit']}" + (f"(1순위 {latest['top1_hit']})" if latest.get("top1_hit") else ""))
+    if tot_b > 0:
+        parts.append(f"누적 방향 {tot_a:g}/{tot_b:g}({tot_a / tot_b * 100:.0f}%)")
+    asof = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date().isoformat()
+    return {
+        "asof": asof,
+        "scored_days": len(records),
+        "hit_days": hit_days,
+        "theme_hit_sum": f"{tot_a:g}/{tot_b:g}",
+        "latest_date": latest["date"],
+        "records": records,
+        "label": "📊 " + " · ".join(parts),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description="프리마켓 JSON → 미니앱 페이지 PREMARKET_DATA 동기화")
     ap.add_argument("--data", default=str(DEFAULT_DATA))
@@ -153,6 +232,16 @@ def main():
         return 1
 
     obj = json.loads(data_path.read_text(encoding="utf-8"))
+    # 국내 선취매 픽 카드(insight_picks) — 날짜가 asof 와 다른 전날 픽이 남지 않게 비운다(2026-12-24)
+    try:
+        m_asof = re.search(r"(20\d\d-\d\d-\d\d)", str(obj.get("asof") or ""))
+        pd = str(obj.get("insight_picks_date") or "")
+        if obj.get("insight_picks") and pd and m_asof and pd != m_asof.group(1):
+            print(f"insight_picks 비움: 날짜 불일치(picks {pd} != asof {m_asof.group(1)})", file=sys.stderr)
+            obj["insight_picks"] = []
+            data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"insight_picks 날짜 점검 실패(무시): {e}", file=sys.stderr)
     # 시장경보 배지 — warning/data/base.json 의 활성 경보를 data/premarket.json 과 페이지에 함께 싣는다(2026-12-20).
     try:
         sys.path.insert(0, str(ROOT.parent / "premarket"))
@@ -167,6 +256,15 @@ def main():
         data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         print(f"warnings 동기화 실패(기존 값 유지): {e}", file=sys.stderr)
+    # 최근 적중률 성적표 (stock-reviews/premarket-snapshots/*.json outcome 집계, 2026-12-24)
+    try:
+        sc = build_insight_scorecard(obj)
+        if sc:
+            obj["insight_scorecard"] = sc
+            data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"적중률 성적표: {sc.get('label')}")
+    except Exception as e:  # noqa: BLE001
+        print(f"적중률 성적표 계산 실패(무시): {e}", file=sys.stderr)
     # 눌림 5일/20일 구분(pb_type) 자동 보강 — 미국 pullback 종목 + 국내 kr_cards(2026-12-24).
     try:
         changed_pb = _backfill_us_pb_types(obj)

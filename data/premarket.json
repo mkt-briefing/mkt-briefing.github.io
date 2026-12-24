@@ -8,7 +8,7 @@
     {
       "id": "crypto-fintech",
       "name": "₿ 암호화폐 · 핀테크",
-      "badge": "실시간 1위 · +2.00%",
+      "badge": "실시간 1위 · +3.1%",
       "catalyst": "Anthropic 양자내성 암호 연구·숏스퀴즈로 비트코인 $4.8만 돌파(+2.2%) + 프리마켓 가중 1위",
       "stocks": [
         {
@@ -17,7 +17,7 @@
           "price": "$61.41",
           "pct": "-0.16%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2700000,
+          "pre_dollar_vol": 80533341,
           "pullback": true,
           "pb_type": "5",
           "reason": "비트코인 $4.8만 돌파에 레버리지 비트코인 프록시로 프리마켓 +3.45% — 12/14~20일 1,500 BTC 추가 매입(총 855,000개) 공시, 5일 눌림)",
@@ -60,7 +60,10 @@
               "위메이드(112040) — 블록체인·가상자산 사업",
               "네오위즈홀딩스(042420) — 블록체인·암호화폐 관련"
             ]
-          }
+          },
+          "pre_vol": 1269241,
+          "pre_dv_at": "06:55 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "COIN",
@@ -68,7 +71,7 @@
           "price": "$98.23",
           "pct": "+1.18%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 18436905,
           "pullback": true,
           "pb_type": "20",
           "reason": "비트코인·이더리움 동반 반등으로 거래 수수료 기대감 — 프리마켓 +2.89%, 20일 눌림)",
@@ -112,7 +115,10 @@
               "한화투자증권(003530) — 두나무 지분 보유",
               "다날(064260) — 페이코인·가상자산 결제"
             ]
-          }
+          },
+          "pre_vol": 182797,
+          "pre_dv_at": "06:55 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "HOOD",
@@ -120,7 +126,7 @@
           "price": "$75.76",
           "pct": "+0.60%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 17157802,
           "pullback": true,
           "pb_type": "5",
           "reason": "가상자산 거래대금 확대 기대 속 개인투자 플랫폼 수혜 — 프리마켓 +2.30%, 5일 눌림)",
@@ -164,7 +170,10 @@
               "우리기술투자(041190) — 가상자산 거래소(업비트) 지분",
               "한화투자증권(003530) — 두나무(업비트) 지분 보유"
             ]
-          }
+          },
+          "pre_vol": 221391,
+          "pre_dv_at": "06:52 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "RIOT",
@@ -172,7 +181,7 @@
           "price": "$17.81",
           "pct": "+3.31%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 943500,
           "pullback": true,
           "pb_type": "20",
           "reason": "비트코인 채굴주 동반 상승 — 프리마켓 +0.95%, 20일 눌림)",
@@ -216,7 +225,10 @@
               "티사이언티픽(057680) — 빗썸코리아 관련주",
               "위지트(036090) — 가상자산 거래소 지분 관련"
             ]
-          }
+          },
+          "pre_vol": 52475,
+          "pre_dv_at": "06:55 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "XYZ",
@@ -224,7 +236,7 @@
           "price": "$73.88",
           "pct": "-0.53%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 115856,
           "pullback": true,
           "pb_type": "5",
           "reason": "캐시앱 비트코인 결제·핀테크 겸용 — 프리마켓 +0.04%, 5일 눌림)",
@@ -267,7 +279,10 @@
               "카카오페이(377300) — 국내 간편결제·핀테크 플랫폼",
               "다날(064260) — 결제·가상자산 연동 모멘텀"
             ]
-          }
+          },
+          "pre_vol": 1572,
+          "pre_dv_at": "03:45 ET",
+          "pre_dv_src": "cnbc_cta"
         }
       ],
       "kr_cards": [
@@ -1231,7 +1246,7 @@
           "price": "$8.97",
           "pct": "-4.42%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 1714895,
           "pullback": false,
           "pb_type": "",
           "reason": "양자 어닐링 대표주 반발 매수 — 프리마켓 +1.51%",
@@ -1275,7 +1290,10 @@
               "아이씨티케이(456010) — 양자내성암호(PQC) 보안칩",
               "라온시큐어(042510) — PQC·DID 보안"
             ]
-          }
+          },
+          "pre_vol": 188450,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "IONQ",
@@ -1283,7 +1301,7 @@
           "price": "$31.21",
           "pct": "-4.56%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 24392788,
           "pullback": true,
           "pb_type": "20",
           "reason": "전일 -4.6% 급락 뒤 양자 대장주 저가 매수 — 프리마켓 +1.57%, 20일 눌림)",
@@ -1327,7 +1345,10 @@
               "우리로(046970) — 단일광자검출기(SPAD)",
               "코위버(056360) — 양자통신 광전송 장비"
             ]
-          }
+          },
+          "pre_vol": 773147,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "RGTI",
@@ -1335,7 +1356,7 @@
           "price": "$10.66",
           "pct": "-6.41%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 3020772,
           "pullback": true,
           "pb_type": "20",
           "reason": "초전도 양자주 전일 -6.4% 과매도 반등 — 프리마켓 +1.37%, 20일 눌림)",
@@ -1379,7 +1400,10 @@
               "케이씨에스(115500) — 양자암호칩·PQC",
               "엑스게이트(356680) — 양자 VPN"
             ]
-          }
+          },
+          "pre_vol": 280220,
+          "pre_dv_at": "06:55 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "QUBT",
@@ -1387,7 +1411,7 @@
           "price": "$5.51",
           "pct": "-3.76%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 217255,
           "pullback": true,
           "pb_type": "20",
           "reason": "광자 양자 소형주 동반 반등 — 프리마켓 +0.64%, 20일 눌림)",
@@ -1431,7 +1455,10 @@
               "케이사인(192250) — 양자내성암호·보안",
               "아이씨티케이(456010) — PUF·PQC 보안칩"
             ]
-          }
+          },
+          "pre_vol": 39145,
+          "pre_dv_at": "06:52 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "IBM",
@@ -1439,7 +1466,7 @@
           "price": "$280.08",
           "pct": "-0.24%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 1373148,
           "pullback": true,
           "pb_type": "5",
           "reason": "초전도 양자 로드맵 선도 + 클라우드·AI — 프리마켓 +0.33%, 5일 눌림)",
@@ -1483,7 +1510,10 @@
               "케이씨에스(115500) — 양자내성암호",
               "솔트룩스(304100) — 기업용 AI·언어모델"
             ]
-          }
+          },
+          "pre_vol": 4883,
+          "pre_dv_at": "06:43 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "ARQQ",
@@ -1491,7 +1521,7 @@
           "price": "$17.65",
           "pct": "-6.81%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 165059,
           "pullback": true,
           "pb_type": "20",
           "reason": "양자내성암호(PQC) 보안 플랫폼 — 프리마켓 +0.28%, 20일 눌림)",
@@ -1533,7 +1563,10 @@
               "케이씨에스(115500) — 양자암호칩·보안 통신",
               "드림시큐리티(203650) — 양자내성암호(PQC)·보안"
             ]
-          }
+          },
+          "pre_vol": 9273,
+          "pre_dv_at": "05:54 ET",
+          "pre_dv_src": "cnbc_cta"
         }
       ],
       "kr_cards": [
@@ -2441,7 +2474,7 @@
           "price": "$107.80",
           "pct": "+1.21%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 1563936,
           "pullback": true,
           "pb_type": "20",
           "reason": "금 +1.35%·은 +2.28% 동반 강세에 금광 대장주 프리마켓 +1.62%, 20일 눌림)",
@@ -2485,7 +2518,10 @@
               "엘컴텍(037950) — 몽골 금광·금 테마주",
               "아이티센글로벌(124500) — 한국금거래소 운영"
             ]
-          }
+          },
+          "pre_vol": 14276,
+          "pre_dv_at": "05:48 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "AEM",
@@ -2545,7 +2581,7 @@
           "price": "$51.53",
           "pct": "+1.44%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 422292,
           "pullback": true,
           "pb_type": "20",
           "reason": "구리 +0.71%·금 강세 겸용 구리 대장주 — 프리마켓 +0.91%, 20일 눌림)",
@@ -2589,7 +2625,10 @@
               "이구산업(025820) — 산업용 동판·구리 가공",
               "LS(006260) — 구리 제련·전력선(LS MnM)"
             ]
-          }
+          },
+          "pre_vol": 8121,
+          "pre_dv_at": "05:16 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "AA",
@@ -2597,7 +2636,7 @@
           "price": "$36.07",
           "pct": "-0.11%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 100416,
           "pullback": false,
           "pb_type": "",
           "reason": "알루미늄·전략원자재 강세 — 프리마켓 +0.47%",
@@ -2641,7 +2680,10 @@
               "삼아알미늄(006110) — 배터리 양극박·알루미늄 압연",
               "알루코(001780) — 알루미늄 압출·배터리 팩 케이스"
             ]
-          }
+          },
+          "pre_vol": 2777,
+          "pre_dv_at": "06:51 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "SCCO",
@@ -3611,7 +3653,7 @@
           "price": "$257.07",
           "pct": "+1.42%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 11709079,
           "pullback": true,
           "pb_type": "5",
           "reason": "AI 기반 공격 확산·양자내성암호 전환 수요 속 엔드포인트 보안 대장 — 프리마켓 +1.22%, 5일 눌림)",
@@ -3655,7 +3697,10 @@
               "안랩(053800) — EDR·통합보안 플랫폼",
               "샌즈랩(411080) — AI 기반 사이버 위협 인텔리전스"
             ]
-          }
+          },
+          "pre_vol": 45113,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "PANW",
@@ -3663,7 +3708,7 @@
           "price": "$496.60",
           "pct": "+0.75%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2900000,
+          "pre_dollar_vol": 16590615,
           "pullback": true,
           "pb_type": "5",
           "reason": "플랫폼 보안 시총 1위 — 프리마켓 +0.92%, 5일 눌림)",
@@ -3707,7 +3752,10 @@
               "시큐아이/지니언스(263860) — EDR·네트워크 접근제어(NAC)",
               "윈스(136540) — 대용량 침입방지(IPS) 보안"
             ]
-          }
+          },
+          "pre_vol": 33115,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "S",
@@ -3715,7 +3763,7 @@
           "price": "$34.32",
           "pct": "+0.88%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 1153977,
           "pullback": true,
           "pb_type": "5",
           "reason": "AI 자율 엔드포인트 보안 — 프리마켓 +0.79%, 5일 눌림)",
@@ -3759,7 +3807,10 @@
               "샌즈랩(411080) — AI 악성코드 분석·보안",
               "이스트소프트(047560) — 알약 보안·AI 소프트웨어"
             ]
-          }
+          },
+          "pre_vol": 33275,
+          "pre_dv_at": "06:35 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "FTNT",
@@ -3767,7 +3818,7 @@
           "price": "$199.41",
           "pct": "+1.36%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 2765559,
           "pullback": false,
           "pb_type": "",
           "reason": "네트워크 방화벽·보안칩 — 프리마켓 +0.74%",
@@ -3811,7 +3862,10 @@
               "안랩(053800) — 통합 보안 어플라이언스",
               "파이오링크(170790) — 보안스위치·네트워크 보안"
             ]
-          }
+          },
+          "pre_vol": 13759,
+          "pre_dv_at": "06:52 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "NET",
@@ -3819,7 +3873,7 @@
           "price": "$395.37",
           "pct": "+1.74%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 8210951,
           "pullback": true,
           "pb_type": "5",
           "reason": "클라우드 보안·엣지 네트워크 — 프리마켓 +0.39%, 5일 눌림)",
@@ -3863,7 +3917,10 @@
               "모니터랩(434480) — 웹방화벽(WAF)·제로트러스트 SSE",
               "파이오링크(170790) — 클라우드 보안스위치·웹방화벽"
             ]
-          }
+          },
+          "pre_vol": 20657,
+          "pre_dv_at": "06:51 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "ZS",
@@ -3871,7 +3928,7 @@
           "price": "$287.24",
           "pct": "+1.59%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 520200,
           "pullback": true,
           "pb_type": "5",
           "reason": "제로트러스트 클라우드 보안 — 프리마켓 +0.17%, 5일 눌림)",
@@ -3915,7 +3972,10 @@
               "소프트캠프(258790) — 제로트러스트·문서보안",
               "한싹(430690) — 망연계·클라우드 보안"
             ]
-          }
+          },
+          "pre_vol": 1800,
+          "pre_dv_at": "01:55 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "OKTA",
@@ -3923,7 +3983,7 @@
           "price": "$231.07",
           "pct": "+2.27%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 3524136,
           "pullback": true,
           "pb_type": "5",
           "reason": "ID·접근관리(IAM) — 프리마켓 -0.03%, 5일 눌림)",
@@ -3967,7 +4027,10 @@
               "드림시큐리티(203650) — 인증·PKI",
               "라온시큐어(042510) — 인증·보안"
             ]
-          }
+          },
+          "pre_vol": 15256,
+          "pre_dv_at": "06:19 ET",
+          "pre_dv_src": "cnbc_cta"
         }
       ],
       "kr_cards": [
@@ -4902,7 +4965,7 @@
           "price": "$117.82",
           "pct": "-0.20%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 45475679,
           "pullback": true,
           "pb_type": "5",
           "reason": "클라우드 인프라(OCI) 수요·엔비디아 장비금융 지원 기대에 6거래일 연속 상승 — 프리마켓 +2.94%, 5일 눌림)",
@@ -4946,7 +5009,10 @@
               "더존비즈온(012510) — 기업 ERP·클라우드 SaaS",
               "케이아이엔엑스(093320) — 클라우드 익스체인지·IDC"
             ]
-          }
+          },
+          "pre_vol": 375801,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "MSFT",
@@ -4954,7 +5020,7 @@
           "price": "$460.21",
           "pct": "+0.28%",
           "close_date": "12/23",
-          "pre_dollar_vol": 8600000,
+          "pre_dollar_vol": 39020391,
           "pullback": true,
           "pb_type": "20",
           "reason": "클라우드·기업용 AI — 프리마켓 +0.73%, 20일 눌림)",
@@ -4998,7 +5064,10 @@
               "더존비즈온(012510) — MS AI 연동 기업 SaaS",
               "SK하이닉스(000660) — 애저 AI 데이터센터 HBM"
             ]
-          }
+          },
+          "pre_vol": 84016,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "AMZN",
@@ -5006,7 +5075,7 @@
           "price": "$273.24",
           "pct": "+0.15%",
           "close_date": "12/23",
-          "pre_dollar_vol": 9300000,
+          "pre_dollar_vol": 40545297,
           "pullback": true,
           "pb_type": "5",
           "reason": "AWS·이커머스 — 프리마켓 +0.46%, 5일 눌림)",
@@ -5050,7 +5119,10 @@
               "CJ대한통운(000120) — 풀필먼트·이커머스 물류",
               "SK하이닉스(000660) — AWS AI 칩(트레이니엄)용 메모리"
             ]
-          }
+          },
+          "pre_vol": 147706,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "GOOGL",
@@ -5058,7 +5130,7 @@
           "price": "$289.42",
           "pct": "-0.17%",
           "close_date": "12/23",
-          "pre_dollar_vol": 7800000,
+          "pre_dollar_vol": 100081538,
           "pullback": true,
           "pb_type": "5",
           "reason": "검색·클라우드·자율주행 — 프리마켓 +0.29%, 5일 눌림)",
@@ -5102,7 +5174,10 @@
               "삼성전자(005930) — 안드로이드·갤럭시 AI 협력",
               "네이버(035420) — 국내 검색·AI 플랫폼 비교"
             ]
-          }
+          },
+          "pre_vol": 344669,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "META",
@@ -5110,7 +5185,7 @@
           "price": "$730.22",
           "pct": "-0.25%",
           "close_date": "12/23",
-          "pre_dollar_vol": 8900000,
+          "pre_dollar_vol": 45839606,
           "pullback": true,
           "pb_type": "5",
           "reason": "소셜·오픈소스 AI — 프리마켓 +0.24%, 5일 눌림)",
@@ -5154,7 +5229,10 @@
               "LG이노텍(011070) — XR·광학 부품 협력",
               "자이언트스텝(289220) — 실감형 AI·메타버스 콘텐츠"
             ]
-          }
+          },
+          "pre_vol": 62751,
+          "pre_dv_at": "06:53 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "AAPL",
@@ -5162,7 +5240,7 @@
           "price": "$342.43",
           "pct": "+0.26%",
           "close_date": "12/23",
-          "pre_dollar_vol": 12500000,
+          "pre_dollar_vol": 19761945,
           "pullback": true,
           "pb_type": "20",
           "reason": "온디바이스 AI·빅테크 — 프리마켓 +0.15%, 20일 눌림)",
@@ -5206,7 +5284,10 @@
               "비에이치(090460) — 아이폰용 FPCB(경연성회로기판)",
               "삼성전기(009150) — MLCC·반도체 기판"
             ]
-          }
+          },
+          "pre_vol": 57615,
+          "pre_dv_at": "06:54 ET",
+          "pre_dv_src": "cnbc_cta"
         }
       ],
       "kr_cards": [
@@ -5618,7 +5699,7 @@
           "price": "$55.74",
           "pct": "+6.64%",
           "close_date": "12/23",
-          "pre_dollar_vol": 3600000,
+          "pre_dollar_vol": 24575389,
           "pullback": true,
           "pb_type": "5",
           "reason": "AI 클라우드 대장주, 전일 +6.6% 급등 후 강보합 — 프리마켓 +0.33%, 5일 눌림)",
@@ -5662,7 +5743,10 @@
               "삼성SDS(018260) — GPUaaS 클라우드",
               "SK텔레콤(017670) — 국내 AI 데이터센터(AIDC) 투자"
             ]
-          }
+          },
+          "pre_vol": 438533,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "NBIS",
@@ -5670,7 +5754,7 @@
           "price": "$95.31",
           "pct": "+2.45%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 22269074,
           "pullback": true,
           "pb_type": "20",
           "reason": "AI 네오클라우드 — 프리마켓 +0.68%, 20일 눌림)",
@@ -5714,7 +5798,10 @@
               "삼성SDS(018260) — GPU 클라우드 서비스",
               "가비아(079940) — 클라우드·GPU 인프라"
             ]
-          }
+          },
+          "pre_vol": 231367,
+          "pre_dv_at": "06:54 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "IREN",
@@ -5722,7 +5809,7 @@
           "price": "$12.65",
           "pct": "+2.51%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 17772192,
           "pullback": false,
           "pb_type": "",
           "reason": "AI 데이터센터·비트코인 채굴 — 프리마켓 +0.55%",
@@ -5766,7 +5853,10 @@
               "효성중공업(298040) — AI 데이터센터용 초고압 전력기기",
               "우리기술투자(041190) — 비트코인·가상자산 연관"
             ]
-          }
+          },
+          "pre_vol": 1392805,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "APLD",
@@ -5774,7 +5864,7 @@
           "price": "$11.58",
           "pct": "+8.43%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 1634012,
           "pullback": true,
           "pb_type": "5",
           "reason": "AI 데이터센터 호스팅 — 프리마켓 +0.43%, 5일 눌림)",
@@ -5818,7 +5908,10 @@
               "효성중공업(298040) — 북미 데이터센터 변압기",
               "LS ELECTRIC(010120) — 데이터센터 전력배전"
             ]
-          }
+          },
+          "pre_vol": 140379,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "SMCI",
@@ -5826,7 +5919,7 @@
           "price": "$27.40",
           "pct": "+5.47%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 7605648,
           "pullback": false,
           "pb_type": "",
           "reason": "AI 서버·액침냉각 — 프리마켓 +0.15%",
@@ -5870,7 +5963,10 @@
               "한미반도체(042700) — AI 서버 칩 패키징 장비",
               "이수페타시스(007660) — AI 서버용 초다층 PCB"
             ]
-          }
+          },
+          "pre_vol": 276569,
+          "pre_dv_at": "06:55 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "DELL",
@@ -5878,7 +5974,7 @@
           "price": "$360.77",
           "pct": "+3.46%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2400000,
+          "pre_dollar_vol": 15894619,
           "pullback": true,
           "pb_type": "5",
           "reason": "AI 서버·스토리지 — 프리마켓 +0.06%, 5일 눌림)",
@@ -5922,7 +6018,10 @@
               "이수페타시스(007660) — AI 서버·스위치 기판",
               "대덕전자(353200) — 서버·AI 가속기 패키지 기판"
             ]
-          }
+          },
+          "pre_vol": 43909,
+          "pre_dv_at": "06:53 ET",
+          "pre_dv_src": "cnbc_cta"
         }
       ],
       "kr_cards": [
@@ -6383,7 +6482,7 @@
           "price": "$349.85",
           "pct": "+0.80%",
           "close_date": "12/23",
-          "pre_dollar_vol": 4200000,
+          "pre_dollar_vol": 52913339,
           "pullback": true,
           "pb_type": "20",
           "reason": "파운드리 대장 — 프리마켓 +0.39%, 20일 눌림)",
@@ -6427,7 +6526,10 @@
               "두산테스나(131970) — 시스템반도체 웨이퍼 테스트",
               "에이직랜드(445090) — TSMC VCA 파트너 디자인하우스"
             ]
-          }
+          },
+          "pre_vol": 150493,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "AVGO",
@@ -6435,7 +6537,7 @@
           "price": "$399.65",
           "pct": "+2.75%",
           "close_date": "12/23",
-          "pre_dollar_vol": 10800000,
+          "pre_dollar_vol": 55216096,
           "pullback": true,
           "pb_type": "5",
           "reason": "AI 커스텀 칩·네트워킹 — 프리마켓 -0.02%, 5일 눌림)",
@@ -6479,7 +6581,10 @@
               "SK하이닉스(000660) — AI ASIC용 HBM",
               "한미반도체(042700) — 후공정 본딩 장비"
             ]
-          }
+          },
+          "pre_vol": 137696,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "MRVL",
@@ -6487,7 +6592,7 @@
           "price": "$164.58",
           "pct": "+1.89%",
           "close_date": "12/23",
-          "pre_dollar_vol": 3000000,
+          "pre_dollar_vol": 40505281,
           "pullback": false,
           "pb_type": "",
           "reason": "AI ASIC·광통신 DSP — 프리마켓 +0.01%",
@@ -6531,7 +6636,10 @@
               "대한광통신(010170) — 데이터센터 광트랜시버·광섬유",
               "자람테크놀로지(389020) — 광통신 칩·장비"
             ]
-          }
+          },
+          "pre_vol": 245130,
+          "pre_dv_at": "06:54 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "AMD",
@@ -6539,7 +6647,7 @@
           "price": "$487.62",
           "pct": "+2.52%",
           "close_date": "12/23",
-          "pre_dollar_vol": 11400000,
+          "pre_dollar_vol": 85804341,
           "pullback": false,
           "pb_type": "",
           "reason": "AI GPU·서버 CPU — 프리마켓 -0.12%",
@@ -6583,7 +6691,10 @@
               "삼성전자(005930) — HBM·파운드리 협력",
               "리노공업(058470) — AI 칩 테스트 소켓"
             ]
-          }
+          },
+          "pre_vol": 175469,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "NVDA",
@@ -6591,7 +6702,7 @@
           "price": "$140.81",
           "pct": "+4.36%",
           "close_date": "12/23",
-          "pre_dollar_vol": 41500000,
+          "pre_dollar_vol": 595104349,
           "pullback": true,
           "pb_type": "5",
           "reason": "전일 +4.36% 반등 뒤 숨 고르기 — 프리마켓 -0.26%, 5일 눌림)",
@@ -6635,7 +6746,10 @@
               "한미반도체(042700) — HBM용 TC본더 장비",
               "이수페타시스(007660) — AI 가속기용 다층기판(MLB)"
             ]
-          }
+          },
+          "pre_vol": 4225093,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "MU",
@@ -6643,7 +6757,7 @@
           "price": "$771.03",
           "pct": "-0.37%",
           "close_date": "12/23",
-          "pre_dollar_vol": 26900000,
+          "pre_dollar_vol": 366650888,
           "pullback": false,
           "pb_type": "",
           "reason": "메모리 대장 약세 — 프리마켓 -0.55%",
@@ -6687,7 +6801,10 @@
               "삼성전자(005930) — 메모리 업황·HBM 동행",
               "하나마이크론(067310) — 메모리 후공정 패키징"
             ]
-          }
+          },
+          "pre_vol": 476721,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "SNDK",
@@ -6695,7 +6812,7 @@
           "price": "$87.32",
           "pct": "+1.13%",
           "close_date": "12/23",
-          "pre_dollar_vol": 8800000,
+          "pre_dollar_vol": 154700014,
           "pullback": false,
           "pb_type": "",
           "reason": "낸드·SSD 약세 — 프리마켓 -0.78%",
@@ -6739,7 +6856,10 @@
               "SK하이닉스(000660) — 솔리다임 포함 eSSD 핵심",
               "파두(440110) — 데이터센터용 SSD 컨트롤러"
             ]
-          }
+          },
+          "pre_vol": 1778979,
+          "pre_dv_at": "06:56 ET",
+          "pre_dv_src": "cnbc_cta"
         },
         {
           "ticker": "SKHY",
@@ -6747,7 +6867,7 @@
           "price": "$127.49",
           "pct": "+1.72%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
+          "pre_dollar_vol": 46637727,
           "pullback": true,
           "pb_type": "20",
           "reason": "국내 SK하이닉스(-0.08%)보다 약한 ADR — 프리마켓 -1.29%, 20일 눌림)",
@@ -6791,7 +6911,10 @@
               "한미반도체(042700) — SK하이닉스향 TC본더 주력",
               "HPSP(403870) — 고압 수소 어닐링 전공정 장비"
             ]
-          }
+          },
+          "pre_vol": 369437,
+          "pre_dv_at": "06:53 ET",
+          "pre_dv_src": "cnbc_cta"
         }
       ],
       "kr_cards": [
@@ -7916,17 +8039,6 @@
         "until": "",
         "prio": 50
       },
-      "158430": {
-        "code": "158430",
-        "name": "아톤",
-        "kind": "warning",
-        "badge": "🚨 투자경고",
-        "label": "투자경고",
-        "detail": "12/11 지정 · 12/11 투자경고 지정(최초 해제 판단일 12/24). 12/11 종가 9,010원(-7.21%). 지정 사유는 거래소 공시(KIND)에서 확인하지 못함.",
-        "since": "2026-12-11",
-        "until": "",
-        "prio": 50
-      },
       "289220": {
         "code": "289220",
         "name": "자이언트스텝",
@@ -7982,6 +8094,28 @@
         "until": "",
         "prio": 50
       },
+      "053800": {
+        "code": "053800",
+        "name": "안랩",
+        "kind": "warning_upcoming",
+        "badge": "🚨 투자경고 예정",
+        "label": "투자경고 예정",
+        "detail": "12/28 지정 예정",
+        "since": "2026-12-28",
+        "until": "",
+        "prio": 45
+      },
+      "136540": {
+        "code": "136540",
+        "name": "윈스테크넷",
+        "kind": "warning_upcoming",
+        "badge": "🚨 투자경고 예정",
+        "label": "투자경고 예정",
+        "detail": "12/28 지정 예정",
+        "since": "2026-12-28",
+        "until": "",
+        "prio": 45
+      },
       "0091L0": {
         "code": "0091L0",
         "name": "엔키화이트햇",
@@ -7990,17 +8124,6 @@
         "label": "투자경고 지정예고",
         "detail": "12/17 지정예고 · 상장 5일째(직전 4거래일) · 공모가(16,500원) 대비 5일 +60% 및 +45%+불건전요건 지정예고",
         "since": "2026-12-17",
-        "until": "",
-        "prio": 40
-      },
-      "136540": {
-        "code": "136540",
-        "name": "윈스테크넷",
-        "kind": "preNotice",
-        "badge": "🚨 투자경고 예고",
-        "label": "투자경고 지정예고",
-        "detail": "12/22 지정예고 · 장 마감 공시 자동 편입(투자경고종목 지정예고)",
-        "since": "2026-12-22",
         "until": "",
         "prio": 40
       },
@@ -8093,5 +8216,131 @@
         "prio": 25
       }
     }
-  }
+  },
+  "insight_picks": [
+    {
+      "rank": 1,
+      "theme": "🛡️ 사이버보안",
+      "name": "이글루",
+      "code": "067920",
+      "tag": "AI 보안·관제",
+      "pb_type": "",
+      "kki": true,
+      "reason": "AI 관제(SIEM·보안관제) — 오늘 +10.77%로 1순위 테마 대장",
+      "market": "코스닥"
+    },
+    {
+      "rank": 1,
+      "theme": "🛡️ 사이버보안",
+      "name": "안랩",
+      "code": "053800",
+      "tag": "AI 보안·종합",
+      "pb_type": "",
+      "kki": true,
+      "reason": "V3·EDR·안랩 AI PLUS — 오늘 +0.56%, 외국인 수급 동반",
+      "market": "코스닥"
+    },
+    {
+      "rank": 1,
+      "theme": "🛡️ 사이버보안",
+      "name": "라온시큐어",
+      "code": "042510",
+      "tag": "데이터보안·FIDO/DID",
+      "pb_type": "",
+      "kki": false,
+      "reason": "FIDO 생체인증·DID 옴니원 — PQC·DID 인증 인프라",
+      "market": "코스닥"
+    },
+    {
+      "rank": 1,
+      "theme": "🛡️ 사이버보안",
+      "name": "케이사인",
+      "code": "192250",
+      "tag": "양자암호·PQC",
+      "pb_type": "5",
+      "kki": true,
+      "reason": "DB 암호화·양자내성암호(PQC) — 5일 눌림 자리, 샌즈랩과 PQC 공동개발",
+      "market": "코스닥"
+    },
+    {
+      "rank": 1,
+      "theme": "🛡️ 사이버보안",
+      "name": "샌즈랩",
+      "code": "411080",
+      "tag": "AI 보안·위협 인텔리전스",
+      "pb_type": "5",
+      "kki": true,
+      "reason": "악성코드·위협 인텔리전스 CTX — 5일 눌림 자리, 오늘 +4.52%",
+      "market": "코스닥"
+    },
+    {
+      "rank": 1,
+      "theme": "🛡️ 사이버보안",
+      "name": "모니터랩",
+      "code": "434480",
+      "tag": "클라우드·웹방화벽",
+      "pb_type": "",
+      "kki": false,
+      "reason": "웹·API 방화벽·클라우드 접속 보안 — 오늘 +2.80%",
+      "market": "코스닥"
+    },
+    {
+      "rank": 2,
+      "theme": "₿ 암호화폐 · 핀테크",
+      "name": "우리기술투자",
+      "code": "041190",
+      "tag": "가상자산 거래소",
+      "pb_type": "",
+      "kki": false,
+      "reason": "두나무(업비트) 지분 7.20% 직간접 대장 — 비트코인 반등 시 탄력",
+      "market": "코스닥"
+    },
+    {
+      "rank": 2,
+      "theme": "₿ 암호화폐 · 핀테크",
+      "name": "한화투자증권",
+      "code": "003530",
+      "tag": "가상자산 거래소·STO",
+      "pb_type": "20",
+      "kki": false,
+      "reason": "두나무 지분 9.84% — 20일 눌림 자리",
+      "market": "코스피"
+    },
+    {
+      "rank": 2,
+      "theme": "₿ 암호화폐 · 핀테크",
+      "name": "핑거",
+      "code": "163730",
+      "tag": "STO·플랫폼",
+      "pb_type": "5",
+      "kki": false,
+      "reason": "STO 발행·유통 '오네스토' — 5일 눌림 자리",
+      "market": "코스닥"
+    }
+  ],
+  "insight_scorecard": {
+    "asof": "2026-12-24",
+    "scored_days": 2,
+    "hit_days": 1,
+    "theme_hit_sum": "4/7",
+    "latest_date": "2026-12-23",
+    "records": [
+      {
+        "date": "2026-12-21",
+        "hit": false,
+        "theme_hit": null,
+        "top1_hit": null,
+        "checked_at": null
+      },
+      {
+        "date": "2026-12-23",
+        "hit": true,
+        "theme_hit": "4/6",
+        "top1_hit": "2.5/4",
+        "checked_at": "2026-12-24T20:35:00+09:00"
+      }
+    ],
+    "label": "📊 최근 2거래일 적중 1일 · 12/23 방향 4/6(1순위 2.5/4) · 누적 방향 4/7(57%)"
+  },
+  "insight_picks_date": "2026-12-24"
 }
