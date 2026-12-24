@@ -212,9 +212,14 @@ def refresh_prev_close(data):
 
 def yahoo_bars(sym, timeout=12):
     import requests
+    # range=5d 조회는 당일 프리마켓 봉이 빠진 채 전일 애프터장에서 멈추는 경우가 있어(2026-12-24),
+    # 최근 7일을 period 로 명시해 오늘 프리마켓 15분봉까지 받는다.
+    now_ny = datetime.datetime.now(NY)
+    p2 = int(now_ny.timestamp())
+    p1 = int((now_ny - datetime.timedelta(days=7)).timestamp())
     url = (
         "https://query1.finance.yahoo.com/v8/finance/chart/"
-        f"{sym}?range=5d&interval=15m&includePrePost=true"
+        f"{sym}?period1={p1}&period2={p2}&interval=15m&includePrePost=true"
     )
     r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=timeout)
     if r.status_code != 200:
