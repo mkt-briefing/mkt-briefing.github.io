@@ -423,8 +423,14 @@
   function evShort(e){
     return {warn:"🚨 ", risk:"⛔ ", notice:"🟠 ", release:"🔓 ", heat:"🔥 ", heatEnd:"🔥종료 ", heatHeal:"🔓해제 ", heatNotice:"🌡️ ", haltNotice:"⏸️ ", halt:"🛑 ", riskNotice:"⛔ "}[e.kind]||"";
   }
-  function byCode(code){
-    var all = (D.stocks||[]).concat(D.preNotice||[]).concat(D.riskNotice||[]).concat(D.overheat||[]).concat(D.overheatNotice||[]);
+  function byCode(code, kind){
+    var lists;
+    if(kind==="riskNotice") lists = [D.riskNotice||[]];
+    else if(kind==="heatNotice") lists = [D.overheatNotice||[], D.overheat||[]];
+    else if(String(kind||"").indexOf("heat")===0) lists = [D.overheat||[]];
+    else lists = [D.stocks||[], D.preNotice||[], D.riskNotice||[], D.overheat||[], D.overheatNotice||[]];
+    var all = [];
+    for(var j=0;j<lists.length;j++) all = all.concat(lists[j]);
     for(var i=0;i<all.length;i++) if(String(all[i].code)===String(code)) return all[i];
     return null;
   }
@@ -478,7 +484,7 @@
       var evs = eventsOf(dt).filter(function(e){ return matchFilter(e.code,e.kind) && matchQ(e.code); });
       var inner = '<div class="dnum"><span>'+d+(MOFF[dt]?'<span class="mkt-off">휴장</span>':'')+'</span>'+(d===D.today?'<span class="today-pill">오늘</span>':'')+'</div><div class="tags">';
       evs.slice(0,3).forEach(function(e){
-        inner += '<button type="button" class="etag '+e.kind+'" data-code="'+esc(e.code)+'">'+evShort(e)+esc(e.name)+'</button>';
+        inner += '<button type="button" class="etag '+e.kind+'" data-code="'+esc(e.code)+'" data-kind="'+esc(e.kind)+'">'+evShort(e)+esc(e.name)+'</button>';
       });
       if(evs.length>3) inner += '<div class="more">+'+(evs.length-3)+'</div>';
       inner += '</div>';
@@ -490,7 +496,7 @@
     qa("#grid .cell[data-day]").forEach(function(el){
       el.addEventListener("click", function(ev){
         var b = ev.target.closest(".etag");
-        if(b){ openByCode(b.getAttribute("data-code"), "cal"); return; }
+        if(b){ openByCode(b.getAttribute("data-code"), b.getAttribute("data-kind")); return; }
         var d = Number(this.getAttribute("data-day"));
         state.sel = key(D.year, D.month, d);
         state.view = "list"; setView("list"); renderMonth(); renderList();
@@ -514,7 +520,7 @@
     return "";
   }
   function rowHtml(e){
-    var s = byCode(e.code) || {};
+    var s = byCode(e.code, e.kind) || byCode(e.code) || {};
     var badge = {warn:"경고지정", risk:"위험지정", notice:"경고예고", release:"심사시작", heat:"과열발동", heatEnd:"과열종료", heatHeal:"과열해제", heatNotice:"과열예고", haltNotice:"정지예고", halt:"거래정지", riskNotice:"위험예고"}[e.kind]||e.kind;
     var memo = "";
     if(e.kind==="haltNotice" || e.kind==="halt"){
@@ -533,7 +539,7 @@
     } else {
       memo = (s.market||"")+" · 지정 "+mmdd(s.designated||"")+" · "+(s.status||"")+" · 종가 "+num(s.close)+"원";
     }
-    return '<button type="button" class="row" data-code="'+esc(e.code)+'">'+
+    return '<button type="button" class="row" data-code="'+esc(e.code)+'" data-kind="'+esc(e.kind)+'">'+
       '<span class="badge '+e.kind+'">'+badge+'</span>'+
       '<span class="row-b"><span class="row-t">'+esc(e.name)+' <span class="mk">'+esc(e.code)+'</span></span>'+
       '<span class="row-m">'+esc(memo)+'</span>'+relLine(s, e.kind)+'</span>'+
@@ -563,7 +569,7 @@
     });
     q("#listBody").innerHTML = h;
     qa("#listBody .row").forEach(function(el){
-      el.addEventListener("click", function(){ openByCode(this.getAttribute("data-code"), "list"); });
+      el.addEventListener("click", function(){ openByCode(this.getAttribute("data-code"), this.getAttribute("data-kind")); });
     });
     q("#listTitle").innerHTML = state.sel ? (mmdd(state.sel)+" ("+wd(state.sel)+") 일정")
       : (D.month+"월 시장경보 일정");
@@ -820,8 +826,8 @@
     return hh;
   }
 
-  function openByCode(code){
-    var s = byCode(code); if(!s) return;
+  function openByCode(code, kind){
+    var s = (kind ? byCode(code, kind) : null) || byCode(code); if(!s) return;
     var body;
     if(s.levelLabel==="투자위험 지정예고") body = riskNoticeModal(s);
     else if(s.h) body = heatModal(s);
