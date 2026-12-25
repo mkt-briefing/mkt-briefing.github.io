@@ -172,6 +172,7 @@ def _backfill_kr_badges(obj):
             if isinstance(row, dict):
                 kr_badges.apply_nxt(row, nxt_stocks)
                 kr_badges.apply_kki(row, km)
+                kr_badges.apply_crown(row)  # 👑 국내 테마 핵심 대장주(KR_CROWN_LEADERS)
         return True
     except Exception as e:  # noqa: BLE001
         print(f"kr_badges(NXT·끼) 보강 실패(무시): {e}", file=sys.stderr)
