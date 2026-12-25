@@ -723,7 +723,7 @@
       box('정지 예고선(내일 종가)', num(halt.limit)+'원 ('+pct(halt.pct)+')')+
       box('정지 적용', '예고 후 조건 충족 시 다음 매매거래일 1일 정지')+
       '</div>\n'+
-      '<div class="mnote">정지 요건은 셋 다 만족: ① 내일 종가 ≥ 2일 전 종가×(1+'+(halt.rulePct||40)+'%) ② 지정일 전일 종가('+num(halt.desigPrev!=null?halt.desigPrev:halt.prev_close)+'원)보다 높게 ③ 직전 매매거래일 종가('+num(halt.prevDay!=null?halt.prevDay:halt.prevClose)+'원)보다 높게.</div>';
+      '<div class="mnote">정지 요건은 셋 다 만족: ① 내일 종가 ≥ 2일 전 종가×(1+'+(halt.rulePct||40)+'%) ② 지정일 전일 종가('+num(halt.desigPrev!=null?halt.desigPrev:halt.prev_close)+'원)보다 높게 ③ 직전 매매거래일 종가('+num(halt.prev_day!=null?halt.prev_day:halt.prev_close)+'원)보다 높게.</div>';
 
     det += '<div class="h4">지정 사유 <span class="sm">공시일 '+(r.disclosure||"")+' 종가 기준</span></div>'+
       '<div class="kv">'+
