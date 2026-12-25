@@ -63,7 +63,8 @@
           },
           "pre_vol": 1269241,
           "pre_dv_at": "06:55 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "COIN",
@@ -118,7 +119,8 @@
           },
           "pre_vol": 182797,
           "pre_dv_at": "06:55 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "HOOD",
@@ -173,7 +175,8 @@
           },
           "pre_vol": 221391,
           "pre_dv_at": "06:52 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "RIOT",
@@ -228,7 +231,8 @@
           },
           "pre_vol": 52475,
           "pre_dv_at": "06:55 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "XYZ",
@@ -282,7 +286,8 @@
           },
           "pre_vol": 1572,
           "pre_dv_at": "03:45 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         }
       ],
       "kr_cards": [
@@ -1423,7 +1428,8 @@
           },
           "pre_vol": 188450,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "IONQ",
@@ -1478,7 +1484,8 @@
           },
           "pre_vol": 773147,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "RGTI",
@@ -1533,7 +1540,8 @@
           },
           "pre_vol": 280220,
           "pre_dv_at": "06:55 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "QUBT",
@@ -1588,7 +1596,8 @@
           },
           "pre_vol": 39145,
           "pre_dv_at": "06:52 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "IBM",
@@ -1643,7 +1652,8 @@
           },
           "pre_vol": 4883,
           "pre_dv_at": "06:43 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "ARQQ",
@@ -1696,7 +1706,8 @@
           },
           "pre_vol": 9273,
           "pre_dv_at": "05:54 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         }
       ],
       "kr_cards": [
@@ -2771,7 +2782,8 @@
           },
           "pre_vol": 14276,
           "pre_dv_at": "05:48 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "AEM",
@@ -2823,7 +2835,8 @@
               "아이티센글로벌(124500) — 금 현물·디지털 금 거래",
               "정산애강(022220) — 금 스크랩 재활용"
             ]
-          }
+          },
+          "leader": true
         },
         {
           "ticker": "FCX",
@@ -2878,7 +2891,8 @@
           },
           "pre_vol": 8121,
           "pre_dv_at": "05:16 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "AA",
@@ -2933,7 +2947,8 @@
           },
           "pre_vol": 2777,
           "pre_dv_at": "06:51 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "SCCO",
@@ -2985,7 +3000,8 @@
               "고려아연(010130) — 구리·아연·은 비철금속 제련",
               "대창(012800) — 황동·구리 합금"
             ]
-          }
+          },
+          "leader": true
         }
       ],
       "kr_cards": [
@@ -4075,7 +4091,8 @@
           },
           "pre_vol": 45113,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "PANW",
@@ -4130,7 +4147,8 @@
           },
           "pre_vol": 33115,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "S",
@@ -4185,7 +4203,8 @@
           },
           "pre_vol": 33275,
           "pre_dv_at": "06:35 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "FTNT",
@@ -4240,7 +4259,8 @@
           },
           "pre_vol": 13759,
           "pre_dv_at": "06:52 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "NET",
@@ -4295,7 +4315,8 @@
           },
           "pre_vol": 20657,
           "pre_dv_at": "06:51 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "ZS",
@@ -4350,7 +4371,8 @@
           },
           "pre_vol": 1800,
           "pre_dv_at": "01:55 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "OKTA",
@@ -4405,7 +4427,8 @@
           },
           "pre_vol": 15256,
           "pre_dv_at": "06:19 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         }
       ],
       "kr_cards": [
@@ -5512,7 +5535,8 @@
           },
           "pre_vol": 375801,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "MSFT",
@@ -5567,7 +5591,8 @@
           },
           "pre_vol": 84016,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "AMZN",
@@ -5622,7 +5647,8 @@
           },
           "pre_vol": 147706,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "GOOGL",
@@ -5677,7 +5703,8 @@
           },
           "pre_vol": 344669,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "META",
@@ -5732,7 +5759,8 @@
           },
           "pre_vol": 62751,
           "pre_dv_at": "06:53 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "AAPL",
@@ -5787,7 +5815,8 @@
           },
           "pre_vol": 57615,
           "pre_dv_at": "06:54 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         }
       ],
       "kr_cards": [
@@ -6301,7 +6330,8 @@
           },
           "pre_vol": 438533,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "NBIS",
@@ -6356,7 +6386,8 @@
           },
           "pre_vol": 231367,
           "pre_dv_at": "06:54 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "IREN",
@@ -6411,7 +6442,8 @@
           },
           "pre_vol": 1392805,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "APLD",
@@ -6466,7 +6498,8 @@
           },
           "pre_vol": 140379,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "SMCI",
@@ -6521,7 +6554,8 @@
           },
           "pre_vol": 276569,
           "pre_dv_at": "06:55 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "DELL",
@@ -6576,7 +6610,8 @@
           },
           "pre_vol": 43909,
           "pre_dv_at": "06:53 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         }
       ],
       "kr_cards": [
@@ -7144,7 +7179,8 @@
           },
           "pre_vol": 150493,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "AVGO",
@@ -7199,7 +7235,8 @@
           },
           "pre_vol": 137696,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "MRVL",
@@ -7254,7 +7291,8 @@
           },
           "pre_vol": 245130,
           "pre_dv_at": "06:54 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "AMD",
@@ -7309,7 +7347,8 @@
           },
           "pre_vol": 175469,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "NVDA",
@@ -7364,7 +7403,8 @@
           },
           "pre_vol": 4225093,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "MU",
@@ -7419,7 +7459,8 @@
           },
           "pre_vol": 476721,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": true
         },
         {
           "ticker": "SNDK",
@@ -7474,7 +7515,8 @@
           },
           "pre_vol": 1778979,
           "pre_dv_at": "06:56 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         },
         {
           "ticker": "SKHY",
@@ -7529,7 +7571,8 @@
           },
           "pre_vol": 369437,
           "pre_dv_at": "06:53 ET",
-          "pre_dv_src": "cnbc_cta"
+          "pre_dv_src": "cnbc_cta",
+          "leader": false
         }
       ],
       "kr_cards": [
