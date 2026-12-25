@@ -241,6 +241,66 @@
   .acc-badge.acc-up{background:rgba(220,38,38,.13); color:#dc2626}
   .acc-badge.acc-down{background:rgba(37,99,235,.13); color:#2563eb}
   .acc-badge.acc-hold{background:var(--chip,#eef1f5); color:var(--muted)}
+  /* ── 💡 순환매 · 오버나이트 관점 가독성 (2026-12-25): 원문은 그대로, 섹션·목록·줄간격만 정리 ── */
+  .ins-box{
+    margin:2px 0 10px; padding:12px 13px 14px;
+    border:1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+    border-left:4px solid var(--accent); border-radius:14px;
+    background:color-mix(in srgb, var(--accent) 7%, var(--card));
+    font-size:0.96em; line-height:1.72; color:var(--ink);
+    overflow-wrap:anywhere; word-break:keep-all;
+  }
+  .ins-head{
+    display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px;
+    margin:0 0 2px; line-height:1.4;
+    font-size:1.1em; font-weight:800; letter-spacing:-.01em; color:var(--accent);
+  }
+  .ins-head .acc-badge{font-size:0.74em}
+  .ins-sec{
+    margin-top:12px; padding:10px 12px 12px;
+    border:1px solid var(--line); border-radius:12px; background:var(--card);
+  }
+  .ins-sec.is-rank{
+    border-color:color-mix(in srgb, var(--accent) 32%, var(--line));
+    background:color-mix(in srgb, var(--accent) 5%, var(--card));
+  }
+  .ins-sec.is-flow{border-color:rgba(37,99,235,.30); background:rgba(37,99,235,.05)}
+  .ins-sec.is-alert{border-color:rgba(217,119,6,.34); background:rgba(245,158,11,.07)}
+  .ins-sec-h{
+    margin:0 0 8px; padding:0 0 7px; border-bottom:1px dashed var(--line);
+    font-size:1.03em; font-weight:800; line-height:1.42; letter-spacing:-.01em;
+    color:var(--accent);
+  }
+  .ins-box .ins-sec-h strong{color:inherit; font-weight:800}
+  .ins-sec.is-flow .ins-sec-h{color:#1d4ed8; border-bottom-color:rgba(37,99,235,.28)}
+  .ins-sec.is-alert .ins-sec-h{color:#b45309; border-bottom-color:rgba(217,119,6,.30)}
+  @media (prefers-color-scheme: dark){
+    .ins-sec.is-flow{background:rgba(96,165,250,.09); border-color:rgba(96,165,250,.35)}
+    .ins-sec.is-flow .ins-sec-h{color:#93c5fd}
+    .ins-sec.is-alert{background:rgba(251,191,36,.09); border-color:rgba(251,191,36,.34)}
+    .ins-sec.is-alert .ins-sec-h{color:#fcd34d}
+  }
+  .ins-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+  .ins-li{position:relative; margin:0; padding-left:14px; line-height:1.72}
+  .ins-li::before{content:""; position:absolute; left:2px; top:.78em; width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:.8}
+  .ins-sec.is-flow .ins-li::before{background:#2563eb}
+  .ins-sec.is-alert .ins-li::before{background:#d97706}
+  .ins-p{margin:0; line-height:1.72}
+  .ins-p + .ins-p{margin-top:8px}
+  .ins-box strong{color:var(--ink); font-weight:800}
+  .ins-box .ins-key{
+    display:inline-block; padding:0 6px 1px; border-radius:6px;
+    background:color-mix(in srgb, var(--accent) 14%, transparent);
+    color:var(--accent); font-weight:800; line-height:1.5;
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  }
+  .ins-sec.is-flow .ins-key{background:rgba(37,99,235,.12); color:#1d4ed8}
+  .ins-sec.is-alert .ins-key{background:rgba(217,119,6,.14); color:#b45309}
+  @media (prefers-color-scheme: dark){
+    .ins-sec.is-flow .ins-key{color:#93c5fd}
+    .ins-sec.is-alert .ins-key{color:#fcd34d}
+  }
+  .ins-note{margin:0 0 2px; font-size:0.84em; color:var(--muted); line-height:1.6}
   .pagefoot{margin-top:16px; font-size:calc(14.5px * var(--fs,1)); color:var(--muted); text-align:center}
   .empty-msg{font-size:calc(17px * var(--fs,1)); color:var(--muted); text-align:center; padding:30px 0}
   @media (min-width:820px){
@@ -661,6 +721,62 @@
     return '<div class="ip-wrap"><div class="ip-head">⚡ 오늘 밤 국내 선취매 픽 <small>'+esc(sub)+' · 경보 제외 핵심 관련주 · 누르면 차트</small></div><div class="ip-row'+(ipShowAll?' expanded':'')+'">'+cards+'</div>'+more+'</div>';
   }
 
+  /* ── 💡 순환매 · 오버나이트 관점: 원문 글자는 그대로 두고 섹션·목록 구조만 나눠 읽기 쉽게 (2026-12-25) ── */
+  function insFmt(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, function(m, t){ return /^[^0-9A-Za-z가-힣\s]/.test(t) ? '<strong class="ins-key">' + t + '</strong>' : '<strong>' + t + '</strong>'; }); }
+  function insLeadKey(s){
+    var m = String(s == null ? "" : s).match(/^\*\*(.+?)\*\*\s*([:—\-])\s+([\s\S]*)$/);
+    if(m) return '<strong class="ins-key">' + esc(m[1]) + '</strong>' + esc(m[2]) + ' ' + insFmt(m[3]);
+    return insFmt(s);
+  }
+  function insHeadingOf(line){
+    var m = String(line).match(/^([^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ\s•·▪◦●]+)?\s*\*\*(.+?)\*\*(:?)[ \t]*([\s\S]*)$/);
+    if(!m) return null;
+    var prefix = m[1] || "", title = m[2], colon = m[3] || "", rest = m[4] || "";
+    if(title.length > 60) return null;
+    if(!prefix && (colon || rest)) return null;
+    return { prefix: prefix, title: title, colon: colon, rest: rest };
+  }
+  function insSecClass(head){
+    if(/🥇|🥈|🥉/.test(head)) return " is-rank";
+    if(/🔄/.test(head)) return " is-flow";
+    if(/🔎/.test(head)) return " is-alert";
+    return "";
+  }
+  function insightBodyHtml(text){
+    var lines = String(text == null ? "" : text).replace(/\r/g, "").split("\n");
+    var out = "", secOpen = false, listOpen = false;
+    function closeList(){ if(listOpen){ out += "</ul>"; listOpen = false; } }
+    function openSec(headHtml, cls){ if(secOpen) out += "</section>"; out += '<section class="ins-sec' + cls + '">' + headHtml; secOpen = true; }
+    lines.forEach(function(raw){
+      var line = raw.replace(/\s+$/, "");
+      if(!line.trim()) return;
+      var bm = line.match(/^[•·▪◦●]\s*([\s\S]*)$/);
+      if(bm){
+        if(!secOpen) openSec("", "");
+        if(!listOpen){ out += '<ul class="ins-list">'; listOpen = true; }
+        out += '<li class="ins-li">' + insLeadKey(bm[1]) + '</li>';
+        return;
+      }
+      var hd = insHeadingOf(line);
+      if(hd){
+        closeList();
+        var headText = (hd.prefix ? hd.prefix + " " : "") + hd.title + hd.colon;
+        openSec('<h3 class="ins-sec-h">' + (hd.prefix ? esc(hd.prefix) + " " : "") + '<strong>' + esc(hd.title) + '</strong>' + esc(hd.colon) + '</h3>', insSecClass(headText));
+        if(hd.rest) out += '<p class="ins-p">' + insLeadKey(hd.rest) + '</p>';
+        return;
+      }
+      closeList();
+      if(!secOpen) openSec("", "");
+      out += '<p class="ins-p">' + insLeadKey(line) + '</p>';
+    });
+    closeList();
+    if(secOpen) out += "</section>";
+    return out;
+  }
+  function insightBlockHtml(text, accelHtml){
+    return '<div class="ins-box"><div class="ins-head"><span>💡 순환매 · 오버나이트 관점</span>' + (accelHtml ? " " + accelHtml : "") + '</div>' + insightBodyHtml(text) + '</div>';
+  }
+
   function render(){
     var d = state.data || {};
     document.getElementById("status").textContent = d.status || "업데이트 대기";
@@ -668,8 +784,8 @@
     var sumHtml = insightScorecardHtml(d);
     var accelThemes = sortThemes(d.themes || []);
     if(d.insight){
-      sumHtml += '<div style="margin-bottom:6px;line-height:1.65;white-space:pre-line"><strong>💡 순환매 · 오버나이트 관점</strong> ' + (accelThemes[0] ? accelBadgeHtml(accelThemes[0]) : "") + '<br>' + esc(d.insight).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") + '</div>';
-      if(d.summary) sumHtml += '<div style="font-size:0.88em;color:var(--muted)">' + esc(d.summary) + '</div>';
+      sumHtml += insightBlockHtml(d.insight, accelThemes[0] ? accelBadgeHtml(accelThemes[0]) : "");
+      if(d.summary) sumHtml += '<div class="ins-note">' + esc(d.summary) + '</div>';
     } else if(d.summary){
       sumHtml = "<strong>안내</strong> · " + esc(d.summary);
     }
