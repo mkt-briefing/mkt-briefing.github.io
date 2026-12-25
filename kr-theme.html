@@ -79,6 +79,23 @@
   .krtab.on .kt-pct.up{color:#ff9c9c} .krtab.on .kt-pct.down{color:#8dbcff} .krtab.on .kt-pct.flat{color:var(--board-muted)}
   .ytag{display:inline-block; margin-left:4px; padding:1px 6px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:700; vertical-align:middle; white-space:nowrap}
 
+  /* ── 국내 관련주 필터 (전체 / 🔥 끼 / NXT) ─────────── */
+  .kfilters{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 10px; padding:0 2px}
+  .kfchip{display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:7px 12px; font-family:inherit; font-size:calc(13.5px * var(--fs,1)); font-weight:700; line-height:1.15; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .kfchip:active{background:var(--accent-soft)}
+  .kfchip .kfc{font-family:"JetBrains Mono",Pretendard,monospace; font-size:.92em; font-weight:700; opacity:.72}
+  .kfchip.on{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .kfchip.on .kfc{opacity:.9}
+  .kfchip.kf-kki.on{background:#dc2626; color:#fff; border-color:#dc2626}
+  .kfchip.kf-nxt.on{background:#2563eb; color:#fff; border-color:#2563eb}
+  @media (prefers-color-scheme: dark){
+    .kfchip.on{color:#101426}
+    .kfchip.kf-kki.on,.kfchip.kf-nxt.on{color:#fff}
+  }
+  .kempty{padding:28px 16px; text-align:center; color:var(--muted); font-size:calc(15px * var(--fs,1)); line-height:1.7; word-break:keep-all}
+  .kempty b{color:var(--ink); font-weight:800}
+
+
   .hero{
     position:relative; overflow:hidden; border-radius:20px; padding:18px 18px 16px;
     background:radial-gradient(120% 150% at 88% -20%, var(--board-2) 0%, var(--board) 62%);
@@ -218,6 +235,11 @@
     <p class="asof" id="asof"></p>
 
   <div class="krtabs" id="krtabs" role="tablist" aria-label="미국 테마 순위 1·2·3위"></div>
+  <div class="kfilters" id="krFilters" role="group" aria-label="국내 관련주 필터 — 전체 / 🔥 끼 / NXT">
+    <button type="button" class="kfchip kf-all on" data-kf="all" aria-pressed="true">전체</button>
+    <button type="button" class="kfchip kf-kki" data-kf="kki" aria-pressed="false" title="최근 6개월 +20%↑ 2회 이상 또는 상한가 1회 이상인 🔥 끼 종목만 보기 — NXT와 함께 켤 수 있어요">🔥 끼 <span class="kfc" data-kfc="kki"></span></button>
+    <button type="button" class="kfchip kf-nxt" data-kf="nxt" aria-pressed="false" title="NXT(넥스트레이드) 매매체결대상 · 거래가능 종목만 보기 — 🔥 끼와 함께 켤 수 있어요">NXT <span class="kfc" data-kfc="nxt"></span></button>
+  </div>
   </header>
 
   <div class="krc" id="krc"></div>
@@ -462,6 +484,10 @@
     if(_rankQ === "1" || _rankQ === "2" || _rankQ === "3") initRank = Number(_rankQ) - 1;
   }catch(e){}
   var curTheme = initRank, lastData = null;
+  var kfKki = false, kfNxt = false;
+  function isKkiStock(s){ return !!(s && (s.kki === true || String(s.reason||"").indexOf("끼 있는")>=0)); }
+  function isNxtStock(s){ return !!(s && s.nok === true); }
+  function kfPass(s){ return (!kfKki || isKkiStock(s)) && (!kfNxt || isNxtStock(s)); }
   function usRefPct(s){ var m = String(s||"").match(/([+\-][0-9.]+%)/); return m ? m[1] : ""; }
   function usRefPctNum(s){ var m = String(s||"").match(/([+\-][0-9.]+)%/); return m ? Number(m[1]) : 0; }
 
@@ -472,9 +498,12 @@
     if(curTheme >= d.themes.length) curTheme = 0;
     var T = d.themes[curTheme] || d;
     var th = T.theme || d.theme || {};
-    var stocks = (T.stocks || d.stocks || []).slice().sort(function(a,b){ return (b.pct||0)-(a.pct||0); });
+    var allStocks = (T.stocks || d.stocks || []).slice().sort(function(a,b){ return (b.pct||0)-(a.pct||0); });
     var maxAbs = 1;
-    stocks.forEach(function(s){ maxAbs = Math.max(maxAbs, Math.abs(s.pct||0)); });
+    allStocks.forEach(function(s){ maxAbs = Math.max(maxAbs, Math.abs(s.pct||0)); });
+    var kkiCnt = allStocks.filter(isKkiStock).length, nxtCnt = allStocks.filter(isNxtStock).length;
+    var fOn = kfKki || kfNxt;
+    var stocks = allStocks.filter(kfPass);
 
     document.getElementById("asof").textContent =
       fd(d.date) + " · 미국 " + shortDate(d.us_date) + " 정규장 · 한국 " + shortDate(d.kr_date) + " 정규장 종가";
@@ -521,9 +550,28 @@
       (lds?'<div class="leaders">'+lds+'</div>':'');
 
     document.getElementById("why").innerHTML = (T.why||d.why||[]).map(function(w){ return '<li>'+rich(w)+'</li>'; }).join("");
-    document.getElementById("cnt").textContent = stocks.length;
+    var cntEl = document.getElementById("cnt");
+    if(cntEl) cntEl.textContent = fOn ? (stocks.length + " / " + allStocks.length) : String(stocks.length);
 
-    document.getElementById("rows").innerHTML = stocks.map(function(s,i){
+    var kfEl = document.getElementById("krFilters");
+    if(kfEl){
+      var kfBtns = kfEl.querySelectorAll(".kfchip");
+      for(var kfi = 0; kfi < kfBtns.length; kfi++){
+        var kfKey = kfBtns[kfi].getAttribute("data-kf");
+        var kfOn = (kfKey === "all") ? !fOn : (kfKey === "kki" ? kfKki : kfNxt);
+        kfBtns[kfi].classList.toggle("on", kfOn);
+        kfBtns[kfi].setAttribute("aria-pressed", kfOn ? "true" : "false");
+      }
+      var kfKc = kfEl.querySelector('[data-kfc="kki"]'); if(kfKc) kfKc.textContent = kkiCnt;
+      var kfNc = kfEl.querySelector('[data-kfc="nxt"]'); if(kfNc) kfNc.textContent = nxtCnt;
+    }
+
+    var rowsEl = document.getElementById("rows");
+    if(!stocks.length){
+      var kfCond = (kfKki && kfNxt) ? "🔥 끼 + NXT" : (kfKki ? "🔥 끼" : "NXT");
+      rowsEl.innerHTML = '<div class="kempty"><b>이 테마에는 ' + kfCond + ' 조건에 맞는 종목이 없어요.</b><br>다른 필터를 고르거나 <b>전체</b>를 눌러 보세요.</div>';
+    } else {
+    rowsEl.innerHTML = stocks.map(function(s,i){
       var v = Number(s.pct||0), c = clsOf(v);
       var w = Math.max(4, Math.min(100, Math.round(Math.abs(v)/maxAbs*100)));
       var sp = s.spark || [];
@@ -541,7 +589,8 @@
           '<span class="rail"><i class="'+c+'" style="width:'+w+'%"></i></span>' +
           '<span class="reason">'+markUsFirms(s.reason, d)+'</span>' +
         '</span></div>';
-    }).join("");
+      }).join("");
+    }
 
     document.getElementById("foot").innerHTML =
       (d.note?esc(d.note)+"<br>":"") +
@@ -554,6 +603,17 @@
     var el = e.target;
     while(el && el !== this && !(el.getAttribute && el.getAttribute("data-kr-idx") !== null)) el = el.parentNode;
     if(el && el !== this){ curTheme = Number(el.getAttribute("data-kr-idx")) || 0; if(lastData) render(lastData); }
+  });
+  var kfBox = document.getElementById("krFilters");
+  if(kfBox) kfBox.addEventListener("click", function(e){
+    var el = e.target;
+    while(el && el !== this && !(el.getAttribute && el.getAttribute("data-kf"))) el = el.parentNode;
+    if(!el || el === this) return;
+    var f = el.getAttribute("data-kf");
+    if(f === "all"){ kfKki = false; kfNxt = false; }
+    else if(f === "kki"){ kfKki = !kfKki; }
+    else if(f === "nxt"){ kfNxt = !kfNxt; }
+    render(lastData || KR_THEME_DATA);
   });
   render(KR_THEME_DATA);
   fetch("data/kr-theme.json", {cache:"no-store"})
