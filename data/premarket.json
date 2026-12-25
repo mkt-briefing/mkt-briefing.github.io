@@ -1429,7 +1429,7 @@
           "pre_vol": 188450,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": false
         },
         {
           "ticker": "IONQ",
@@ -1541,7 +1541,7 @@
           "pre_vol": 280220,
           "pre_dv_at": "06:55 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": false
         },
         {
           "ticker": "QUBT",
@@ -2836,7 +2836,7 @@
               "정산애강(022220) — 금 스크랩 재활용"
             ]
           },
-          "leader": true
+          "leader": false
         },
         {
           "ticker": "FCX",
@@ -3001,7 +3001,7 @@
               "대창(012800) — 황동·구리 합금"
             ]
           },
-          "leader": true
+          "leader": false
         }
       ],
       "kr_cards": [
@@ -4260,7 +4260,7 @@
           "pre_vol": 13759,
           "pre_dv_at": "06:52 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": false
         },
         {
           "ticker": "NET",
@@ -5648,7 +5648,7 @@
           "pre_vol": 147706,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": false
         },
         {
           "ticker": "GOOGL",
@@ -5760,7 +5760,7 @@
           "pre_vol": 62751,
           "pre_dv_at": "06:53 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": false
         },
         {
           "ticker": "AAPL",
@@ -6331,7 +6331,7 @@
           "pre_vol": 438533,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": false
         },
         {
           "ticker": "NBIS",
@@ -7180,7 +7180,7 @@
           "pre_vol": 150493,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": false
         },
         {
           "ticker": "AVGO",
@@ -7460,7 +7460,7 @@
           "pre_vol": 476721,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": false
         },
         {
           "ticker": "SNDK",
