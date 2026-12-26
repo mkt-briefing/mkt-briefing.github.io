@@ -92,7 +92,9 @@ def yahoo_daily(sym, timeout=12):
     p = res[0]
     meta = p.get("meta") or {}
     ts = p.get("timestamp") or []
-    closes = ((p.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
+    q = (p.get("indicators") or {}).get("quote") or [{}]
+    closes = (q[0] or {}).get("close") or []
+    volumes = (q[0] or {}).get("volume") or []
     now = datetime.datetime.now(NY)
     today = now.date()
     mins = now.hour * 60 + now.minute
@@ -105,27 +107,34 @@ def yahoo_daily(sym, timeout=12):
         # 오늘 정규장이 아직 안 끝났으면 오늘 봉은 '끝난 정규장'이 아니다.
         if d > today or (d == today and mins < 16 * 60):
             continue
-        out.append((d, float(c)))
+        v = volumes[i] if i < len(volumes) else None
+        out.append((d, float(c), float(v) if v else 0.0))
     rmt = meta.get("regularMarketTime")
     rmp = meta.get("regularMarketPrice")
     if rmt and rmp is not None:
         rd = datetime.datetime.fromtimestamp(int(rmt), tz=NY).date()
         if (rd < today or (rd == today and mins >= 16 * 60)) and (not out or rd > out[-1][0]):
-            out.append((rd, float(rmp)))
+            rv = meta.get("regularMarketVolume")
+            out.append((rd, float(rmp), float(rv) if rv else 0.0))
     return {"sessions": out, "currency": meta.get("currency") or "USD"}
 
 
 def prev_close_info(sym):
-    """직전(전일) 정규장 종가와 그날 정규장 등락률 — 종목 옆에 크게 보이는 숫자."""
+    """직전(전일) 정규장 종가와 그날 정규장 등락률 — 종목 옆에 크게 보이는 숫자.
+
+    dollar_vol = 전일 정규장 종가 × 그날 거래량 (정규장 거래대금 — 장전 실측이 없을 때 가중 폴백용, 2026-12-26).
+    """
     got = yahoo_daily(sym)
     if not got or not got["sessions"]:
         return None
     sessions = got["sessions"]
-    d, close = sessions[-1]
+    d, close, vol = sessions[-1]
     pct = None
     if len(sessions) >= 2 and sessions[-2][1]:
         pct = round((close / sessions[-2][1] - 1) * 100, 2)
-    return {"date": d, "close": close, "pct": pct, "currency": got["currency"]}
+    return {"date": d, "close": close, "pct": pct, "volume": vol,
+            "dollar_vol": int(round(close * vol)) if vol and close else 0,
+            "currency": got["currency"]}
 
 
 def fmt_price(v, currency="USD"):
@@ -206,6 +215,8 @@ def refresh_prev_close(data):
         if info["pct"] is not None:
             s["pct"] = cell(info["pct"])["str"]
         s["close_date"] = f"{info['date'].month}/{info['date'].day}"
+        if info.get("dollar_vol"):
+            s["dollar_vol"] = int(info["dollar_vol"])  # 전일 정규장 거래대금 — 장전 실측 없을 때 가중 폴백 (2026-12-26)
         n += 1
     return n
 
@@ -395,6 +406,8 @@ def restore_same_day(data, session):
 # 실제 프리마켓 체결 거래대금(pre_dollar_vol)을 기록할 슬롯 — 2026-12-24 CNBC 실측 연결
 PREMARKET_DV_SLOTS = ("1805", "1830", "1900", "1930", "2000")
 CNBC_QUOTE_URL = "https://quote.cnbc.com/quote-html-webservice/quote.htm"
+# 실측 출처로 인정하는 값 — 이 출처가 없는 pre_dollar_vol(추정치)은 가중치로 쓰지 않고 삭제·정규장 폴백(2026-12-26)
+REAL_PRE_DV_SRC = ("cnbc_cta", "stockanalysis_epv")
 
 
 def cnbc_premarket_dollar_vols(syms, timeout=8):
@@ -402,7 +415,8 @@ def cnbc_premarket_dollar_vols(syms, timeout=8):
 
     · ExtendedMktQuote.type == 'PRE_MKT' 이고 last_time 이 오늘(ET)인 종목만 인정(어제·애터마켓 값 배제).
     · volume 은 CTA 통합 테이프 기준 프리마켓 누적 주식 수, last 는 프리마켓 현재가.
-    · 실패하면 {}를 돌려주고 기존 pre_dollar_vol(추정치)을 덮어쓰지 않는다.
+    · 실패하면 {}를 돌려주고 기존 pre_dollar_vol 을 그대로 둔다. 단, 실측 출처(pre_dv_src)가 없는
+      과거 추정치(0.15%×정규장·$220만 하한 등)는 남아 있으면 지워지고 정규장 dollar_vol 가중으로 폴백한다(2026-12-26).
     """
     import requests
     ticks = [t for t in dict.fromkeys([str(x or "").strip().upper() for x in syms])
@@ -501,6 +515,11 @@ def apply_slot(data, slot):
             s["pre_dv_at"] = pv["at"]
             s["pre_dv_src"] = pv["src"]
             dv_n += 1
+        elif s.get("pre_dollar_vol") and str(s.get("pre_dv_src") or "").strip().lower() not in REAL_PRE_DV_SRC:
+            # 실측 출처가 없는 장전 거래대금 추정치 — 금지(2026-12-26): 값을 비우고 정규장 dollar_vol 가중으로 폴백
+            s["pre_dollar_vol"] = None
+            for _k in ("pre_vol", "pre_dv_at", "pre_dv_src"):
+                s.pop(_k, None)
         payload = got.get(sym) if sym else None
         v = (payload or {}).get("live")
         if v is None:

@@ -804,7 +804,7 @@
         return chk(c.volRatio!=null?c.volOk:null, vTxt) + chk(c.ivRatio!=null?c.ivOk:null, iTxt);
       })()+
       '</ul>'+
-      '<div class="mnote">지정예고는 <b>가능성</b>을 알리는 단계이고, 위 세 요건을 모두 채운 날의 종가가 직전 거래일·예고 전일 종가보다 높아야 그 다음 거래일부터 3거래일 <b>30분 단위 단일가매매</b>가 적용됩니다. 시가총액 상위 100위 안이거나 투자경고·투자위험종목이면 지정에서 빠집니다.</div>'+
+      '<div class="mnote">지정예고는 <b>가능성</b>을 알리는 단계이고, 위 세 요건을 모두 채운 날의 종가가 직전 거래일·예고 전일 종가보다 높아야 그 다음 거래일부터 3거래일 <b>30분 단위 단일가매매</b>가 적용됩니다. 시가총액 상위 100위 안이거나 투자경고·투자위험종목이면 지정에서 빠집니다(시총 상위 100위: 유가증권시장 업무규정 시행세칙 제133조 ②·코스닥시장 업무규정 시행세칙 제28조의2 ②, 전일 종가×상장증권수 기준).</div>'+
       '<div class="srcs">출처: 한국거래소 KIND 단기과열종목 지정예고 공시 · 케이워치(kwatch.kr) · 네이버 금융 일봉. 40일 평균은 수정주가 기준이라 거래소 계산과 소수점 단위에서 다를 수 있습니다.</div>';
     hh += '<details class="det"><summary>자세히 보기 — 계산 근거·요건 체크</summary>'+det+'</details>';
     return hh;
@@ -1046,6 +1046,18 @@
                 gapLine(rd.gapPct) +
                 '<div class="pcalc-sub">해제일 기준 T-2 종가(' + num(rd.t2Base) + '원) +40% — 이 선을 넘으면 해제 후 투자경고 재지정 예고<br>공시: ' + esc(rd.releaseDate||"") + ' 투자경고종목 지정해제 및 재지정 예고</div>' +
               '</div>';
+            }
+            // ── KRX 시가총액 상위 100위 이내 제외 표시 (2026-12-26) ──
+            var t100 = d.top100 || {};
+            if(t100.known && t100.inTop100){
+              var exParts = [];
+              if(t100.warnExcluded) exParts.push('투자경고 지정·지정예고');
+              if(t100.heatExcluded) exParts.push('단기과열 지정');
+              cards += '<div class="pcalc-box">' +
+                '<div class="pcalc-k"><span style="color:var(--muted)">📊 시가총액 상위 100위 이내 — 제외</span></div>' +
+                '<div class="pcalc-sub">코스피·코스닥 통합 시가총액 <b>' + num(t100.rank) + '위</b>' + (t100.basis ? ' (' + esc(t100.basis) + ')' : '') +
+                ' — KRX 규정상 ' + (exParts.length ? exParts.join(' · ') + ' 대상에서 제외됩니다.' : '시총 상위 100위 이내 종목입니다.') +
+                '<br>' + esc(t100.ruleWarn || '') + ' · ' + esc(t100.ruleHeat || '') + '</div></div>';
             }
             out.innerHTML =
               '<div class="pcalc-res">' +

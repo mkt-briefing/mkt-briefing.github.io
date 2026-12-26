@@ -64,7 +64,8 @@
           "pre_vol": 1269241,
           "pre_dv_at": "06:55 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 1800068339
         },
         {
           "ticker": "COIN",
@@ -120,7 +121,8 @@
           "pre_vol": 182797,
           "pre_dv_at": "06:55 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 561089779
         },
         {
           "ticker": "HOOD",
@@ -176,7 +178,8 @@
           "pre_vol": 221391,
           "pre_dv_at": "06:52 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 882838881
         },
         {
           "ticker": "RIOT",
@@ -232,7 +235,8 @@
           "pre_vol": 52475,
           "pre_dv_at": "06:55 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 174904881
         },
         {
           "ticker": "XYZ",
@@ -287,7 +291,8 @@
           "pre_vol": 1572,
           "pre_dv_at": "03:45 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 251664823
         }
       ],
       "kr_cards": [
@@ -1455,7 +1460,8 @@
           "pre_vol": 188450,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 119312498
         },
         {
           "ticker": "IONQ",
@@ -1511,7 +1517,8 @@
           "pre_vol": 773147,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 652772736
         },
         {
           "ticker": "RGTI",
@@ -1567,7 +1574,8 @@
           "pre_vol": 280220,
           "pre_dv_at": "06:55 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 167470730
         },
         {
           "ticker": "QUBT",
@@ -1623,7 +1631,8 @@
           "pre_vol": 39145,
           "pre_dv_at": "06:52 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 34827934
         },
         {
           "ticker": "IBM",
@@ -1679,7 +1688,8 @@
           "pre_vol": 4883,
           "pre_dv_at": "06:43 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 812568057
         },
         {
           "ticker": "ARQQ",
@@ -1733,7 +1743,8 @@
           "pre_vol": 9273,
           "pre_dv_at": "05:54 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 16105625
         }
       ],
       "kr_cards": [
@@ -2833,7 +2844,8 @@
           "pre_vol": 14276,
           "pre_dv_at": "05:48 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 321330249
         },
         {
           "ticker": "AEM",
@@ -2841,7 +2853,6 @@
           "price": "$170.26",
           "pct": "+1.71%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
           "pullback": true,
           "pb_type": "20",
           "reason": "고품위 금광 — 금값 강세에 프리마켓 +1.15%, 20일 눌림)",
@@ -2886,7 +2897,9 @@
               "정산애강(022220) — 금 스크랩 재활용"
             ]
           },
-          "leader": false
+          "leader": false,
+          "dollar_vol": 154425815,
+          "pre_dollar_vol": null
         },
         {
           "ticker": "FCX",
@@ -2942,7 +2955,8 @@
           "pre_vol": 8121,
           "pre_dv_at": "05:16 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 466939084
         },
         {
           "ticker": "AA",
@@ -2998,7 +3012,8 @@
           "pre_vol": 2777,
           "pre_dv_at": "06:51 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 155551874
         },
         {
           "ticker": "SCCO",
@@ -3006,7 +3021,6 @@
           "price": "$143.69",
           "pct": "+0.87%",
           "close_date": "12/23",
-          "pre_dollar_vol": 2200000,
           "pullback": true,
           "pb_type": "20",
           "reason": "구리 광산 고수익 대표주 — 프리마켓 +0.22%, 20일 눌림)",
@@ -3051,7 +3065,9 @@
               "대창(012800) — 황동·구리 합금"
             ]
           },
-          "leader": false
+          "leader": false,
+          "dollar_vol": 149753721,
+          "pre_dollar_vol": null
         }
       ],
       "kr_cards": [
@@ -4167,7 +4183,8 @@
           "pre_vol": 45113,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 1424270669
         },
         {
           "ticker": "PANW",
@@ -4223,7 +4240,8 @@
           "pre_vol": 33115,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 2095304406
         },
         {
           "ticker": "S",
@@ -4279,7 +4297,8 @@
           "pre_vol": 33275,
           "pre_dv_at": "06:35 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 174184294
         },
         {
           "ticker": "FTNT",
@@ -4335,7 +4354,8 @@
           "pre_vol": 13759,
           "pre_dv_at": "06:52 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 682161682
         },
         {
           "ticker": "NET",
@@ -4391,7 +4411,8 @@
           "pre_vol": 20657,
           "pre_dv_at": "06:51 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 719415243
         },
         {
           "ticker": "ZS",
@@ -4447,7 +4468,8 @@
           "pre_vol": 1800,
           "pre_dv_at": "01:55 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 253029707
         },
         {
           "ticker": "OKTA",
@@ -4503,7 +4525,8 @@
           "pre_vol": 15256,
           "pre_dv_at": "06:19 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 449038345
         }
       ],
       "kr_cards": [
@@ -5629,14 +5652,15 @@
             "point": "대형 AI 클러스터 수주 잔고(RPO)와 연간 설비투자(CAPEX) 규모가 반도체·전력주까지 흔듭니다.",
             "kr_peers": [
               "삼성SDS(018260) — 기업용 클라우드(SCP)·ERP 구축",
-              "더존비즈온(012510) — 기업 ERP·클라우드 SaaS",
+              "이수페타시스(007660) — AI 서버·클라우드 인프라",
               "케이아이엔엑스(093320) — 클라우드 익스체인지·IDC"
             ]
           },
           "pre_vol": 375801,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 1486782358
         },
         {
           "ticker": "MSFT",
@@ -5685,14 +5709,15 @@
             "point": "Azure AI 성장률과 막대한 데이터센터 CAPEX의 수익화(Copilot 확산) 속도가 핵심입니다.",
             "kr_peers": [
               "삼성SDS(018260) — 기업 클라우드·코파일럿 파트너",
-              "더존비즈온(012510) — MS AI 연동 기업 SaaS",
+              "가비아(079940) — 클라우드·AI 매니지드 서비스",
               "SK하이닉스(000660) — 애저 AI 데이터센터 HBM"
             ]
           },
           "pre_vol": 84016,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 5749403423
         },
         {
           "ticker": "AMZN",
@@ -5748,7 +5773,8 @@
           "pre_vol": 147706,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 6253589008
         },
         {
           "ticker": "GOOGL",
@@ -5804,7 +5830,8 @@
           "pre_vol": 344669,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 5748605017
         },
         {
           "ticker": "META",
@@ -5860,7 +5887,8 @@
           "pre_vol": 62751,
           "pre_dv_at": "06:53 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 5930919624
         },
         {
           "ticker": "AAPL",
@@ -5916,7 +5944,8 @@
           "pre_vol": 57615,
           "pre_dv_at": "06:54 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 8367722030
         }
       ],
       "kr_cards": [
@@ -6442,7 +6471,8 @@
           "pre_vol": 438533,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 2407455264
         },
         {
           "ticker": "NBIS",
@@ -6498,7 +6528,8 @@
           "pre_vol": 231367,
           "pre_dv_at": "06:54 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 1110685526
         },
         {
           "ticker": "IREN",
@@ -6554,7 +6585,8 @@
           "pre_vol": 1392805,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 758862092
         },
         {
           "ticker": "APLD",
@@ -6610,7 +6642,8 @@
           "pre_vol": 140379,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 274726234
         },
         {
           "ticker": "SMCI",
@@ -6666,7 +6699,8 @@
           "pre_vol": 276569,
           "pre_dv_at": "06:55 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 634364791
         },
         {
           "ticker": "DELL",
@@ -6722,7 +6756,8 @@
           "pre_vol": 43909,
           "pre_dv_at": "06:53 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 1583852406
         }
       ],
       "kr_cards": [
@@ -7303,7 +7338,8 @@
           "pre_vol": 150493,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 2860548575
         },
         {
           "ticker": "AVGO",
@@ -7359,7 +7395,8 @@
           "pre_vol": 137696,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 7278945234
         },
         {
           "ticker": "MRVL",
@@ -7415,7 +7452,8 @@
           "pre_vol": 245130,
           "pre_dv_at": "06:54 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 2010904294
         },
         {
           "ticker": "AMD",
@@ -7471,7 +7509,8 @@
           "pre_vol": 175469,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 7704054589
         },
         {
           "ticker": "NVDA",
@@ -7527,7 +7566,8 @@
           "pre_vol": 4225093,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true
+          "leader": true,
+          "dollar_vol": 28206227932
         },
         {
           "ticker": "MU",
@@ -7583,7 +7623,8 @@
           "pre_vol": 476721,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 18187904464
         },
         {
           "ticker": "SNDK",
@@ -7639,7 +7680,8 @@
           "pre_vol": 1778979,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 5933080610
         },
         {
           "ticker": "SKHY",
@@ -7695,7 +7737,8 @@
           "pre_vol": 369437,
           "pre_dv_at": "06:53 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": false
+          "leader": false,
+          "dollar_vol": 1118648237
         }
       ],
       "kr_cards": [
@@ -8975,8 +9018,8 @@
   ],
   "insight": "🥇 **1순위: 🛡️ 사이버보안**\n• 12/23 미 테마 +1.6%로 10종목 전원 상승(20일 +29.5%·60일 +29.2%)에 이어 오늘 프리마켓도 크라우드스트라이크(+1.22%)·팔로알토(+0.92%)·센티널원(+0.79%)·포티넷(+0.74%)·클라우드플레어(+0.39%)·지스케일러(+0.17%)로 전 종목 상승 중입니다. AI·양자 위협에 대응한 양자내성암호(PQC) 전환 압박(미 하원 48개 금융기관 서한, NSA의 전환 권고)이 섹터 재료로 계속 붙습니다.\n• 오늘 국내에서 가장 강했던 테마도 사이버보안입니다: 지니언스 +13.98%·이글루 +10.52%·파이오링크 +8.41%·샌즈랩 +4.90%·엔키화이트햇 +3.52%·윈스테크넷 +3.44%. 미 프리마켓과 국내 수급이 같은 방향으로 붙는 한·미 동시 순환매 자리입니다. 다만 오늘 급등한 보안 중소형주 상당수가 투자경고·과열예고(지니언스·파이오링크 투자경고, 엔키화이트햇·윈스테크넷 예고)라 **경보 없는 이글루·안랩·라온시큐어·케이사인·모니터랩** 위주로 봐야 합니다.\n• 차트: CRWD·PANW·S·NET·ZS·OKTA는 5일선 눌림 자리(거래량 감소), FTNT는 5일선 위 — 눌림 반등과 추세 지속이 겹칩니다.\n\n🥈 **2순위: ₿ 암호화폐 · 핀테크**\n• 오늘 프리마켓 가중 1위: 스트래티지 +3.45%·코인베이스 +2.89%·로빈후드 +2.30%·라이엇 +0.95%. Anthropic이 공개한 AI 작성 양자내성 암호 연구와 미 하원의 PQC 서한 이후 비트코인이 $48,000을 돌파(+2.2%, 4시간 약 $3.4억 숏 청산)하고 이더리움(+3.4%)까지 동반 상승한 영향입니다. 스트래티지는 12/14~20일 1,500 BTC를 추가 매입(총 855,000개)했다고 공시했습니다.\n• 국내 가상화폐 테마는 오늘 -0.2%로 소외(우리기술투자 +0.36%·한화투자증권 +1.47%·핑거 +1.33%) — 미 프리마켓과의 온도차가 커서 20시 전 눌림 자리에서 반사 수혜를 노려볼 만합니다. 단 12/25(ET) 약 $120억 비트코인 옵션 동시 만기와 연말 얇은 유동성은 양방향 변동성 위험입니다.\n\n🔄 **자금 흐름 & 경계**\n• **어디서 빠져 어디로**: 미·중이 쿠알라룸푸르 합의 이행을 2027-07-10까지 6개월 연장(중국의 희토류 수출통제 중단 유지)하자, 전일 +14% 급등했던 희토류가 프리마켓에서 무너지고 있습니다(USAR -8.93%·MP -5.16%·UAMY -6.30%, 테마 -6.31%). 오늘 국내 희토류도 LS에코에너지 -13.13%·유니온머티리얼 -15.74%·유니온 -17.73%로 급락 — 이 차익실현 자금이 규제 리스크가 걷힌 보안·핀테크·클라우드로 옮겨붙는 전형적인 순환매입니다.\n• **반도체는 관망**: 마이크론 -0.55%·샌디스크 -0.78%·SK하이닉스 ADR -1.29%·엔비디아 -0.26%로 메모리·AI칩이 프리마켓에서 약합니다. 오늘 국내도 삼성전자 +1.66% vs SK하이닉스 -0.08%로 엇갈렸고 종가배팅 점수는 SK하이닉스 31점(관망)·삼성전자 70점(조건부). 미 10년물 5.03%·11월 근원 PCE 3.4%(3년 최고)로 1월 금리 인상 베팅이 커진 데다, 의회가 통과한 대중 반도체 수출통제법(S.6088)에 대한 트럼프 거부권 여부와 중국의 '단호한 보복' 경고가 남아 있어 추격 매수보다 관망이 맞습니다.\n• **오늘 밤 일정**: 크리스마스 이브 조기 폐장(13:00 ET = 내일 03:00 KST), 12/25 성탄절 한·미 휴장. 다음 국내 거래일은 12/28(월)이고 **삼성전자 배당 매수마감(12/28)·배당락(12/29)**이라 배당 수급 쏠림과 배당락 갭에 유의해야 합니다. 지수 선물은 NQ +0.28%·ES +0.21%, VIX 15.6, 달러 약세, WTI -0.55%($80.8) — 연휴 전 얇은 유동성 속 완만한 위험선호입니다.\n\n🔎 **틈새 변수**: **🪙 금·은·구리(하드자산)** — 근원 PCE 3.4% 고착과 10년물 5%대에서도 금 +1.35%($3,667)·은 +2.28%($42.76)·구리 +0.71%가 오르는 인플레·재정 헤지 수요입니다. 뉴몬트 +1.62%·애그니코이글 +1.15%·프리포트맥모란 +0.91%. 오늘 국내 고려아연이 -8.3% 급락한 터라 반발 여지가 있고, 금·은 관련 영풍·아이티센글로벌·엘컴텍과 구리·전선(LS ELECTRIC·HD현대일렉트릭·일진전기)이 연결됩니다. **⚛️ 양자컴퓨팅**도 전일 -3.3% 급락 뒤 프리마켓 반등(아이온큐 +1.57%·디웨이브 +1.51%·리게티 +1.37%) — Anthropic의 양자내성 암호 리포트가 양자·보안·암호화폐를 한 줄로 묶고 있습니다. 국내는 SK텔레콤 +3.40%·SK스퀘어 +2.59%만 강하고 양자암호 소형주는 약세(엑스게이트 -6.6%·아이씨티케이 -8.3%)입니다.",
   "warnings": {
-    "asof": "2026-12-25",
-    "count": 17,
+    "asof": "2026-12-26",
+    "count": 18,
     "items": {
       "0147B0": {
         "code": "0147B0",
@@ -8997,6 +9040,17 @@
         "label": "투자경고",
         "detail": "12/16 지정 · 공시 기반 자동 승격(투자경고종목 지정)",
         "since": "2026-12-16",
+        "until": "",
+        "prio": 50
+      },
+      "158430": {
+        "code": "158430",
+        "name": "아톤",
+        "kind": "warning",
+        "badge": "🚨 투자경고",
+        "label": "투자경고",
+        "detail": "12/11 지정 · 12/11 투자경고 지정 → 12/24 판단일 해제요건 충족, 12/28 해제 확정(그날 하루 투자주의, 12/28부터 재지정 판단). · 12/28 해제 확정",
+        "since": "2026-12-11",
         "until": "",
         "prio": 50
       },
@@ -9323,7 +9377,7 @@
     }
   ],
   "insight_scorecard": {
-    "asof": "2026-12-25",
+    "asof": "2026-12-26",
     "scored_days": 2,
     "hit_days": 1,
     "theme_hit_sum": "4/7",

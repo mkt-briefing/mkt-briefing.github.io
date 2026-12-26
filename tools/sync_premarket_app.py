@@ -28,6 +28,77 @@ def find_object_end(text, start):
     return _match_brace(text, start)
 
 
+REAL_PRE_DV_SRC = ("cnbc_cta", "stockanalysis_epv")
+
+
+def _backfill_us_dollar_vol(obj):
+    """전일 정규장 거래대금(dollar_vol) 보강 + 실측 출처 없는 pre_dollar_vol(추정치) 제거 (2026-12-26).
+
+    · dollar_vol = close_date(전일 정규장) 종가 × 거래량 — 장전 실측이 없을 때 가중 폴백용.
+    · pre_dollar_vol 은 pre_dv_src 가 실측 출처(cnbc_cta·stockanalysis_epv)일 때만 남긴다.
+      출처가 없는 값(예: 0.15%×정규장·하한 $220만 추정치)은 지운다(가중치로 쓰지 않는다).
+    """
+    import datetime as _dt
+    import zoneinfo as _zi
+    from concurrent.futures import ThreadPoolExecutor
+    import requests as _req
+
+    changed = False
+    stocks = [s for t in (obj.get("themes") or []) for s in (t.get("stocks") or []) if isinstance(s, dict)]
+    # 1) 실측 출처 없는 pre_dollar_vol(추정치) 제거
+    for s in stocks:
+        if s.get("pre_dollar_vol") and str(s.get("pre_dv_src") or "").strip().lower() not in REAL_PRE_DV_SRC:
+            s["pre_dollar_vol"] = None       # 추정치 값 제거(키는 유지 — 실측 없음)
+            for k in ("pre_vol", "pre_dv_at", "pre_dv_src"):
+                s.pop(k, None)
+            changed = True
+    # 2) dollar_vol 없는 미국 종목 보강
+    need = [s for s in stocks if s.get("ticker") and not s.get("dollar_vol")
+            and re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", str(s.get("ticker")))]
+    if not need:
+        return changed
+    ym = re.search(r"(20\d\d)", str(obj.get("asof") or ""))
+    year = int(ym.group(1)) if ym else _dt.date.today().year
+    ny = _zi.ZoneInfo("America/New_York")
+
+    def _one(s):
+        try:
+            tk = str(s.get("ticker")).upper()
+            r = _req.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{tk}?range=1mo&interval=1d",
+                         headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
+            if r.status_code != 200:
+                return None
+            j = r.json()["chart"]["result"][0]
+            ts = j.get("timestamp") or []
+            q = (j.get("indicators") or {}).get("quote", [{}])[0]
+            closes, vols = q.get("close") or [], q.get("volume") or []
+            m = re.match(r"(\d{1,2})/(\d{1,2})", str(s.get("close_date") or ""))
+            target = f"{year}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else None
+            best = None
+            for i, t in enumerate(ts):
+                c = closes[i] if i < len(closes) else None
+                v = vols[i] if i < len(vols) else None
+                if not c or not v:
+                    continue
+                d = _dt.datetime.fromtimestamp(t, ny).strftime("%Y-%m-%d")
+                if target and d > target:
+                    continue
+                if best is None or d >= best[0]:
+                    best = (d, float(c) * float(v))
+            if best:
+                return s, int(round(best[1]))
+        except Exception:
+            return None
+        return None
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for res in ex.map(_one, need):
+            if res:
+                res[0]["dollar_vol"] = res[1]
+                changed = True
+    return changed
+
+
 def _backfill_us_pb_types(obj):
     """미국 종목 pullback:true 인데 pb_type 이 비면 야후 일봉 5일선·20일선 위치로 '5'/'20' 을 채운다(2026-12-24)."""
     import datetime as _dt
@@ -319,6 +390,12 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"테마명·배지 동기화 실패(무시): {e}", file=sys.stderr)
     # 눌림 5일/20일 구분(pb_type) 자동 보강 — 미국 pullback 종목 + 국내 kr_cards(2026-12-24).
+    try:
+        changed_dv = _backfill_us_dollar_vol(obj)
+        if changed_dv:
+            data_path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"dollar_vol 보강 실패(무시): {e}", file=sys.stderr)
     try:
         changed_pb = _backfill_us_pb_types(obj)
         changed_pb = _backfill_kr_pb_types(obj) or changed_pb
