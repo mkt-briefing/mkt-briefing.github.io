@@ -79,8 +79,79 @@
   ],
   "themes": [
    {
+    "name": "🖥️ AI 데이터센터 · 서버",
+    "summary": "IREN +8.62% · DELL +2.48% · CRWV +2.35% · HPE +1.94% · NTAP +1.65%",
+    "stocks": [
+     {
+      "ticker": "IREN",
+      "name": "아이렌",
+      "price": "$13.74",
+      "change": "+8.62%",
+      "tone": "up",
+      "leader": false,
+      "reason": "AI 클라우드·네오클라우드 저가 매수 — 엔비디아 GPU 기반 AI 클라우드, ERCOT 텍사스 3.2GW 승인·마이크로소프트向 150MW 납품 예정"
+     },
+     {
+      "ticker": "DELL",
+      "name": "델",
+      "price": "$369.71",
+      "change": "+2.48%",
+      "tone": "up",
+      "leader": true
+     },
+     {
+      "ticker": "CRWV",
+      "name": "코어위브",
+      "price": "$57.05",
+      "change": "+2.35%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "HPE",
+      "name": "HPE",
+      "price": "$50.92",
+      "change": "+1.94%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "NTAP",
+      "name": "넷앱",
+      "price": "$206.18",
+      "change": "+1.65%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "APLD",
+      "name": "어플라이드디지털",
+      "price": "$11.76",
+      "change": "+1.55%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "SMCI",
+      "name": "슈퍼마이크로",
+      "price": "$27.68",
+      "change": "+1.02%",
+      "tone": "up",
+      "leader": true
+     },
+     {
+      "ticker": "NBIS",
+      "name": "네비우스",
+      "price": "$95.17",
+      "change": "-0.15%",
+      "tone": "down",
+      "leader": false
+     }
+    ]
+   },
+   {
     "name": "🤖 AI 소프트웨어",
-    "summary": "NOW +2.79% · ANT +2.71% · SNOW +1.88% · CRM +1.87% · PLTR +0.16%",
+    "summary": "NOW +2.79% · ANT +2.71% · SNOW +1.88% · CRM +1.87% · APP +1.84%",
     "stocks": [
      {
       "ticker": "NOW",
@@ -96,7 +167,7 @@
       "price": "$157.05",
       "change": "+2.71%",
       "tone": "up",
-      "leader": false
+      "leader": true
      },
      {
       "ticker": "SNOW",
@@ -111,6 +182,14 @@
       "name": "세일즈포스",
       "price": "$156.67",
       "change": "+1.87%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "APP",
+      "name": "앱러빈",
+      "price": "$505.65",
+      "change": "+1.84%",
       "tone": "up",
       "leader": false
      },
@@ -150,7 +229,7 @@
       "price": "$292.91",
       "change": "+1.21%",
       "tone": "up",
-      "leader": true
+      "leader": false
      },
      {
       "ticker": "AAPL",
@@ -225,47 +304,14 @@
     ]
    },
    {
-    "name": "🚀 방산 · 우주 · 드론 · 조선",
-    "summary": "ONDS +10.00% · HII +1.54% · RTX +0.95% · LMT +0.68% · NOC +0.63%",
+    "name": "🛰️ 우주 · 위성",
+    "summary": "RDW +0.64% · SPCX +0.15% · IRDM +0.00% · LUNR -0.30% · RKLB -1.66%",
     "stocks": [
      {
-      "ticker": "ONDS",
-      "name": "온다스홀딩스",
-      "price": "$5.17",
-      "change": "+10.00%",
-      "tone": "up",
-      "leader": false,
-      "reason": "미 육군 대드론(C-UAS) 최대 $5억 IDIQ 계약(자회사 DZYNE·온다스 센티널) — 트럼프 드론 행정명령·FAA BVLOS 면제 기대"
-     },
-     {
-      "ticker": "HII",
-      "name": "헌팅턴잉걸스",
-      "price": "$322.18",
-      "change": "+1.54%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "RTX",
-      "name": "RTX",
-      "price": "$211.38",
-      "change": "+0.95%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "LMT",
-      "name": "록히드마틴",
-      "price": "$624.79",
-      "change": "+0.68%",
-      "tone": "up",
-      "leader": true
-     },
-     {
-      "ticker": "NOC",
-      "name": "노스롭그루먼",
-      "price": "$582.24",
-      "change": "+0.63%",
+      "ticker": "RDW",
+      "name": "레드와이어",
+      "price": "$6.32",
+      "change": "+0.64%",
       "tone": "up",
       "leader": false
      },
@@ -275,21 +321,21 @@
       "price": "$155.15",
       "change": "+0.15%",
       "tone": "up",
+      "leader": true
+     },
+     {
+      "ticker": "IRDM",
+      "name": "이리디움",
+      "price": "$48.46",
+      "change": "+0.00%",
+      "tone": "flat",
       "leader": false
      },
      {
-      "ticker": "KTOS",
-      "name": "크라토스",
-      "price": "$33.60",
-      "change": "-0.87%",
-      "tone": "down",
-      "leader": false
-     },
-     {
-      "ticker": "AVAV",
-      "name": "에어로바이론먼트",
-      "price": "$135.39",
-      "change": "-1.51%",
+      "ticker": "LUNR",
+      "name": "인튜이티브머신스",
+      "price": "$10.08",
+      "change": "-0.30%",
       "tone": "down",
       "leader": false
      },
@@ -364,10 +410,10 @@
       "leader": false
      },
      {
-      "ticker": "^SOX",
-      "name": "필라델피아 반도체지수",
-      "price": "9,743.25",
-      "change": "-0.90%",
+      "ticker": "STX",
+      "name": "시게이트",
+      "price": "$601.03",
+      "change": "-0.84%",
       "tone": "down",
       "leader": false
      },
@@ -533,57 +579,162 @@
     ]
    },
    {
-    "name": "🖥️ AI 데이터센터 · 서버 ($50억 미만)",
-    "summary": "IREN +8.62% · DELL +2.48% · CRWV +2.35% · APLD +1.55% · SMCI +1.02%",
+    "name": "🚀 방산 · 드론 ($50억 미만)",
+    "summary": "ONDS +10.00% · AXON +3.92% · HII +1.54% · GE +1.14% · RTX +0.95%",
     "stocks": [
      {
-      "ticker": "IREN",
-      "name": "아이렌",
-      "price": "$13.74",
-      "change": "+8.62%",
+      "ticker": "ONDS",
+      "name": "온다스홀딩스",
+      "price": "$5.17",
+      "change": "+10.00%",
       "tone": "up",
       "leader": false,
-      "reason": "AI 클라우드·네오클라우드 저가 매수 — 엔비디아 GPU 기반 AI 클라우드, ERCOT 텍사스 3.2GW 승인·마이크로소프트向 150MW 납품 예정"
+      "reason": "미 육군 대드론(C-UAS) 최대 $5억 IDIQ 계약(자회사 DZYNE·온다스 센티널) — 트럼프 드론 행정명령·FAA BVLOS 면제 기대"
      },
      {
-      "ticker": "DELL",
-      "name": "델",
-      "price": "$369.71",
-      "change": "+2.48%",
+      "ticker": "AXON",
+      "name": "액손",
+      "price": "$440.53",
+      "change": "+3.92%",
       "tone": "up",
-      "leader": true
+      "leader": false,
+      "reason": "방산·드론·공공안전 테크 대장 — 12/24 +3.92% · 1개월 +28.4%, 테이저·바디캠·AI 공공안전 SaaS 성장"
      },
      {
-      "ticker": "CRWV",
-      "name": "코어위브",
-      "price": "$57.05",
-      "change": "+2.35%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "APLD",
-      "name": "어플라이드디지털",
-      "price": "$11.76",
-      "change": "+1.55%",
+      "ticker": "HII",
+      "name": "헌팅턴잉걸스",
+      "price": "$322.18",
+      "change": "+1.54%",
       "tone": "up",
       "leader": false
      },
      {
-      "ticker": "SMCI",
-      "name": "슈퍼마이크로",
-      "price": "$27.68",
-      "change": "+1.02%",
+      "ticker": "GE",
+      "name": "GE에어로스페이스",
+      "price": "$360.12",
+      "change": "+1.14%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "RTX",
+      "name": "RTX",
+      "price": "$211.38",
+      "change": "+0.95%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "HWM",
+      "name": "하우멧",
+      "price": "$249.84",
+      "change": "+0.90%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "LMT",
+      "name": "록히드마틴",
+      "price": "$624.79",
+      "change": "+0.68%",
       "tone": "up",
       "leader": true
      },
      {
-      "ticker": "NBIS",
-      "name": "네비우스",
-      "price": "$95.17",
-      "change": "-0.15%",
+      "ticker": "NOC",
+      "name": "노스롭그루먼",
+      "price": "$582.24",
+      "change": "+0.63%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "LHX",
+      "name": "L3해리스",
+      "price": "$274.75",
+      "change": "+0.12%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "KTOS",
+      "name": "크라토스",
+      "price": "$33.60",
+      "change": "-0.87%",
       "tone": "down",
       "leader": false
+     },
+     {
+      "ticker": "AVAV",
+      "name": "에어로바이론먼트",
+      "price": "$135.39",
+      "change": "-1.51%",
+      "tone": "down",
+      "leader": false
+     }
+    ]
+   },
+   {
+    "name": "☢️ 원전 · SMR · 우라늄 ($50억 미만)",
+    "summary": "SMR +5.94% · UUUU +3.05% · UEC +2.94% · OKLO +1.17% · LEU +0.23%",
+    "stocks": [
+     {
+      "ticker": "SMR",
+      "name": "뉴스케일파워",
+      "price": "$3.03",
+      "change": "+5.94%",
+      "tone": "up",
+      "leader": true,
+      "reason": "원전·SMR 간판 대장주(뉴스케일파워) 반등 +5.94% — 시총 $12.4억·주가 $3.03으로 「주가 $5 미만」 핵심 대장주 예외로 편입"
+     },
+     {
+      "ticker": "UUUU",
+      "name": "에너지퓨얼스",
+      "price": "$6.75",
+      "change": "+3.05%",
+      "tone": "up",
+      "leader": false,
+      "reason": "희토류·우라늄 정련 — 중국 희토류 보복 우려에 동반 강세"
+     },
+     {
+      "ticker": "UEC",
+      "name": "우라늄에너지",
+      "price": "$5.95",
+      "change": "+2.94%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "OKLO",
+      "name": "오클로",
+      "price": "$20.72",
+      "change": "+1.17%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "LEU",
+      "name": "센트러스",
+      "price": "$79.67",
+      "change": "+0.23%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "CCJ",
+      "name": "카메코",
+      "price": "$67.65",
+      "change": "-0.07%",
+      "tone": "down",
+      "leader": false
+     },
+     {
+      "ticker": "BWXT",
+      "name": "BWX테크",
+      "price": "$141.05",
+      "change": "-0.18%",
+      "tone": "down",
+      "leader": true
      }
     ]
    },
@@ -642,55 +793,26 @@
     ]
    },
    {
-    "name": "⚛️ 양자컴퓨팅 ($50억 미만)",
-    "summary": "QBTS +2.40% · IBM +1.59% · RGTI +1.13% · QUBT +0.64% · IONQ -0.61%",
-    "stocks": [
-     {
-      "ticker": "QBTS",
-      "name": "디웨이브",
-      "price": "$9.18",
-      "change": "+2.40%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "IBM",
-      "name": "IBM",
-      "price": "$284.53",
-      "change": "+1.59%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "RGTI",
-      "name": "리게티",
-      "price": "$10.78",
-      "change": "+1.13%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "QUBT",
-      "name": "퀀텀컴퓨팅",
-      "price": "$5.54",
-      "change": "+0.64%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "IONQ",
-      "name": "아이온큐",
-      "price": "$31.02",
-      "change": "-0.61%",
-      "tone": "down",
-      "leader": true
-     }
-    ]
-   },
-   {
     "name": "🛡️ 사이버보안 ($50억 미만)",
-    "summary": "FTNT +1.37% · CRWD +1.00% · PANW +0.88% · ZS +0.76% · S +0.73%",
+    "summary": "RPD +13.76% · TENB +2.44% · FTNT +1.37% · CRWD +1.00% · PANW +0.88%",
     "stocks": [
+     {
+      "ticker": "RPD",
+      "name": "래피드7",
+      "price": "$21.83",
+      "change": "+13.76%",
+      "tone": "up",
+      "leader": false,
+      "reason": "AI 해킹·취약점 관리 수요 부각 — 12/24 +13.76%, 사이버보안 ETF(CIBR) 사상 최고 흐름 속 취약점 관리 대표주"
+     },
+     {
+      "ticker": "TENB",
+      "name": "테너블",
+      "price": "$56.62",
+      "change": "+2.44%",
+      "tone": "up",
+      "leader": false
+     },
      {
       "ticker": "FTNT",
       "name": "포티넷",
@@ -740,12 +862,74 @@
       "leader": false
      },
      {
+      "ticker": "CHKP",
+      "name": "체크포인트",
+      "price": "$185.56",
+      "change": "+0.27%",
+      "tone": "up",
+      "leader": false
+     },
+     {
       "ticker": "OKTA",
       "name": "옥타",
       "price": "$230.47",
       "change": "-0.26%",
       "tone": "down",
       "leader": false
+     }
+    ]
+   },
+   {
+    "name": "⚛️ 양자컴퓨팅 ($50억 미만)",
+    "summary": "QBTS +2.40% · QNT +2.28% · IBM +1.59% · RGTI +1.13% · QUBT +0.64%",
+    "stocks": [
+     {
+      "ticker": "QBTS",
+      "name": "디웨이브",
+      "price": "$9.18",
+      "change": "+2.40%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "QNT",
+      "name": "퀀티넘",
+      "price": "$64.02",
+      "change": "+2.28%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "IBM",
+      "name": "IBM",
+      "price": "$284.53",
+      "change": "+1.59%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "RGTI",
+      "name": "리게티",
+      "price": "$10.78",
+      "change": "+1.13%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "QUBT",
+      "name": "퀀텀컴퓨팅",
+      "price": "$5.54",
+      "change": "+0.64%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "IONQ",
+      "name": "아이온큐",
+      "price": "$31.02",
+      "change": "-0.61%",
+      "tone": "down",
+      "leader": true
      }
     ]
    },
@@ -912,94 +1096,6 @@
     ]
    },
    {
-    "name": "⚡ 원전 · SMR · 우라늄 ($50억 미만)",
-    "summary": "SMR +5.94% · UUUU +3.05% · OKLO +1.17% · VST +0.55% · TLN +0.41%",
-    "stocks": [
-     {
-      "ticker": "SMR",
-      "name": "뉴스케일파워",
-      "price": "$3.03",
-      "change": "+5.94%",
-      "tone": "up",
-      "leader": true,
-      "reason": "원전·SMR 간판 대장주(뉴스케일파워) 반등 +5.94% — 시총 $12.4억·주가 $3.03으로 「주가 $5 미만」 핵심 대장주 예외로 편입"
-     },
-     {
-      "ticker": "UUUU",
-      "name": "에너지퓨얼스",
-      "price": "$6.75",
-      "change": "+3.05%",
-      "tone": "up",
-      "leader": false,
-      "reason": "희토류·우라늄 정련 — 중국 희토류 보복 우려에 동반 강세"
-     },
-     {
-      "ticker": "OKLO",
-      "name": "오클로",
-      "price": "$20.72",
-      "change": "+1.17%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "VST",
-      "name": "비스트라",
-      "price": "$148.74",
-      "change": "+0.55%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "TLN",
-      "name": "탈렌에너지",
-      "price": "$439.32",
-      "change": "+0.41%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "LEU",
-      "name": "센트러스",
-      "price": "$79.67",
-      "change": "+0.23%",
-      "tone": "up",
-      "leader": false
-     },
-     {
-      "ticker": "CCJ",
-      "name": "카메코",
-      "price": "$67.65",
-      "change": "-0.07%",
-      "tone": "down",
-      "leader": false
-     },
-     {
-      "ticker": "GEV",
-      "name": "GE버노바",
-      "price": "$813.74",
-      "change": "-0.13%",
-      "tone": "down",
-      "leader": false
-     },
-     {
-      "ticker": "BWXT",
-      "name": "BWX테크",
-      "price": "$141.05",
-      "change": "-0.18%",
-      "tone": "down",
-      "leader": false
-     },
-     {
-      "ticker": "CEG",
-      "name": "콘스텔레이션",
-      "price": "$280.65",
-      "change": "-0.36%",
-      "tone": "down",
-      "leader": true
-     }
-    ]
-   },
-   {
     "name": "🪙 구리 · 금은 · 전략원자재 ($50억 미만)",
     "summary": "NEM +0.83% · AEM +0.70% · AA -0.50% · FCX -0.68% · SCCO -0.70%",
     "stocks": [
@@ -1042,6 +1138,52 @@
       "change": "-0.70%",
       "tone": "down",
       "leader": false
+     }
+    ]
+   },
+   {
+    "name": "⚡ AI 전력 · 발전 ($50억 미만)",
+    "summary": "NRG +0.61% · VST +0.55% · TLN +0.41% · GEV -0.13% · CEG -0.36%",
+    "stocks": [
+     {
+      "ticker": "NRG",
+      "name": "NRG에너지",
+      "price": "$109.45",
+      "change": "+0.61%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "VST",
+      "name": "비스트라",
+      "price": "$148.74",
+      "change": "+0.55%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "TLN",
+      "name": "탈렌에너지",
+      "price": "$439.32",
+      "change": "+0.41%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "GEV",
+      "name": "GE버노바",
+      "price": "$813.74",
+      "change": "-0.13%",
+      "tone": "down",
+      "leader": false
+     },
+     {
+      "ticker": "CEG",
+      "name": "콘스텔레이션",
+      "price": "$280.65",
+      "change": "-0.36%",
+      "tone": "down",
+      "leader": true
      }
     ]
    },
@@ -1140,6 +1282,14 @@
       "name": "시에나",
       "price": "$267.35",
       "change": "-2.56%",
+      "tone": "down",
+      "leader": false
+     },
+     {
+      "ticker": "CRDO",
+      "name": "크레도테크놀로지",
+      "price": "$94.15",
+      "change": "-2.93%",
       "tone": "down",
       "leader": false
      }

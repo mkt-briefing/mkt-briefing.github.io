@@ -5830,7 +5830,7 @@
           "pre_vol": 344669,
           "pre_dv_at": "06:56 ET",
           "pre_dv_src": "cnbc_cta",
-          "leader": true,
+          "leader": false,
           "dollar_vol": 5748605017
         },
         {
