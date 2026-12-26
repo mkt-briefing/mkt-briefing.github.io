@@ -226,8 +226,17 @@
    },
    {
     "name": "🚀 방산 · 우주 · 드론 · 조선",
-    "summary": "HII +1.54% · RTX +0.95% · LMT +0.68% · NOC +0.63% · SPCX +0.15%",
+    "summary": "ONDS +10.00% · HII +1.54% · RTX +0.95% · LMT +0.68% · NOC +0.63%",
     "stocks": [
+     {
+      "ticker": "ONDS",
+      "name": "온다스홀딩스",
+      "price": "$5.17",
+      "change": "+10.00%",
+      "tone": "up",
+      "leader": false,
+      "reason": "미 육군 대드론(C-UAS) 최대 $5억 IDIQ 계약(자회사 DZYNE·온다스 센티널) — 트럼프 드론 행정명령·FAA BVLOS 면제 기대"
+     },
      {
       "ticker": "HII",
       "name": "헌팅턴잉걸스",
@@ -312,7 +321,7 @@
    },
    {
     "name": "💾 AI 반도체 · 메모리",
-    "summary": "NVDA +0.72% · SNDK +0.17% · AVGO -0.32% · TSM -0.50% · ^SOX -0.90%",
+    "summary": "NVDA +0.72% · SNDK +0.17% · AVGO -0.32% · TSM -0.50% · WDC -0.79%",
     "stocks": [
      {
       "ticker": "NVDA",
@@ -343,6 +352,14 @@
       "name": "TSMC",
       "price": "$348.11",
       "change": "-0.50%",
+      "tone": "down",
+      "leader": false
+     },
+     {
+      "ticker": "WDC",
+      "name": "웨스턴디지털",
+      "price": "$359.77",
+      "change": "-0.79%",
       "tone": "down",
       "leader": false
      },
@@ -896,7 +913,7 @@
    },
    {
     "name": "⚡ 원전 · SMR · 우라늄 ($50억 미만)",
-    "summary": "SMR +5.94% · UUUU +3.05% · OKLO +1.17% · VST +0.55% · LEU +0.23%",
+    "summary": "SMR +5.94% · UUUU +3.05% · OKLO +1.17% · VST +0.55% · TLN +0.41%",
     "stocks": [
      {
       "ticker": "SMR",
@@ -929,6 +946,14 @@
       "name": "비스트라",
       "price": "$148.74",
       "change": "+0.55%",
+      "tone": "up",
+      "leader": false
+     },
+     {
+      "ticker": "TLN",
+      "name": "탈렌에너지",
+      "price": "$439.32",
+      "change": "+0.41%",
       "tone": "up",
       "leader": false
      },
