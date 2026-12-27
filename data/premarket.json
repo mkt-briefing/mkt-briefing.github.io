@@ -5234,8 +5234,8 @@
           "kki": true,
           "pb_type": "",
           "nxt": true,
-          "nok": true,
-          "nwhy": "",
+          "nok": false,
+          "nwhy": "투자경고/위험",
           "surge20": 4,
           "limit_up": 2,
           "crown": false
@@ -9304,8 +9304,8 @@
       "reason": "V3·EDR·안랩 AI PLUS — 오늘 +0.56%, 외국인 수급 동반",
       "market": "코스닥",
       "nxt": true,
-      "nok": true,
-      "nwhy": "",
+      "nok": false,
+      "nwhy": "투자경고/위험",
       "surge20": 4,
       "limit_up": 2,
       "crown": false
