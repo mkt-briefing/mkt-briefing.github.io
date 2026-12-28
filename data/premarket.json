@@ -17,7 +17,7 @@
           "price": "$6.09",
           "pct": "+4.73%",
           "close_date": "12/24",
-          "pre_dollar_vol": 55078402,
+          "pre_dollar_vol": 59450159,
           "pullback": false,
           "pb_type": "",
           "reason": "중국 희토류 수출 전면 금지 검토 보도 + 트럼프 대중 칩통제법 서명 거부(1/1 자동 발효) — 프리마켓 +9.93%, 핵심광물 대장주",
@@ -42,7 +42,10 @@
               "pct": 9.93,
               "str": "+9.93%"
             },
-            "2000": null
+            "2000": {
+              "pct": 9.93,
+              "str": "+9.93%"
+            }
           },
           "profile": {
             "sector": "미국 희토류 영구자석·광산 · 미국 오클라호마주",
@@ -62,8 +65,8 @@
           "dollar_vol": 324435010,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 8220657,
-          "pre_dv_at": "05:31 ET"
+          "pre_vol": 8873158,
+          "pre_dv_at": "06:19 ET"
         },
         {
           "ticker": "MP",
@@ -71,7 +74,7 @@
           "price": "$41.56",
           "pct": "+3.69%",
           "close_date": "12/24",
-          "pre_dollar_vol": 61890740,
+          "pre_dollar_vol": 66401135,
           "pullback": false,
           "pb_type": "",
           "reason": "미국 최대 희토류 광산·자석 기업 — 프리마켓 +4.31%, 중국 보복 우려에 비중국 공급망 대장주로 부각",
@@ -96,7 +99,10 @@
               "pct": 3.08,
               "str": "+3.08%"
             },
-            "2000": null
+            "2000": {
+              "pct": 3.13,
+              "str": "+3.13%"
+            }
           },
           "profile": {
             "sector": "소재 · 희토류/자석 · 미국",
@@ -114,8 +120,8 @@
           "dollar_vol": 961860516,
           "pre_dv_src": "cnbc_cta",
           "leader": true,
-          "pre_vol": 1444021,
-          "pre_dv_at": "05:30 ET"
+          "pre_vol": 1547812,
+          "pre_dv_at": "06:19 ET"
         }
       ],
       "kr_cards": [
@@ -633,7 +639,7 @@
           "price": "$33.61",
           "pct": "-0.86%",
           "close_date": "12/24",
-          "pre_dollar_vol": 3064014,
+          "pre_dollar_vol": 3530006,
           "pullback": true,
           "pb_type": "5",
           "reason": "국방 드론·극초음속·위성통신 — 프리마켓 +2.65%, 방산·드론 테마에서 가장 강한 종목 (5일 눌림)",
@@ -658,7 +664,10 @@
               "pct": 2.65,
               "str": "+2.65%"
             },
-            "2000": null
+            "2000": {
+              "pct": 2.65,
+              "str": "+2.65%"
+            }
           },
           "profile": {
             "sector": "무인 드론·초음속·우주방산 · 미국 캘리포니아주",
@@ -678,8 +687,8 @@
           "dollar_vol": 60820657,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 88812,
-          "pre_dv_at": "05:30 ET"
+          "pre_vol": 102319,
+          "pre_dv_at": "06:17 ET"
         },
         {
           "ticker": "AVAV",
@@ -687,7 +696,7 @@
           "price": "$135.39",
           "pct": "-1.51%",
           "close_date": "12/24",
-          "pre_dollar_vol": 7583400,
+          "pre_dollar_vol": 8240423,
           "pullback": false,
           "pb_type": "",
           "reason": "군용 무인기(드론)·순항미사일 — 프리마켓 +1.74%, 지정학 리스크 헤지 수요",
@@ -712,7 +721,10 @@
               "pct": 1.74,
               "str": "+1.74%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.69,
+              "str": "+1.69%"
+            }
           },
           "profile": {
             "sector": "전술 드론·자폭드론(스위치블레이드) 1위 · 미국 버지니아주",
@@ -732,8 +744,8 @@
           "dollar_vol": 52680249,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 55000,
-          "pre_dv_at": "05:12 ET"
+          "pre_vol": 59852,
+          "pre_dv_at": "05:58 ET"
         },
         {
           "ticker": "HII",
@@ -741,7 +753,7 @@
           "price": "$322.18",
           "pct": "+1.54%",
           "close_date": "12/24",
-          "pre_dollar_vol": 153546,
+          "pre_dollar_vol": 192340,
           "pullback": true,
           "pb_type": "5",
           "reason": "미 해군 핵추진 항공모함·잠수함 건조 — 프리마켓 +1.69%, 방산 방어주 (5일 눌림)",
@@ -757,7 +769,10 @@
               "pct": 1.69,
               "str": "+1.69%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.69,
+              "str": "+1.69%"
+            }
           },
           "profile": {
             "sector": "미국 최대 군함·핵잠수함 조선사 · 미국 버지니아주",
@@ -777,7 +792,7 @@
           "dollar_vol": 55704921,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 471,
+          "pre_vol": 590,
           "pre_dv_at": "03:11 ET"
         },
         {
@@ -786,7 +801,7 @@
           "price": "$582.24",
           "pct": "+0.63%",
           "close_date": "12/24",
-          "pre_dollar_vol": 995261,
+          "pre_dollar_vol": 1314862,
           "pullback": true,
           "pb_type": "5",
           "reason": "B-21 폭격기·미사일·우주 시스템 — 프리마켓 +1.51%, 방산 대형주 강보합 (5일 눌림)",
@@ -811,7 +826,10 @@
               "pct": 1.51,
               "str": "+1.51%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.51,
+              "str": "+1.51%"
+            }
           },
           "profile": {
             "sector": "우주·스텔스 방산 · 미국 버지니아주 폴스처치",
@@ -831,8 +849,8 @@
           "dollar_vol": 110159806,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 1684,
-          "pre_dv_at": "04:13 ET"
+          "pre_vol": 2231,
+          "pre_dv_at": "06:08 ET"
         },
         {
           "ticker": "RTX",
@@ -840,7 +858,7 @@
           "price": "$211.38",
           "pct": "+0.95%",
           "close_date": "12/24",
-          "pre_dollar_vol": 2900944,
+          "pre_dollar_vol": 3302701,
           "pullback": true,
           "pb_type": "5",
           "reason": "패트리엇·미사일·항공엔진 — 프리마켓 +1.45%, 방산 대형주 강보합 (5일 눌림)",
@@ -865,7 +883,10 @@
               "pct": 1.45,
               "str": "+1.45%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.79,
+              "str": "+0.79%"
+            }
           },
           "profile": {
             "sector": "항공엔진·방공미사일 · 미국 버지니아주 알링턴",
@@ -885,8 +906,8 @@
           "dollar_vol": 351524948,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 13528,
-          "pre_dv_at": "04:59 ET"
+          "pre_vol": 15502,
+          "pre_dv_at": "06:00 ET"
         },
         {
           "ticker": "LMT",
@@ -894,7 +915,7 @@
           "price": "$624.79",
           "pct": "+0.68%",
           "close_date": "12/24",
-          "pre_dollar_vol": 10960144,
+          "pre_dollar_vol": 11442780,
           "pullback": true,
           "pb_type": "5",
           "reason": "F-35·미사일·우주 — 프리마켓 +1.15%, 방산 대장주 강보합 (5일 눌림)",
@@ -919,7 +940,10 @@
               "pct": 1.15,
               "str": "+1.15%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.07,
+              "str": "+1.07%"
+            }
           },
           "profile": {
             "sector": "글로벌 1위 방산 · 우주 (미국 메릴랜드)",
@@ -937,8 +961,8 @@
           "dollar_vol": 132705391,
           "pre_dv_src": "cnbc_cta",
           "leader": true,
-          "pre_vol": 17342,
-          "pre_dv_at": "05:15 ET"
+          "pre_vol": 18120,
+          "pre_dv_at": "06:00 ET"
         }
       ],
       "kr_cards": [
@@ -1216,7 +1240,7 @@
           "price": "$160.16",
           "pct": "+0.62%",
           "close_date": "12/24",
-          "pre_dollar_vol": 4900237,
+          "pre_dollar_vol": 5583221,
           "pullback": true,
           "pb_type": "20",
           "reason": "엑슨모빌 — 프리마켓 +0.99%, 지정학 리스크에 전통 에너지 강보합 (20일 눌림)",
@@ -1241,7 +1265,10 @@
               "pct": 0.99,
               "str": "+0.99%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.97,
+              "str": "+0.97%"
+            }
           },
           "profile": {
             "sector": "미국 1위 오일메이저 · 미국 텍사스주 스프링",
@@ -1261,8 +1288,8 @@
           "dollar_vol": 791030258,
           "pre_dv_src": "cnbc_cta",
           "leader": true,
-          "pre_vol": 30297,
-          "pre_dv_at": "05:09 ET"
+          "pre_vol": 34524,
+          "pre_dv_at": "06:06 ET"
         },
         {
           "ticker": "CVX",
@@ -1270,7 +1297,7 @@
           "price": "$209.73",
           "pct": "+0.59%",
           "close_date": "12/24",
-          "pre_dollar_vol": 4469619,
+          "pre_dollar_vol": 4655283,
           "pullback": true,
           "pb_type": "20",
           "reason": "셰브론 — 프리마켓 +0.93%, 전통 에너지 강보합 (20일 눌림)",
@@ -1295,7 +1322,10 @@
               "pct": 0.93,
               "str": "+0.93%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.94,
+              "str": "+0.94%"
+            }
           },
           "profile": {
             "sector": "글로벌 오일메이저 · 미국 텍사스주 휴스턴",
@@ -1315,8 +1345,8 @@
           "dollar_vol": 445319700,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 21108,
-          "pre_dv_at": "05:29 ET"
+          "pre_vol": 21990,
+          "pre_dv_at": "06:01 ET"
         },
         {
           "ticker": "OXY",
@@ -1324,7 +1354,7 @@
           "price": "$52.54",
           "pct": "+1.17%",
           "close_date": "12/24",
-          "pre_dollar_vol": 1353922,
+          "pre_dollar_vol": 1433226,
           "pullback": true,
           "pb_type": "20",
           "reason": "옥시덴탈 — 프리마켓 +0.93%, 유가·전통 에너지 동반 강보합 (20일 눌림)",
@@ -1349,7 +1379,10 @@
               "pct": 0.8,
               "str": "+0.80%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.08,
+              "str": "+1.08%"
+            }
           },
           "profile": {
             "sector": "원유 개발·탄소포집(DAC) · 미국 텍사스주 휴스턴",
@@ -1369,8 +1402,8 @@
           "dollar_vol": 144101461,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 25565,
-          "pre_dv_at": "05:26 ET"
+          "pre_vol": 26986,
+          "pre_dv_at": "06:18 ET"
         },
         {
           "ticker": "COP",
@@ -1378,7 +1411,7 @@
           "price": "$136.24",
           "pct": "+0.64%",
           "close_date": "12/24",
-          "pre_dollar_vol": 589667,
+          "pre_dollar_vol": 631446,
           "pullback": true,
           "pb_type": "5",
           "reason": "코노코필립스 — 프리마켓 +0.63% (5일 눌림)",
@@ -1400,7 +1433,10 @@
               "pct": 0.63,
               "str": "+0.63%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.0,
+              "str": "+1.00%"
+            }
           },
           "profile": {
             "sector": "글로벌 최대 독립 E&P · 미국 텍사스주 휴스턴",
@@ -1419,8 +1455,8 @@
           "dollar_vol": 297425556,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 4301,
-          "pre_dv_at": "04:21 ET"
+          "pre_vol": 4589,
+          "pre_dv_at": "06:09 ET"
         },
         {
           "ticker": "SHEL",
@@ -1428,7 +1464,7 @@
           "price": "$98.05",
           "pct": "+0.60%",
           "close_date": "12/24",
-          "pre_dollar_vol": 1858611,
+          "pre_dollar_vol": 1878894,
           "pullback": true,
           "pb_type": "5",
           "reason": "쉘 — 프리마켓 +0.62% (5일 눌림)",
@@ -1453,7 +1489,10 @@
               "pct": 0.67,
               "str": "+0.67%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.67,
+              "str": "+0.67%"
+            }
           },
           "profile": {
             "sector": "글로벌 종합 에너지 · LNG (영국/ADR)",
@@ -1471,8 +1510,8 @@
           "dollar_vol": 122647513,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 18829,
-          "pre_dv_at": "05:29 ET"
+          "pre_vol": 19077,
+          "pre_dv_at": "06:13 ET"
         },
         {
           "ticker": "SLB",
@@ -1480,7 +1519,7 @@
           "price": "$47.03",
           "pct": "+1.40%",
           "close_date": "12/24",
-          "pre_dollar_vol": 190183,
+          "pre_dollar_vol": 300494,
           "pullback": true,
           "pb_type": "20",
           "reason": "슐럼버거 — 프리마켓 +0.17%, 유전 서비스 대장주 (20일 눌림)",
@@ -1499,7 +1538,10 @@
               "pct": 0.17,
               "str": "+0.17%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.36,
+              "str": "+0.36%"
+            }
           },
           "profile": {
             "sector": "유전 서비스(유전개발 장비·SW) 1위 · 미국 텍사스주 휴스턴",
@@ -1519,8 +1561,8 @@
           "dollar_vol": 144795960,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 4037,
-          "pre_dv_at": "04:52 ET"
+          "pre_vol": 6361,
+          "pre_dv_at": "05:52 ET"
         }
       ],
       "kr_cards": [
@@ -1798,7 +1840,7 @@
           "price": "$6.75",
           "pct": "+3.05%",
           "close_date": "12/24",
-          "pre_dollar_vol": 5087390,
+          "pre_dollar_vol": 5474579,
           "pullback": false,
           "pb_type": "",
           "reason": "미국 우라늄·희토류(모나자이트) 생산 — 프리마켓 +7.26%, 중국 희토류 보복 우려에 전략광물 동반 급등",
@@ -1823,7 +1865,10 @@
               "pct": 7.11,
               "str": "+7.11%"
             },
-            "2000": null
+            "2000": {
+              "pct": 6.09,
+              "str": "+6.09%"
+            }
           },
           "profile": {
             "sector": "미국 우라늄·희토류 정련 · 미국 콜로라도주",
@@ -1843,8 +1888,8 @@
           "dollar_vol": 105090750,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 705602,
-          "pre_dv_at": "05:29 ET"
+          "pre_vol": 764606,
+          "pre_dv_at": "06:20 ET"
         },
         {
           "ticker": "BWXT",
@@ -1852,7 +1897,7 @@
           "price": "$141.05",
           "pct": "-0.18%",
           "close_date": "12/24",
-          "pre_dollar_vol": 322619,
+          "pre_dollar_vol": 333878,
           "pullback": true,
           "pb_type": "5",
           "reason": "미 해군 원자로·SMR·원자력 연료 — 프리마켓 -1.55% (5일 눌림)",
@@ -1868,7 +1913,10 @@
               "pct": -1.55,
               "str": "-1.55%"
             },
-            "2000": null
+            "2000": {
+              "pct": -1.55,
+              "str": "-1.55%"
+            }
           },
           "profile": {
             "sector": "원자력 핵심부품·SMR·해군 원자로 · 미국 버지니아주",
@@ -1888,7 +1936,7 @@
           "dollar_vol": 46800391,
           "pre_dv_src": "cnbc_cta",
           "leader": true,
-          "pre_vol": 2321,
+          "pre_vol": 2402,
           "pre_dv_at": "02:28 ET"
         },
         {
@@ -1897,7 +1945,7 @@
           "price": "$67.65",
           "pct": "-0.07%",
           "close_date": "12/24",
-          "pre_dollar_vol": 581239,
+          "pre_dollar_vol": 620215,
           "pullback": true,
           "pb_type": "5",
           "reason": "세계 최대 우라늄 생산업체 — 프리마켓 -1.70% (5일 눌림)",
@@ -1916,7 +1964,10 @@
               "pct": -1.7,
               "str": "-1.70%"
             },
-            "2000": null
+            "2000": {
+              "pct": -1.7,
+              "str": "-1.70%"
+            }
           },
           "profile": {
             "sector": "글로벌 우라늄 광산·핵연료 · 캐나다 새스커툰(NYSE 상장)",
@@ -1936,8 +1987,8 @@
           "dollar_vol": 94493522,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 8726,
-          "pre_dv_at": "03:00 ET"
+          "pre_vol": 9293,
+          "pre_dv_at": "06:17 ET"
         },
         {
           "ticker": "OKLO",
@@ -1945,7 +1996,7 @@
           "price": "$20.72",
           "pct": "+1.17%",
           "close_date": "12/24",
-          "pre_dollar_vol": 4403592,
+          "pre_dollar_vol": 4623827,
           "pullback": true,
           "pb_type": "5",
           "reason": "차세대 소형모듈원전(SMR) — 프리마켓 -3.60%, 고베타 원전주 차익실현 (5일 눌림)",
@@ -1970,7 +2021,10 @@
               "pct": -3.57,
               "str": "-3.57%"
             },
-            "2000": null
+            "2000": {
+              "pct": -3.43,
+              "str": "-3.43%"
+            }
           },
           "profile": {
             "sector": "차세대 소형모듈원전(SMR) · 미국 캘리포니아주",
@@ -1990,8 +2044,8 @@
           "dollar_vol": 89632645,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 220400,
-          "pre_dv_at": "05:27 ET"
+          "pre_vol": 231307,
+          "pre_dv_at": "06:19 ET"
         },
         {
           "ticker": "SMR",
@@ -1999,7 +2053,7 @@
           "price": "$3.03",
           "pct": "+5.94%",
           "close_date": "12/24",
-          "pre_dollar_vol": 1934687,
+          "pre_dollar_vol": 2214841,
           "pullback": true,
           "pb_type": "5",
           "reason": "뉴스케일파워 SMR — 프리마켓 -4.29%, 고베타 원전주 약세(핵심 대장주 예외) (5일 눌림)",
@@ -2024,7 +2078,10 @@
               "pct": -4.62,
               "str": "-4.62%"
             },
-            "2000": null
+            "2000": {
+              "pct": -4.95,
+              "str": "-4.95%"
+            }
           },
           "profile": {
             "sector": "소형모듈원전(SMR) · 미국 오리건주",
@@ -2044,8 +2101,8 @@
           "dollar_vol": 66788471,
           "pre_dv_src": "cnbc_cta",
           "leader": true,
-          "pre_vol": 669442,
-          "pre_dv_at": "05:30 ET"
+          "pre_vol": 769042,
+          "pre_dv_at": "06:19 ET"
         }
       ],
       "kr_cards": [
@@ -2492,7 +2549,7 @@
           "price": "$398.38",
           "pct": "-0.32%",
           "close_date": "12/24",
-          "pre_dollar_vol": 91330643,
+          "pre_dollar_vol": 98198405,
           "pullback": true,
           "pb_type": "5",
           "reason": "AI 커스텀 칩·네트워킹 — 프리마켓 -1.18%, 반도체 중 낙폭 가장 작음 (5일 눌림)",
@@ -2517,7 +2574,10 @@
               "pct": -1.23,
               "str": "-1.23%"
             },
-            "2000": null
+            "2000": {
+              "pct": -0.91,
+              "str": "-0.91%"
+            }
           },
           "profile": {
             "sector": "AI 커스텀 칩(ASIC)·네트워킹·SW · 미국 캘리포니아주",
@@ -2537,8 +2597,8 @@
           "dollar_vol": 3886157110,
           "pre_dv_src": "cnbc_cta",
           "leader": true,
-          "pre_vol": 232110,
-          "pre_dv_at": "05:30 ET"
+          "pre_vol": 248761,
+          "pre_dv_at": "06:19 ET"
         },
         {
           "ticker": "TSM",
@@ -2546,7 +2606,7 @@
           "price": "$348.11",
           "pct": "-0.50%",
           "close_date": "12/24",
-          "pre_dollar_vol": 114057849,
+          "pre_dollar_vol": 120024745,
           "pullback": true,
           "pb_type": "20",
           "reason": "TSMC 파운드리 — 프리마켓 -1.28%, 대중 장비 규제·MATCH법 부담 (20일 눌림)",
@@ -2571,7 +2631,10 @@
               "pct": -1.25,
               "str": "-1.25%"
             },
-            "2000": null
+            "2000": {
+              "pct": -1.18,
+              "str": "-1.18%"
+            }
           },
           "profile": {
             "sector": "글로벌 1위 파운드리(반도체 위탁생산) · 대만 신주(NYSE 상장)",
@@ -2591,8 +2654,8 @@
           "dollar_vol": 1395538120,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 331795,
-          "pre_dv_at": "05:29 ET"
+          "pre_vol": 348899,
+          "pre_dv_at": "06:17 ET"
         },
         {
           "ticker": "AMD",
@@ -2600,7 +2663,7 @@
           "price": "$481.10",
           "pct": "-1.34%",
           "close_date": "12/24",
-          "pre_dollar_vol": 136862500,
+          "pre_dollar_vol": 144484103,
           "pullback": false,
           "pb_type": "",
           "reason": "AI GPU·서버 CPU — 프리마켓 -2.66%, 대중 수출통제법 직격",
@@ -2625,7 +2688,10 @@
               "pct": -2.85,
               "str": "-2.85%"
             },
-            "2000": null
+            "2000": {
+              "pct": -2.6,
+              "str": "-2.60%"
+            }
           },
           "profile": {
             "sector": "AI GPU·서버/PC CPU · 미국 캘리포니아주 산타클라라",
@@ -2645,8 +2711,8 @@
           "dollar_vol": 4403027256,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 292535,
-          "pre_dv_at": "05:27 ET"
+          "pre_vol": 308338,
+          "pre_dv_at": "06:18 ET"
         },
         {
           "ticker": "NVDA",
@@ -2654,7 +2720,7 @@
           "price": "$141.83",
           "pct": "+0.72%",
           "close_date": "12/24",
-          "pre_dollar_vol": 878190120,
+          "pre_dollar_vol": 925111198,
           "pullback": true,
           "pb_type": "5",
           "reason": "엔비디아 — 프리마켓 -2.70%, 대중 AI칩 수출 규제·중국 보복 경고에 약세 (5일 눌림)",
@@ -2679,7 +2745,10 @@
               "pct": -2.8,
               "str": "-2.80%"
             },
-            "2000": null
+            "2000": {
+              "pct": -2.51,
+              "str": "-2.51%"
+            }
           },
           "profile": {
             "sector": "AI GPU·가속 컴퓨팅 1위 · 미국 캘리포니아주 산타클라라",
@@ -2699,8 +2768,8 @@
           "dollar_vol": 16568793559,
           "pre_dv_src": "cnbc_cta",
           "leader": true,
-          "pre_vol": 6370159,
-          "pre_dv_at": "05:30 ET"
+          "pre_vol": 6690614,
+          "pre_dv_at": "06:20 ET"
         },
         {
           "ticker": "STX",
@@ -2708,7 +2777,7 @@
           "price": "$601.03",
           "pct": "-0.84%",
           "close_date": "12/24",
-          "pre_dollar_vol": 10829506,
+          "pre_dollar_vol": 11522904,
           "pullback": true,
           "pb_type": "5",
           "reason": "시게이트 HDD·니어라인 스토리지 — 프리마켓 -3.26% (5일 눌림)",
@@ -2733,7 +2802,10 @@
               "pct": -3.26,
               "str": "-3.26%"
             },
-            "2000": null
+            "2000": {
+              "pct": -2.83,
+              "str": "-2.83%"
+            }
           },
           "profile": {
             "sector": "고용량 HDD 스토리지 · 미국 캘리포니아주 프리몬트",
@@ -2753,8 +2825,8 @@
           "dollar_vol": 900222778,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 18625,
-          "pre_dv_at": "05:00 ET"
+          "pre_vol": 19731,
+          "pre_dv_at": "06:04 ET"
         },
         {
           "ticker": "MU",
@@ -2762,7 +2834,7 @@
           "price": "$760.19",
           "pct": "-1.41%",
           "close_date": "12/24",
-          "pre_dollar_vol": 625659288,
+          "pre_dollar_vol": 673916163,
           "pullback": true,
           "pb_type": "20",
           "reason": "마이크론 메모리 — 프리마켓 -3.47%, 중국 희토류 보복·수출통제 우려 직격 (20일 눌림)",
@@ -2787,7 +2859,10 @@
               "pct": -3.61,
               "str": "-3.61%"
             },
-            "2000": null
+            "2000": {
+              "pct": -3.37,
+              "str": "-3.37%"
+            }
           },
           "profile": {
             "sector": "메모리 반도체(DRAM·HBM·NAND) · 미국 아이다호주",
@@ -2807,8 +2882,8 @@
           "dollar_vol": 11859952285,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 853816,
-          "pre_dv_at": "05:31 ET"
+          "pre_vol": 917392,
+          "pre_dv_at": "06:19 ET"
         },
         {
           "ticker": "WDC",
@@ -2816,7 +2891,7 @@
           "price": "$359.77",
           "pct": "-0.79%",
           "close_date": "12/24",
-          "pre_dollar_vol": 13951320,
+          "pre_dollar_vol": 14711230,
           "pullback": true,
           "pb_type": "5",
           "reason": "웨스턴디지털 낸드·HDD — 프리마켓 -3.55% (5일 눌림)",
@@ -2841,7 +2916,10 @@
               "pct": -3.13,
               "str": "-3.13%"
             },
-            "2000": null
+            "2000": {
+              "pct": -3.3,
+              "str": "-3.30%"
+            }
           },
           "profile": {
             "sector": "고용량 HDD 스토리지 · 미국 캘리포니아주 산호세",
@@ -2861,8 +2939,8 @@
           "dollar_vol": 1000844132,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 40090,
-          "pre_dv_at": "05:24 ET"
+          "pre_vol": 42213,
+          "pre_dv_at": "06:10 ET"
         },
         {
           "ticker": "MRVL",
@@ -2870,7 +2948,7 @@
           "price": "$160.61",
           "pct": "-2.41%",
           "close_date": "12/24",
-          "pre_dollar_vol": 55985156,
+          "pre_dollar_vol": 59941636,
           "pullback": true,
           "pb_type": "20",
           "reason": "마벨 AI ASIC·광통신 DSP — 프리마켓 -3.58% (20일 눌림)",
@@ -2895,7 +2973,10 @@
               "pct": -3.68,
               "str": "-3.68%"
             },
-            "2000": null
+            "2000": {
+              "pct": -3.31,
+              "str": "-3.31%"
+            }
           },
           "profile": {
             "sector": "AI ASIC·광통신 DSP 칩 · 미국 델라웨어주",
@@ -2915,8 +2996,8 @@
           "dollar_vol": 1202342526,
           "pre_dv_src": "cnbc_cta",
           "leader": false,
-          "pre_vol": 361895,
-          "pre_dv_at": "05:26 ET"
+          "pre_vol": 386197,
+          "pre_dv_at": "06:17 ET"
         }
       ],
       "kr_cards": [
