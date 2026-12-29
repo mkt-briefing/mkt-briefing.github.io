@@ -1,0 +1,204 @@
+{
+  "updated": "2026-12-30 06:05 KST",
+  "rules": {
+    "name": "🌱 잠재 촉매 · 선제 워치",
+    "purpose": "주가가 아직 반응하지 않은 뉴스의 행간을 읽어, 확산될 재료와 직접 수혜주를 미리 등록하고 3·5·10거래일 뒤 실제 종가 등락률로 복기한다. (하루 1~3건 소수 정예, 새 미니앱·새 정기 실행 없음 — 07:15 아침 브리핑·20:10 사후 복기에 붙임)",
+    "selection_criteria": [
+      "① 확장성 있는 재료 — 단발 소식이 아닌 정부 정책·법안·예산, 글로벌 빅테크 행보, 지정학 변수 등 며칠간 후속 기사·확산이 이어질 뉴스",
+      "② 주가 미반영(±3% 이내) — 등록일 당일 등락률 ±3% 이내. 이미 +10~15% 급등한 종목은 제외",
+      "③ 실제 연결고리 — 공시·사업보고서·공급계약 등 근거가 뚜렷한 1~2차 직접 수혜주(국내/미국)"
+    ],
+    "daily_limit": 3,
+    "review_windows": [
+      "d3",
+      "d5",
+      "d10"
+    ],
+    "review_definition": "등록일(registered_date) 이후 거래일 기준. d3·d5·d10 = 등록일로부터 n번째 거래일 종가의 등록일 종가(base_close) 대비 등락률. 한국은 KRX 거래일(tools/market_holidays.py), 미국은 NYSE 거래일 기준이며 슬롯의 target_date(한국)·us_target_date(미국)로 관리한다.",
+    "hit_threshold_pct": 5.0,
+    "triggered_threshold_pct": 10.0,
+    "status_rule": "watching=추적 중 / triggered=어느 복기 시점이든 +10% 이상 상승(시세 발현) / expired=d10까지 +5% 미만(미반응 종료)",
+    "price_basis": "chg_pct_at_reg = 네이버 시세의 전일 대비 등락률(fluctuationsRatio, 등록일 기준). close_to_close_pct = 정규장 일봉 종가끼리 비교한 등락률(참고). 미국 chg_pct_at_reg = 야후 일봉 종가의 전일(직전 미국 거래일) 대비 등락률. base_close = 등록일 종가(한국 정규장 종가 / 미국 정규장 종가).",
+    "tools": {
+      "scan": "python3 /workspace/tools/scan_preemptive_news.py --json",
+      "update_reviews": "python3 /workspace/tools/scan_preemptive_news.py --update-reviews",
+      "targets": "python3 /workspace/tools/scan_preemptive_news.py --targets YYYY-MM-DD"
+    },
+    "sources": "정책브리핑(korea.kr)·금융위/산업부/과기부 보도자료(RSS)·네이버 뉴스(정치·경제·증권·사회·세계·IT/과학)·CNBC·Reuters/Bloomberg/WSJ·백악관·상무부·USTR·텔레그램 3채널(FastStockNews·Yeouido_Lab·YeouidoStory2)"
+  },
+  "items": [
+    {
+      "id": "PW-2026-12-29-01",
+      "registered_date": "2026-12-29",
+      "title": "미국이 간과한 중국의 무기…희토류가 전부 아니었다",
+      "url": "https://www.hankyung.com/article/2026122979927",
+      "source": "한국경제 김희선 기자 (2026-12-29 11:07)",
+      "category": "지정학·무역 → 광통신 · 로봇 관절",
+      "implication": "미국의 대중 반도체 장비 수출통제 강화법 '매치법(Match Act)' 발효를 앞두고, 블룸버그(12/28 현지)가 중국의 다음 보복 카드로 희토류에 이어 ① 광 트랜시버(세계 매출 약 60%를 중국 업체가 점유, 핵심 소재 인화인듐은 2025년 2월부터 중국 수출통제 품목) ② 일체형 로봇 관절(미국이 중국산의 최대 수출 시장)을 지목. 희토류는 이미 시세가 났으므로, 다음 순번으로 지목된 광통신 부품(탈중국 대체)과 로봇 관절·액추에이터(중국산 공급 제한 시 대체)가 아직 ±3% 이내로 미반영인 선제 후보다. 중국은 희토류 추가 수출통제(2025년 10월 발표) 시행을 2027년 7월까지 유예 중이라 유예 연장 거부·허가 지연이 다음 트리거.",
+      "kr_picks": [
+        {
+          "name": "대한광통신",
+          "code": "010170",
+          "base_close": 13870,
+          "chg_pct_at_reg": 1.39,
+          "close_to_close_pct": 2.74,
+          "reason": "광통신용 광섬유·광케이블·광트랜시버(광모듈) 제조 — 중국의 광 트랜시버·인화인듐 수출 제한 시 탈중국 광부품 대체 직접 수혜. 12/29 +1.39%로 미반영."
+        },
+        {
+          "name": "옵티코어",
+          "code": "380540",
+          "base_close": 8450,
+          "chg_pct_at_reg": 0.0,
+          "close_to_close_pct": 0.0,
+          "tradable": false,
+          "reason": "광 트랜시버(광통신 부품) 업체 — 단, 2026-03-23부터 매매거래정지(감사의견 의견거절→상장폐지 사유 발생·관리종목·투자주의환기종목)로 12/29 거래량 0·종가 8,450원 고정. 시세 미반영이 아니라 거래 불가라 매매 후보에서 제외하고 추적만."
+        },
+        {
+          "name": "삼현",
+          "code": "437730",
+          "base_close": 81200,
+          "chg_pct_at_reg": 1.88,
+          "close_to_close_pct": 3.44,
+          "reason": "로봇 구동 액추에이터·감속기·일체형 관절 모듈 및 전동식 조향·브레이크 부품 — 중국 일체형 로봇 관절 공급 제한 시 대체 수혜 후보. (네이버 시세 +1.88%, 정규장 종가끼리 비교로는 +3.44%로 3% 소폭 상회)"
+        },
+        {
+          "name": "로보티즈",
+          "code": "108490",
+          "base_close": 290500,
+          "chg_pct_at_reg": 1.4,
+          "close_to_close_pct": 2.11,
+          "reason": "로봇 액추에이터(다이나믹셀)·자율주행 로봇 플랫폼 — 중국 로봇 관절 부품 공급 제한 시 대체·국산화 수혜 후보. 12/29 +1.40%로 미반영."
+        }
+      ],
+      "us_picks": [
+        {
+          "ticker": "LITE",
+          "name": "루멘텀(Lumentum)",
+          "base_close": 626.93,
+          "chg_pct_at_reg": -1.04,
+          "reason": "광 트랜시버·광부품 대표 미국 기업 — 중국산 광 트랜시버·InP 공급 제한 시 대체 수혜."
+        },
+        {
+          "ticker": "COHR",
+          "name": "코히런트(Coherent)",
+          "base_close": 248.21,
+          "chg_pct_at_reg": -1.5,
+          "reason": "광 트랜시버·광소재(InP 기반) — 탈중국 광부품 공급망 대체 수혜."
+        },
+        {
+          "ticker": "AAOI",
+          "name": "어플라이드 옵토일렉트로닉스(Applied Optoelectronics)",
+          "base_close": 30.82,
+          "chg_pct_at_reg": -3.23,
+          "reason": "데이터센터용 광 트랜시버 — 중국 업체(세계 60%) 공급 제한 시 대체 수혜. 12/29 -3.23%로 3%를 소폭 웃돌아 참고 추적."
+        }
+      ],
+      "reviews": {
+        "d3": {
+          "target_date": "2027-01-05",
+          "us_target_date": "2027-01-04",
+          "checked": false,
+          "results": []
+        },
+        "d5": {
+          "target_date": "2027-01-07",
+          "us_target_date": "2027-01-06",
+          "checked": false,
+          "results": []
+        },
+        "d10": {
+          "target_date": "2027-01-14",
+          "us_target_date": "2027-01-13",
+          "checked": false,
+          "results": []
+        }
+      },
+      "status": "watching",
+      "notes": "이순길 님이 보내 주신 예시 기사에서 나온 1호 워치. 옵티코어는 종목코드 380540이 맞으며(199800은 툴젠), 거래정지 종목이라 실매매 불가 — 12/29 안내했던 '옵티코어 +3.00%'는 잘못된 종목코드(199800)로 조회한 수치여서 정정. 종가는 네이버 일봉(api.stock.naver.com) 12/29 종가, 미국은 야후 일봉 12/29(미 동부) 정규장 종가."
+    },
+    {
+      "id": "PW-2026-12-30-01",
+      "registered_date": "2026-12-30",
+      "title": "배터리 장비 엠플러스, 반도체용 로봇 첫 공급…국내 반도체 공장 6대 테스트, 통과 시 200대(약 400억원)",
+      "url": "https://www.thelec.net/news/articleView.html?idxno=16822",
+      "source": "THE ELEC 디일렉 (2026-12-29 21:16) · 텔레그램@FastStockNews(12-29 13:54 한국어 요약)",
+      "category": "로봇 · 반도체 (AMR)",
+      "implication": "디일렉 보도(12/29 21:16, 장 마감 후): 엠플러스가 국내 반도체 공장에 안전관리 자율이동로봇(AMR) 6대를 첫 공급해 실제 생산환경에서 성능 평가 중. 통과 시 추가 200대 주문 논의(대당 1.8~2.0억원, 총 약 400억원 = 2025년 매출 1,842억원의 22%·3분기 말 수주잔고 607억원의 약 2/3). 고객사는 글로벌 반도체 고객사로 업계는 삼성전자를 유력하게 봄(회사 비공개). 2027년 상반기 양산 수주가 목표. 배터리 조립장비(매출 대부분)에서 반도체 팹 로봇으로 매출처를 넓히는 첫 성과로, 삼성전자 팹 로봇 도입 확대(100여 대→2030년 1만 대 이상 추정)와 맞물려 확장 여지.",
+      "kr_picks": [
+        {
+          "name": "엠플러스",
+          "code": "259630",
+          "base_close": 9940,
+          "chg_pct_at_reg": 0.4,
+          "close_to_close_pct": 2.26,
+          "reason": "배터리 조립장비 주력 + 자율이동로봇(AMR) 신사업. 반도체 공장 안전관리 로봇 6대 첫 공급·성능 평가 중, 통과 시 200대(약 400억원) 추가 수주 전망. 보도가 장 마감 후(21:16)라 12/29 +0.40%로 미반영 (12/24 신한투자증권 리포트도 '6대 테스트 중·통과 시 200대' 언급)."
+        }
+      ],
+      "us_picks": [],
+      "reviews": {
+        "d3": {
+          "target_date": "2027-01-06",
+          "us_target_date": "2027-01-05",
+          "checked": false,
+          "results": []
+        },
+        "d5": {
+          "target_date": "2027-01-08",
+          "us_target_date": "2027-01-07",
+          "checked": false,
+          "results": []
+        },
+        "d10": {
+          "target_date": "2027-01-15",
+          "us_target_date": "2027-01-14",
+          "checked": false,
+          "results": []
+        }
+      },
+      "status": "watching",
+      "notes": "오늘(12/30) 새벽 스캔 후보(텔레그램@FastStockNews 12-29 13:54)에서 3기준으로 선별. 보도 시각은 12/29 21:16(장 마감 후). 12/28 거래량 급증(116만주)·+7.5% 이후지만 12/29 당일 등락률은 +0.40%."
+    },
+    {
+      "id": "PW-2026-12-30-02",
+      "registered_date": "2026-12-30",
+      "title": "브로드컴, 삼성전기 유리기판 초기 신뢰성 평가 통과 — 업계 첫 완제품 패키지 검증",
+      "url": "https://www.thelec.net/news/articleView.html?idxno=16764",
+      "source": "THE ELEC 디일렉 (2026-12-24 14:17) · 텔레그램@FastStockNews 재유포(12-29 12:13)",
+      "category": "AI 패키징 · 유리기판",
+      "implication": "삼성전기의 AI 반도체 패키징용 유리기판(FC-BGA 유기 코어→유리)이 AI 칩·수동부품을 실장한 패키지 완제품 상태에서 브로드컴 초기 신뢰성 평가를 통과(업계 첫 완제품 단계, TSMC가 패키징·테스트 담당 — 양사 공식 확인은 없음). 8월 고객사 평가 실패로 연기됐던 글라셈(GlaSSEM, 삼성전기 66%·동우화인켐 34%, 자본금 4,821억원) 라인 구축 가속 기대. 양산 목표 2028년, 대량 공급 전 추가 신뢰성 평가가 남음. 유리기판은 대면적(140mm+) AI 패키지의 휨·미세회로 한계를 넘는 차세대 기판으로, 후속 평가·양산 발주로 확장될 수 있는 재료. 글라스 코어 협력사는 JWMT(구 중우엠텍, 코스닥 상장예비심사 청구·2027년 상반기 상장 목표)·켐트로닉스·솔브레인(켐트로닉스 12/29 +4.03%·솔브레인 +3.31%는 이미 3% 초과 반영).",
+      "kr_picks": [
+        {
+          "name": "삼성전기",
+          "code": "009150",
+          "base_close": 919000,
+          "chg_pct_at_reg": 0.22,
+          "close_to_close_pct": 2.22,
+          "reason": "유리기판 사업 주체(세종 파일럿 라인 자체 생산 + 글라셈 JV). 브로드컴 완제품 신뢰성 평가 통과 보도(12/24) 이후에도 12/24 종가 932,000원 → 12/29 919,000원(-1.4%)으로 시장이 아직 가격에 반영하지 않음. 12/29 당일 +0.22%."
+        }
+      ],
+      "us_picks": [],
+      "reviews": {
+        "d3": {
+          "target_date": "2027-01-06",
+          "us_target_date": "2027-01-05",
+          "checked": false,
+          "results": []
+        },
+        "d5": {
+          "target_date": "2027-01-08",
+          "us_target_date": "2027-01-07",
+          "checked": false,
+          "results": []
+        },
+        "d10": {
+          "target_date": "2027-01-15",
+          "us_target_date": "2027-01-14",
+          "checked": false,
+          "results": []
+        }
+      },
+      "status": "watching",
+      "notes": "오늘(12/30) 새벽 스캔 후보(텔레그램@FastStockNews 12-29 12:13)에서 3기준으로 선별. 원 보도는 디일렉 12/24 기사(양사 공식 확인 없음·추가 평가 필요). 협력사 JWMT는 비상장(상장예비심사 청구)."
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="🌱 잠재 촉매 · 선제 워치 — 주가가 아직 반응하지 않은 뉴스의 행간을 읽어 확산될 재료와 국내·미국 직접 수혜주를 미리 등록하고 3·5·10거래일 뒤 종가로 복기합니다.">
+<title>🌱 선제 워치 · 오늘의 브리핑</title>
+<link rel="stylesheet" href="assets/site.css?v=20261208">
+<style>
+  :root{
+    --bg:#f4f3ec; --card:#ffffff; --ink:#14161d; --muted:#6b7180;
+    --line:#e5e3d8; --line-2:#d5d3c6; --chip:#f1f0e8;
+    --accent:#2b3573; --accent-soft:#eceef8; --accent-line:#d8dcf0;
+    --up:#cf2b2b; --down:#1f5ed0; --up-bg:#fbe8e8; --down-bg:#e9f0fd;
+    --green:#15803d; --green-bg:#e9f5ec; --green-line:#bfe3c9;
+    --shadow:0 1px 2px rgba(20,22,29,.05), 0 6px 18px rgba(20,22,29,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0e14; --card:#151922; --ink:#eef1f8; --muted:#98a0b3;
+      --line:#242a36; --line-2:#333c4d; --chip:#1e2330;
+      --accent:#a9b8ff; --accent-soft:#1a2030; --accent-line:#2b3550;
+      --up:#ff7a7a; --down:#74a9ff; --up-bg:#3a1e21; --down-bg:#152238;
+      --green:#7ee2a0; --green-bg:#123021; --green-line:#1f4a33;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px 24px}
+  header{padding:2px 2px 12px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:5px; font-size:calc(13px * var(--fs,1)); font-weight:700;
+    letter-spacing:.02em; color:var(--green); background:var(--green-bg);
+    border:1px solid var(--green-line); padding:4px 10px; border-radius:999px;
+  }
+  h1{
+    margin:9px 0 3px; font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400;
+    font-size:30px; line-height:1.1; letter-spacing:-.01em;
+  }
+  .asof{margin:0; font-size:calc(14.5px * var(--fs,1)); color:var(--muted); line-height:1.55}
+  .fsbar{display:flex; align-items:center; justify-content:flex-start; margin:8px 0 0}
+  .fs-ctrl{
+    display:inline-flex; align-items:center; gap:1px; flex:0 0 auto;
+    padding:2px; border-radius:999px;
+    background:var(--chip); border:1px solid var(--line);
+  }
+  .fs-ctrl button{
+    appearance:none; -webkit-appearance:none; border:0; background:transparent; margin:0;
+    color:var(--muted); font-family:inherit; font-weight:800; line-height:1;
+    padding:5px 7px 6px; border-radius:999px; cursor:pointer;
+    display:inline-flex; align-items:flex-end; justify-content:center; min-width:26px; min-height:25px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fs-ctrl button[data-fs="n"]{font-size:11.5px}
+  .fs-ctrl button[data-fs="l"]{font-size:14px}
+  .fs-ctrl button[data-fs="x"]{font-size:16.5px}
+  .fs-ctrl button.on{background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  @media (prefers-color-scheme: dark){
+    .fs-ctrl button.on{background:var(--line); color:var(--ink); box-shadow:none}
+  }
+
+  /* ── 상태 요약 (추적 중 · 발현 +10%↑ · 미반응 종료) ── */
+  .pw-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:10px 0 0}
+  .pw-stat{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:10px 6px 9px; text-align:center; min-width:0}
+  .pw-stat .lab{font-size:calc(12.5px * var(--fs,1)); font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pw-stat .num{font-family:"JetBrains Mono",Pretendard,monospace; font-size:calc(22px * var(--fs,1)); font-weight:800; line-height:1.15; margin-top:2px}
+  .pw-stat.watch .num{color:var(--accent)}
+  .pw-stat.trig .num{color:var(--up)}
+  .pw-stat.exp .num{color:var(--muted)}
+
+  /* ── 선별 3기준 접기 ─────────────────────── */
+  .pw-rules{margin:10px 0 0; background:var(--card); border:1px solid var(--line); border-radius:13px; padding:0 12px}
+  .pw-rules summary{
+    cursor:pointer; list-style:none; padding:10px 0; display:flex; align-items:center; gap:6px;
+    font-size:calc(13.5px * var(--fs,1)); font-weight:800; color:var(--green);
+  }
+  .pw-rules summary::-webkit-details-marker{display:none}
+  .pw-rules summary .cv{margin-left:auto; font-size:11px; color:var(--muted); transition:transform .15s}
+  .pw-rules[open] summary .cv{transform:rotate(180deg)}
+  .pw-rules .rb{padding:0 0 11px; border-top:1px solid var(--line)}
+  .pw-rules ul{margin:9px 0 0; padding:0; list-style:none; display:grid; gap:4px}
+  .pw-rules li{font-size:calc(13px * var(--fs,1)); line-height:1.55; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere}
+  .pw-rules p{margin:7px 0 0; font-size:calc(12.5px * var(--fs,1)); line-height:1.6; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere}
+
+  .sec-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:6px 10px;
+    margin:18px 2px 9px; padding-bottom:7px; border-bottom:1px solid var(--line);
+  }
+  .sec-head h2{display:flex; align-items:center; gap:7px; margin:0; font-size:calc(18px * var(--fs,1)); font-weight:800; letter-spacing:-.02em}
+  .sec-head h2:before{content:""; width:4px; height:14px; border-radius:2px; background:var(--green)}
+  .sec-hint{font-size:calc(12.5px * var(--fs,1)); color:var(--muted); white-space:nowrap}
+
+  /* ── 워치 카드 ───────────────────────────── */
+  .pw-list{display:grid; grid-template-columns:minmax(0,1fr); gap:13px; align-items:start}
+  .pw-card{
+    background:var(--card); border:1px solid var(--line); border-left:4px solid var(--green);
+    border-radius:15px; padding:13px 13px 12px; box-shadow:var(--shadow); min-width:0;
+  }
+  .pw-card.st-triggered{border-left-color:var(--up)}
+  .pw-card.st-expired{border-left-color:var(--line-2)}
+  .pw-top{display:flex; align-items:center; flex-wrap:wrap; gap:5px 6px; margin-bottom:7px}
+  .pw-date{font-family:"JetBrains Mono",Pretendard,monospace; font-size:calc(12.5px * var(--fs,1)); font-weight:800; color:var(--muted); background:var(--chip); padding:2px 7px; border-radius:6px; white-space:nowrap}
+  .pw-new{font-family:"JetBrains Mono",Pretendard,monospace; font-size:calc(11.5px * var(--fs,1)); font-weight:800; letter-spacing:.04em; color:#fff; background:#16a34a; padding:2px 6px; border-radius:6px; white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .pw-new{color:#06210f} }
+  .pw-cat{font-size:calc(12.5px * var(--fs,1)); font-weight:700; color:var(--green); background:var(--green-bg); border:1px solid var(--green-line); padding:2px 8px; border-radius:999px; min-width:0; overflow-wrap:anywhere}
+  .pw-status{margin-left:auto; font-size:calc(12px * var(--fs,1)); font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap}
+  .pw-status.watching{color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-line)}
+  .pw-status.triggered{color:var(--up); background:var(--up-bg); border:1px solid var(--up-bg)}
+  .pw-status.expired{color:var(--muted); background:var(--chip); border:1px solid var(--line)}
+  .pw-title{margin:0 0 6px; font-size:calc(18px * var(--fs,1)); font-weight:800; letter-spacing:-.015em; line-height:1.4; word-break:keep-all; overflow-wrap:anywhere}
+  .pw-src{margin:0 0 9px; font-size:calc(12.5px * var(--fs,1)); color:var(--muted); line-height:1.55; overflow-wrap:anywhere}
+  .pw-src a{color:var(--accent); font-weight:700; text-decoration:none; border-bottom:1px solid var(--accent-line); white-space:nowrap}
+  .pw-lbl{display:flex; align-items:center; gap:5px; margin:0 0 5px; font-size:calc(12.5px * var(--fs,1)); font-weight:800; letter-spacing:.02em; color:var(--green)}
+
+  .pw-imp{background:var(--green-bg); border:1px solid var(--green-line); border-radius:11px; padding:10px 11px 9px; margin:0 0 10px}
+  .pw-imp .pw-lbl{color:var(--green)}
+  .pw-imp p.imp-t{margin:0; font-size:calc(14.5px * var(--fs,1)); line-height:1.66; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere}
+  .pw-imp strong{font-weight:800}
+
+  .pw-picks{margin:0 0 10px}
+  .pp{background:var(--chip); border:1px solid var(--line); border-radius:11px; padding:9px 10px 8px; margin-top:6px; min-width:0}
+  .pp:first-of-type{margin-top:0}
+  .pp.off{background:var(--card); border-style:dashed; border-color:var(--down); opacity:.92}
+  .pp-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 6px}
+  .pp-name{font-size:calc(15.5px * var(--fs,1)); font-weight:800; letter-spacing:-.01em}
+  .pp-code{font-family:"JetBrains Mono",monospace; font-size:calc(12px * var(--fs,1)); font-weight:700; color:var(--muted); background:var(--card); border:1px solid var(--line); padding:1px 5px; border-radius:5px}
+  .pp-off{font-size:calc(11.5px * var(--fs,1)); font-weight:800; color:var(--down); background:var(--down-bg); padding:1px 6px; border-radius:5px; white-space:nowrap}
+  .pp-pct{margin-left:auto; font-family:"JetBrains Mono",monospace; font-size:calc(15.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+  .pp-pct.up{color:var(--up)} .pp-pct.down{color:var(--down)} .pp-pct.flat{color:var(--muted)}
+  .pp-meta{display:flex; flex-wrap:wrap; gap:1px 8px; margin-top:2px; font-size:calc(12px * var(--fs,1)); color:var(--muted)}
+  .pp-meta b{font-family:"JetBrains Mono",Pretendard,monospace; font-weight:700; color:var(--ink)}
+  .pp-reason{margin:5px 0 0; font-size:calc(13.5px * var(--fs,1)); line-height:1.58; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere}
+
+  .pw-rev{margin-top:2px}
+  .pw-rgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+  .rs{border:1px solid var(--line); border-radius:10px; padding:7px 7px 6px; background:var(--card); min-width:0}
+  .rs.done{background:var(--accent-soft); border-color:var(--accent-line)}
+  .rs.hit{border-color:var(--up)}
+  .rs-h{display:flex; align-items:baseline; gap:4px; font-family:"JetBrains Mono",monospace; font-size:calc(12.5px * var(--fs,1)); font-weight:800; color:var(--accent)}
+  .rs-h .rs-d{margin-left:auto; font-size:calc(10.5px * var(--fs,1)); color:var(--muted); font-weight:700; white-space:nowrap}
+  .rs-t{margin:1px 0 0; font-size:calc(11px * var(--fs,1)); color:var(--muted); line-height:1.35; overflow-wrap:anywhere}
+  .rs-b{margin-top:3px; font-size:calc(12px * var(--fs,1)); line-height:1.45; min-width:0}
+  .rs-b .rr{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .rs-b .rr b{font-family:"JetBrains Mono",Pretendard,monospace; font-weight:800}
+  .rs-b .rr b.u{color:var(--up)} .rs-b .rr b.d{color:var(--down)}
+  .rs-wait{color:var(--muted); font-weight:700}
+
+  .pw-note{margin-top:9px; font-size:calc(12px * var(--fs,1)); color:var(--muted)}
+  .pw-note summary{cursor:pointer; font-weight:700}
+  .pw-note p{margin:5px 0 0; line-height:1.6; word-break:keep-all; overflow-wrap:anywhere}
+  footer#foot{margin-top:16px; padding:9px 2px 0; border-top:1px solid var(--line); font-size:calc(12.5px * var(--fs,1)); color:var(--muted); line-height:1.75}
+  .pw-empty{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:30px 14px; text-align:center; color:var(--muted); font-size:calc(15px * var(--fs,1)); line-height:1.7}
+
+  @media (min-width:820px){
+    .wrap{max-width:1040px; padding:26px 30px 32px}
+    h1{font-size:38px}
+    .asof{font-size:calc(15.5px * var(--fs,1))}
+    .pw-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px}
+    .pw-stat .num{font-size:calc(26px * var(--fs,1))}
+    .pw-stat .lab{font-size:calc(13.5px * var(--fs,1))}
+    .pw-title{font-size:calc(19px * var(--fs,1))}
+    .pw-imp p.imp-t{font-size:calc(15.5px * var(--fs,1))}
+    .pp-reason{font-size:calc(14.5px * var(--fs,1))}
+  }
+</style>
+<script>try{var _fs=localStorage.getItem("sk_fs_level");if(_fs==="l"||_fs==="x")document.documentElement.setAttribute("data-fs",_fs);}catch(e){}</script>
+<script src="assets/fs.js?v=20261208"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="./index.html">오늘의 브리핑</a>
+  <div class="links">
+    <a class="lnk" href="./index.html">☀️ 아침 브리핑</a>
+    <a class="lnk" href="./kr-theme.html">🛡️ 국내테마</a>
+    <a class="lnk active" href="./preemptive.html">🌱 선제 워치</a>
+    <a class="lnk" href="./us-calendar.html">🇺🇸 미국 캘린더</a>
+    <a class="lnk" href="./kr-calendar.html">🇰🇷 한국 캘린더</a>
+    <a class="lnk" href="./policy-calendar.html">🏛️ 정상·정책</a>
+    <a class="lnk" href="./ipo-calendar.html">🆕 신규상장</a>
+    <a class="lnk" href="./warning-calendar.html">🚨 시장경보</a><a class="lnk" href="./premarket.html">📈 프리마켓</a>
+    <a class="lnk" href="./aftermarket.html">🔥 특징주·애프터</a>
+  </div>
+
+  <div class="fs-ctrl" role="group" aria-label="글자 크기"><button type="button" data-fs="n" title="보통 크기" aria-pressed="false">가</button><button type="button" data-fs="l" title="크게" aria-pressed="false">가</button><button type="button" data-fs="x" title="아주 크게" aria-pressed="false">가</button></div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">🌱 잠재 촉매 · 선제 워치</span>
+    <h1>선제 워치</h1>
+    <p class="asof" id="pwAsof"></p>
+  </header>
+  <div class="pw-stats" id="pwStats"></div>
+  <details class="pw-rules" id="pwRules">
+    <summary><span>선별 3기준 · 복기 규칙 보기</span><span class="cv" aria-hidden="true">▾</span></summary>
+    <div class="rb" id="pwRulesBody"></div>
+  </details>
+  <div class="sec-head"><h2>등록 워치</h2><span class="sec-hint" id="pwCount"></span></div>
+  <div class="pw-list" id="pwList"></div>
+  <footer id="foot"></footer>
+</div>
+
+<footer class="site-foot" id="sitefoot"></footer>
+
+<script>
+(function(){
+  /*FALLBACK_START*/
+  var PREEMPTIVE_WATCH_DATA = {"updated":"2026-12-30 06:05 KST","rules":{"name":"🌱 잠재 촉매 · 선제 워치","purpose":"주가가 아직 반응하지 않은 뉴스의 행간을 읽어, 확산될 재료와 직접 수혜주를 미리 등록하고 3·5·10거래일 뒤 실제 종가 등락률로 복기한다. (하루 1~3건 소수 정예, 새 미니앱·새 정기 실행 없음 — 07:15 아침 브리핑·20:10 사후 복기에 붙임)","selection_criteria":["① 확장성 있는 재료 — 단발 소식이 아닌 정부 정책·법안·예산, 글로벌 빅테크 행보, 지정학 변수 등 며칠간 후속 기사·확산이 이어질 뉴스","② 주가 미반영(±3% 이내) — 등록일 당일 등락률 ±3% 이내. 이미 +10~15% 급등한 종목은 제외","③ 실제 연결고리 — 공시·사업보고서·공급계약 등 근거가 뚜렷한 1~2차 직접 수혜주(국내/미국)"],"daily_limit":3,"review_windows":["d3","d5","d10"],"review_definition":"등록일(registered_date) 이후 거래일 기준. d3·d5·d10 = 등록일로부터 n번째 거래일 종가의 등록일 종가(base_close) 대비 등락률. 한국은 KRX 거래일(tools/market_holidays.py), 미국은 NYSE 거래일 기준이며 슬롯의 target_date(한국)·us_target_date(미국)로 관리한다.","hit_threshold_pct":5.0,"triggered_threshold_pct":10.0,"status_rule":"watching=추적 중 / triggered=어느 복기 시점이든 +10% 이상 상승(시세 발현) / expired=d10까지 +5% 미만(미반응 종료)","price_basis":"chg_pct_at_reg = 네이버 시세의 전일 대비 등락률(fluctuationsRatio, 등록일 기준). close_to_close_pct = 정규장 일봉 종가끼리 비교한 등락률(참고). 미국 chg_pct_at_reg = 야후 일봉 종가의 전일(직전 미국 거래일) 대비 등락률. base_close = 등록일 종가(한국 정규장 종가 / 미국 정규장 종가).","tools":{"scan":"python3 /workspace/tools/scan_preemptive_news.py --json","update_reviews":"python3 /workspace/tools/scan_preemptive_news.py --update-reviews","targets":"python3 /workspace/tools/scan_preemptive_news.py --targets YYYY-MM-DD"},"sources":"정책브리핑(korea.kr)·금융위/산업부/과기부 보도자료(RSS)·네이버 뉴스(정치·경제·증권·사회·세계·IT/과학)·CNBC·Reuters/Bloomberg/WSJ·백악관·상무부·USTR·텔레그램 3채널(FastStockNews·Yeouido_Lab·YeouidoStory2)"},"items":[{"id":"PW-2026-12-29-01","registered_date":"2026-12-29","title":"미국이 간과한 중국의 무기…희토류가 전부 아니었다","url":"https://www.hankyung.com/article/2026122979927","source":"한국경제 김희선 기자 (2026-12-29 11:07)","category":"지정학·무역 → 광통신 · 로봇 관절","implication":"미국의 대중 반도체 장비 수출통제 강화법 '매치법(Match Act)' 발효를 앞두고, 블룸버그(12/28 현지)가 중국의 다음 보복 카드로 희토류에 이어 ① 광 트랜시버(세계 매출 약 60%를 중국 업체가 점유, 핵심 소재 인화인듐은 2025년 2월부터 중국 수출통제 품목) ② 일체형 로봇 관절(미국이 중국산의 최대 수출 시장)을 지목. 희토류는 이미 시세가 났으므로, 다음 순번으로 지목된 광통신 부품(탈중국 대체)과 로봇 관절·액추에이터(중국산 공급 제한 시 대체)가 아직 ±3% 이내로 미반영인 선제 후보다. 중국은 희토류 추가 수출통제(2025년 10월 발표) 시행을 2027년 7월까지 유예 중이라 유예 연장 거부·허가 지연이 다음 트리거.","kr_picks":[{"name":"대한광통신","code":"010170","base_close":13870,"chg_pct_at_reg":1.39,"close_to_close_pct":2.74,"reason":"광통신용 광섬유·광케이블·광트랜시버(광모듈) 제조 — 중국의 광 트랜시버·인화인듐 수출 제한 시 탈중국 광부품 대체 직접 수혜. 12/29 +1.39%로 미반영."},{"name":"옵티코어","code":"380540","base_close":8450,"chg_pct_at_reg":0.0,"close_to_close_pct":0.0,"tradable":false,"reason":"광 트랜시버(광통신 부품) 업체 — 단, 2026-03-23부터 매매거래정지(감사의견 의견거절→상장폐지 사유 발생·관리종목·투자주의환기종목)로 12/29 거래량 0·종가 8,450원 고정. 시세 미반영이 아니라 거래 불가라 매매 후보에서 제외하고 추적만."},{"name":"삼현","code":"437730","base_close":81200,"chg_pct_at_reg":1.88,"close_to_close_pct":3.44,"reason":"로봇 구동 액추에이터·감속기·일체형 관절 모듈 및 전동식 조향·브레이크 부품 — 중국 일체형 로봇 관절 공급 제한 시 대체 수혜 후보. (네이버 시세 +1.88%, 정규장 종가끼리 비교로는 +3.44%로 3% 소폭 상회)"},{"name":"로보티즈","code":"108490","base_close":290500,"chg_pct_at_reg":1.4,"close_to_close_pct":2.11,"reason":"로봇 액추에이터(다이나믹셀)·자율주행 로봇 플랫폼 — 중국 로봇 관절 부품 공급 제한 시 대체·국산화 수혜 후보. 12/29 +1.40%로 미반영."}],"us_picks":[{"ticker":"LITE","name":"루멘텀(Lumentum)","base_close":626.93,"chg_pct_at_reg":-1.04,"reason":"광 트랜시버·광부품 대표 미국 기업 — 중국산 광 트랜시버·InP 공급 제한 시 대체 수혜."},{"ticker":"COHR","name":"코히런트(Coherent)","base_close":248.21,"chg_pct_at_reg":-1.5,"reason":"광 트랜시버·광소재(InP 기반) — 탈중국 광부품 공급망 대체 수혜."},{"ticker":"AAOI","name":"어플라이드 옵토일렉트로닉스(Applied Optoelectronics)","base_close":30.82,"chg_pct_at_reg":-3.23,"reason":"데이터센터용 광 트랜시버 — 중국 업체(세계 60%) 공급 제한 시 대체 수혜. 12/29 -3.23%로 3%를 소폭 웃돌아 참고 추적."}],"reviews":{"d3":{"target_date":"2027-01-05","us_target_date":"2027-01-04","checked":false,"results":[]},"d5":{"target_date":"2027-01-07","us_target_date":"2027-01-06","checked":false,"results":[]},"d10":{"target_date":"2027-01-14","us_target_date":"2027-01-13","checked":false,"results":[]}},"status":"watching","notes":"이순길 님이 보내 주신 예시 기사에서 나온 1호 워치. 옵티코어는 종목코드 380540이 맞으며(199800은 툴젠), 거래정지 종목이라 실매매 불가 — 12/29 안내했던 '옵티코어 +3.00%'는 잘못된 종목코드(199800)로 조회한 수치여서 정정. 종가는 네이버 일봉(api.stock.naver.com) 12/29 종가, 미국은 야후 일봉 12/29(미 동부) 정규장 종가."},{"id":"PW-2026-12-30-01","registered_date":"2026-12-30","title":"배터리 장비 엠플러스, 반도체용 로봇 첫 공급…국내 반도체 공장 6대 테스트, 통과 시 200대(약 400억원)","url":"https://www.thelec.net/news/articleView.html?idxno=16822","source":"THE ELEC 디일렉 (2026-12-29 21:16) · 텔레그램@FastStockNews(12-29 13:54 한국어 요약)","category":"로봇 · 반도체 (AMR)","implication":"디일렉 보도(12/29 21:16, 장 마감 후): 엠플러스가 국내 반도체 공장에 안전관리 자율이동로봇(AMR) 6대를 첫 공급해 실제 생산환경에서 성능 평가 중. 통과 시 추가 200대 주문 논의(대당 1.8~2.0억원, 총 약 400억원 = 2025년 매출 1,842억원의 22%·3분기 말 수주잔고 607억원의 약 2/3). 고객사는 글로벌 반도체 고객사로 업계는 삼성전자를 유력하게 봄(회사 비공개). 2027년 상반기 양산 수주가 목표. 배터리 조립장비(매출 대부분)에서 반도체 팹 로봇으로 매출처를 넓히는 첫 성과로, 삼성전자 팹 로봇 도입 확대(100여 대→2030년 1만 대 이상 추정)와 맞물려 확장 여지.","kr_picks":[{"name":"엠플러스","code":"259630","base_close":9940,"chg_pct_at_reg":0.4,"close_to_close_pct":2.26,"reason":"배터리 조립장비 주력 + 자율이동로봇(AMR) 신사업. 반도체 공장 안전관리 로봇 6대 첫 공급·성능 평가 중, 통과 시 200대(약 400억원) 추가 수주 전망. 보도가 장 마감 후(21:16)라 12/29 +0.40%로 미반영 (12/24 신한투자증권 리포트도 '6대 테스트 중·통과 시 200대' 언급)."}],"us_picks":[],"reviews":{"d3":{"target_date":"2027-01-06","us_target_date":"2027-01-05","checked":false,"results":[]},"d5":{"target_date":"2027-01-08","us_target_date":"2027-01-07","checked":false,"results":[]},"d10":{"target_date":"2027-01-15","us_target_date":"2027-01-14","checked":false,"results":[]}},"status":"watching","notes":"오늘(12/30) 새벽 스캔 후보(텔레그램@FastStockNews 12-29 13:54)에서 3기준으로 선별. 보도 시각은 12/29 21:16(장 마감 후). 12/28 거래량 급증(116만주)·+7.5% 이후지만 12/29 당일 등락률은 +0.40%."},{"id":"PW-2026-12-30-02","registered_date":"2026-12-30","title":"브로드컴, 삼성전기 유리기판 초기 신뢰성 평가 통과 — 업계 첫 완제품 패키지 검증","url":"https://www.thelec.net/news/articleView.html?idxno=16764","source":"THE ELEC 디일렉 (2026-12-24 14:17) · 텔레그램@FastStockNews 재유포(12-29 12:13)","category":"AI 패키징 · 유리기판","implication":"삼성전기의 AI 반도체 패키징용 유리기판(FC-BGA 유기 코어→유리)이 AI 칩·수동부품을 실장한 패키지 완제품 상태에서 브로드컴 초기 신뢰성 평가를 통과(업계 첫 완제품 단계, TSMC가 패키징·테스트 담당 — 양사 공식 확인은 없음). 8월 고객사 평가 실패로 연기됐던 글라셈(GlaSSEM, 삼성전기 66%·동우화인켐 34%, 자본금 4,821억원) 라인 구축 가속 기대. 양산 목표 2028년, 대량 공급 전 추가 신뢰성 평가가 남음. 유리기판은 대면적(140mm+) AI 패키지의 휨·미세회로 한계를 넘는 차세대 기판으로, 후속 평가·양산 발주로 확장될 수 있는 재료. 글라스 코어 협력사는 JWMT(구 중우엠텍, 코스닥 상장예비심사 청구·2027년 상반기 상장 목표)·켐트로닉스·솔브레인(켐트로닉스 12/29 +4.03%·솔브레인 +3.31%는 이미 3% 초과 반영).","kr_picks":[{"name":"삼성전기","code":"009150","base_close":919000,"chg_pct_at_reg":0.22,"close_to_close_pct":2.22,"reason":"유리기판 사업 주체(세종 파일럿 라인 자체 생산 + 글라셈 JV). 브로드컴 완제품 신뢰성 평가 통과 보도(12/24) 이후에도 12/24 종가 932,000원 → 12/29 919,000원(-1.4%)으로 시장이 아직 가격에 반영하지 않음. 12/29 당일 +0.22%."}],"us_picks":[],"reviews":{"d3":{"target_date":"2027-01-06","us_target_date":"2027-01-05","checked":false,"results":[]},"d5":{"target_date":"2027-01-08","us_target_date":"2027-01-07","checked":false,"results":[]},"d10":{"target_date":"2027-01-15","us_target_date":"2027-01-14","checked":false,"results":[]}},"status":"watching","notes":"오늘(12/30) 새벽 스캔 후보(텔레그램@FastStockNews 12-29 12:13)에서 3기준으로 선별. 원 보도는 디일렉 12/24 기사(양사 공식 확인 없음·추가 평가 필요). 협력사 JWMT는 비상장(상장예비심사 청구)."}]};
+  /*FALLBACK_END*/
+
+  var data = window.PREEMPTIVE_WATCH_DATA || PREEMPTIVE_WATCH_DATA || {items:[]};
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+  function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>"); }
+  function num(v){ var n = typeof v === "number" ? v : parseFloat(v); return isNaN(n) ? null : n; }
+  function fmtPct(v){
+    if(v == null) return "–";
+    return (v > 0 ? "+" : "") + Number(v).toFixed(2) + "%";
+  }
+  function pctCls(v){ return (v != null && v > 0) ? "up" : ((v != null && v < 0) ? "down" : "flat"); }
+  function fmtClose(v, isUs){
+    if(v == null) return "–";
+    if(isUs) return "$" + Number(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    return Number(v).toLocaleString("ko-KR") + "원";
+  }
+  function shortDate(s){ if(!s) return ""; var p = String(s).split("-"); return p.length === 3 ? p[1] + "/" + p[2] : String(s); }
+  function latestDate(items){
+    var latest = "";
+    (items || []).forEach(function(x){ var r = String((x && x.registered_date) || ""); if(r > latest) latest = r; });
+    return latest;
+  }
+  var ST = {
+    watching: {label:"추적 중", cls:"watching"},
+    triggered: {label:"발현 +10%↑", cls:"triggered"},
+    expired: {label:"미반응 종료", cls:"expired"}
+  };
+
+  function renderStats(items){
+    var c = {watching:0, triggered:0, expired:0};
+    items.forEach(function(x){ if(x && c[x.status] != null) c[x.status]++; });
+    document.getElementById("pwStats").innerHTML =
+      '<div class="pw-stat watch"><div class="lab">추적 중</div><div class="num">' + c.watching + '</div></div>' +
+      '<div class="pw-stat trig"><div class="lab">발현 +10%↑</div><div class="num">' + c.triggered + '</div></div>' +
+      '<div class="pw-stat exp"><div class="lab">미반응 종료</div><div class="num">' + c.expired + '</div></div>';
+  }
+
+  function renderRules(rules){
+    rules = rules || {};
+    var crit = Array.isArray(rules.selection_criteria) ? rules.selection_criteria : [];
+    var html = "";
+    if(crit.length){
+      html += '<ul>' + crit.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>';
+    }
+    var notes = [];
+    if(rules.triggered_threshold_pct != null) notes.push("발현 기준: 어느 복기 시점이든 +" + rules.triggered_threshold_pct + "%↑ (추적 중 → 발현)");
+    if(rules.hit_threshold_pct != null) notes.push("복기 적중 기준: +" + rules.hit_threshold_pct + "%↑");
+    if(rules.status_rule) notes.push(rules.status_rule);
+    if(rules.review_definition) notes.push(rules.review_definition);
+    if(rules.price_basis) notes.push(rules.price_basis);
+    html += notes.map(function(n){ return '<p>' + esc(n) + '</p>'; }).join("");
+    document.getElementById("pwRulesBody").innerHTML = html;
+  }
+
+  function pickHtml(p, isUs){
+    p = p || {};
+    var chg = num(p.chg_pct_at_reg);
+    var cls = pctCls(chg);
+    var code = isUs ? (p.ticker || "") : (p.code || "");
+    var name = p.name || code;
+    var off = p.tradable === false;
+    var h = '<div class="pp' + (off ? ' off' : '') + '">';
+    h += '<div class="pp-head"><span class="pp-name">' + esc(name) + '</span>' +
+         (code ? '<span class="pp-code">' + esc(code) + '</span>' : "") +
+         (off ? '<span class="pp-off">거래정지 · 매매불가</span>' : "") +
+         '<span class="pp-pct ' + cls + '" title="등록일 당일 등락률">' + esc(fmtPct(chg)) + '</span></div>';
+    h += '<div class="pp-meta"><span>등록 종가 <b>' + esc(fmtClose(num(p.base_close), isUs)) + '</b></span>' +
+         '<span>등록일 당일 등락률 <b>' + esc(fmtPct(chg)) + '</b></span></div>';
+    if(p.reason) h += '<p class="pp-reason">' + rich(p.reason) + '</p>';
+    return h + '</div>';
+  }
+
+  function slotHtml(item, slot){
+    var rv = (item.reviews || {})[slot] || {};
+    var res = Array.isArray(rv.results) ? rv.results : [];
+    var checked = !!rv.checked;
+    var hasUs = (item.us_picks || []).length > 0;
+    var td = rv.target_date || "";
+    var utd = rv.us_target_date || "";
+    var hit = res.some(function(r){ return r && r.hit; });
+    var h = '<div class="rs' + (checked ? ' done' : '') + (hit ? ' hit' : '') + '">';
+    h += '<div class="rs-h"><span>D+' + String(slot).slice(1) + '</span><span class="rs-d">' + (checked ? '확인' : '대기') + '</span></div>';
+    h += '<div class="rs-t">한 ' + esc(shortDate(td)) + (hasUs && utd ? ' · 미 ' + esc(shortDate(utd)) : "") + '</div>';
+    h += '<div class="rs-b">';
+    if(checked){
+      var rows = "";
+      res.forEach(function(r){
+        if(!r) return;
+        if(r.pct != null){
+          var pv = num(r.pct);
+          var c = pctCls(pv);
+          rows += '<span class="rr">' + esc(r.name || r.ticker || r.code || "") +
+            ' <b class="' + (c === "up" ? "u" : (c === "down" ? "d" : "")) + '">' + esc(fmtPct(pv)) + '</b>' +
+            (r.hit ? ' ✅' : '') + '</span>';
+        } else if(r.error){
+          rows += '<span class="rr">' + esc(r.name || r.code || r.ticker || "") + ' <span class="rs-wait">조회 오류</span></span>';
+        }
+      });
+      h += rows || '<span class="rs-wait">결과 없음</span>';
+    } else {
+      h += '<span class="rs-wait">대기</span>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  function cardHtml(item, latest){
+    var st = ST[item.status] || ST.watching;
+    var isNew = String(item.registered_date || "") === latest && !!latest;
+    var h = '<article class="pw-card st-' + esc(item.status || "watching") + '">';
+    h += '<div class="pw-top">' +
+         '<span class="pw-date">' + esc(shortDate(item.registered_date)) + ' 등록</span>' +
+         (isNew ? '<span class="pw-new">NEW</span>' : '') +
+         (item.category ? '<span class="pw-cat">' + esc(item.category) + '</span>' : '') +
+         '<span class="pw-status ' + st.cls + '">' + esc(st.label) + '</span></div>';
+    h += '<h2 class="pw-title">' + esc(item.title) + '</h2>';
+    if(item.url){
+      h += '<p class="pw-src">' + esc(item.source || "") + ' · <a href="' + esc(item.url) + '" target="_blank" rel="noopener">원문 보기 ↗</a></p>';
+    } else if(item.source){
+      h += '<p class="pw-src">' + esc(item.source) + '</p>';
+    }
+    if(item.implication){
+      h += '<div class="pw-imp"><p class="pw-lbl">📖 기사 행간 요약</p><p class="imp-t">' + rich(item.implication) + '</p></div>';
+    }
+    if((item.kr_picks || []).length){
+      h += '<div class="pw-picks"><p class="pw-lbl">🇰🇷 국내 픽</p>' +
+           item.kr_picks.map(function(p){ return pickHtml(p, false); }).join("") + '</div>';
+    }
+    if((item.us_picks || []).length){
+      h += '<div class="pw-picks"><p class="pw-lbl">🇺🇸 미국 픽</p>' +
+           item.us_picks.map(function(p){ return pickHtml(p, true); }).join("") + '</div>';
+    }
+    h += '<div class="pw-rev"><p class="pw-lbl">📊 3·5·10거래일 복기</p><div class="pw-rgrid">' +
+         slotHtml(item, "d3") + slotHtml(item, "d5") + slotHtml(item, "d10") + '</div></div>';
+    if(item.notes) h += '<details class="pw-note"><summary>등록 메모</summary><p>' + esc(item.notes) + '</p></details>';
+    return h + '</article>';
+  }
+
+  function render(){
+    var d = data || {};
+    var items = Array.isArray(d.items) ? d.items.slice() : [];
+    items.sort(function(a, b){
+      var ra = String((a && a.registered_date) || ""), rb = String((b && b.registered_date) || "");
+      if(ra !== rb) return ra < rb ? 1 : -1;
+      var ia = String((a && a.id) || ""), ib = String((b && b.id) || "");
+      return ia < ib ? 1 : (ia > ib ? -1 : 0);
+    });
+    var latest = latestDate(items);
+    var asofEl = document.getElementById("pwAsof");
+    if(asofEl){
+      asofEl.textContent = (d.updated ? "정리 " + String(d.updated).replace("T", " ") + " · " : "") +
+        "하루 1~3건 소수 정예 · 등록일 종가 대비 3·5·10거래일 뒤 종가로 복기";
+    }
+    renderStats(items);
+    renderRules(d.rules || {});
+    document.getElementById("pwCount").textContent = "총 " + items.length + "건";
+    var listEl = document.getElementById("pwList");
+    if(!items.length){
+      listEl.innerHTML = '<div class="pw-empty">등록된 선제 워치가 아직 없어요.<br>새 후보가 선별되면 여기에 올라옵니다.</div>';
+    } else {
+      listEl.innerHTML = items.map(function(it){ return cardHtml(it, latest); }).join("");
+    }
+    document.getElementById("foot").innerHTML =
+      "선제 워치 수치는 등록일 종가 기준이며, 3·5·10거래일 복기는 도래 시점에 자동으로 채워집니다.<br>" +
+      (d.updated ? "정리 " + esc(String(d.updated)) + " · 순길 님을 위해 피클이 준비했어요." : "순길 님을 위해 피클이 준비했어요.");
+  }
+
+  var fetching = false;
+  function refresh(){
+    if(fetching) return;
+    fetching = true;
+    fetch("data/preemptive-watch.json", {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("no"); return r.json(); })
+      .then(function(j){
+        fetching = false;
+        if(j && Array.isArray(j.items)){
+          var changed = !data || j.updated !== data.updated ||
+            (j.items || []).length !== (data.items || []).length;
+          data = j;
+          window.PREEMPTIVE_WATCH_DATA = j;
+          window.__PW_SUMMARY = null;
+          if(changed) render();
+        }
+      })
+      .catch(function(){ fetching = false; });
+  }
+
+  var sf = document.getElementById("sitefoot");
+  if(sf) sf.innerHTML = "선제 워치 수치는 등록일 종가 기준이며, 3·5·10거래일 복기는 도래 시점에 자동으로 채워집니다. 공개된 뉴스·시세만 담는 페이지입니다.<br>© mkt-briefing";
+
+  render();
+  refresh();
+  if(typeof onShow === "function") onShow(refresh);
+})();
+</script>
+</body>
+</html>

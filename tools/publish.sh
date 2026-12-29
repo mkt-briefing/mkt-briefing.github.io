@@ -14,6 +14,11 @@ fi
 # 2) 종목별 미니 추세선(스파크라인) — data/kr-theme.json 종목별 최근 종가 (국내 테마 페이지)
 python3 tools/build_sparks.py
 
+# 2-1) 🌱 선제 워치 원천(stock-reviews/preemptive-watch.json) → 홈페이지 data·미니앱 데이터·내장 fallback (2026-12-30)
+if [ -f /workspace/tools/sync_preemptive_watch.py ]; then
+  python3 /workspace/tools/sync_preemptive_watch.py
+fi
+
 # 3) data/*.json → 각 페이지 내장 fallback 동기화
 python3 tools/sync_fallbacks.py
 
