@@ -3,21 +3,21 @@
  "title": "시장경보 캘린더",
  "year": 2026,
  "month": 12,
- "today": 29,
- "asOf": "2026-12-29 기준 · 종가 반영",
- "updated": "2026-12-29",
+ "today": 30,
+ "asOf": "2026-12-30 기준 · 종가 반영",
+ "updated": "2026-12-30",
  "stats": {
-  "warning": 27,
+  "warning": 29,
   "risk": 2,
-  "upcoming": 5,
+  "upcoming": 0,
   "notice": 15,
   "riskNotice": 1,
-  "overheat": 6,
-  "heatNotice": 17,
-  "haltNotice": 8,
+  "overheat": 5,
+  "heatNotice": 15,
+  "haltNotice": 3,
   "halt": 0,
-  "releaseReady": 0,
-  "judgeToday": 0
+  "releaseReady": 3,
+  "judgeToday": 3
  },
  "stocks": [
   {
@@ -44,7 +44,7 @@
     "base5": 2675,
     "base15": 1590
    },
-   "dplus": 7,
+   "dplus": 8,
    "rel": {
     "base5": 3220,
     "base15": 2870,
@@ -86,7 +86,7 @@
     "noticeNext": false
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "390110",
@@ -114,7 +114,7 @@
     "base5": 250,
     "base15": 199
    },
-   "dplus": 1,
+   "dplus": 2,
    "rel": {
     "base5": 325,
     "base15": 187,
@@ -137,7 +137,7 @@
     "noticeNext": false
    },
    "suspended": false,
-   "status": "심사 대기 (D+1일째)"
+   "status": "심사 대기 (D+2일째)"
   },
   {
    "code": "471800",
@@ -163,7 +163,7 @@
     "base5": 12050,
     "base15": 13270
    },
-   "dplus": 13,
+   "dplus": 14,
    "rel": {
     "base5": 24800,
     "base15": 17380,
@@ -199,199 +199,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 중 (D+13일째)"
-  },
-  {
-   "code": "263860",
-   "name": "지니언스",
-   "market": "코스닥",
-   "level": "경고",
-   "designated": "2026-12-11",
-   "disclosure": "2026-12-10",
-   "note": "12/11 투자경고 지정(최초 해제 판단일 12/24). 12/11 종가 68,100원(-5.94%). 지정 사유는 거래소 공시(KIND)에서 확인하지 못함.",
-   "relMode": "불건전",
-   "releaseDate": "2026-12-30",
-   "releaseDisclosure": "2026-12-29",
-   "levelLabel": "투자경고",
-   "bars": 148,
-   "close": 77500,
-   "closeDate": "2026-12-29",
-   "chg": -0.13,
-   "judgeDate": "2026-12-24",
-   "reason": {
-    "disclosure": "2026-12-10",
-    "close": 72400,
-    "r5": 39.5,
-    "r15": 87.8,
-    "at_high": true,
-    "base5": 51900,
-    "base15": 38550
-   },
-   "dplus": 12,
-   "rel": {
-    "base5": 62600,
-    "base15": 67500,
-    "high15": 77600,
-    "lim5": 90770.0,
-    "lim15": 118125.0,
-    "limit": 77600,
-    "close": 77500,
-    "mode": "불건전",
-    "pct5": 45,
-    "pct15": 75
-   },
-   "up": {
-    "limit": 100200,
-    "close": 77500,
-    "pct": 29.290322580645167,
-    "kind": "d5",
-    "high15": 77600,
-    "dplus": 13,
-    "parts": {
-     "d3": 108800,
-     "d5": 100200
-    },
-    "d3": 108800,
-    "d5": 100200
-   },
-   "halt": {
-    "base2": 77600,
-    "prev_close": 72400,
-    "prev_day": 77500,
-    "limit": 108700,
-    "pct": 40.25806451612903,
-    "rulePct": 40
-   },
-   "suspended": false,
-   "status": "해제 확정 (12/30)"
-  },
-  {
-   "code": "170790",
-   "name": "파이오링크",
-   "market": "코스닥",
-   "level": "경고",
-   "designated": "2026-12-14",
-   "disclosure": "2026-12-11",
-   "note": "자동 수집 — 지정 사유·시장 구분은 거래소 공시로 확인 필요",
-   "relMode": "불건전",
-   "releaseDate": "2026-12-30",
-   "releaseDisclosure": "2026-12-29",
-   "levelLabel": "투자경고",
-   "bars": 146,
-   "close": 27250,
-   "closeDate": "2026-12-29",
-   "chg": -5.22,
-   "judgeDate": "2026-12-28",
-   "reason": {
-    "disclosure": "2026-12-11",
-    "close": 20200,
-    "r5": 56.3,
-    "r15": 95.7,
-    "at_high": false,
-    "base5": 12920,
-    "base15": 10320
-   },
-   "dplus": 11,
-   "rel": {
-    "base5": 22900,
-    "base15": 19490,
-    "high15": 28750,
-    "lim5": 33205.0,
-    "lim15": 34107.5,
-    "limit": 28750,
-    "close": 27250,
-    "mode": "불건전",
-    "pct5": 45,
-    "pct15": 75
-   },
-   "up": {
-    "limit": 36500,
-    "close": 27250,
-    "pct": 33.944954128440365,
-    "kind": "d3",
-    "high15": 28750,
-    "dplus": 12,
-    "parts": {
-     "d3": 36500,
-     "d5": 36650
-    },
-    "d3": 36500,
-    "d5": 36650
-   },
-   "halt": {
-    "base2": 28750,
-    "prev_close": 20200,
-    "prev_day": 27250,
-    "limit": 40250,
-    "pct": 47.706422018348626,
-    "rulePct": 40
-   },
-   "suspended": false,
-   "status": "해제 확정 (12/30)"
-  },
-  {
-   "code": "290270",
-   "name": "휴네시온",
-   "market": "코스닥",
-   "level": "경고",
-   "designated": "2026-12-14",
-   "disclosure": "2026-12-11",
-   "note": "자동 수집 — 지정 사유·시장 구분은 거래소 공시로 확인 필요",
-   "relMode": "급등",
-   "releaseDate": "2026-12-30",
-   "releaseDisclosure": "2026-12-29",
-   "levelLabel": "투자경고",
-   "bars": 146,
-   "close": 5790,
-   "closeDate": "2026-12-29",
-   "chg": -0.17,
-   "judgeDate": "2026-12-28",
-   "reason": {
-    "disclosure": "2026-12-11",
-    "close": 4130,
-    "r5": 55.8,
-    "r15": 77.6,
-    "at_high": true,
-    "base5": 2650,
-    "base15": 2325
-   },
-   "dplus": 11,
-   "rel": {
-    "base5": 4915,
-    "base15": 4115,
-    "high15": 5800,
-    "lim5": 7864.0,
-    "lim15": 8230.0,
-    "limit": 5800,
-    "close": 5790,
-    "mode": "급등",
-    "pct5": 60,
-    "pct15": 100
-   },
-   "up": {
-    "limit": 7040,
-    "close": 5790,
-    "pct": 21.58894645941278,
-    "kind": "d3",
-    "high15": 5800,
-    "dplus": 12,
-    "parts": {
-     "d3": 7040,
-     "d5": 7870
-    },
-    "d3": 7040,
-    "d5": 7870
-   },
-   "halt": {
-    "base2": 5800,
-    "prev_close": 4130,
-    "prev_day": 5790,
-    "limit": 8120,
-    "pct": 40.241796200345426,
-    "rulePct": 40
-   },
-   "suspended": false,
-   "status": "해제 확정 (12/30)"
+   "status": "심사 중 (D+14일째)"
   },
   {
    "code": "331740",
@@ -417,7 +225,7 @@
     "base5": 8340,
     "base15": 4515
    },
-   "dplus": 9,
+   "dplus": 10,
    "rel": {
     "base5": 7560,
     "base15": 8340,
@@ -453,7 +261,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+9일째)"
+   "status": "해제 가능 조건 충족"
   },
   {
    "code": "042000",
@@ -479,7 +287,7 @@
     "base5": 22100,
     "base15": 12200
    },
-   "dplus": 9,
+   "dplus": 10,
    "rel": {
     "base5": 23050,
     "base15": 22100,
@@ -515,7 +323,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+9일째)"
+   "status": "해제 가능 조건 충족"
   },
   {
    "code": "131290",
@@ -541,7 +349,7 @@
     "base5": 162600,
     "base15": 158300
    },
-   "dplus": 9,
+   "dplus": 10,
    "rel": {
     "base5": 167100,
     "base15": 162600,
@@ -577,7 +385,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+9일째)"
+   "status": "해제 가능 조건 충족"
   },
   {
    "code": "004545",
@@ -603,7 +411,7 @@
     "base5": 4905,
     "base15": 5900
    },
-   "dplus": 8,
+   "dplus": 9,
    "rel": {
     "base5": 6940,
     "base15": 3775,
@@ -639,7 +447,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "179720",
@@ -665,7 +473,7 @@
     "base5": 5000,
     "base15": 5900
    },
-   "dplus": 8,
+   "dplus": 9,
    "rel": {
     "base5": 7280,
     "base15": 4455,
@@ -701,7 +509,7 @@
     "rulePct": 20
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "027040",
@@ -727,7 +535,7 @@
     "base5": 2580,
     "base15": 1622
    },
-   "dplus": 8,
+   "dplus": 9,
    "rel": {
     "base5": 2645,
     "base15": 2610,
@@ -763,7 +571,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "078860",
@@ -789,7 +597,7 @@
     "base5": 2805,
     "base15": 2955
    },
-   "dplus": 8,
+   "dplus": 9,
    "rel": {
     "base5": 6080,
     "base15": 2870,
@@ -825,7 +633,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "000700",
@@ -851,7 +659,7 @@
     "base5": 6430,
     "base15": 6120
    },
-   "dplus": 8,
+   "dplus": 9,
    "rel": {
     "base5": 12850,
     "base15": 6510,
@@ -887,7 +695,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "448900",
@@ -913,7 +721,7 @@
     "base5": 59100,
     "base15": 53600
    },
-   "dplus": 8,
+   "dplus": 9,
    "rel": {
     "base5": 82100,
     "base15": 57800,
@@ -949,7 +757,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
+   "status": "심사 대기 (D+9일째)"
   },
   {
    "code": "092870",
@@ -975,7 +783,7 @@
     "base5": 57800,
     "base15": 49500
    },
-   "dplus": 7,
+   "dplus": 8,
    "rel": {
     "base5": 59800,
     "base15": 58600,
@@ -1011,7 +819,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "273060",
@@ -1037,7 +845,7 @@
     "base5": 5980,
     "base15": 3855
    },
-   "dplus": 7,
+   "dplus": 8,
    "rel": {
     "base5": 9760,
     "base15": 5120,
@@ -1073,7 +881,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "041460",
@@ -1099,7 +907,7 @@
     "base5": 5250,
     "base15": 3080
    },
-   "dplus": 7,
+   "dplus": 8,
    "rel": {
     "base5": 5230,
     "base15": 4435,
@@ -1135,7 +943,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+7일째)"
+   "status": "심사 대기 (D+8일째)"
   },
   {
    "code": "0147B0",
@@ -1161,7 +969,7 @@
     "base5": 11380,
     "base15": 12180
    },
-   "dplus": 6,
+   "dplus": 7,
    "rel": {
     "base5": 16910,
     "base15": 11500,
@@ -1197,7 +1005,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+6일째)"
+   "status": "심사 대기 (D+7일째)"
   },
   {
    "code": "196700",
@@ -1223,7 +1031,7 @@
     "base5": 1062,
     "base15": 795
    },
-   "dplus": 6,
+   "dplus": 7,
    "rel": {
     "base5": 1868,
     "base15": 1031,
@@ -1259,7 +1067,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+6일째)"
+   "status": "심사 대기 (D+7일째)"
   },
   {
    "code": "498150",
@@ -1285,7 +1093,7 @@
     "base5": 3085,
     "base15": 3775
    },
-   "dplus": 5,
+   "dplus": 6,
    "rel": {
     "base5": 6920,
     "base15": 3000,
@@ -1321,7 +1129,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "217880",
@@ -1347,7 +1155,7 @@
     "base5": 1413,
     "base15": 806
    },
-   "dplus": 5,
+   "dplus": 6,
    "rel": {
     "base5": 1843,
     "base15": 1141,
@@ -1383,7 +1191,7 @@
     "rulePct": 20
    },
    "suspended": false,
-   "status": "심사 대기 (D+5일째)"
+   "status": "심사 대기 (D+6일째)"
   },
   {
    "code": "461030",
@@ -1409,7 +1217,7 @@
     "base5": 2075,
     "base15": 2330
    },
-   "dplus": 4,
+   "dplus": 5,
    "rel": {
     "base5": 4245,
     "base15": 2200,
@@ -1445,7 +1253,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+4일째)"
+   "status": "심사 대기 (D+5일째)"
   },
   {
    "code": "389030",
@@ -1471,7 +1279,7 @@
     "base5": 1938,
     "base15": 1530
    },
-   "dplus": 4,
+   "dplus": 5,
    "rel": {
     "base5": 2860,
     "base15": 1574,
@@ -1507,7 +1315,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+4일째)"
+   "status": "심사 대기 (D+5일째)"
   },
   {
    "code": "136540",
@@ -1533,7 +1341,7 @@
     "base5": 24300,
     "base15": 13800
    },
-   "dplus": 2,
+   "dplus": 3,
    "rel": {
     "base5": 26000,
     "base15": 18800,
@@ -1567,7 +1375,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+2일째)"
+   "status": "심사 대기 (D+3일째)"
   },
   {
    "code": "126640",
@@ -1593,7 +1401,7 @@
     "base5": 3870,
     "base15": 2795
    },
-   "dplus": 2,
+   "dplus": 3,
    "rel": {
     "base5": 3985,
     "base15": 2550,
@@ -1627,7 +1435,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+2일째)"
+   "status": "심사 대기 (D+3일째)"
   },
   {
    "code": "053800",
@@ -1653,7 +1461,7 @@
     "base5": 318500,
     "base15": 173000
    },
-   "dplus": 2,
+   "dplus": 3,
    "rel": {
     "base5": 351500,
     "base15": 199000,
@@ -1687,7 +1495,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+2일째)"
+   "status": "심사 대기 (D+3일째)"
   },
   {
    "code": "950200",
@@ -1713,7 +1521,7 @@
     "base5": 2635,
     "base15": 2505
    },
-   "dplus": 1,
+   "dplus": 2,
    "rel": {
     "base5": 3880,
     "base15": 2450,
@@ -1736,7 +1544,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+1일째)"
+   "status": "심사 대기 (D+2일째)"
   },
   {
    "code": "038290",
@@ -1762,7 +1570,7 @@
     "base5": 14820,
     "base15": 11600
    },
-   "dplus": 1,
+   "dplus": 2,
    "rel": {
     "base5": 21550,
     "base15": 11780,
@@ -1785,7 +1593,7 @@
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+1일째)"
+   "status": "심사 대기 (D+2일째)"
   },
   {
    "code": "047400",
@@ -1811,13 +1619,30 @@
     "base5": 2760,
     "base15": 2705
    },
-   "dplus": 0,
-   "status": "지정 예정 (12/30부터)",
-   "upcoming": true,
-   "rel": {},
+   "dplus": 1,
+   "rel": {
+    "base5": 3250,
+    "base15": 2690,
+    "high15": 4815,
+    "lim5": 5200.0,
+    "lim15": 5380.0,
+    "limit": 4815,
+    "close": 4815,
+    "mode": "급등",
+    "pct5": 60,
+    "pct15": 100
+   },
    "up": {},
-   "halt": {},
-   "suspended": false
+   "halt": {
+    "base2": 4625,
+    "prev_close": 4815,
+    "prev_day": 4815,
+    "limit": 6480,
+    "pct": 34.57943925233644,
+    "rulePct": 40
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
   },
   {
    "code": "086040",
@@ -1843,13 +1668,30 @@
     "base5": 2780,
     "base15": 2450
    },
-   "dplus": 0,
-   "status": "지정 예정 (12/30부터)",
-   "upcoming": true,
-   "rel": {},
+   "dplus": 1,
+   "rel": {
+    "base5": 2750,
+    "base15": 2490,
+    "high15": 4845,
+    "lim5": 4400.0,
+    "lim15": 4980.0,
+    "limit": 4400.0,
+    "close": 4845,
+    "mode": "급등",
+    "pct5": 60,
+    "pct15": 100
+   },
    "up": {},
-   "halt": {},
-   "suspended": false
+   "halt": {
+    "base2": 4235,
+    "prev_close": 4845,
+    "prev_day": 4845,
+    "limit": 5930,
+    "pct": 22.39422084623324,
+    "rulePct": 40
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
   },
   {
    "code": "460470",
@@ -1875,13 +1717,30 @@
     "base5": 2425,
     "base15": 1647
    },
-   "dplus": 0,
-   "status": "지정 예정 (12/30부터)",
-   "upcoming": true,
-   "rel": {},
+   "dplus": 1,
+   "rel": {
+    "base5": 2410,
+    "base15": 1646,
+    "high15": 3815,
+    "lim5": 3856.0,
+    "lim15": 3292.0,
+    "limit": 3292.0,
+    "close": 3815,
+    "mode": "급등",
+    "pct5": 60,
+    "pct15": 100
+   },
    "up": {},
-   "halt": {},
-   "suspended": false
+   "halt": {
+    "base2": 3755,
+    "prev_close": 3815,
+    "prev_day": 3815,
+    "limit": 5260,
+    "pct": 37.876802096985585,
+    "rulePct": 40
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
   },
   {
    "code": "494120",
@@ -1907,13 +1766,30 @@
     "base5": 26250,
     "base15": 12780
    },
-   "dplus": 0,
-   "status": "지정 예정 (12/30부터)",
-   "upcoming": true,
-   "rel": {},
+   "dplus": 1,
+   "rel": {
+    "base5": 26500,
+    "base15": 14600,
+    "high15": 29900,
+    "lim5": 42400.0,
+    "lim15": 29200.0,
+    "limit": 29200.0,
+    "close": 29900,
+    "mode": "급등",
+    "pct5": 60,
+    "pct15": 100
+   },
    "up": {},
-   "halt": {},
-   "suspended": false
+   "halt": {
+    "base2": 29150,
+    "prev_close": 29900,
+    "prev_day": 29900,
+    "limit": 40850,
+    "pct": 36.62207357859533,
+    "rulePct": 40
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
   },
   {
    "code": "079650",
@@ -1939,13 +1815,30 @@
     "base5": 6090,
     "base15": 5950
    },
-   "dplus": 0,
-   "status": "지정 예정 (12/30부터)",
-   "upcoming": true,
-   "rel": {},
+   "dplus": 1,
+   "rel": {
+    "base5": 5940,
+    "base15": 6250,
+    "high15": 6770,
+    "lim5": 9504.0,
+    "lim15": 12500.0,
+    "limit": 6770,
+    "close": 6770,
+    "mode": "급등",
+    "pct5": 60,
+    "pct15": 100
+   },
    "up": {},
-   "halt": {},
-   "suspended": false
+   "halt": {
+    "base2": 5980,
+    "prev_close": 6770,
+    "prev_day": 6770,
+    "limit": 8380,
+    "pct": 23.781388478581977,
+    "rulePct": 40
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
   }
  ],
  "preNotice": [
@@ -1966,6 +1859,17 @@
    "reason": {},
    "text": "2026-12-17 지정예고 · 2026-12-18 지정 심사",
    "noticeNext": "2026-12-18",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-17",
+    "elapsedDays": 9,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-04",
+    "autoReleaseDate": "2027-01-05",
+    "daysLeft": 1,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 9/10거래일째 · 2027-01-04까지 미도달 시 1/5 자동 소멸"
+   },
    "noticeUntil": "2027-01-04"
   },
   {
@@ -1993,6 +1897,17 @@
    },
    "text": "2026-12-18 지정예고 · 2026-12-21 지정 심사",
    "noticeNext": "2026-12-21",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-18",
+    "elapsedDays": 8,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-05",
+    "autoReleaseDate": "2027-01-06",
+    "daysLeft": 2,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 8/10거래일째 · 2027-01-05까지 미도달 시 1/6 자동 소멸"
+   },
    "noticeUntil": "2027-01-05"
   },
   {
@@ -2020,6 +1935,17 @@
    },
    "text": "2026-12-18 지정예고 · 2026-12-21 지정 심사",
    "noticeNext": "2026-12-21",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-18",
+    "elapsedDays": 8,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-05",
+    "autoReleaseDate": "2027-01-06",
+    "daysLeft": 2,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 8/10거래일째 · 2027-01-05까지 미도달 시 1/6 자동 소멸"
+   },
    "noticeUntil": "2027-01-05"
   },
   {
@@ -2047,6 +1973,17 @@
    },
    "text": "2026-12-18 지정예고 · 2026-12-21 지정 심사",
    "noticeNext": "2026-12-21",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-18",
+    "elapsedDays": 8,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-05",
+    "autoReleaseDate": "2027-01-06",
+    "daysLeft": 2,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 8/10거래일째 · 2027-01-05까지 미도달 시 1/6 자동 소멸"
+   },
    "noticeUntil": "2027-01-05"
   },
   {
@@ -2074,6 +2011,17 @@
    },
    "text": "2026-12-21 지정예고 · 2026-12-22 지정 심사",
    "noticeNext": "2026-12-22",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-21",
+    "elapsedDays": 7,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-06",
+    "autoReleaseDate": "2027-01-07",
+    "daysLeft": 3,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 7/10거래일째 · 2027-01-06까지 미도달 시 1/7 자동 소멸"
+   },
    "noticeUntil": "2027-01-06"
   },
   {
@@ -2101,6 +2049,17 @@
    },
    "text": "2026-12-22 지정예고 · 2026-12-23 지정 심사",
    "noticeNext": "2026-12-23",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-22",
+    "elapsedDays": 6,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-07",
+    "autoReleaseDate": "2027-01-08",
+    "daysLeft": 4,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 6/10거래일째 · 2027-01-07까지 미도달 시 1/8 자동 소멸"
+   },
    "noticeUntil": "2027-01-07"
   },
   {
@@ -2128,6 +2087,17 @@
    },
    "text": "2026-12-22 지정예고 · 2026-12-23 지정 심사",
    "noticeNext": "2026-12-23",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-22",
+    "elapsedDays": 6,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-07",
+    "autoReleaseDate": "2027-01-08",
+    "daysLeft": 4,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 6/10거래일째 · 2027-01-07까지 미도달 시 1/8 자동 소멸"
+   },
    "noticeUntil": "2027-01-07"
   },
   {
@@ -2155,6 +2125,17 @@
    },
    "text": "2026-12-23 지정예고 · 2026-12-24 지정 심사",
    "noticeNext": "2026-12-24",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-23",
+    "elapsedDays": 5,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-08",
+    "autoReleaseDate": "2027-01-11",
+    "daysLeft": 5,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 5/10거래일째 · 2027-01-08까지 미도달 시 1/11 자동 소멸"
+   },
    "noticeUntil": "2027-01-08"
   },
   {
@@ -2182,6 +2163,17 @@
    },
    "text": "2026-12-24 지정예고 · 2026-12-28 지정 심사",
    "noticeNext": "2026-12-28",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-24",
+    "elapsedDays": 4,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-11",
+    "autoReleaseDate": "2027-01-12",
+    "daysLeft": 6,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 4/10거래일째 · 2027-01-11까지 미도달 시 1/12 자동 소멸"
+   },
    "noticeUntil": "2027-01-11"
   },
   {
@@ -2209,6 +2201,17 @@
    },
    "text": "2026-12-24 지정예고 · 2026-12-28 지정 심사",
    "noticeNext": "2026-12-28",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-24",
+    "elapsedDays": 4,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-11",
+    "autoReleaseDate": "2027-01-12",
+    "daysLeft": 6,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 4/10거래일째 · 2027-01-11까지 미도달 시 1/12 자동 소멸"
+   },
    "noticeUntil": "2027-01-11"
   },
   {
@@ -2236,6 +2239,17 @@
    },
    "text": "2026-12-29 지정예고 · 2026-12-30 지정 심사",
    "noticeNext": "2026-12-30",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-29",
+    "elapsedDays": 2,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-13",
+    "autoReleaseDate": "2027-01-14",
+    "daysLeft": 8,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 2/10거래일째 · 2027-01-13까지 미도달 시 1/14 자동 소멸"
+   },
    "noticeUntil": "2027-01-13"
   },
   {
@@ -2263,6 +2277,17 @@
    },
    "text": "2026-12-29 지정예고 · 2026-12-30 지정 심사",
    "noticeNext": "2026-12-30",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-29",
+    "elapsedDays": 2,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-13",
+    "autoReleaseDate": "2027-01-14",
+    "daysLeft": 8,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 2/10거래일째 · 2027-01-13까지 미도달 시 1/14 자동 소멸"
+   },
    "noticeUntil": "2027-01-13"
   },
   {
@@ -2290,6 +2315,17 @@
    },
    "text": "2026-12-29 지정예고 · 2026-12-30 지정 심사",
    "noticeNext": "2026-12-30",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-29",
+    "elapsedDays": 2,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-13",
+    "autoReleaseDate": "2027-01-14",
+    "daysLeft": 8,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 2/10거래일째 · 2027-01-13까지 미도달 시 1/14 자동 소멸"
+   },
    "noticeUntil": "2027-01-13"
   },
   {
@@ -2317,6 +2353,17 @@
    },
    "text": "2026-12-29 지정예고 · 2026-12-30 지정 심사",
    "noticeNext": "2026-12-30",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-29",
+    "elapsedDays": 2,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-13",
+    "autoReleaseDate": "2027-01-14",
+    "daysLeft": 8,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 2/10거래일째 · 2027-01-13까지 미도달 시 1/14 자동 소멸"
+   },
    "noticeUntil": "2027-01-13"
   },
   {
@@ -2344,6 +2391,17 @@
    },
    "text": "2026-12-30 지정예고 · 2027-01-04 지정 심사",
    "noticeNext": "2027-01-04",
+   "noticeExpiry": {
+    "noticeDate": "2026-12-30",
+    "elapsedDays": 1,
+    "totalDays": 10,
+    "lastCheckDate": "2027-01-14",
+    "autoReleaseDate": "2027-01-15",
+    "daysLeft": 9,
+    "asOf": "2026-12-30",
+    "expired": false,
+    "summary": "현재 1/10거래일째 · 2027-01-14까지 미도달 시 1/15 자동 소멸"
+   },
    "noticeUntil": "2027-01-14"
   }
  ],
@@ -2362,7 +2420,7 @@
    "deadline": "2027-01-14",
    "status": "투자위험 지정예고 중",
    "text": "2026-12-30 투자위험 지정예고 · 2027-01-14까지 요건 충족 시 다음 매매거래일 투자위험 지정·1일 매매거래정지",
-   "dplus": 0,
+   "dplus": 1,
    "up": {
     "limit": 10260,
     "close": 9500,
@@ -2380,31 +2438,6 @@
   }
  ],
  "overheat": [
-  {
-   "code": "032190",
-   "name": "다우데이타",
-   "market": "코스닥",
-   "start": "2026-12-23",
-   "heal": "2026-12-29",
-   "kind": "보통주",
-   "extended": false,
-   "common": null,
-   "h": {
-    "start": "2026-12-23",
-    "end": "2026-12-28",
-    "heal": "2026-12-29",
-    "tradingDays": 3,
-    "extended": false
-   },
-   "end": "2026-12-28",
-   "close": 22750,
-   "closeDate": "2026-12-29",
-   "chg": -6.19,
-   "avg40": 17570.0,
-   "ratio130": 22841.0,
-   "vs130": -0.4,
-   "text": "2026-12-23 발동 · 2026-12-28 종료 · 2026-12-29 해제"
-  },
   {
    "code": "002870",
    "name": "신풍",
@@ -2949,70 +2982,6 @@
    "text": "2026-12-16 지정예고 · 2026-12-30까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
-   "code": "025770",
-   "name": "한국정보통신",
-   "market": "코스닥",
-   "noticeDate": "2026-12-15",
-   "until": "2026-12-29",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 9740,
-   "closeDate": "2026-12-29",
-   "chg": 2.53,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 9740,
-    "noticePrev": 12250,
-    "avg40": 8769.2,
-    "base130": 11400.0,
-    "need": 12250,
-    "needMode": "이하",
-    "needPct": 25.8
-   },
-   "cond23": {
-    "volRatio": 0.24,
-    "volOk": false,
-    "ivRatio": 0.78,
-    "ivOk": false
-   },
-   "need": 12250,
-   "needMode": "이하",
-   "needText": "종가 12,250원 이하이면 단일가 안 걸림",
-   "text": "2026-12-15 지정예고 · 2026-12-29까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
-   "code": "126640",
-   "name": "화신정공",
-   "market": "코스닥",
-   "noticeDate": "2026-12-15",
-   "until": "2026-12-29",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 3740,
-   "closeDate": "2026-12-29",
-   "chg": 1.49,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 3740,
-    "noticePrev": 4170,
-    "avg40": 3026.8,
-    "base130": 3934.8,
-    "need": 4170,
-    "needMode": "이하",
-    "needPct": 11.5
-   },
-   "cond23": {
-    "volRatio": 0.53,
-    "volOk": false,
-    "ivRatio": 0.88,
-    "ivOk": false
-   },
-   "need": 4170,
-   "needMode": "이하",
-   "needText": "종가 4,170원 이하이면 단일가 안 걸림",
-   "text": "2026-12-15 지정예고 · 2026-12-29까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
    "code": "123840",
    "name": "뉴온",
    "market": "KQ",
@@ -3079,51 +3048,6 @@
  ],
  "haltNotice": [
   {
-   "code": "170790",
-   "name": "파이오링크",
-   "market": "코스닥",
-   "noticeDate": "2026-12-29",
-   "haltDate": "2026-12-30",
-   "baseDate": "2026-12-24",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
-   "code": "290270",
-   "name": "휴네시온",
-   "market": "코스닥",
-   "noticeDate": "2026-12-29",
-   "haltDate": "2026-12-30",
-   "baseDate": "2026-12-24",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
-   "code": "196700",
-   "name": "웹스",
-   "market": "코스닥",
-   "noticeDate": "2026-12-29",
-   "haltDate": "2026-12-30",
-   "baseDate": "2026-12-24",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
-   "code": "498150",
-   "name": "엠비디",
-   "market": "코스닥",
-   "noticeDate": "2026-12-29",
-   "haltDate": "2026-12-30",
-   "baseDate": "2026-12-24",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
-   "code": "053800",
-   "name": "안랩",
-   "market": "코스닥",
-   "noticeDate": "2026-12-29",
-   "haltDate": "2026-12-30",
-   "baseDate": "2026-12-24",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
    "code": "471800",
    "name": "에이엘로봇",
    "market": "코스닥",
@@ -3158,36 +3082,6 @@
    "kind": "warn",
    "code": "471800",
    "name": "에이엘로봇"
-  },
-  {
-   "date": "2026-12-11",
-   "kind": "warn",
-   "code": "263860",
-   "name": "지니언스"
-  },
-  {
-   "date": "2026-12-14",
-   "kind": "warn",
-   "code": "170790",
-   "name": "파이오링크"
-  },
-  {
-   "date": "2026-12-14",
-   "kind": "warn",
-   "code": "290270",
-   "name": "휴네시온"
-  },
-  {
-   "date": "2026-12-15",
-   "kind": "heatNotice",
-   "code": "025770",
-   "name": "한국정보통신"
-  },
-  {
-   "date": "2026-12-15",
-   "kind": "heatNotice",
-   "code": "126640",
-   "name": "화신정공"
   },
   {
    "date": "2026-12-16",
@@ -3383,12 +3277,6 @@
   },
   {
    "date": "2026-12-23",
-   "kind": "heat",
-   "code": "032190",
-   "name": "다우데이타"
-  },
-  {
-   "date": "2026-12-23",
    "kind": "heatNotice",
    "code": "038290",
    "name": "마크로젠"
@@ -3460,12 +3348,6 @@
    "name": "온코크로스"
   },
   {
-   "date": "2026-12-24",
-   "kind": "release",
-   "code": "263860",
-   "name": "지니언스"
-  },
-  {
    "date": "2026-12-28",
    "kind": "heat",
    "code": "002870",
@@ -3476,18 +3358,6 @@
    "kind": "heatNotice",
    "code": "123840",
    "name": "뉴온"
-  },
-  {
-   "date": "2026-12-28",
-   "kind": "release",
-   "code": "170790",
-   "name": "파이오링크"
-  },
-  {
-   "date": "2026-12-28",
-   "kind": "release",
-   "code": "290270",
-   "name": "휴네시온"
   },
   {
    "date": "2026-12-28",
@@ -3509,41 +3379,6 @@
   },
   {
    "date": "2026-12-29",
-   "kind": "haltNotice",
-   "code": "053800",
-   "name": "안랩",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
-   "date": "2026-12-29",
-   "kind": "haltNotice",
-   "code": "498150",
-   "name": "엠비디",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
-   "date": "2026-12-29",
-   "kind": "haltNotice",
-   "code": "196700",
-   "name": "웹스",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
-   "date": "2026-12-29",
-   "kind": "haltNotice",
-   "code": "170790",
-   "name": "파이오링크",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
-   "date": "2026-12-29",
-   "kind": "haltNotice",
-   "code": "290270",
-   "name": "휴네시온",
-   "note": "12/29 종가가 12/24 종가 대비 +40% 이상이고 지정전일·직전일 종가보다 높으면(2026-12-29 기준) 다음 매매거래일 1일 매매거래정지"
-  },
-  {
-   "date": "2026-12-29",
    "kind": "heat",
    "code": "0015G0",
    "name": "그린광학"
@@ -3553,12 +3388,6 @@
    "kind": "heat",
    "code": "476040",
    "name": "오가노이드사이언스"
-  },
-  {
-   "date": "2026-12-29",
-   "kind": "heatHeal",
-   "code": "032190",
-   "name": "다우데이타"
   },
   {
    "date": "2026-12-29",
@@ -3967,7 +3796,7 @@
   "basis": "코스피+코스닥 통합 전일 시가총액(전일 종가×상장증권수) 상위 100위 이내",
   "warnRule": "시장감시규정 시행세칙 제3조의3 제4항 제3호 — 시총 상위 100위 이내 종목은 투자경고종목 지정·지정예고 제외(2026-05-26 신설·2026-10-02 시행)",
   "heatRule": "유가증권시장 업무규정 시행세칙 제133조 ② · 코스닥시장 업무규정 시행세칙 제28조의2 ② — 시총 상위 100위 이내 종목은 단기과열종목 지정 제외(2026-01-12 시행)",
-  "asof": "2026-12-29 20:29 KST",
+  "asof": "2026-12-30 04:25 KST",
   "source": "naver_marketValue",
   "conflicts": []
  }
