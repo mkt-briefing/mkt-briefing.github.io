@@ -17,7 +17,7 @@
           "price": "$36.58",
           "pct": "+5.02%",
           "close_date": "12/29",
-          "pre_dollar_vol": 8678569,
+          "pre_dollar_vol": 9782655,
           "pullback": false,
           "pb_type": "",
           "reason": "AI 기반 SIEM·EDR(Magnify) — 프리마켓 +4.54%, 보안 10종목 전부↑",
@@ -42,7 +42,10 @@
               "pct": 3.61,
               "str": "+3.61%"
             },
-            "2000": null
+            "2000": {
+              "pct": 4.14,
+              "str": "+4.14%"
+            }
           },
           "profile": {
             "sector": "AI 자율 엔드포인트 보안 · 미국 캘리포니아주 마운틴뷰",
@@ -61,8 +64,8 @@
           },
           "dollar_vol": 372819721,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 228986,
-          "pre_dv_at": "05:32 ET",
+          "pre_vol": 256830,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -71,7 +74,7 @@
           "price": "$242.50",
           "pct": "+4.99%",
           "close_date": "12/29",
-          "pre_dollar_vol": 20275352,
+          "pre_dollar_vol": 22080921,
           "pullback": false,
           "pb_type": "",
           "reason": "ID·접근관리(IAM) — 프리마켓 +4.45%, 장전 거래대금 $1,929만",
@@ -96,7 +99,10 @@
               "pct": 4.23,
               "str": "+4.23%"
             },
-            "2000": null
+            "2000": {
+              "pct": 4.45,
+              "str": "+4.45%"
+            }
           },
           "profile": {
             "sector": "ID·접근관리(IAM)·사이버보안 · 미국 샌프란시스코",
@@ -115,8 +121,8 @@
           },
           "dollar_vol": 653464750,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 80219,
-          "pre_dv_at": "05:29 ET",
+          "pre_vol": 87173,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -125,7 +131,7 @@
           "price": "$22.76",
           "pct": "+5.71%",
           "close_date": "12/29",
-          "pre_dollar_vol": 391555,
+          "pre_dollar_vol": 440492,
           "pullback": false,
           "pb_type": "",
           "reason": "클라우드 보안·취약점 관리 — 프리마켓 +4.00%, 보안 10종목 전부↑",
@@ -150,7 +156,10 @@
               "pct": 4.61,
               "str": "+4.61%"
             },
-            "2000": null
+            "2000": {
+              "pct": 3.25,
+              "str": "+3.25%"
+            }
           },
           "profile": {
             "sector": "사이버보안(취약점 관리·SIEM) · 미국 매사추세츠주 보스턴",
@@ -169,8 +178,8 @@
           },
           "dollar_vol": 50786665,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 16445,
-          "pre_dv_at": "05:24 ET",
+          "pre_vol": 18594,
+          "pre_dv_at": "06:03 ET",
           "leader": false
         },
         {
@@ -179,7 +188,7 @@
           "price": "$263.13",
           "pct": "+1.48%",
           "close_date": "12/29",
-          "pre_dollar_vol": 36648814,
+          "pre_dollar_vol": 39814136,
           "pullback": true,
           "pb_type": "5",
           "reason": "엔드포인트·클라우드 보안 대장 — 프리마켓 +3.87%, 장전 $3,460만, 5일선 눌림",
@@ -204,7 +213,10 @@
               "pct": 3.61,
               "str": "+3.61%"
             },
-            "2000": null
+            "2000": {
+              "pct": 3.66,
+              "str": "+3.66%"
+            }
           },
           "profile": {
             "sector": "엔드포인트·AI 클라우드 보안 · 미국 텍사스주 오스틴",
@@ -223,8 +235,8 @@
           },
           "dollar_vol": 1655956060,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 134422,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 145973,
+          "pre_dv_at": "06:20 ET",
           "leader": true
         },
         {
@@ -233,7 +245,7 @@
           "price": "$208.01",
           "pct": "+2.57%",
           "close_date": "12/29",
-          "pre_dollar_vol": 14597508,
+          "pre_dollar_vol": 17791021,
           "pullback": true,
           "pb_type": "5",
           "reason": "차세대 방화벽·보안칩 — 프리마켓 +3.84%, 장전 $1,434만, 5일선 눌림",
@@ -258,7 +270,10 @@
               "pct": 3.6,
               "str": "+3.60%"
             },
-            "2000": null
+            "2000": {
+              "pct": 3.26,
+              "str": "+3.26%"
+            }
           },
           "profile": {
             "sector": "네트워크 방화벽·보안칩 · 미국 캘리포니아주 서니베일",
@@ -277,8 +292,8 @@
           },
           "dollar_vol": 898852788,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 67741,
-          "pre_dv_at": "05:29 ET",
+          "pre_vol": 82722,
+          "pre_dv_at": "06:19 ET",
           "leader": false
         },
         {
@@ -287,7 +302,7 @@
           "price": "$293.71",
           "pct": "+1.33%",
           "close_date": "12/29",
-          "pre_dollar_vol": 4041250,
+          "pre_dollar_vol": 4382160,
           "pullback": true,
           "pb_type": "5",
           "reason": "제로트러스트 클라우드 보안 — 프리마켓 +3.84%, 5일선 눌림",
@@ -312,7 +327,10 @@
               "pct": 3.84,
               "str": "+3.84%"
             },
-            "2000": null
+            "2000": {
+              "pct": 3.5,
+              "str": "+3.50%"
+            }
           },
           "profile": {
             "sector": "클라우드 제로트러스트 보안 · 미국 캘리포니아주 산호세",
@@ -331,8 +349,8 @@
           },
           "dollar_vol": 279758767,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 13250,
-          "pre_dv_at": "04:55 ET",
+          "pre_vol": 14415,
+          "pre_dv_at": "06:15 ET",
           "leader": false
         },
         {
@@ -341,7 +359,7 @@
           "price": "$507.71",
           "pct": "+1.52%",
           "close_date": "12/29",
-          "pre_dollar_vol": 60684094,
+          "pre_dollar_vol": 66490548,
           "pullback": true,
           "pb_type": "5",
           "reason": "차세대 방화벽·보안 플랫폼 대장 — 프리마켓 +3.80%, 장전 거래대금 $5,685만(테마 최대), 5일선 눌림",
@@ -366,7 +384,10 @@
               "pct": 3.6,
               "str": "+3.60%"
             },
-            "2000": null
+            "2000": {
+              "pct": 3.36,
+              "str": "+3.36%"
+            }
           },
           "profile": {
             "sector": "사이버보안 시총 1위 · 미국 캘리포니아주 산타클라라",
@@ -385,8 +406,8 @@
           },
           "dollar_vol": 2683094992,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 115369,
-          "pre_dv_at": "05:33 ET",
+          "pre_vol": 126709,
+          "pre_dv_at": "06:20 ET",
           "leader": true
         },
         {
@@ -395,7 +416,7 @@
           "price": "$59.51",
           "pct": "+2.67%",
           "close_date": "12/29",
-          "pre_dollar_vol": 575667,
+          "pre_dollar_vol": 793976,
           "pullback": false,
           "pb_type": "",
           "reason": "취약점 관리·노출 분석 — 프리마켓 +3.28%",
@@ -420,7 +441,10 @@
               "pct": 4.35,
               "str": "+4.35%"
             },
-            "2000": null
+            "2000": {
+              "pct": 3.21,
+              "str": "+3.21%"
+            }
           },
           "profile": {
             "sector": "사이버보안(노출 관리·취약점) · 미국 메릴랜드주 컬럼비아",
@@ -439,8 +463,8 @@
           },
           "dollar_vol": 195722433,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 9270,
-          "pre_dv_at": "05:27 ET",
+          "pre_vol": 12927,
+          "pre_dv_at": "06:15 ET",
           "leader": false
         },
         {
@@ -449,7 +473,7 @@
           "price": "$397.54",
           "pct": "+0.94%",
           "close_date": "12/29",
-          "pre_dollar_vol": 15550961,
+          "pre_dollar_vol": 16306207,
           "pullback": true,
           "pb_type": "5",
           "reason": "클라우드 보안·CDN — 프리마켓 +3.18%, 장전 $1,405만, 5일선 눌림",
@@ -474,7 +498,10 @@
               "pct": 3.14,
               "str": "+3.14%"
             },
-            "2000": null
+            "2000": {
+              "pct": 3.2,
+              "str": "+3.20%"
+            }
           },
           "profile": {
             "sector": "클라우드 보안·엣지 네트워크 · 미국 샌프란시스코",
@@ -493,8 +520,8 @@
           },
           "dollar_vol": 795398049,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 37919,
-          "pre_dv_at": "05:32 ET",
+          "pre_vol": 39747,
+          "pre_dv_at": "06:17 ET",
           "leader": false
         },
         {
@@ -503,7 +530,7 @@
           "price": "$189.71",
           "pct": "+1.82%",
           "close_date": "12/29",
-          "pre_dollar_vol": 1717950,
+          "pre_dollar_vol": 1750905,
           "pullback": true,
           "pb_type": "5",
           "reason": "체크포인트 — 네트워크·클라우드 보안, 프리마켓 +2.79%, 5일선 눌림",
@@ -528,7 +555,10 @@
               "pct": 2.79,
               "str": "+2.79%"
             },
-            "2000": null
+            "2000": {
+              "pct": 2.79,
+              "str": "+2.79%"
+            }
           },
           "profile": {
             "sector": "사이버보안(방화벽·제로트러스트) · 이스라엘 텔아비브",
@@ -547,7 +577,7 @@
           },
           "dollar_vol": 138564189,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 8810,
+          "pre_vol": 8979,
           "pre_dv_at": "05:00 ET",
           "leader": false
         }
@@ -1134,7 +1164,7 @@
           "price": "$150.34",
           "pct": "-2.48%",
           "close_date": "12/29",
-          "pre_dollar_vol": 309486737,
+          "pre_dollar_vol": 345681507,
           "pullback": true,
           "pb_type": "5",
           "reason": "앤트로픽 — 프리마켓 +1.69%, 장전 거래대금 $2.94억(이 시간대 최대), 제프리스 최선호·목표가 $165, 5일선 눌림",
@@ -1159,7 +1189,10 @@
               "pct": 2.1,
               "str": "+2.10%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.83,
+              "str": "+1.83%"
+            }
           },
           "profile": {
             "sector": "AI 파운데이션 모델(상장) · 미국 샌프란시스코",
@@ -1177,8 +1210,8 @@
           },
           "dollar_vol": 16816340426,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 2015150,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 2258028,
+          "pre_dv_at": "06:21 ET",
           "leader": true
         },
         {
@@ -1187,7 +1220,7 @@
           "price": "$303.62",
           "pct": "+0.43%",
           "close_date": "12/29",
-          "pre_dollar_vol": 1857916,
+          "pre_dollar_vol": 1965617,
           "pullback": true,
           "pb_type": "5",
           "reason": "스노우플레이크 — 프리마켓 +0.73%, 5일선 눌림",
@@ -1212,7 +1245,10 @@
               "pct": 1.06,
               "str": "+1.06%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.06,
+              "str": "+1.06%"
+            }
           },
           "profile": {
             "sector": "클라우드 데이터 플랫폼 · 미국 몬태나주 보즈먼",
@@ -1231,7 +1267,7 @@
           },
           "dollar_vol": 797397193,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 6055,
+          "pre_vol": 6406,
           "pre_dv_at": "05:21 ET",
           "leader": false
         },
@@ -1241,7 +1277,7 @@
           "price": "$80.25",
           "pct": "+0.79%",
           "close_date": "12/29",
-          "pre_dollar_vol": 3670779,
+          "pre_dollar_vol": 4421697,
           "pullback": true,
           "pb_type": "5",
           "reason": "서비스나우 — 프리마켓 +0.59%, 5일선 눌림",
@@ -1266,7 +1302,10 @@
               "pct": 0.49,
               "str": "+0.49%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.57,
+              "str": "+0.57%"
+            }
           },
           "profile": {
             "sector": "엔터프라이즈 AI 워크플로우 · 미국 캘리포니아주 산타클라라",
@@ -1285,8 +1324,8 @@
           },
           "dollar_vol": 1006158450,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 45498,
-          "pre_dv_at": "05:25 ET",
+          "pre_vol": 54785,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -1295,7 +1334,7 @@
           "price": "$208.53",
           "pct": "+0.83%",
           "close_date": "12/29",
-          "pre_dollar_vol": 26151185,
+          "pre_dollar_vol": 28924031,
           "pullback": true,
           "pb_type": "5",
           "reason": "팔란티어 — 프리마켓 +0.55%, 장전 $2,579만, 5일선 눌림",
@@ -1320,7 +1359,10 @@
               "pct": 0.51,
               "str": "+0.51%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.54,
+              "str": "+0.54%"
+            }
           },
           "profile": {
             "sector": "AI 데이터 분석 SW · 미국 콜로라도주 덴버",
@@ -1339,8 +1381,8 @@
           },
           "dollar_vol": 2370589879,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 124934,
-          "pre_dv_at": "05:30 ET",
+          "pre_vol": 137970,
+          "pre_dv_at": "06:20 ET",
           "leader": true
         },
         {
@@ -1349,7 +1391,7 @@
           "price": "$156.29",
           "pct": "+0.17%",
           "close_date": "12/29",
-          "pre_dollar_vol": 5317209,
+          "pre_dollar_vol": 5355966,
           "pullback": true,
           "pb_type": "5",
           "reason": "세일즈포스 — 프리마켓 +0.40%, 5일선 눌림",
@@ -1374,7 +1416,10 @@
               "pct": 0.4,
               "str": "+0.40%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.4,
+              "str": "+0.40%"
+            }
           },
           "profile": {
             "sector": "기업용 CRM·AI 에이전트 · 미국 샌프란시스코",
@@ -1393,7 +1438,7 @@
           },
           "dollar_vol": 933738936,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 33887,
+          "pre_vol": 34134,
           "pre_dv_at": "05:34 ET",
           "leader": false
         },
@@ -1403,7 +1448,7 @@
           "price": "$4.84",
           "pct": "+1.89%",
           "close_date": "12/29",
-          "pre_dollar_vol": 103227,
+          "pre_dollar_vol": 105711,
           "pullback": true,
           "pb_type": "5",
           "reason": "C3.ai — 프리마켓 +0.21%, 5일선 눌림",
@@ -1428,7 +1473,10 @@
               "pct": 0.21,
               "str": "+0.21%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.21,
+              "str": "+0.21%"
+            }
           },
           "profile": {
             "sector": "기업용 AI 애플리케이션 소프트웨어 · 미국 캘리포니아주 레드우드시티",
@@ -1447,8 +1495,8 @@
           },
           "dollar_vol": 25356277,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 21284,
-          "pre_dv_at": "04:30 ET",
+          "pre_vol": 21796,
+          "pre_dv_at": "05:51 ET",
           "leader": false
         },
         {
@@ -1457,7 +1505,7 @@
           "price": "$493.94",
           "pct": "-1.03%",
           "close_date": "12/29",
-          "pre_dollar_vol": 1732458,
+          "pre_dollar_vol": 1964075,
           "pullback": true,
           "pb_type": "5",
           "reason": "앱러빈 — 프리마켓 +0.01%, 5일선 눌림",
@@ -1482,7 +1530,10 @@
               "pct": 0.01,
               "str": "+0.01%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.11,
+              "str": "+0.11%"
+            }
           },
           "profile": {
             "sector": "모바일 광고 AI 플랫폼 · 미국 캘리포니아주 팔로알토",
@@ -1501,8 +1552,8 @@
           },
           "dollar_vol": 1411976891,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 3507,
-          "pre_dv_at": "04:04 ET",
+          "pre_vol": 3972,
+          "pre_dv_at": "06:17 ET",
           "leader": false
         }
       ],
@@ -1831,7 +1882,7 @@
           "price": "$19.28",
           "pct": "+6.11%",
           "close_date": "12/29",
-          "pre_dollar_vol": 171850,
+          "pre_dollar_vol": 218438,
           "pullback": true,
           "pb_type": "5",
           "reason": "양자내성암호(QARM) 소프트웨어 — 프리마켓 +2.28%, 5일선 눌림",
@@ -1856,7 +1907,10 @@
               "pct": 1.66,
               "str": "+1.66%"
             },
-            "2000": null
+            "2000": {
+              "pct": 2.02,
+              "str": "+2.02%"
+            }
           },
           "profile": {
             "sector": "양자암호 · 사이버보안 (영국 런던)",
@@ -1873,8 +1927,8 @@
           },
           "dollar_vol": 22345521,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 8750,
-          "pre_dv_at": "05:27 ET",
+          "pre_vol": 11077,
+          "pre_dv_at": "06:16 ET",
           "leader": false
         },
         {
@@ -1883,7 +1937,7 @@
           "price": "$32.05",
           "pct": "+8.39%",
           "close_date": "12/29",
-          "pre_dollar_vol": 44503833,
+          "pre_dollar_vol": 58292552,
           "pullback": false,
           "pb_type": "",
           "reason": "아이온큐 — 프리마켓 +1.78%, 장전 거래대금 $4,159만, 양자 대장주",
@@ -1908,7 +1962,10 @@
               "pct": 2.28,
               "str": "+2.28%"
             },
-            "2000": null
+            "2000": {
+              "pct": 4.18,
+              "str": "+4.18%"
+            }
           },
           "profile": {
             "sector": "양자컴퓨팅(이온트랩) · 미국 메릴랜드",
@@ -1927,8 +1984,8 @@
           },
           "dollar_vol": 2151115824,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 1357652,
-          "pre_dv_at": "05:34 ET",
+          "pre_vol": 1745286,
+          "pre_dv_at": "06:21 ET",
           "leader": true
         },
         {
@@ -1937,7 +1994,7 @@
           "price": "$58.68",
           "pct": "-1.15%",
           "close_date": "12/29",
-          "pre_dollar_vol": 912066,
+          "pre_dollar_vol": 1045923,
           "pullback": false,
           "pb_type": "",
           "reason": "퀀티넘 — 양자 네트워킹·포토닉스, 프리마켓 +0.77%",
@@ -1962,7 +2019,10 @@
               "pct": 1.16,
               "str": "+1.16%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.16,
+              "str": "+1.16%"
+            }
           },
           "profile": {
             "sector": "양자컴퓨팅(트랩드이온) · 미국 콜로라도주 브룸필드",
@@ -1981,8 +2041,8 @@
           },
           "dollar_vol": 214005961,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 15365,
-          "pre_dv_at": "05:29 ET",
+          "pre_vol": 17620,
+          "pre_dv_at": "06:19 ET",
           "leader": false
         },
         {
@@ -1991,7 +2051,7 @@
           "price": "$284.51",
           "pct": "+0.97%",
           "close_date": "12/29",
-          "pre_dollar_vol": 3269538,
+          "pre_dollar_vol": 3286155,
           "pullback": true,
           "pb_type": "5",
           "reason": "IBM — 프리마켓 +0.70%, 5일선 눌림",
@@ -2016,7 +2076,10 @@
               "pct": 0.7,
               "str": "+0.70%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.7,
+              "str": "+0.70%"
+            }
           },
           "profile": {
             "sector": "클라우드 · AI · 양자컴퓨터 · 미국 뉴욕",
@@ -2035,7 +2098,7 @@
           },
           "dollar_vol": 715115910,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 11412,
+          "pre_vol": 11470,
           "pre_dv_at": "04:56 ET",
           "leader": false
         },
@@ -2045,7 +2108,7 @@
           "price": "$10.56",
           "pct": "+3.23%",
           "close_date": "12/29",
-          "pre_dollar_vol": 9490189,
+          "pre_dollar_vol": 10082369,
           "pullback": false,
           "pb_type": "",
           "reason": "리게티 — 초전도 양자컴퓨터, 프리마켓 +0.47%, 장전 $937만",
@@ -2070,7 +2133,10 @@
               "pct": 0.38,
               "str": "+0.38%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.23,
+              "str": "+1.23%"
+            }
           },
           "profile": {
             "sector": "양자컴퓨팅(초전도) · 미국 캘리포니아",
@@ -2089,8 +2155,8 @@
           },
           "dollar_vol": 321615373,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 894457,
-          "pre_dv_at": "05:33 ET",
+          "pre_vol": 944042,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -2099,7 +2165,7 @@
           "price": "$8.99",
           "pct": "+3.10%",
           "close_date": "12/29",
-          "pre_dollar_vol": 3596633,
+          "pre_dollar_vol": 3899265,
           "pullback": false,
           "pb_type": "",
           "reason": "디웨이브 — 양자 어닐링, 프리마켓 +0.33%, 장전 $354만",
@@ -2124,7 +2190,10 @@
               "pct": 0.67,
               "str": "+0.67%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.11,
+              "str": "+1.11%"
+            }
           },
           "profile": {
             "sector": "양자컴퓨팅(양자 어닐링) · 캐나다 밴쿠버·미국 플로리다",
@@ -2143,8 +2212,8 @@
           },
           "dollar_vol": 217334143,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 397418,
-          "pre_dv_at": "05:34 ET",
+          "pre_vol": 428962,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -2153,7 +2222,7 @@
           "price": "$5.32",
           "pct": "+1.33%",
           "close_date": "12/29",
-          "pre_dollar_vol": 333181,
+          "pre_dollar_vol": 390549,
           "pullback": false,
           "pb_type": "",
           "reason": "퀀텀컴퓨팅 — 포토닉 양자, 프리마켓 보합",
@@ -2178,7 +2247,10 @@
               "pct": -0.0,
               "str": "-0.00%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.94,
+              "str": "+0.94%"
+            }
           },
           "profile": {
             "sector": "양자컴퓨팅(광자)·광자칩 · 미국 애리조나",
@@ -2197,8 +2269,8 @@
           },
           "dollar_vol": 42008849,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 62628,
-          "pre_dv_at": "05:07 ET",
+          "pre_vol": 72728,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         }
       ],
@@ -2703,7 +2775,7 @@
           "price": "$4.18",
           "pct": "+19.09%",
           "close_date": "12/29",
-          "pre_dollar_vol": 7189045,
+          "pre_dollar_vol": 8204211,
           "pullback": false,
           "pb_type": "",
           "reason": "그린란드 탄브리즈 희토류 광산 — 프리마켓 +4.67%, 장전 $695만, 어제 +19%↑",
@@ -2728,7 +2800,10 @@
               "pct": 4.07,
               "str": "+4.07%"
             },
-            "2000": null
+            "2000": {
+              "pct": 3.59,
+              "str": "+3.59%"
+            }
           },
           "profile": {
             "sector": "그린란드 희토류·유럽 리튬 · 영국/호주(NASDAQ 상장)",
@@ -2747,8 +2822,8 @@
           },
           "dollar_vol": 375738095,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 1652654,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 1894737,
+          "pre_dv_at": "06:20 ET",
           "leader": false
         },
         {
@@ -2757,7 +2832,7 @@
           "price": "$2.40",
           "pct": "-6.61%",
           "close_date": "12/29",
-          "pre_dollar_vol": 274110,
+          "pre_dollar_vol": 286206,
           "pullback": false,
           "pb_type": "",
           "reason": "심해저 망간·희토류 결절 — 프리마켓 +2.87%",
@@ -2782,7 +2857,10 @@
               "pct": 2.5,
               "str": "+2.50%"
             },
-            "2000": null
+            "2000": {
+              "pct": 2.92,
+              "str": "+2.92%"
+            }
           },
           "profile": {
             "sector": "심해 핵심광물(니켈·코발트·구리·망간) · 캐나다(NASDAQ 상장)",
@@ -2801,8 +2879,8 @@
           },
           "dollar_vol": 33034081,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 111427,
-          "pre_dv_at": "05:16 ET",
+          "pre_vol": 115873,
+          "pre_dv_at": "06:17 ET",
           "leader": false
         },
         {
@@ -2811,7 +2889,7 @@
           "price": "$7.24",
           "pct": "+5.00%",
           "close_date": "12/29",
-          "pre_dollar_vol": 13500994,
+          "pre_dollar_vol": 14463897,
           "pullback": false,
           "pb_type": "",
           "reason": "USA레어어스 — 프리마켓 +0.69%, 장전 거래대금 $1,205만(테마 최대)",
@@ -2836,7 +2914,10 @@
               "pct": 0.28,
               "str": "+0.28%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.55,
+              "str": "+0.55%"
+            }
           },
           "profile": {
             "sector": "미국 희토류 영구자석·광산 · 미국 오클라호마주",
@@ -2855,8 +2936,8 @@
           },
           "dollar_vol": 1090535826,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 1859641,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 1986799,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -2865,7 +2946,7 @@
           "price": "$3.06",
           "pct": "-1.92%",
           "close_date": "12/29",
-          "pre_dollar_vol": 183568,
+          "pre_dollar_vol": 187748,
           "pullback": false,
           "pb_type": "",
           "reason": "미국안티모니 — 프리마켓 +0.65%, 1/27 안티모니 유예 만료 대기",
@@ -2890,7 +2971,10 @@
               "pct": 0.33,
               "str": "+0.33%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.98,
+              "str": "+0.98%"
+            }
           },
           "profile": {
             "sector": "미국 유일 안티모니 제련 · 미국 몬태나주",
@@ -2909,8 +2993,8 @@
           },
           "dollar_vol": 41072543,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 59794,
-          "pre_dv_at": "05:27 ET",
+          "pre_vol": 60760,
+          "pre_dv_at": "05:36 ET",
           "leader": false
         },
         {
@@ -2919,7 +3003,7 @@
           "price": "$42.77",
           "pct": "+1.62%",
           "close_date": "12/29",
-          "pre_dollar_vol": 5021747,
+          "pre_dollar_vol": 5355261,
           "pullback": false,
           "pb_type": "",
           "reason": "MP머티리얼즈 — 프리마켓 +0.61%, 장전 $494만, 희토류 대장주",
@@ -2944,7 +3028,10 @@
               "pct": 0.7,
               "str": "+0.70%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.79,
+              "str": "+0.79%"
+            }
           },
           "profile": {
             "sector": "소재 · 희토류/자석 · 미국",
@@ -2961,8 +3048,8 @@
           },
           "dollar_vol": 828827008,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 116595,
-          "pre_dv_at": "05:30 ET",
+          "pre_vol": 124252,
+          "pre_dv_at": "06:19 ET",
           "leader": true
         }
       ],
@@ -3493,7 +3580,7 @@
           "price": "$134.95",
           "pct": "+2.08%",
           "close_date": "12/29",
-          "pre_dollar_vol": 13539287,
+          "pre_dollar_vol": 15784831,
           "pullback": true,
           "pb_type": "5",
           "reason": "시스코 — 프리마켓 +1.85%, AI 네트워킹 수요 부각에 사상 최고권, 장전 $1,211만, 5일선 눌림",
@@ -3518,7 +3605,10 @@
               "pct": 2.25,
               "str": "+2.25%"
             },
-            "2000": null
+            "2000": {
+              "pct": 2.23,
+              "str": "+2.23%"
+            }
           },
           "profile": {
             "sector": "글로벌 네트워크 장비·사이버보안 · 미국 캘리포니아주",
@@ -3537,8 +3627,8 @@
           },
           "dollar_vol": 2837242716,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 98125,
-          "pre_dv_at": "05:33 ET",
+          "pre_vol": 114416,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -3547,7 +3637,7 @@
           "price": "$264.99",
           "pct": "-0.50%",
           "close_date": "12/29",
-          "pre_dollar_vol": 920391,
+          "pre_dollar_vol": 985543,
           "pullback": true,
           "pb_type": "5",
           "reason": "시에나 — 광전송·네트워킹, 프리마켓 +1.13%, 5일선 눌림",
@@ -3572,7 +3662,10 @@
               "pct": 0.91,
               "str": "+0.91%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.33,
+              "str": "+0.33%"
+            }
           },
           "profile": {
             "sector": "네트워킹 · 고속 광전송 시스템 (미국 메릴랜드주 하노버)",
@@ -3589,8 +3682,8 @@
           },
           "dollar_vol": 469668259,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 3442,
-          "pre_dv_at": "05:16 ET",
+          "pre_vol": 3707,
+          "pre_dv_at": "05:44 ET",
           "leader": false
         },
         {
@@ -3599,7 +3692,7 @@
           "price": "$89.53",
           "pct": "-4.08%",
           "close_date": "12/29",
-          "pre_dollar_vol": 8899200,
+          "pre_dollar_vol": 9274262,
           "pullback": false,
           "pb_type": "",
           "reason": "크레도테크놀로지 — 고속 AI 인터커넥트, 프리마켓 +1.08%, 장전 $886만",
@@ -3624,7 +3717,10 @@
               "pct": 0.52,
               "str": "+0.52%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.52,
+              "str": "+0.52%"
+            }
           },
           "profile": {
             "sector": "반도체 · AI 데이터센터 고속 인터커넥트 (미국 캘리포니아주 산호세)",
@@ -3642,8 +3738,8 @@
           },
           "dollar_vol": 494778585,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 98880,
-          "pre_dv_at": "05:19 ET",
+          "pre_vol": 102705,
+          "pre_dv_at": "06:04 ET",
           "leader": false
         },
         {
@@ -3652,7 +3748,7 @@
           "price": "$232.72",
           "pct": "-0.84%",
           "close_date": "12/29",
-          "pre_dollar_vol": 2349648,
+          "pre_dollar_vol": 2415269,
           "pullback": true,
           "pb_type": "5",
           "reason": "아리스타네트웍스 — AI 데이터센터 스위치, 프리마켓 +1.07%, 5일선 눌림",
@@ -3677,7 +3773,10 @@
               "pct": 1.02,
               "str": "+1.02%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.02,
+              "str": "+1.02%"
+            }
           },
           "profile": {
             "sector": "AI 데이터센터 네트워킹 · 미국 캘리포니아주 산타클라라",
@@ -3696,7 +3795,7 @@
           },
           "dollar_vol": 1164623974,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 9990,
+          "pre_vol": 10269,
           "pre_dv_at": "04:54 ET",
           "leader": true
         },
@@ -3706,7 +3805,7 @@
           "price": "$626.93",
           "pct": "-1.04%",
           "close_date": "12/29",
-          "pre_dollar_vol": 8341820,
+          "pre_dollar_vol": 8634395,
           "pullback": true,
           "pb_type": "5",
           "reason": "루멘텀 — 광트랜시버, 프리마켓 +0.65%, 장전 $833만, 5일선 눌림",
@@ -3731,7 +3830,10 @@
               "pct": 0.65,
               "str": "+0.65%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.31,
+              "str": "+0.31%"
+            }
           },
           "profile": {
             "sector": "광통신·레이저 부품 · 미국 캘리포니아주",
@@ -3750,8 +3852,8 @@
           },
           "dollar_vol": 1804743370,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 13220,
-          "pre_dv_at": "04:58 ET",
+          "pre_vol": 13693,
+          "pre_dv_at": "06:13 ET",
           "leader": false
         },
         {
@@ -3760,7 +3862,7 @@
           "price": "$248.20",
           "pct": "-1.51%",
           "close_date": "12/29",
-          "pre_dollar_vol": 7269622,
+          "pre_dollar_vol": 7744058,
           "pullback": false,
           "pb_type": "",
           "reason": "코히런트 — 광통신 부품, 프리마켓 +0.38%, 장전 $726만",
@@ -3785,7 +3887,10 @@
               "pct": 0.28,
               "str": "+0.28%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.48,
+              "str": "+0.48%"
+            }
           },
           "profile": {
             "sector": "광트랜시버·레이저·소재 · 미국 펜실베이니아주",
@@ -3804,8 +3909,8 @@
           },
           "dollar_vol": 807965450,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 29207,
-          "pre_dv_at": "05:19 ET",
+          "pre_vol": 31052,
+          "pre_dv_at": "06:19 ET",
           "leader": true
         },
         {
@@ -3814,7 +3919,7 @@
           "price": "$105.91",
           "pct": "-1.08%",
           "close_date": "12/29",
-          "pre_dollar_vol": 1825768,
+          "pre_dollar_vol": 1968126,
           "pullback": true,
           "pb_type": "5",
           "reason": "코닝 — 광섬유·유리, 프리마켓 +0.38%, 5일선 눌림",
@@ -3839,7 +3944,10 @@
               "pct": 0.38,
               "str": "+0.38%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.52,
+              "str": "+0.52%"
+            }
           },
           "profile": {
             "sector": "광섬유·특수유리 · 미국 뉴욕주 코닝",
@@ -3858,8 +3966,8 @@
           },
           "dollar_vol": 393254435,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 17174,
-          "pre_dv_at": "04:33 ET",
+          "pre_vol": 18487,
+          "pre_dv_at": "06:00 ET",
           "leader": false
         }
       ],
@@ -4141,7 +4249,7 @@
           "price": "$62.61",
           "pct": "-1.56%",
           "close_date": "12/29",
-          "pre_dollar_vol": 64653101,
+          "pre_dollar_vol": 68759212,
           "pullback": true,
           "pb_type": "5",
           "reason": "스트래티지 — 프리마켓 +1.69%, 장전 거래대금 $6,432만, 비트코인 트레저리 대장 (5일 눌림)",
@@ -4166,7 +4274,10 @@
               "pct": 1.26,
               "str": "+1.26%"
             },
-            "2000": null
+            "2000": {
+              "pct": 2.3,
+              "str": "+2.30%"
+            }
           },
           "profile": {
             "sector": "비트코인 트레저리(전략적 매입)·BI SW · 미국 버지니아주 타이슨스",
@@ -4184,8 +4295,8 @@
           },
           "dollar_vol": 1558707270,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 1019765,
-          "pre_dv_at": "05:34 ET",
+          "pre_vol": 1073524,
+          "pre_dv_at": "06:21 ET",
           "leader": true
         },
         {
@@ -4194,7 +4305,7 @@
           "price": "$45.03",
           "pct": "-2.70%",
           "close_date": "12/29",
-          "pre_dollar_vol": 10713851,
+          "pre_dollar_vol": 11768069,
           "pullback": true,
           "pb_type": "20",
           "reason": "서클 — 스테이블코인, 프리마켓 +1.07%, 장전 $1,050만, 20일선 눌림",
@@ -4219,7 +4330,10 @@
               "pct": 0.87,
               "str": "+0.87%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.42,
+              "str": "+1.42%"
+            }
           },
           "profile": {
             "sector": "스테이블코인(USDC) 발행·온체인 결제 · 미국 뉴욕",
@@ -4239,8 +4353,8 @@
           },
           "dollar_vol": 292681483,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 235884,
-          "pre_dv_at": "05:33 ET",
+          "pre_vol": 257057,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -4249,7 +4363,7 @@
           "price": "$17.81",
           "pct": "-1.87%",
           "close_date": "12/29",
-          "pre_dollar_vol": 322614,
+          "pre_dollar_vol": 329464,
           "pullback": true,
           "pb_type": "5",
           "reason": "라이엇 — 비트코인 채굴, 프리마켓 +0.95%, 5일선 눌림",
@@ -4274,7 +4388,10 @@
               "pct": 0.95,
               "str": "+0.95%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.67,
+              "str": "+0.67%"
+            }
           },
           "profile": {
             "sector": "비트코인 채굴·전력 인프라 · 미국 콜로라도주 캐슬록",
@@ -4293,8 +4410,8 @@
           },
           "dollar_vol": 144903937,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 17993,
-          "pre_dv_at": "03:27 ET",
+          "pre_vol": 18375,
+          "pre_dv_at": "06:05 ET",
           "leader": false
         },
         {
@@ -4303,7 +4420,7 @@
           "price": "$96.40",
           "pct": "-1.71%",
           "close_date": "12/29",
-          "pre_dollar_vol": 10381037,
+          "pre_dollar_vol": 11479077,
           "pullback": true,
           "pb_type": "20",
           "reason": "코인베이스 — 프리마켓 +0.74%, 장전 $1,030만, 20일선 눌림",
@@ -4328,7 +4445,10 @@
               "pct": 0.62,
               "str": "+0.62%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.01,
+              "str": "+1.01%"
+            }
           },
           "profile": {
             "sector": "미국 최대 암호화폐 거래소 · 미국 원격본사(NYSE/NASDAQ)",
@@ -4347,8 +4467,8 @@
           },
           "dollar_vol": 593997529,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 107021,
-          "pre_dv_at": "05:33 ET",
+          "pre_vol": 117855,
+          "pre_dv_at": "06:21 ET",
           "leader": true
         },
         {
@@ -4357,7 +4477,7 @@
           "price": "$4.74",
           "pct": "-4.24%",
           "close_date": "12/29",
-          "pre_dollar_vol": 1296327,
+          "pre_dollar_vol": 1388031,
           "pullback": true,
           "pb_type": "5",
           "reason": "마라홀딩스 — 비트코인 채굴, 프리마켓 +0.40%, 5일선 눌림",
@@ -4382,7 +4502,10 @@
               "pct": 0.21,
               "str": "+0.21%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.63,
+              "str": "+0.63%"
+            }
           },
           "profile": {
             "sector": "글로벌 최대 비트코인 채굴 · 미국 플로리다주 포트로더데일",
@@ -4400,8 +4523,8 @@
           },
           "dollar_vol": 108478687,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 272911,
-          "pre_dv_at": "05:33 ET",
+          "pre_vol": 290383,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -4410,7 +4533,7 @@
           "price": "$72.07",
           "pct": "-2.38%",
           "close_date": "12/29",
-          "pre_dollar_vol": 9104656,
+          "pre_dollar_vol": 9764165,
           "pullback": true,
           "pb_type": "20",
           "reason": "로빈후드 — 프리마켓 +0.35%, 장전 $891만, 20일선 눌림",
@@ -4435,7 +4558,10 @@
               "pct": 0.25,
               "str": "+0.25%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.62,
+              "str": "+0.62%"
+            }
           },
           "profile": {
             "sector": "개인투자자 증권·암호화폐 앱 · 미국 캘리포니아주 멘로파크",
@@ -4454,8 +4580,8 @@
           },
           "dollar_vol": 951251926,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 126016,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 134641,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -4464,7 +4590,7 @@
           "price": "$72.64",
           "pct": "-2.87%",
           "close_date": "12/29",
-          "pre_dollar_vol": 266086,
+          "pre_dollar_vol": 266158,
           "pullback": true,
           "pb_type": "5",
           "reason": "블록 — 핀테크, 프리마켓 -0.73% (5일 눌림)",
@@ -4489,7 +4615,10 @@
               "pct": -0.73,
               "str": "-0.73%"
             },
-            "2000": null
+            "2000": {
+              "pct": -0.73,
+              "str": "-0.73%"
+            }
           },
           "profile": {
             "sector": "핀테크 · 디지털 결제 (미국 오클랜드)",
@@ -4507,7 +4636,7 @@
           },
           "dollar_vol": 260043934,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 3690,
+          "pre_vol": 3691,
           "pre_dv_at": "04:39 ET",
           "leader": false
         }
@@ -4922,7 +5051,7 @@
           "price": "$342.59",
           "pct": "-1.56%",
           "close_date": "12/29",
-          "pre_dollar_vol": 85649137,
+          "pre_dollar_vol": 93543921,
           "pullback": true,
           "pb_type": "20",
           "reason": "TSMC — 프리마켓 +1.84%, 장전 거래대금 $8,364만, 20일선 눌림",
@@ -4947,7 +5076,10 @@
               "pct": 1.88,
               "str": "+1.88%"
             },
-            "2000": null
+            "2000": {
+              "pct": 2.0,
+              "str": "+2.00%"
+            }
           },
           "profile": {
             "sector": "글로벌 1위 파운드리(반도체 위탁생산) · 대만 신주(NYSE 상장)",
@@ -4966,8 +5098,8 @@
           },
           "dollar_vol": 2754492089,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 245413,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 267689,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -4976,7 +5108,7 @@
           "price": "$86.52",
           "pct": "-1.35%",
           "close_date": "12/29",
-          "pre_dollar_vol": 159575531,
+          "pre_dollar_vol": 167666243,
           "pullback": true,
           "pb_type": "5",
           "reason": "샌디스크 — 프리마켓 +1.13%, 장전 거래대금 $1.56억(테마 최대), 5일선 눌림",
@@ -5001,7 +5133,10 @@
               "pct": 1.33,
               "str": "+1.33%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.63,
+              "str": "+1.63%"
+            }
           },
           "profile": {
             "sector": "낸드 플래시·SSD · 미국 캘리포니아주 밀피타스",
@@ -5020,8 +5155,8 @@
           },
           "dollar_vol": 6028081770,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 1820184,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 1906815,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -5030,7 +5165,7 @@
           "price": "$397.98",
           "pct": "-1.52%",
           "close_date": "12/29",
-          "pre_dollar_vol": 53983404,
+          "pre_dollar_vol": 59036266,
           "pullback": true,
           "pb_type": "5",
           "reason": "브로드컴 — 프리마켓 +0.92%, 장전 $5,260만, 5일선 눌림",
@@ -5055,7 +5190,10 @@
               "pct": 1.04,
               "str": "+1.04%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.29,
+              "str": "+1.29%"
+            }
           },
           "profile": {
             "sector": "AI 커스텀 칩(ASIC)·네트워킹·SW · 미국 캘리포니아주",
@@ -5074,8 +5212,8 @@
           },
           "dollar_vol": 5274230096,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 134247,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 146452,
+          "pre_dv_at": "06:20 ET",
           "leader": true
         },
         {
@@ -5084,7 +5222,7 @@
           "price": "$602.76",
           "pct": "-0.62%",
           "close_date": "12/29",
-          "pre_dollar_vol": 4352952,
+          "pre_dollar_vol": 4464738,
           "pullback": true,
           "pb_type": "5",
           "reason": "시게이트 — HDD, 프리마켓 +0.91%, 5일선 눌림",
@@ -5109,7 +5247,10 @@
               "pct": 0.79,
               "str": "+0.79%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.79,
+              "str": "+0.79%"
+            }
           },
           "profile": {
             "sector": "고용량 HDD 스토리지 · 미국 캘리포니아주 프리몬트",
@@ -5128,7 +5269,7 @@
           },
           "dollar_vol": 1617024278,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 7165,
+          "pre_vol": 7349,
           "pre_dv_at": "05:30 ET",
           "leader": false
         },
@@ -5138,7 +5279,7 @@
           "price": "$350.88",
           "pct": "-2.12%",
           "close_date": "12/29",
-          "pre_dollar_vol": 7490872,
+          "pre_dollar_vol": 7760334,
           "pullback": true,
           "pb_type": "5",
           "reason": "웨스턴디지털 — NAND·HDD, 프리마켓 +0.87%, 5일선 눌림",
@@ -5163,7 +5304,10 @@
               "pct": 0.6,
               "str": "+0.60%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.84,
+              "str": "+0.84%"
+            }
           },
           "profile": {
             "sector": "고용량 HDD 스토리지 · 미국 캘리포니아주 산호세",
@@ -5182,8 +5326,8 @@
           },
           "dollar_vol": 1264045218,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 21220,
-          "pre_dv_at": "05:30 ET",
+          "pre_vol": 21933,
+          "pre_dv_at": "05:52 ET",
           "leader": false
         },
         {
@@ -5192,7 +5336,7 @@
           "price": "$117.32",
           "pct": "-3.42%",
           "close_date": "12/29",
-          "pre_dollar_vol": 86368819,
+          "pre_dollar_vol": 90590800,
           "pullback": false,
           "pb_type": "",
           "reason": "SK하이닉스 ADR — 프리마켓 +0.71%, 장전 $8,455만, 어제 -3.42%에서 반등 시도",
@@ -5217,7 +5361,10 @@
               "pct": 0.84,
               "str": "+0.84%"
             },
-            "2000": null
+            "2000": {
+              "pct": 1.05,
+              "str": "+1.05%"
+            }
           },
           "profile": {
             "sector": "메모리 반도체(ADR/참조) · 대한민국 이천",
@@ -5236,8 +5383,8 @@
           },
           "dollar_vol": 2062743699,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 730083,
-          "pre_dv_at": "05:34 ET",
+          "pre_vol": 764028,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -5246,7 +5393,7 @@
           "price": "$476.95",
           "pct": "-1.48%",
           "close_date": "12/29",
-          "pre_dollar_vol": 60180169,
+          "pre_dollar_vol": 67737492,
           "pullback": true,
           "pb_type": "5",
           "reason": "AMD — 프리마켓 +0.41%, 장전 $5,865만, 5일선 눌림",
@@ -5271,7 +5418,10 @@
               "pct": 0.6,
               "str": "+0.60%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.68,
+              "str": "+0.68%"
+            }
           },
           "profile": {
             "sector": "AI GPU·서버/PC CPU · 미국 캘리포니아주 산타클라라",
@@ -5290,8 +5440,8 @@
           },
           "dollar_vol": 5190551593,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 125425,
-          "pre_dv_at": "05:34 ET",
+          "pre_vol": 141061,
+          "pre_dv_at": "06:20 ET",
           "leader": false
         },
         {
@@ -5300,7 +5450,7 @@
           "price": "$159.62",
           "pct": "-1.41%",
           "close_date": "12/29",
-          "pre_dollar_vol": 20743116,
+          "pre_dollar_vol": 23107676,
           "pullback": true,
           "pb_type": "20",
           "reason": "마벨테크놀로지 — 프리마켓 +0.24%, 장전 $1,973만, 20일선 눌림",
@@ -5325,7 +5475,10 @@
               "pct": 0.21,
               "str": "+0.21%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.54,
+              "str": "+0.54%"
+            }
           },
           "profile": {
             "sector": "AI ASIC·광통신 DSP 칩 · 미국 델라웨어주",
@@ -5344,8 +5497,8 @@
           },
           "dollar_vol": 1836236500,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 129685,
-          "pre_dv_at": "05:30 ET",
+          "pre_vol": 143991,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         },
         {
@@ -5354,7 +5507,7 @@
           "price": "$140.11",
           "pct": "-1.23%",
           "close_date": "12/29",
-          "pre_dollar_vol": 354321275,
+          "pre_dollar_vol": 371979390,
           "pullback": true,
           "pb_type": "5",
           "reason": "엔비디아 — 프리마켓 +0.05%, 장전 거래대금 $3.50억(테마 최대), 5일선 눌림",
@@ -5379,7 +5532,10 @@
               "pct": 0.16,
               "str": "+0.16%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.34,
+              "str": "+0.34%"
+            }
           },
           "profile": {
             "sector": "AI GPU·가속 컴퓨팅 1위 · 미국 캘리포니아주 산타클라라",
@@ -5398,8 +5554,8 @@
           },
           "dollar_vol": 18973598206,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 2524375,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 2646410,
+          "pre_dv_at": "06:21 ET",
           "leader": true
         },
         {
@@ -5408,7 +5564,7 @@
           "price": "$712.35",
           "pct": "-4.54%",
           "close_date": "12/29",
-          "pre_dollar_vol": 376975791,
+          "pre_dollar_vol": 410691994,
           "pullback": false,
           "pb_type": "",
           "reason": "마이크론 — 프리마켓 +0.12%, 장전 거래대금 $3.70억(전 종목 최대), 어제 -4.54%에서 반등 시도",
@@ -5433,7 +5589,10 @@
               "pct": 0.28,
               "str": "+0.28%"
             },
-            "2000": null
+            "2000": {
+              "pct": 0.64,
+              "str": "+0.64%"
+            }
           },
           "profile": {
             "sector": "메모리 반도체(DRAM·HBM·NAND) · 미국 아이다호주",
@@ -5452,8 +5611,8 @@
           },
           "dollar_vol": 20428558895,
           "pre_dv_src": "cnbc_cta",
-          "pre_vol": 527726,
-          "pre_dv_at": "05:35 ET",
+          "pre_vol": 572952,
+          "pre_dv_at": "06:21 ET",
           "leader": false
         }
       ],
