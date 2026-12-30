@@ -180,8 +180,10 @@
   .trows{display:grid; border-top:1px solid var(--line); padding-top:4px}
   .trow{display:flex; align-items:center; gap:7px; padding:4px 5px; border-radius:7px; cursor:pointer; font-size:calc(15px * var(--fs,1)); min-width:0}
   .trow:hover{background:var(--accent-soft)}
-  .trow .tk{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; color:var(--ink)}
-  .trow .tkr{font-family:"JetBrains Mono",monospace; font-size:calc(13px * var(--fs,1)); font-weight:700; color:var(--muted); background:var(--chip); padding:1px 5px; border-radius:4px; margin-left:4px}
+  .trow .tk{flex:1 1 auto; min-width:0; display:flex; align-items:center; overflow:hidden; white-space:nowrap; font-weight:600; color:var(--ink)}
+  .trow .tk > *{flex:none}
+  .trow .tk .tn{flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .trow .tkr{font-family:"JetBrains Mono",monospace; font-size:calc(11.5px * var(--fs,1)); font-weight:700; letter-spacing:-.01em; color:var(--muted); background:var(--chip); padding:1px 4px; border-radius:4px; margin-left:4px; line-height:1.4}
   .leader-badge{display:inline-block; margin-left:2px; padding:0; border:0; background:none; font-size:calc(12px * var(--fs,1)); font-weight:400; line-height:1; color:inherit; white-space:nowrap; vertical-align:middle; letter-spacing:0}
   @media (prefers-color-scheme: dark){ .leader-badge{ color:inherit } }
   .trow .tc{flex:none; min-width:62px; text-align:right; font-family:"JetBrains Mono",monospace; font-size:calc(14.5px * var(--fs,1)); font-weight:800; letter-spacing:-.02em; padding:2px 6px; border-radius:5px}
@@ -297,7 +299,7 @@
   @media (max-width:430px){
     .stamp{display:none}
   }
-  .detail-btn{flex:0 0 auto; margin-left:6px; font-size:calc(11px * var(--fs,1)); font-weight:700; color:var(--accent); background:rgba(37,99,235,.09); border:1px solid rgba(37,99,235,.22); border-radius:6px; padding:1px 6px; line-height:1.35; white-space:nowrap; cursor:pointer; font-family:inherit; vertical-align:middle}
+  .detail-btn{flex:0 0 auto; margin-left:4px; font-size:calc(11px * var(--fs,1)); font-weight:700; color:var(--accent); background:rgba(37,99,235,.09); border:1px solid rgba(37,99,235,.22); border-radius:6px; padding:1px 6px; line-height:1.35; white-space:nowrap; cursor:pointer; font-family:inherit; vertical-align:middle}
   .detail-btn:active{opacity:.7}
   .d-sec{margin-top:12px; padding-top:10px; border-top:1px solid var(--line)}
   .d-sec:first-child{margin-top:8px; padding-top:8px}
@@ -515,12 +517,20 @@
       '<div class="v">'+esc(i.value)+'</div>' +
       '<div class="c '+cls+'"><span class="tri">'+triOf(cls)+'</span>'+esc(i.change)+'</div></div>';
   }
+  // 종목명 옆에 붙일 미국 티커 라벨 — 지수 접두(^)는 떼고, 이름이 이미 티커면(AMD·IBM 등) 중복 표시하지 않는다 (2026-12-30)
+  function displayTicker(st, name){
+    var tk = tickerOf(st);
+    var label = tk ? String(tk).replace(/^\^/, "") : "";
+    if(label && label.toUpperCase() === String(name || "").trim().toUpperCase()) return "";
+    return label;
+  }
   function stockRow(st){
     var scls = signCls(st.change, st.tone);
     var sk = splitStock(st.name);
     var tk = tickerOf(st);
+    var tkr = displayTicker(st, sk.name);
     return '<div class="trow"' + (tk ? ' data-ticker="' + esc(tk) + '" data-name="' + esc(st.name) + '"' : '') + '>' +
-      '<span class="tk">' + esc(sk.name) + (sk.ticker ? '<span class="tkr">' + esc(sk.ticker) + '</span>' : '') +
+      '<span class="tk"><span class="tn">' + esc(sk.name) + '</span>' + (tkr ? '<span class="tkr">' + esc(tkr) + '</span>' : '') +
       (st.leader === true ? '<span class="leader-badge" title="테마 핵심 대장주">👑</span>' : '') +
       (tk ? '<button type="button" class="detail-btn" data-ticker="' + esc(tk) + '" data-name="' + esc(sk.name) + '"' + (st.reason ? ' data-reason="' + esc(st.reason) + '"' : '') + '>종목상세</button>' : '') + '</span>' +
       '<span class="tc ' + scls + '">' + esc(st.change) + '</span>' +
