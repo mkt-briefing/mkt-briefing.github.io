@@ -12,11 +12,11 @@
   "upcoming": 0,
   "notice": 15,
   "riskNotice": 1,
-  "overheat": 5,
+  "overheat": 4,
   "heatNotice": 15,
   "haltNotice": 3,
   "halt": 0,
-  "releaseReady": 3,
+  "releaseReady": 4,
   "judgeToday": 3
  },
  "stocks": [
@@ -25,26 +25,26 @@
    "name": "썸에이지",
    "market": "코스닥",
    "level": "위험",
-   "designated": "2026-12-18",
+   "designated": "2026-12-03",
    "disclosure": "2026-12-16",
    "note": "12/2 투자위험 최초 지정(12/3) · 12/17 1일 매매거래정지(2일간 45% 급등) 후 12/18 재개와 함께 투자위험종목으로 신규 지정. 해제 판단은 재개일(12/18)을 기산일로 10일째(2027-01-05)부터(거래소 공시).",
    "relMode": "급등",
    "levelLabel": "투자위험",
-   "bars": 144,
-   "close": 3165,
-   "closeDate": "2026-12-29",
-   "chg": 24.61,
-   "judgeDate": "2027-01-05",
+   "bars": 154,
+   "close": 3755,
+   "closeDate": "2026-12-30",
+   "chg": 18.64,
+   "judgeDate": "2026-12-16",
    "reason": {
-    "disclosure": "2026-12-17",
-    "close": 3380,
-    "r5": 26.4,
-    "r15": 112.6,
+    "disclosure": "2026-12-02",
+    "close": 2870,
+    "r5": 91.3,
+    "r15": 298.6,
     "at_high": true,
-    "base5": 2675,
-    "base15": 1590
+    "base5": 1500,
+    "base15": 720
    },
-   "dplus": 8,
+   "dplus": 19,
    "rel": {
     "base5": 3220,
     "base15": 2870,
@@ -63,81 +63,32 @@
     "pct": 32.0695102685624,
     "kind": "d3",
     "high15": 3380,
-    "dplus": 8,
+    "dplus": 19,
     "parts": {
      "d3": 4180,
-     "d5": 5160
+     "d5": 5160,
+     "d15": 5740
     },
     "d3": 4180,
-    "d5": 5160
+    "d5": 5160,
+    "d15": 5740
    },
    "halt": {
     "base2": 2540,
-    "prev_close": 3380,
+    "prev_close": 2870,
     "prev_day": 3165,
     "limit": 3560,
     "pct": 12.480252764612953,
     "rulePct": 40
    },
    "riskHalt": {
-    "streak": 0,
-    "base": 3380,
+    "streak": 1,
+    "base": 2870,
     "haltNext": false,
     "noticeNext": false
    },
    "suspended": false,
-   "status": "심사 대기 (D+8일째)"
-  },
-  {
-   "code": "390110",
-   "name": "애니메디솔루션",
-   "market": "코넥스",
-   "level": "위험",
-   "designated": "2026-12-29",
-   "disclosure": "2026-12-28",
-   "note": "코넥스(2일간 20% 급등 시 정지 요건). 12/17 1일 매매거래정지 후 12/18 재개 → 투자경고 정지 요건은 해제 전까지 다시 적용하지 않음(시행세칙 제3조의5 제3항). 12/24 투자위험종목 지정예고(지정예고일 12/28).",
-   "halted": true,
-   "relMode": "급등",
-   "designated_orig": "2026-12-03",
-   "levelLabel": "투자위험",
-   "bars": 136,
-   "close": 408,
-   "closeDate": "2026-12-29",
-   "chg": 0.0,
-   "judgeDate": "2027-01-13",
-   "reason": {
-    "disclosure": "2026-12-28",
-    "close": 408,
-    "r5": 63.2,
-    "r15": 105.0,
-    "at_high": true,
-    "base5": 250,
-    "base15": 199
-   },
-   "dplus": 2,
-   "rel": {
-    "base5": 325,
-    "base15": 187,
-    "high15": 408,
-    "lim5": 520.0,
-    "lim15": 374.0,
-    "limit": 374.0,
-    "close": 408,
-    "mode": "급등",
-    "pct5": 60,
-    "pct15": 100
-   },
-   "up": {},
-   "halt": {},
-   "haltDone": true,
-   "riskHalt": {
-    "streak": 0,
-    "base": 408,
-    "haltNext": false,
-    "noticeNext": false
-   },
-   "suspended": false,
-   "status": "심사 대기 (D+2일째)"
+   "status": "해제 가능 조건 충족"
   },
   {
    "code": "471800",
@@ -1318,6 +1269,66 @@
    "status": "심사 대기 (D+5일째)"
   },
   {
+   "code": "053800",
+   "name": "안랩",
+   "market": "코스닥",
+   "level": "경고",
+   "designated": "2026-12-28",
+   "disclosure": "2026-12-24",
+   "note": "장 마감 공시 기반 편입(투자경고종목 지정)",
+   "relMode": "급등",
+   "levelLabel": "투자경고",
+   "bars": 137,
+   "close": 379500,
+   "closeDate": "2026-12-29",
+   "chg": -7.44,
+   "judgeDate": "2027-01-12",
+   "reason": {
+    "disclosure": "2026-12-24",
+    "close": 358000,
+    "r5": 12.4,
+    "r15": 106.9,
+    "at_high": true,
+    "base5": 318500,
+    "base15": 173000
+   },
+   "dplus": 3,
+   "rel": {
+    "base5": 351500,
+    "base15": 199000,
+    "high15": 410000,
+    "lim5": 562400.0,
+    "lim15": 398000.0,
+    "limit": 398000.0,
+    "close": 379500,
+    "mode": "급등",
+    "pct5": 60,
+    "pct15": 100
+   },
+   "up": {
+    "limit": 520000,
+    "close": 379500,
+    "pct": 37.02239789196311,
+    "kind": "d3",
+    "high15": 410000,
+    "dplus": 3,
+    "parts": {
+     "d3": 520000
+    },
+    "d3": 520000
+   },
+   "halt": {
+    "base2": 410000,
+    "prev_close": 358000,
+    "prev_day": 379500,
+    "limit": 574000,
+    "pct": 51.25164690382083,
+    "rulePct": 40
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+3일째)"
+  },
+  {
    "code": "136540",
    "name": "윈스테크넷",
    "market": "코스닥",
@@ -1438,64 +1449,53 @@
    "status": "심사 대기 (D+3일째)"
   },
   {
-   "code": "053800",
-   "name": "안랩",
+   "code": "038290",
+   "name": "마크로젠",
    "market": "코스닥",
    "level": "경고",
-   "designated": "2026-12-28",
-   "disclosure": "2026-12-24",
-   "note": "장 마감 공시 기반 편입(투자경고종목 지정)",
+   "designated": "2026-12-29",
+   "disclosure": "2026-12-28",
    "relMode": "급등",
+   "note": "공시 기반 자동 승격(투자경고종목 지정)",
    "levelLabel": "투자경고",
-   "bars": 137,
-   "close": 379500,
+   "bars": 136,
+   "close": 27100,
    "closeDate": "2026-12-29",
-   "chg": -7.44,
-   "judgeDate": "2027-01-12",
+   "chg": 11.52,
+   "judgeDate": "2027-01-13",
    "reason": {
-    "disclosure": "2026-12-24",
-    "close": 358000,
-    "r5": 12.4,
-    "r15": 106.9,
+    "disclosure": "2026-12-28",
+    "close": 24300,
+    "r5": 64.0,
+    "r15": 109.5,
     "at_high": true,
-    "base5": 318500,
-    "base15": 173000
+    "base5": 14820,
+    "base15": 11600
    },
-   "dplus": 3,
+   "dplus": 2,
    "rel": {
-    "base5": 351500,
-    "base15": 199000,
-    "high15": 410000,
-    "lim5": 562400.0,
-    "lim15": 398000.0,
-    "limit": 398000.0,
-    "close": 379500,
+    "base5": 21550,
+    "base15": 11780,
+    "high15": 27100,
+    "lim5": 34480.0,
+    "lim15": 23560.0,
+    "limit": 23560.0,
+    "close": 27100,
     "mode": "급등",
     "pct5": 60,
     "pct15": 100
    },
-   "up": {
-    "limit": 520000,
-    "close": 379500,
-    "pct": 37.02239789196311,
-    "kind": "d3",
-    "high15": 410000,
-    "dplus": 3,
-    "parts": {
-     "d3": 520000
-    },
-    "d3": 520000
-   },
+   "up": {},
    "halt": {
-    "base2": 410000,
-    "prev_close": 358000,
-    "prev_day": 379500,
-    "limit": 574000,
-    "pct": 51.25164690382083,
+    "base2": 24300,
+    "prev_close": 24300,
+    "prev_day": 27100,
+    "limit": 34050,
+    "pct": 25.645756457564573,
     "rulePct": 40
    },
    "suspended": false,
-   "status": "심사 대기 (D+3일째)"
+   "status": "심사 대기 (D+2일째)"
   },
   {
    "code": "950200",
@@ -1547,102 +1547,55 @@
    "status": "심사 대기 (D+2일째)"
   },
   {
-   "code": "038290",
-   "name": "마크로젠",
-   "market": "코스닥",
-   "level": "경고",
+   "code": "390110",
+   "name": "애니메디솔루션",
+   "market": "코넥스",
+   "level": "위험",
    "designated": "2026-12-29",
    "disclosure": "2026-12-28",
+   "note": "코넥스(2일간 20% 급등 시 정지 요건). 12/17 1일 매매거래정지 후 12/18 재개 → 투자경고 정지 요건은 해제 전까지 다시 적용하지 않음(시행세칙 제3조의5 제3항). 12/24 투자위험종목 지정예고(지정예고일 12/28).",
+   "halted": true,
    "relMode": "급등",
-   "note": "공시 기반 자동 승격(투자경고종목 지정)",
-   "levelLabel": "투자경고",
+   "designated_orig": "2026-12-03",
+   "levelLabel": "투자위험",
    "bars": 136,
-   "close": 27100,
+   "close": 408,
    "closeDate": "2026-12-29",
-   "chg": 11.52,
+   "chg": 0.0,
    "judgeDate": "2027-01-13",
    "reason": {
     "disclosure": "2026-12-28",
-    "close": 24300,
-    "r5": 64.0,
-    "r15": 109.5,
+    "close": 408,
+    "r5": 63.2,
+    "r15": 105.0,
     "at_high": true,
-    "base5": 14820,
-    "base15": 11600
+    "base5": 250,
+    "base15": 199
    },
    "dplus": 2,
    "rel": {
-    "base5": 21550,
-    "base15": 11780,
-    "high15": 27100,
-    "lim5": 34480.0,
-    "lim15": 23560.0,
-    "limit": 23560.0,
-    "close": 27100,
+    "base5": 325,
+    "base15": 187,
+    "high15": 408,
+    "lim5": 520.0,
+    "lim15": 374.0,
+    "limit": 374.0,
+    "close": 408,
     "mode": "급등",
     "pct5": 60,
     "pct15": 100
    },
    "up": {},
-   "halt": {
-    "base2": 24300,
-    "prev_close": 24300,
-    "prev_day": 27100,
-    "limit": 34050,
-    "pct": 25.645756457564573,
-    "rulePct": 40
+   "halt": {},
+   "haltDone": true,
+   "riskHalt": {
+    "streak": 0,
+    "base": 408,
+    "haltNext": false,
+    "noticeNext": false
    },
    "suspended": false,
    "status": "심사 대기 (D+2일째)"
-  },
-  {
-   "code": "047400",
-   "name": "유니온머티리얼",
-   "market": "코스피",
-   "level": "경고",
-   "designated": "2026-12-30",
-   "disclosure": "2026-12-29",
-   "relMode": "급등",
-   "note": "공시 기반 자동 승격(투자경고종목 지정)",
-   "levelLabel": "투자경고",
-   "bars": 135,
-   "close": 4815,
-   "closeDate": "2026-12-29",
-   "chg": 4.11,
-   "judgeDate": "2027-01-14",
-   "reason": {
-    "disclosure": "2026-12-29",
-    "close": 4815,
-    "r5": 74.5,
-    "r15": 78.0,
-    "at_high": true,
-    "base5": 2760,
-    "base15": 2705
-   },
-   "dplus": 1,
-   "rel": {
-    "base5": 3250,
-    "base15": 2690,
-    "high15": 4815,
-    "lim5": 5200.0,
-    "lim15": 5380.0,
-    "limit": 4815,
-    "close": 4815,
-    "mode": "급등",
-    "pct5": 60,
-    "pct15": 100
-   },
-   "up": {},
-   "halt": {
-    "base2": 4625,
-    "prev_close": 4815,
-    "prev_day": 4815,
-    "limit": 6480,
-    "pct": 34.57943925233644,
-    "rulePct": 40
-   },
-   "suspended": false,
-   "status": "심사 대기 (D+1일째)"
   },
   {
    "code": "086040",
@@ -1688,6 +1641,55 @@
     "prev_day": 4845,
     "limit": 5930,
     "pct": 22.39422084623324,
+    "rulePct": 40
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
+  },
+  {
+   "code": "079650",
+   "name": "서산",
+   "market": "코스닥",
+   "level": "경고",
+   "designated": "2026-12-30",
+   "disclosure": "2026-12-29",
+   "relMode": "급등",
+   "note": "장 마감 공시 자동 편입(투자경고종목 지정)",
+   "levelLabel": "투자경고",
+   "bars": 135,
+   "close": 6770,
+   "closeDate": "2026-12-29",
+   "chg": 13.21,
+   "judgeDate": "2027-01-14",
+   "reason": {
+    "disclosure": "2026-12-29",
+    "close": 6770,
+    "r5": 11.2,
+    "r15": 13.8,
+    "at_high": true,
+    "base5": 6090,
+    "base15": 5950
+   },
+   "dplus": 1,
+   "rel": {
+    "base5": 5940,
+    "base15": 6250,
+    "high15": 6770,
+    "lim5": 9504.0,
+    "lim15": 12500.0,
+    "limit": 6770,
+    "close": 6770,
+    "mode": "급등",
+    "pct5": 60,
+    "pct15": 100
+   },
+   "up": {},
+   "halt": {
+    "base2": 5980,
+    "prev_close": 6770,
+    "prev_day": 6770,
+    "limit": 8380,
+    "pct": 23.781388478581977,
     "rulePct": 40
    },
    "suspended": false,
@@ -1743,6 +1745,55 @@
    "status": "심사 대기 (D+1일째)"
   },
   {
+   "code": "047400",
+   "name": "유니온머티리얼",
+   "market": "코스피",
+   "level": "경고",
+   "designated": "2026-12-30",
+   "disclosure": "2026-12-29",
+   "relMode": "급등",
+   "note": "공시 기반 자동 승격(투자경고종목 지정)",
+   "levelLabel": "투자경고",
+   "bars": 135,
+   "close": 4815,
+   "closeDate": "2026-12-29",
+   "chg": 4.11,
+   "judgeDate": "2027-01-14",
+   "reason": {
+    "disclosure": "2026-12-29",
+    "close": 4815,
+    "r5": 74.5,
+    "r15": 78.0,
+    "at_high": true,
+    "base5": 2760,
+    "base15": 2705
+   },
+   "dplus": 1,
+   "rel": {
+    "base5": 3250,
+    "base15": 2690,
+    "high15": 4815,
+    "lim5": 5200.0,
+    "lim15": 5380.0,
+    "limit": 4815,
+    "close": 4815,
+    "mode": "급등",
+    "pct5": 60,
+    "pct15": 100
+   },
+   "up": {},
+   "halt": {
+    "base2": 4625,
+    "prev_close": 4815,
+    "prev_day": 4815,
+    "limit": 6480,
+    "pct": 34.57943925233644,
+    "rulePct": 40
+   },
+   "suspended": false,
+   "status": "심사 대기 (D+1일째)"
+  },
+  {
    "code": "494120",
    "name": "큐리오시스",
    "market": "코스닥",
@@ -1786,55 +1837,6 @@
     "prev_day": 29900,
     "limit": 40850,
     "pct": 36.62207357859533,
-    "rulePct": 40
-   },
-   "suspended": false,
-   "status": "심사 대기 (D+1일째)"
-  },
-  {
-   "code": "079650",
-   "name": "서산",
-   "market": "코스닥",
-   "level": "경고",
-   "designated": "2026-12-30",
-   "disclosure": "2026-12-29",
-   "relMode": "급등",
-   "note": "장 마감 공시 자동 편입(투자경고종목 지정)",
-   "levelLabel": "투자경고",
-   "bars": 135,
-   "close": 6770,
-   "closeDate": "2026-12-29",
-   "chg": 13.21,
-   "judgeDate": "2027-01-14",
-   "reason": {
-    "disclosure": "2026-12-29",
-    "close": 6770,
-    "r5": 11.2,
-    "r15": 13.8,
-    "at_high": true,
-    "base5": 6090,
-    "base15": 5950
-   },
-   "dplus": 1,
-   "rel": {
-    "base5": 5940,
-    "base15": 6250,
-    "high15": 6770,
-    "lim5": 9504.0,
-    "lim15": 12500.0,
-    "limit": 6770,
-    "close": 6770,
-    "mode": "급등",
-    "pct5": 60,
-    "pct15": 100
-   },
-   "up": {},
-   "halt": {
-    "base2": 5980,
-    "prev_close": 6770,
-    "prev_day": 6770,
-    "limit": 8380,
-    "pct": 23.781388478581977,
     "rulePct": 40
    },
    "suspended": false,
@@ -2439,54 +2441,29 @@
  ],
  "overheat": [
   {
-   "code": "002870",
-   "name": "신풍",
-   "market": "코스피",
-   "start": "2026-12-28",
-   "heal": "2027-01-04",
-   "kind": "보통주",
+   "code": "0015G0",
+   "name": "그린광학",
+   "market": "KQ",
+   "start": "2026-12-29",
    "extended": false,
+   "kind": "보통주",
+   "heal": "2027-01-05",
    "common": null,
    "h": {
-    "start": "2026-12-28",
-    "end": "2026-12-30",
-    "heal": "2027-01-04",
+    "start": "2026-12-29",
+    "end": "2027-01-04",
+    "heal": "2027-01-05",
     "tradingDays": 3,
     "extended": false
    },
-   "end": "2026-12-30",
-   "close": 1329,
+   "end": "2027-01-04",
+   "close": 14520,
    "closeDate": "2026-12-29",
-   "chg": 6.32,
-   "avg40": 990.2,
-   "ratio130": 1287.3,
-   "vs130": 3.2,
-   "text": "2026-12-28 발동 · 2026-12-30 종료 · 2027-01-04 해제"
-  },
-  {
-   "code": "382150",
-   "name": "온코크로스",
-   "market": "코스닥",
-   "start": "2026-12-24",
-   "heal": "2026-12-30",
-   "kind": "보통주",
-   "extended": false,
-   "common": null,
-   "h": {
-    "start": "2026-12-24",
-    "end": "2026-12-29",
-    "heal": "2026-12-30",
-    "tradingDays": 3,
-    "extended": false
-   },
-   "end": "2026-12-29",
-   "close": 5730,
-   "closeDate": "2026-12-29",
-   "chg": 4.75,
-   "avg40": 3213.9,
-   "ratio130": 4178.0,
-   "vs130": 37.1,
-   "text": "2026-12-24 발동 · 2026-12-29 종료 · 2026-12-30 해제"
+   "chg": -2.94,
+   "avg40": 9993.5,
+   "ratio130": 12991.6,
+   "vs130": 11.8,
+   "text": "2026-12-29 발동 · 2027-01-04 종료 · 2027-01-05 해제"
   },
   {
    "code": "476040",
@@ -2514,57 +2491,153 @@
    "text": "2026-12-29 발동 · 2027-01-04 종료 · 2027-01-05 해제"
   },
   {
-   "code": "0015G0",
-   "name": "그린광학",
-   "market": "KQ",
-   "start": "2026-12-29",
-   "extended": false,
+   "code": "382150",
+   "name": "온코크로스",
+   "market": "코스닥",
+   "start": "2026-12-24",
+   "heal": "2026-12-30",
    "kind": "보통주",
-   "heal": "2027-01-05",
+   "extended": false,
    "common": null,
    "h": {
-    "start": "2026-12-29",
-    "end": "2027-01-04",
-    "heal": "2027-01-05",
+    "start": "2026-12-24",
+    "end": "2026-12-29",
+    "heal": "2026-12-30",
     "tradingDays": 3,
     "extended": false
    },
-   "end": "2027-01-04",
-   "close": 14520,
+   "end": "2026-12-29",
+   "close": 5730,
    "closeDate": "2026-12-29",
-   "chg": -2.94,
-   "avg40": 9993.5,
-   "ratio130": 12991.6,
-   "vs130": 11.8,
-   "text": "2026-12-29 발동 · 2027-01-04 종료 · 2027-01-05 해제"
+   "chg": 4.75,
+   "avg40": 3213.9,
+   "ratio130": 4178.0,
+   "vs130": 37.1,
+   "text": "2026-12-24 발동 · 2026-12-29 종료 · 2026-12-30 해제"
   },
   {
-   "code": "106240",
-   "name": "파인테크닉스",
-   "market": "코스닥",
-   "start": "2026-12-30",
-   "extended": false,
+   "code": "002870",
+   "name": "신풍",
+   "market": "코스피",
+   "start": "2026-12-28",
+   "heal": "2027-01-04",
    "kind": "보통주",
-   "heal": "2027-01-06",
+   "extended": false,
    "common": null,
    "h": {
-    "start": "2026-12-30",
-    "end": "2027-01-05",
-    "heal": "2027-01-06",
+    "start": "2026-12-28",
+    "end": "2026-12-30",
+    "heal": "2027-01-04",
     "tradingDays": 3,
     "extended": false
    },
-   "end": "2027-01-05",
-   "close": 1951,
+   "end": "2026-12-30",
+   "close": 1329,
    "closeDate": "2026-12-29",
-   "chg": 4.39,
-   "avg40": 1192.1,
-   "ratio130": 1549.7,
-   "vs130": 25.9,
-   "text": "2026-12-30 발동 · 2027-01-05 종료 · 2027-01-06 해제"
+   "chg": 6.32,
+   "avg40": 990.2,
+   "ratio130": 1287.3,
+   "vs130": 3.2,
+   "text": "2026-12-28 발동 · 2026-12-30 종료 · 2027-01-04 해제"
   }
  ],
  "overheatNotice": [
+  {
+   "code": "223250",
+   "name": "드림씨아이에스",
+   "market": "코스닥",
+   "noticeDate": "2026-12-30",
+   "until": "2027-01-14",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 6020,
+   "closeDate": "2026-12-30",
+   "chg": 10.26,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 6020,
+    "noticePrev": 5460,
+    "avg40": 3889.5,
+    "base130": 5056.4,
+    "need": 6020,
+    "needMode": "이하",
+    "needPct": 0.0
+   },
+   "cond23": {
+    "volRatio": 4.53,
+    "volOk": false,
+    "ivRatio": 1.39,
+    "ivOk": false
+   },
+   "need": 6020,
+   "needMode": "이하",
+   "needText": "종가 6,020원 이하이면 단일가 안 걸림",
+   "text": "2026-12-30 지정예고 · 2027-01-14까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
+   "code": "032620",
+   "name": "GC메디아이",
+   "market": "코스닥",
+   "noticeDate": "2026-12-30",
+   "until": "2027-01-14",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 4600,
+   "closeDate": "2026-12-30",
+   "chg": 0.88,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 4600,
+    "noticePrev": 4560,
+    "avg40": 3280.9,
+    "base130": 4265.2,
+    "need": 4600,
+    "needMode": "이하",
+    "needPct": 0.0
+   },
+   "cond23": {
+    "volRatio": 4.58,
+    "volOk": false,
+    "ivRatio": 1.33,
+    "ivOk": false
+   },
+   "need": 4600,
+   "needMode": "이하",
+   "needText": "종가 4,600원 이하이면 단일가 안 걸림",
+   "text": "2026-12-30 지정예고 · 2027-01-14까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
+   "code": "123840",
+   "name": "뉴온",
+   "market": "코스닥",
+   "noticeDate": "2026-12-28",
+   "until": "2027-01-12",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 2745,
+   "closeDate": "2026-12-29",
+   "chg": 29.79,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 2745,
+    "noticePrev": 2090,
+    "avg40": 1346.2,
+    "base130": 1750.1,
+    "need": 2745,
+    "needMode": "이하",
+    "needPct": 0.0
+   },
+   "cond23": {
+    "volRatio": 6.08,
+    "volOk": true,
+    "ivRatio": 1.96,
+    "ivOk": true
+   },
+   "need": 2745,
+   "needMode": "이하",
+   "needText": "종가 2,745원 이하이면 단일가 안 걸림",
+   "text": "2026-12-28 지정예고 · 2027-01-12까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
   {
    "code": "046120",
    "name": "오르비텍",
@@ -2598,38 +2671,6 @@
    "text": "2026-12-24 지정예고 · 2027-01-11까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
-   "code": "950200",
-   "name": "소마젠",
-   "market": "코스닥",
-   "noticeDate": "2026-12-24",
-   "until": "2027-01-11",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 6730,
-   "closeDate": "2026-12-29",
-   "chg": 28.68,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 6730,
-    "noticePrev": 4185,
-    "avg40": 2887.2,
-    "base130": 3753.4,
-    "need": 6730,
-    "needMode": "이하",
-    "needPct": 0.0
-   },
-   "cond23": {
-    "volRatio": 11.54,
-    "volOk": true,
-    "ivRatio": 2.4,
-    "ivOk": true
-   },
-   "need": 6730,
-   "needMode": "이하",
-   "needText": "종가 6,730원 이하이면 단일가 안 걸림",
-   "text": "2026-12-24 지정예고 · 2027-01-11까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
    "code": "051780",
    "name": "큐로홀딩스",
    "market": "코스닥",
@@ -2659,38 +2700,6 @@
    "need": 2965,
    "needMode": "이하",
    "needText": "종가 2,965원 이하이면 단일가 안 걸림",
-   "text": "2026-12-23 지정예고 · 2027-01-08까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
-   "code": "038290",
-   "name": "마크로젠",
-   "market": "코스닥",
-   "noticeDate": "2026-12-23",
-   "until": "2027-01-08",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 27100,
-   "closeDate": "2026-12-29",
-   "chg": 11.52,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 27100,
-    "noticePrev": 21550,
-    "avg40": 13319.2,
-    "base130": 17315.0,
-    "need": 27100,
-    "needMode": "이하",
-    "needPct": 0.0
-   },
-   "cond23": {
-    "volRatio": 7.57,
-    "volOk": true,
-    "ivRatio": 3.64,
-    "ivOk": true
-   },
-   "need": 27100,
-   "needMode": "이하",
-   "needText": "종가 27,100원 이하이면 단일가 안 걸림",
    "text": "2026-12-23 지정예고 · 2027-01-08까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
@@ -2822,38 +2831,6 @@
    "text": "2026-12-22 지정예고 · 2027-01-07까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
-   "code": "294570",
-   "name": "쿠콘",
-   "market": "코스닥",
-   "noticeDate": "2026-12-18",
-   "until": "2027-01-05",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 34050,
-   "closeDate": "2026-12-29",
-   "chg": -2.16,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 34050,
-    "noticePrev": 36900,
-    "avg40": 24627.0,
-    "base130": 32015.1,
-    "need": 36900,
-    "needMode": "이하",
-    "needPct": 8.4
-   },
-   "cond23": {
-    "volRatio": 1.74,
-    "volOk": false,
-    "ivRatio": 1.34,
-    "ivOk": false
-   },
-   "need": 36900,
-   "needMode": "이하",
-   "needText": "종가 36,900원 이하이면 단일가 안 걸림",
-   "text": "2026-12-18 지정예고 · 2027-01-05까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
    "code": "005745",
    "name": "크라운해태홀딩스우",
    "market": "코스피",
@@ -2886,36 +2863,36 @@
    "text": "2026-12-18 지정예고 · 2027-01-05까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
-   "code": "462860",
-   "name": "더즌",
+   "code": "294570",
+   "name": "쿠콘",
    "market": "코스닥",
-   "noticeDate": "2026-12-17",
-   "until": "2027-01-04",
+   "noticeDate": "2026-12-18",
+   "until": "2027-01-05",
    "level": "과열예고",
    "levelLabel": "단기과열 지정예고",
-   "close": 3005,
+   "close": 34050,
    "closeDate": "2026-12-29",
-   "chg": 2.21,
+   "chg": -2.16,
    "status": "지정예고 중 (단일가 아직 아님)",
    "lim": {
-    "close": 3005,
-    "noticePrev": 2980,
-    "avg40": 2262.8,
-    "base130": 2941.6,
-    "need": 3005,
+    "close": 34050,
+    "noticePrev": 36900,
+    "avg40": 24627.0,
+    "base130": 32015.1,
+    "need": 36900,
     "needMode": "이하",
-    "needPct": 0.0
+    "needPct": 8.4
    },
    "cond23": {
-    "volRatio": 0.47,
+    "volRatio": 1.74,
     "volOk": false,
-    "ivRatio": 0.78,
+    "ivRatio": 1.34,
     "ivOk": false
    },
-   "need": 3005,
+   "need": 36900,
    "needMode": "이하",
-   "needText": "종가 3,005원 이하이면 단일가 안 걸림",
-   "text": "2026-12-17 지정예고 · 2027-01-04까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+   "needText": "종가 36,900원 이하이면 단일가 안 걸림",
+   "text": "2026-12-18 지정예고 · 2027-01-05까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
    "code": "053580",
@@ -2947,6 +2924,38 @@
    "need": 9680,
    "needMode": "이하",
    "needText": "종가 9,680원 이하이면 단일가 안 걸림",
+   "text": "2026-12-17 지정예고 · 2027-01-04까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+  },
+  {
+   "code": "462860",
+   "name": "더즌",
+   "market": "코스닥",
+   "noticeDate": "2026-12-17",
+   "until": "2027-01-04",
+   "level": "과열예고",
+   "levelLabel": "단기과열 지정예고",
+   "close": 3005,
+   "closeDate": "2026-12-29",
+   "chg": 2.21,
+   "status": "지정예고 중 (단일가 아직 아님)",
+   "lim": {
+    "close": 3005,
+    "noticePrev": 2980,
+    "avg40": 2262.8,
+    "base130": 2941.6,
+    "need": 3005,
+    "needMode": "이하",
+    "needPct": 0.0
+   },
+   "cond23": {
+    "volRatio": 0.47,
+    "volOk": false,
+    "ivRatio": 0.78,
+    "ivOk": false
+   },
+   "need": 3005,
+   "needMode": "이하",
+   "needText": "종가 3,005원 이하이면 단일가 안 걸림",
    "text": "2026-12-17 지정예고 · 2027-01-04까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
@@ -2982,68 +2991,36 @@
    "text": "2026-12-16 지정예고 · 2026-12-30까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   },
   {
-   "code": "123840",
-   "name": "뉴온",
+   "code": "950200",
+   "name": "소마젠",
    "market": "KQ",
-   "noticeDate": "2026-12-28",
-   "until": "2027-01-12",
+   "noticeDate": "2026-12-24",
+   "until": "2027-01-11",
    "level": "과열예고",
    "levelLabel": "단기과열 지정예고",
-   "close": 2745,
+   "close": 6730,
    "closeDate": "2026-12-29",
-   "chg": 29.79,
+   "chg": 28.68,
    "status": "지정예고 중 (단일가 아직 아님)",
    "lim": {
-    "close": 2745,
-    "noticePrev": 2090,
-    "avg40": 1346.2,
-    "base130": 1750.1,
-    "need": 2745,
+    "close": 6730,
+    "noticePrev": 4185,
+    "avg40": 2887.2,
+    "base130": 3753.4,
+    "need": 6730,
     "needMode": "이하",
     "needPct": 0.0
    },
    "cond23": {
-    "volRatio": 6.08,
+    "volRatio": 11.54,
     "volOk": true,
-    "ivRatio": 1.96,
+    "ivRatio": 2.4,
     "ivOk": true
    },
-   "need": 2745,
+   "need": 6730,
    "needMode": "이하",
-   "needText": "종가 2,745원 이하이면 단일가 안 걸림",
-   "text": "2026-12-28 지정예고 · 2027-01-12까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
-  },
-  {
-   "code": "086040",
-   "name": "바이오톡스텍",
-   "market": "KQ",
-   "noticeDate": "2026-12-29",
-   "until": "2027-01-13",
-   "level": "과열예고",
-   "levelLabel": "단기과열 지정예고",
-   "close": 4845,
-   "closeDate": "2026-12-29",
-   "chg": 14.4,
-   "status": "지정예고 중 (단일가 아직 아님)",
-   "lim": {
-    "close": 4845,
-    "noticePrev": 4235,
-    "avg40": 2488.9,
-    "base130": 3235.6,
-    "need": 4845,
-    "needMode": "이하",
-    "needPct": 0.0
-   },
-   "cond23": {
-    "volRatio": 72.82,
-    "volOk": true,
-    "ivRatio": 3.44,
-    "ivOk": true
-   },
-   "need": 4845,
-   "needMode": "이하",
-   "needText": "종가 4,845원 이하이면 단일가 안 걸림",
-   "text": "2026-12-29 지정예고 · 2027-01-13까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
+   "needText": "종가 6,730원 이하이면 단일가 안 걸림",
+   "text": "2026-12-24 지정예고 · 2027-01-11까지 요건 충족 시 다음 거래일부터 3거래일 단일가"
   }
  ],
  "haltNotice": [
@@ -3078,6 +3055,12 @@
  "halt": [],
  "events": [
   {
+   "date": "2026-12-03",
+   "kind": "risk",
+   "code": "208640",
+   "name": "썸에이지"
+  },
+  {
    "date": "2026-12-10",
    "kind": "warn",
    "code": "471800",
@@ -3088,6 +3071,12 @@
    "kind": "heatNotice",
    "code": "052400",
    "name": "코나아이"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "release",
+   "code": "208640",
+   "name": "썸에이지"
   },
   {
    "date": "2026-12-16",
@@ -3193,12 +3182,6 @@
   },
   {
    "date": "2026-12-18",
-   "kind": "risk",
-   "code": "208640",
-   "name": "썸에이지"
-  },
-  {
-   "date": "2026-12-18",
    "kind": "warn",
    "code": "092870",
    "name": "엑시콘"
@@ -3274,12 +3257,6 @@
    "kind": "warn",
    "code": "217880",
    "name": "틸론"
-  },
-  {
-   "date": "2026-12-23",
-   "kind": "heatNotice",
-   "code": "038290",
-   "name": "마크로젠"
   },
   {
    "date": "2026-12-23",
@@ -3391,12 +3368,6 @@
   },
   {
    "date": "2026-12-29",
-   "kind": "heatNotice",
-   "code": "086040",
-   "name": "바이오톡스텍"
-  },
-  {
-   "date": "2026-12-29",
    "kind": "notice",
    "code": "223250",
    "name": "드림씨아이에스"
@@ -3460,15 +3431,21 @@
   },
   {
    "date": "2026-12-30",
-   "kind": "heat",
-   "code": "106240",
-   "name": "파인테크닉스"
-  },
-  {
-   "date": "2026-12-30",
    "kind": "heatHeal",
    "code": "382150",
    "name": "온코크로스"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "heatNotice",
+   "code": "032620",
+   "name": "GC메디아이"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "heatNotice",
+   "code": "223250",
+   "name": "드림씨아이에스"
   },
   {
    "date": "2026-12-30",
@@ -3587,12 +3564,6 @@
   {
    "date": "2027-01-05",
    "kind": "release",
-   "code": "208640",
-   "name": "썸에이지"
-  },
-  {
-   "date": "2027-01-05",
-   "kind": "release",
    "code": "092870",
    "name": "엑시콘"
   },
@@ -3607,12 +3578,6 @@
    "kind": "release",
    "code": "041460",
    "name": "한국전자인증"
-  },
-  {
-   "date": "2027-01-06",
-   "kind": "heatHeal",
-   "code": "106240",
-   "name": "파인테크닉스"
   },
   {
    "date": "2027-01-06",
@@ -3796,7 +3761,7 @@
   "basis": "코스피+코스닥 통합 전일 시가총액(전일 종가×상장증권수) 상위 100위 이내",
   "warnRule": "시장감시규정 시행세칙 제3조의3 제4항 제3호 — 시총 상위 100위 이내 종목은 투자경고종목 지정·지정예고 제외(2026-05-26 신설·2026-10-02 시행)",
   "heatRule": "유가증권시장 업무규정 시행세칙 제133조 ② · 코스닥시장 업무규정 시행세칙 제28조의2 ② — 시총 상위 100위 이내 종목은 단기과열종목 지정 제외(2026-01-12 시행)",
-  "asof": "2026-12-30 04:25 KST",
+  "asof": "2026-12-30 13:51 KST",
   "source": "naver_marketValue",
   "conflicts": []
  }
