@@ -177,7 +177,7 @@
     var root = document.getElementById("app");
     if (!root) return;
     var _initData = applyToday(cfg.fallback);
-    var state = { data: _initData, mode: _initData.weeks ? "week" : "month", weekIdx: 0, selected: (_initData.today > 0 ? Number(_initData.today) : null), cat: "all" };
+    var state = { data: _initData, view: { y: Number(_initData.year), m: Number(_initData.month) }, mode: _initData.weeks ? "week" : "month", weekIdx: 0, selected: (_initData.today > 0 ? Number(_initData.today) : null), cat: "all" };
     var HS = cfg.holidaySet || "";
     var MOS = cfg.marketOffSet || "";   /* 공휴일 아닌 증시 휴장일 표시를 쓰는 페이지에서만 지정 */
 
@@ -186,6 +186,11 @@
       '  <div><p class="eyebrow" id="calEyebrow"></p><h1 id="calTitle"></h1></div>',
       '  <span class="tz">한국시간 (KST)</span>',
       '</header>',
+      '<div class="month-nav" id="monthNav" style="display:none">',
+      '  <button type="button" class="wbtn" id="prevMonth">◀ 이전 달</button>',
+      '  <span class="month-cur" id="monthCur"></span>',
+      '  <button type="button" class="wbtn" id="nextMonth">다음 달 ▶</button>',
+      '</div>',
       '<div class="mode-bar" id="modeBar" style="display:none">',
       '  <button type="button" class="mbtn active" data-mode="week">주간 상세 보기</button>',
       '  <button type="button" class="mbtn" data-mode="month">월간 캘린더</button>',
@@ -217,8 +222,55 @@
     var $ = function (id) { return document.getElementById(id); };
 
     function cats() { return cfg.cats || []; }
+    function evY(e) { return e.year != null ? Number(e.year) : Number(state.data.year); }
+    function evM(e) { return e.month != null ? Number(e.month) : Number(state.data.month); }
+    function evYM(e) { return evY(e) * 12 + evM(e); }
+    function viewYM() { return state.view.y * 12 + state.view.m; }
+    function viewToday() {
+      var k = kstToday();
+      return (k.y === state.view.y && k.m === state.view.m) ? k.d : 0;
+    }
+    function monthsList() {
+      var seen = {}, arr = [];
+      (state.data.events || []).forEach(function (e) {
+        var k = evY(e) + "-" + evM(e);
+        if (!seen[k]) { seen[k] = 1; arr.push({ y: evY(e), m: evM(e) }); }
+      });
+      var defk = Number(state.data.year) + "-" + Number(state.data.month);
+      if (!seen[defk]) arr.push({ y: Number(state.data.year), m: Number(state.data.month) });
+      arr.sort(function (a, b) { return a.y - b.y || a.m - b.m; });
+      return arr;
+    }
+    function weeksForView() {
+      return (state.data.weeks || []).filter(function (w) {
+        return w.year == null || (Number(w.year) === state.view.y && Number(w.month) === state.view.m);
+      });
+    }
     function byDay(d) {
-      return (state.data.events || []).filter(function (e) { return !e.date && Number(e.day) === Number(d); });
+      return (state.data.events || []).filter(function (e) {
+        return Number(e.day) === Number(d) && evY(e) === state.view.y && evM(e) === state.view.m;
+      });
+    }
+    function resetWeekIdx() {
+      var ws = weeksForView(); state.weekIdx = 0;
+      for (var i = 0; i < ws.length; i++) {
+        if ((ws[i].days || []).indexOf(state.data.today) >= 0) { state.weekIdx = i; break; }
+      }
+      if (ws.length && !(state.data.today > 0)) {
+        var k = kstToday(), curM = k.y * 12 + k.m;
+        state.weekIdx = (viewYM() < curM) ? ws.length - 1 : 0;
+      }
+    }
+    function changeMonth(delta) {
+      var ml = monthsList(), idx = -1;
+      for (var i = 0; i < ml.length; i++) { if (ml[i].y === state.view.y && ml[i].m === state.view.m) idx = i; }
+      var ni = idx + delta;
+      if (idx < 0 || ni < 0 || ni >= ml.length) return;
+      state.view = { y: ml[ni].y, m: ml[ni].m };
+      state.selected = null;
+      state.data.today = viewToday();
+      resetWeekIdx();
+      renderAll();
     }
 
     function legendHtml() {
@@ -228,8 +280,20 @@
     }
 
     function renderHead() {
-      $("calEyebrow").textContent = state.data.label || "";
+      var lab = state.data.label || "";
+      var suffix = lab.indexOf(" · ") >= 0 ? lab.slice(lab.indexOf(" · ")) : "";
+      if (Number(state.data.year) === state.view.y && Number(state.data.month) === state.view.m) {
+        $("calEyebrow").textContent = lab;
+      } else {
+        $("calEyebrow").textContent = state.view.y + "년 " + state.view.m + "월" + suffix;
+      }
       $("calTitle").textContent = state.data.title || "";
+      var ml = monthsList(), mi = -1;
+      for (var i = 0; i < ml.length; i++) { if (ml[i].y === state.view.y && ml[i].m === state.view.m) mi = i; }
+      $("monthNav").style.display = ml.length > 1 ? "flex" : "none";
+      $("monthCur").textContent = state.view.y + "년 " + state.view.m + "월";
+      $("prevMonth").disabled = (mi <= 0);
+      $("nextMonth").disabled = (mi < 0 || mi >= ml.length - 1);
       $("legendW").innerHTML = legendHtml();
       $("legendM").innerHTML = legendHtml();
       $("calNotice").textContent = state.data.notice || cfg.notice || "";
@@ -249,12 +313,13 @@
     }
 
     function renderWeek() {
-      var w = (state.data.weeks || [])[state.weekIdx];
-      if (!w) return;
-      $("weekTitle").textContent = weekLabel(state.data.weeks || [], state.weekIdx, state.data.today) || w.label || "";
+      var ws = weeksForView();
+      var w = ws[state.weekIdx];
+      if (!w) { $("weekList").innerHTML = '<p class="empty-msg">이 달에는 등록된 일정이 없어요.</p>'; $("prevWeek").disabled = true; $("nextWeek").disabled = true; return; }
+      $("weekTitle").textContent = weekLabel(ws, state.weekIdx, viewToday()) || w.label || "";
       $("prevWeek").disabled = state.weekIdx === 0;
-      $("nextWeek").disabled = state.weekIdx === (state.data.weeks || []).length - 1;
-      var Y = state.data.year, M = state.data.month;
+      $("nextWeek").disabled = state.weekIdx === ws.length - 1;
+      var Y = state.view.y, M = state.view.m;
       var html = "";
       (w.days || []).forEach(function (d) {
         var dow = new Date(Y, M - 1, d).getDay();
@@ -265,7 +330,7 @@
         var dcls = "wday-date" + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) + (hn ? " hol" : "");
         html += '<div class="wday"><div class="wday-head"><span class="' + dcls + '">' + M + "월 " + d + "일(" + DOW[dow] + ")" + (hn ? " · " + esc(hn) : "") + "</span>";
         if (of) html += '<span class="mkt-off" title="' + esc(of) + ' (공휴일 아님 · 증시 휴장)">휴장</span>';
-        if (Number(d) === Number(state.data.today)) html += '<span class="today-pill">오늘</span>';
+        if (Number(d) === Number(viewToday())) html += '<span class="today-pill">오늘</span>';
         html += "</div>";
         if (!evs.length) {
           html += '<div class="wday-empty">예정된 공식 일정 없음</div>';
@@ -287,7 +352,7 @@
     }
 
     function renderGrid() {
-      var Y = state.data.year, M = state.data.month, TODAY = Number(state.data.today);
+      var Y = state.view.y, M = state.view.m, TODAY = Number(viewToday());
       var firstDow = new Date(Y, M - 1, 1).getDay();
       var daysInMonth = new Date(Y, M, 0).getDate();
       var html = "";
@@ -346,19 +411,19 @@
     }
 
     function renderList() {
-      var M = state.data.month, Y = state.data.year;
+      var M = state.view.m, Y = state.view.y;
       var items = (state.data.events || []).filter(function (e) {
-        if (e.date) return false;
+        if (evY(e) !== state.view.y || evM(e) !== state.view.m) return false;
         if (state.selected !== null && Number(e.day) !== state.selected) return false;
         if (state.cat !== "all" && e.cat !== state.cat) return false;
         return true;
       });
       var nextItems = (state.data.events || []).filter(function (e) {
-        return e.date && (state.cat === "all" || e.cat === state.cat);
-      });
+        return evYM(e) > viewYM() && (state.cat === "all" || e.cat === state.cat);
+      }).sort(function (a, b) { return evYM(a) - evYM(b) || Number(a.day) - Number(b.day); });
 
       if (state.selected !== null) {
-        var dow = new Date(state.data.year, M - 1, state.selected).getDay();
+        var dow = new Date(Y, M - 1, state.selected).getDay();
         $("listTitle").textContent = M + "월 " + state.selected + "일(" + DOW[dow] + ") 일정";
         $("clearBtn").style.display = "inline-block";
       } else {
@@ -414,12 +479,16 @@
     });
     $("prevWeek").addEventListener("click", function () { if (state.weekIdx > 0) { state.weekIdx--; renderWeek(); } });
     $("nextWeek").addEventListener("click", function () {
-      if (state.weekIdx < (state.data.weeks || []).length - 1) { state.weekIdx++; renderWeek(); }
+      if (state.weekIdx < weeksForView().length - 1) { state.weekIdx++; renderWeek(); }
     });
+    $("prevMonth").addEventListener("click", function () { changeMonth(-1); });
+    $("nextMonth").addEventListener("click", function () { changeMonth(1); });
     $("clearBtn").addEventListener("click", function () {
       state.selected = null; renderGrid(); renderList();
     });
 
+    state.data.today = viewToday();
+    resetWeekIdx();
     renderAll();
 
     if (cfg.dataUrl) {
@@ -428,10 +497,9 @@
         .then(function (d) {
           if (d && d.events && d.events.length) {
             state.data = applyToday(d);
-            state.weekIdx = 0;
-            (state.data.weeks || []).forEach(function (w, i) {
-                if (w.days && w.days.indexOf(Number(state.data.today)) >= 0) state.weekIdx = i;
-            });
+            state.view = { y: Number(d.year), m: Number(d.month) };
+            state.selected = (Number(d.today) > 0 ? Number(d.today) : null);
+            resetWeekIdx();
             renderAll();
           }
         })

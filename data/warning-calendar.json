@@ -1,11 +1,11 @@
 {
- "label": "2026년 12월 · 국내 시장경보",
+ "label": "2027년 1월 · 국내 시장경보",
  "title": "시장경보 캘린더",
- "year": 2026,
- "month": 12,
- "today": 31,
- "asOf": "2026-12-31 기준 · 종가 반영",
- "updated": "2026-12-31",
+ "year": 2027,
+ "month": 1,
+ "today": 1,
+ "asOf": "2027-01-01 기준 · 종가 반영",
+ "updated": "2027-01-01",
  "stats": {
   "warning": 28,
   "risk": 3,
@@ -1974,7 +1974,7 @@
     "lastCheckDate": "2027-01-04",
     "autoReleaseDate": "2027-01-05",
     "daysLeft": 1,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 9/10거래일째 · 2027-01-04까지 미도달 시 1/5 자동 소멸"
    },
@@ -2012,7 +2012,7 @@
     "lastCheckDate": "2027-01-05",
     "autoReleaseDate": "2027-01-06",
     "daysLeft": 2,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 8/10거래일째 · 2027-01-05까지 미도달 시 1/6 자동 소멸"
    },
@@ -2050,7 +2050,7 @@
     "lastCheckDate": "2027-01-05",
     "autoReleaseDate": "2027-01-06",
     "daysLeft": 2,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 8/10거래일째 · 2027-01-05까지 미도달 시 1/6 자동 소멸"
    },
@@ -2088,7 +2088,7 @@
     "lastCheckDate": "2027-01-05",
     "autoReleaseDate": "2027-01-06",
     "daysLeft": 2,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 8/10거래일째 · 2027-01-05까지 미도달 시 1/6 자동 소멸"
    },
@@ -2126,7 +2126,7 @@
     "lastCheckDate": "2027-01-06",
     "autoReleaseDate": "2027-01-07",
     "daysLeft": 3,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 7/10거래일째 · 2027-01-06까지 미도달 시 1/7 자동 소멸"
    },
@@ -2164,7 +2164,7 @@
     "lastCheckDate": "2027-01-07",
     "autoReleaseDate": "2027-01-08",
     "daysLeft": 4,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 6/10거래일째 · 2027-01-07까지 미도달 시 1/8 자동 소멸"
    },
@@ -2202,7 +2202,7 @@
     "lastCheckDate": "2027-01-08",
     "autoReleaseDate": "2027-01-11",
     "daysLeft": 5,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 5/10거래일째 · 2027-01-08까지 미도달 시 1/11 자동 소멸"
    },
@@ -2240,7 +2240,7 @@
     "lastCheckDate": "2027-01-11",
     "autoReleaseDate": "2027-01-12",
     "daysLeft": 6,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 4/10거래일째 · 2027-01-11까지 미도달 시 1/12 자동 소멸"
    },
@@ -2278,7 +2278,7 @@
     "lastCheckDate": "2027-01-11",
     "autoReleaseDate": "2027-01-12",
     "daysLeft": 6,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 4/10거래일째 · 2027-01-11까지 미도달 시 1/12 자동 소멸"
    },
@@ -2316,7 +2316,7 @@
     "lastCheckDate": "2027-01-13",
     "autoReleaseDate": "2027-01-14",
     "daysLeft": 8,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 2/10거래일째 · 2027-01-13까지 미도달 시 1/14 자동 소멸"
    },
@@ -2354,7 +2354,7 @@
     "lastCheckDate": "2027-01-13",
     "autoReleaseDate": "2027-01-14",
     "daysLeft": 8,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 2/10거래일째 · 2027-01-13까지 미도달 시 1/14 자동 소멸"
    },
@@ -2392,7 +2392,7 @@
     "lastCheckDate": "2027-01-13",
     "autoReleaseDate": "2027-01-14",
     "daysLeft": 8,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 2/10거래일째 · 2027-01-13까지 미도달 시 1/14 자동 소멸"
    },
@@ -2430,7 +2430,7 @@
     "lastCheckDate": "2027-01-15",
     "autoReleaseDate": "2027-01-18",
     "daysLeft": 10,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 0/10거래일째 · 2027-01-15까지 미도달 시 1/18 자동 소멸"
    },
@@ -2460,7 +2460,7 @@
     "lastCheckDate": "2027-01-15",
     "autoReleaseDate": "2027-01-18",
     "daysLeft": 10,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 0/10거래일째 · 2027-01-15까지 미도달 시 1/18 자동 소멸"
    },
@@ -2490,7 +2490,7 @@
     "lastCheckDate": "2027-01-15",
     "autoReleaseDate": "2027-01-18",
     "daysLeft": 10,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 0/10거래일째 · 2027-01-15까지 미도달 시 1/18 자동 소멸"
    },
@@ -2528,7 +2528,7 @@
     "lastCheckDate": "2027-01-15",
     "autoReleaseDate": "2027-01-18",
     "daysLeft": 10,
-    "asOf": "2026-12-31",
+    "asOf": "2027-01-01",
     "expired": false,
     "summary": "현재 0/10거래일째 · 2027-01-15까지 미도달 시 1/18 자동 소멸"
    },
@@ -4008,7 +4008,7 @@
   "basis": "코스피+코스닥 통합 전일 시가총액(전일 종가×상장증권수) 상위 100위 이내",
   "warnRule": "시장감시규정 시행세칙 제3조의3 제4항 제3호 — 시총 상위 100위 이내 종목은 투자경고종목 지정·지정예고 제외(2026-05-26 신설·2026-10-02 시행)",
   "heatRule": "유가증권시장 업무규정 시행세칙 제133조 ② · 코스닥시장 업무규정 시행세칙 제28조의2 ② — 시총 상위 100위 이내 종목은 단기과열종목 지정 제외(2026-01-12 시행)",
-  "asof": "2026-12-31 19:39 KST",
+  "asof": "2027-01-01 08:35 KST",
   "source": "naver_marketValue",
   "conflicts": []
  }

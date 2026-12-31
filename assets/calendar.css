@@ -254,3 +254,8 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
   .wday-date{font-size:calc(19px * var(--fs,1))}
   .wday-empty{font-size:calc(17px * var(--fs,1))}
 }
+
+.month-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:0 2px}
+.month-cur{font-size:calc(15px * var(--fs,1));font-weight:800;letter-spacing:-.02em}
+.month-nav .wbtn{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:calc(12.5px * var(--fs,1));font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer}
+.month-nav .wbtn:disabled{opacity:.35;cursor:default}

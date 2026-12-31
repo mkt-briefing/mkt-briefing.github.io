@@ -49,6 +49,10 @@
   .stat.a .v{color:var(--list-text)} .stat.b .v{color:var(--list-text)} .stat.c .v{color:var(--ink)} .stat.d .v{color:var(--ink)}
 
   .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+  .mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+  .mnav .mbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:calc(14px * var(--fs,1));font-weight:800;padding:7px 12px;border-radius:999px;cursor:pointer}
+  .mnav .mbtn:disabled{opacity:.38;cursor:default}
+  .mnav .mlabel{font-size:calc(16.5px * var(--fs,1));font-weight:800;letter-spacing:-.02em}
   .seg{display:flex;gap:3px;background:var(--chip);padding:3px;border-radius:11px}
   .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:calc(15.5px * var(--fs,1));font-weight:700;padding:8px 13px;border-radius:8px;cursor:pointer}
   .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -304,11 +308,11 @@
 <div class="wrap" id="app">
   <div class="ipo-head">
     <div>
-      <p class="eyebrow">2026년 12월 · 국내 IPO·스팩·거래재개</p>
+      <p class="eyebrow">2027년 1월 · 국내 IPO·스팩·거래재개</p>
       <h1>신규상장 캘린더</h1>
       <p class="sub">달력에는 <b>상장일</b>과 <b>거래재개·변경상장일</b>만 올립니다. 종목을 누르면 청약 조건·<b>유통가능물량·주주별 평단가·동종 비교</b>까지 확인합니다.</p>
     </div>
-    <span class="asof">기준 2026-12-08 15:30</span>
+    <span class="asof">기준 2027-01-01 08:50 KST</span>
   </div>
 
   <div class="stat-strip" id="stats"></div>
@@ -325,6 +329,12 @@
       <button type="button" class="chip" data-filter="resume"><span class="dot" style="background:var(--resume)"></span>거래재개</button>
       <button type="button" class="chip" data-filter="merger"><span class="dot" style="background:var(--merge-text)"></span>합병·변경상장</button>
     </div>
+  </div>
+
+  <div class="mnav" role="group" aria-label="월 이동">
+    <button type="button" class="mbtn" id="prevMonth">◀ 이전 달</button>
+    <span class="mlabel" id="monthLabel"></span>
+    <button type="button" class="mbtn" id="nextMonth">다음 달 ▶</button>
   </div>
 
   <div id="monthView">
@@ -357,13 +367,13 @@
   </div>
 
   <div class="jan">
-    <h2>2027년 1월 청약 예정</h2>
+    <h2 id="janTitle">2027년 1월 청약 예정</h2>
     <p class="lead">일정이 확정된 1월 초·중순 청약입니다. 공모가는 아직 희망밴드이고, 상장일이 확정되면 달력에 올립니다.</p>
     <div id="janBody"></div>
   </div>
 
   <div class="note-card">
-    <h3>12월 공모 철회 <span id="wdCount">3</span>건</h3>
+    <h3><span id="wdTitle">12월 공모 철회</span> <span id="wdCount">3</span>건</h3>
     <ul id="wdBody"></ul>
   </div>
 
@@ -452,8 +462,17 @@
       (ok?'가 '+label+' <b>'+num(v.shares)+'주('+pct(v.pct)+')</b>와 같습니다.'
           :'와 '+label+' '+num(v.shares)+'주가 '+num(s-v.shares)+'주 차이납니다.')+'</p>';
   }
-  var HOLIDAYS={"2026-12-25":"성탄절","2027-01-01":"신정"};
-  var MKT_OFF={"2026-12-31":"연말 휴장"};
+  var HOLIDAYS={"2026-12-25":"성탄절","2027-01-01":"신정",
+    "2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일(설날)",
+    "2027-03-01":"삼일절",
+    "2027-05-01":"노동절","2027-05-03":"대체공휴일(노동절)","2027-05-05":"어린이날","2027-05-13":"부처님오신날",
+    "2027-06-06":"현충일",
+    "2027-07-17":"제헌절","2027-07-19":"대체공휴일(제헌절)",
+    "2027-08-15":"광복절","2027-08-16":"대체공휴일(광복절)",
+    "2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴",
+    "2027-10-03":"개천절","2027-10-04":"대체공휴일(개천절)","2027-10-09":"한글날","2027-10-11":"대체공휴일(한글날)",
+    "2027-12-25":"기독탄신일","2027-12-27":"대체공휴일(기독탄신일)"};
+  var MKT_OFF={"2026-12-31":"연말 휴장","2027-12-31":"연말 휴장"};
   function holName(y,m,d){var k=y+"-"+(m<10?"0"+m:m)+"-"+(d<10?"0"+d:d);return HOLIDAYS[k]||"";}
   function offName(y,m,d){var k=y+"-"+(m<10?"0"+m:m)+"-"+(d<10?"0"+d:d);return MKT_OFF[k]||"";}
   function wd(d){ return ["일","월","화","수","목","금","토"][new Date(d+"T00:00:00").getDay()]; }
@@ -472,11 +491,21 @@
     if(c.listing) out.push({date:c.listing,kind:"list",label:c.type==="spac"?"스팩 상장":"상장",c:c});
     return out;
   }
-  function allEvents(){
+  function pad2(n){ return (n<10?"0":"")+n; }
+  function curYM(){ return state.ym || {y:DATA.year,m:DATA.month}; }
+  function inCur(date){ var p=String(date||"").split("-"); var ym=curYM(); return Number(p[0])===ym.y && Number(p[1])===ym.m; }
+  function allEventsAll(){
     var arr=[];
     (DATA.companies||[]).forEach(function(c){arr=arr.concat(eventsOf(c));});
     (DATA.events||[]).forEach(function(c){arr=arr.concat(eventsOf(c));});
-    return arr.filter(function(e){return e.date && e.date.indexOf("2026-12")===0;});
+    return arr.filter(function(e){return !!e.date;});
+  }
+  function allEvents(){ return allEventsAll().filter(function(e){return inCur(e.date);}); }
+  function monthKeys(){
+    var seen={}; var ym0=curYM();
+    allEventsAll().forEach(function(e){ var p=e.date.split("-"); seen[p[0]+"-"+p[1]]=true; });
+    seen[DATA.year+"-"+pad2(DATA.month)]=true; seen[ym0.y+"-"+pad2(ym0.m)]=true;
+    return Object.keys(seen).sort();
   }
   function matchFilter(c,f){
     if(f==="all") return true;
@@ -485,7 +514,7 @@
     return c.type===f;
   }
 
-  var state={view:"month",filter:"all",day:null};
+  var state={view:"month",filter:"all",day:null,ym:null};
 
   function pendingList(){
     return (DATA.companies||[]).filter(function(c){
@@ -502,9 +531,9 @@
       if(e.kind==="resume"||e.kind==="merger") evs.add(e.c.id);
     });
     var pend=pendingList().filter(function(c){return matchFilter(c,state.filter);}).length;
-    var estc=(DATA.companies||[]).filter(function(c){return c.listingExpected && c.listing && c.listing.indexOf("2026-12")===0 && matchFilter(c,state.filter);}).length;
+    var estc=(DATA.companies||[]).filter(function(c){return c.listingExpected && c.listing && inCur(c.listing) && matchFilter(c,state.filter);}).length;
     q("#stats").innerHTML =
-      '<div class="stat a"><div class="k">12월 신규상장</div><div class="v">'+ipoL.size+'<small>종목</small></div></div>'+
+      '<div class="stat a"><div class="k">'+curYM().m+'월 신규상장</div><div class="v">'+ipoL.size+'<small>종목</small></div></div>'+
       '<div class="stat b"><div class="k">스팩 상장</div><div class="v">'+spacL.size+'<small>종목</small></div></div>'+
       '<div class="stat c"><div class="k">거래재개·변경상장</div><div class="v">'+evs.size+'<small>건</small></div></div>'+
       '<div class="stat d"><div class="k">상장 예상 (미확정)</div><div class="v">'+estc+'<small>종목</small></div></div>';
@@ -547,18 +576,21 @@
 
   function renderMonth(){
     var grid=q("#grid"); if(!grid) return;
-    var k=new Date(Date.now()+9*3600000);if(k.getUTCFullYear()===DATA.year&&(k.getUTCMonth()+1)===DATA.month)DATA.today=k.getUTCDate();
+    var ym=curYM();
+    var k=new Date(Date.now()+9*3600000); if(k.getUTCFullYear()===DATA.year&&(k.getUTCMonth()+1)===DATA.month)DATA.today=k.getUTCDate();
+    var today=(ym.y===DATA.year&&ym.m===DATA.month)?DATA.today:0;
     var ev=allEvents().filter(function(e){return matchFilter(e.c,state.filter);});
     var byDay={};
     ev.forEach(function(e){ var d=Number(e.date.split("-")[2]); (byDay[d]=byDay[d]||[]).push(e); });
-    var first=new Date(2026,11,1).getDay(); var lead=first; // Sun=0 (일요일이 맨 왼쪽)
+    var first=new Date(ym.y,ym.m-1,1).getDay(); var lead=first; // Sun=0 (일요일이 맨 왼쪽)
+    var dim=new Date(ym.y,ym.m,0).getDate();
     var html="";
     for(var i=0;i<lead;i++) html+='<div class="cell empty"></div>';
-    for(var d=1; d<=31; d++){
-      var dt=new Date(2026,11,d); var w=dt.getDay();
-      var hn=holName(2026,12,d);
-      var of=offName(2026,12,d);
-      var cls="cell"+((w===0)?" sun":(w===6)?" sat":"")+(hn?" hol":"")+(of?" closed":"")+((d<DATA.today)?" past":"")+((d===DATA.today)?" today":"")+((state.day===d)?" sel":"");
+    for(var d=1; d<=dim; d++){
+      var dt=new Date(ym.y,ym.m-1,d); var w=dt.getDay();
+      var hn=holName(ym.y,ym.m,d);
+      var of=offName(ym.y,ym.m,d);
+      var cls="cell"+((w===0)?" sun":(w===6)?" sat":"")+(hn?" hol":"")+(of?" closed":"")+((d<today)?" past":"")+((d===today)?" today":"")+((state.day===d)?" sel":"");
       var list=(byDay[d]||[]).slice().sort(function(a,b){return ORDER.indexOf(a.kind)-ORDER.indexOf(b.kind);});
       var tags=list.slice(0,2).map(function(e){
         var k=e.kind; if(e.c.type==="spac"&&k==="list") k="spac";
@@ -572,8 +604,8 @@
         return '<span class="tag '+k+'" data-id="'+esc(e.c.id)+'" role="button" tabindex="0" title="'+esc(tip)+'">'+esc(nm)+sm+'</span>';
       }).join("");
       if(list.length>2) tags+='<span class="more">+'+(list.length-2)+'</span>';
-      html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="12월 '+d+'일 일정 '+(list.length)+'건'+(of?' · '+esc(of):'')+'">'+
-        '<span class="dnum"><span'+(hn?' title="'+esc(hn)+'"':(of?' title="'+esc(of)+' (공휴일 아님 · 증시 휴장)"':'')) +'>'+d+(of?'<span class="mkt-off">휴장</span>':'')+'</span>'+(d===DATA.today?'<span class="today-pill">오늘</span>':'')+'</span>'+
+      html+='<button type="button" class="'+cls+'" data-day="'+d+'" aria-label="'+ym.m+'월 '+d+'일 일정 '+list.length+'건'+(of?' · '+esc(of):'')+'">'+
+        '<span class="dnum"><span'+(hn?' title="'+esc(hn)+'"':(of?' title="'+esc(of)+' (공휴일 아님 · 증시 휴장)"':'')) +'>'+d+(of?'<span class="mkt-off">휴장</span>':'')+'</span>'+(d===today?'<span class="today-pill">오늘</span>':'')+'</span>'+
         '<span class="tags">'+tags+'</span></button>';
     }
     grid.innerHTML=html; fixDates(grid);
@@ -626,7 +658,8 @@
     if(state.day) ev=ev.filter(function(e){return Number(e.date.split("-")[2])===state.day;});
     var by={}; ev.forEach(function(e){(by[e.date]=by[e.date]||[]).push(e);});
     var dates=Object.keys(by).sort();
-    q("#listTitle").textContent = state.day ? ("12월 "+state.day+"일 일정") : "이번 달 상장·거래재개";
+    var ym=curYM();
+    q("#listTitle").textContent = state.day ? (ym.m+"월 "+state.day+"일 일정") : ((ym.y===DATA.year&&ym.m===DATA.month) ? "이번 달 상장·거래재개" : (ym.y+"년 "+ym.m+"월 상장·거래재개"));
     q("#resetBtn").hidden = !state.day;
     if(!dates.length){ body.innerHTML='<p class="empty-msg">해당 조건의 일정이 없습니다.</p>'; return; }
     body.innerHTML=dates.map(function(d){
@@ -648,6 +681,8 @@
   }
 
   function renderJan(){
+    var _jt=q("#janTitle"); if(_jt) _jt.textContent = DATA.januaryLabel || ((DATA.year||"")+"년 "+(DATA.month||"")+"월 청약 예정");
+    var _wt=q("#wdTitle"); if(_wt) _wt.textContent = DATA.withdrawnLabel || "공모 철회";
     q("#janBody").innerHTML=(DATA.january||[]).map(function(j){
       return '<div class="jrow"><div class="jd">'+esc(j.sub)+'</div><div class="jb">'+
         '<div class="jn">'+esc(j.name)+' <span class="badge-sm">'+(j.type==="spac"?"스팩":"공모주")+'</span></div>'+
@@ -885,10 +920,29 @@
   q("#mbg").addEventListener("click",function(e){if(e.target.id==="mbg")closeModal();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
 
+  function renderHead(){
+    var ym=curYM();
+    var eb=document.querySelector(".eyebrow"); if(eb) eb.textContent=ym.y+"년 "+ym.m+"월 · 국내 IPO·스팩·거래재개";
+    var ml=q("#monthLabel"); if(ml) ml.textContent=ym.y+"년 "+ym.m+"월";
+    var keys=monthKeys(), cur=ym.y+"-"+pad2(ym.m), i=keys.indexOf(cur);
+    var pb=q("#prevMonth"), nb=q("#nextMonth");
+    if(pb) pb.disabled=(i<=0);
+    if(nb) nb.disabled=(i<0||i>=keys.length-1);
+  }
+  function shiftMonth(delta){
+    var keys=monthKeys(), ym=curYM(), cur=ym.y+"-"+pad2(ym.m), i=keys.indexOf(cur);
+    var ni=i+delta; if(i<0||ni<0||ni>=keys.length) return;
+    var p=keys[ni].split("-"); state.ym={y:Number(p[0]),m:Number(p[1])}; state.day=null;
+    renderStats(); renderMonth(); renderList(); renderPending(); renderHead();
+  }
   function start(d){
     DATA = d;
+    state.ym = {y:Number(d.year), m:Number(d.month)};
     var _a=document.querySelector(".asof"); if(_a&&d.asOf) _a.textContent="기준 "+d.asOf;
-    renderStats(); renderMonth(); renderJan(); renderPending(); setView("month");
+    renderHead(); renderStats(); renderMonth(); renderJan(); renderPending(); setView("month");
+    var pb=q("#prevMonth"), nb=q("#nextMonth");
+    if(pb) pb.addEventListener("click",function(){shiftMonth(-1);});
+    if(nb) nb.addEventListener("click",function(){shiftMonth(1);});
     qa(".seg button").forEach(function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view"));});});
     qa(".chip").forEach(function(b){b.addEventListener("click",function(){
       state.filter=b.getAttribute("data-filter"); state.day=null;
