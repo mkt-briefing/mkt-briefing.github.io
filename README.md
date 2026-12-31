@@ -8,6 +8,7 @@
 - `/us-calendar.html` — 미국 증시 캘린더
 - `/kr-calendar.html` — 한국 증시 캘린더
 - `/policy-calendar.html` — 정상 · 정책 캘린더
+- `/culture.html` — ☕ 오늘의 교양 (매일 아침 명화 1점 · 클래식 1곡 · 상식 1개)
 
 ## 갱신 방법
 
