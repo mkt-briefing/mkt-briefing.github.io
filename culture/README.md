@@ -76,7 +76,7 @@
           "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
           "title": "영상 제목 (채널 확인)",
           "channel": "hr-Sinfonieorchester – Frankfurt Radio Symphony 공식 채널",
-          "note": "지휘 … · 2016년 … 실황 (38:28 전곡)"
+          "note": "지휘 … · 2016년 … 실황 (38:27 전곡)"
         },
         "source": {
           "text": "연주: … · 지휘 … · 0:00~0:22 발췌",
