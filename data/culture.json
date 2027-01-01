@@ -2,9 +2,106 @@
  "schema": 1,
  "page": "culture.html",
  "title": "☕ 오늘의 교양",
- "updated": "2027-01-01 07:45 KST",
- "today": "2027-01-01",
+ "updated": "2027-01-02 07:02 KST",
+ "today": "2027-01-02",
  "archive": [
+  {
+   "date": "2027-01-02",
+   "art": {
+    "emoji": "🎨",
+    "artist": "빈센트 반 고흐",
+    "artist_full": "빈센트 반 고흐 (Vincent van Gogh, 1853~1890)",
+    "title": "별이 빛나는 밤",
+    "title_en": "The Starry Night",
+    "year": "1889",
+    "medium": "캔버스에 유채 · 73.7 × 92.1 cm",
+    "museum": "뉴욕 현대미술관 (MoMA)",
+    "image": "culture/art-2027-01-02.jpg",
+    "image_alt": "소용돌이치는 푸른 밤하늘과 노란 별, 달, 검은 사이프러스 나무, 잠든 마을을 그린 반 고흐의 《별이 빛나는 밤》",
+    "image_w": 1280,
+    "image_h": 1014,
+    "points_title": "왜 유명한지 · 볼 때 포인트",
+    "points": [
+     "1889년 6월, 반 고흐가 남프랑스 생레미의 정신병원 방에서 동쪽 창밖을 보고 그렸습니다. 해 뜨기 전 새벽의 하늘과 커다란 샛별(금성)이 모델이었고, 아래 마을은 상상으로 덧붙인 풍경이에요.",
+     "먼저 하늘을 가로지르는 **소용돌이치는 푸른 물결**과 유난히 크게 빛나는 **열한 개의 별과 초승달**을 찾아보세요. 왼쪽 아래에서 하늘로 솟아오른 검은 **사이프러스 나무**가 화면을 세로로 꿰뚫습니다.",
+     "가까이서 보면 하늘도 별도 모두 짧고 두꺼운 붓질의 모자이크입니다. 노란 별빛 둘레를 한 겹씩 감싼 파란·초록 붓질이 별이 '반짝이는' 느낌을 만듭니다. 지금은 세계에서 가장 알아보기 쉬운 그림 중 하나지만, 반 고흐 생전에는 거의 팔리지 않았습니다."
+    ],
+    "source": {
+     "text": "출처 · 라이선스: 퍼블릭 도메인 · 위키미디어 공용",
+     "detail": "Wikimedia Commons · File:Van Gogh - Starry Night - Google Art Project.jpg (원본 30000×23756, 표시용 1280×1014)",
+     "url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+     "license": "퍼블릭 도메인 (Public Domain) — 화가 사후 70년 경과"
+    }
+   },
+   "classic": {
+    "emoji": "🎻",
+    "title": "사계 중 '겨울' 바단조 RV 297 — 1악장 '알레그로 논 몰토' (Allegro non molto)",
+    "title_short": "사계 '겨울' 1악장",
+    "composer": "안토니오 비발디",
+    "composer_full": "안토니오 비발디 (Antonio Vivaldi, 1678~1741)",
+    "year": "1723",
+    "era": "바로크",
+    "audio": "culture/classic-2027-01-02.mp3",
+    "audio_sec": 22,
+    "audio_range": "0:22~0:44",
+    "play_label": "하이라이트 바로 재생",
+    "listen_title": "👂 들을 때 포인트",
+    "listen": [
+     "0:22~0:44, 잔잔하게 떨리듯 시작한 현악기 소리가 점점 부풀어 30초를 넘기며 활기차게 몰아치는 대목입니다. 짧게 반복되는 날카로운 음형이 '오들오들 떠는 겨울'을 그대로 옮긴 소리예요.",
+     "비발디는 《사계》의 곡마다 짧은 소네트(시)를 곁들였습니다. '겨울' 1악장은 얼어붙은 눈밭에서 발을 구르며 몸을 웅크리고, 이빨이 딱딱 부딪치는 모습을 음으로 그립니다.",
+     "작게 시작해 활기차게 부풀었다가 다시 가라앉는 물결을 따라가 보세요. 현악기만으로 추위와 바람을 이렇게까지 그릴 수 있다는 게 바로크 음악의 묘미입니다."
+    ],
+    "story_title": "💡 뒷이야기",
+    "story": [
+     "《사계》는 '봄·여름·가을·겨울' 네 곡을 묶은 바이올린 협주곡집(Op. 8)으로 1725년 암스테르담에서 출판됐고, '겨울'은 그 마지막 곡입니다.",
+     "비발디는 베네치아의 여성 합주단 피에타에서 30여 년간 음악을 가르쳤고, 3악장 '알레그로'는 얼음 위를 조심조심 걷다가 미끄러져 넘어지는 모습까지 흉내 낸다고 전해집니다."
+    ],
+    "summary_title": "📌 한 줄 요약",
+    "summary": "얼어붙은 겨울 아침, 떨리는 현악기로 시작해 힘차게 몰아치는 《사계》의 '겨울'.",
+    "buttons": {
+     "play": "하이라이트 바로 재생",
+     "youtube": "유튜브에서 전곡 듣기"
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/watch?v=ZPdk5GaIDjo",
+     "title": "Vivaldi Four Seasons: Winter (L'Inverno), original version. Freivogel & Voices of Music RV 297 4K (9:27 전곡)",
+     "channel": "Voices of Music 공식 채널",
+     "note": "바로크 바이올린 신시아 밀러 프라이보겔 · 원전악기 연주"
+    },
+    "source": {
+     "text": "연주: 모데나 실내악단(The Modena Chamber Orchestra) · 0:22~0:44 발췌 (Musopen)",
+     "detail": "Wikimedia Commons · The Modena Chamber Orchestra - Vivaldi's Winter, RV 297 - I. Allegro non molto.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Modena_Chamber_Orchestra_-_Vivaldi%27s_Winter,_RV_297_-_I._Allegro_non_molto.ogg",
+     "license": "퍼블릭 도메인 (Public Domain Mark) · 위키미디어 공용 (Musopen)"
+    },
+    "audio_note": "모데나 실내악단 · 위키미디어 공용 퍼블릭 도메인(Musopen)"
+   },
+   "knowledge": {
+    "emoji": "🧠",
+    "field": "과학 · 자연",
+    "title": "눈은 왜 하얀색일까?",
+    "body": [
+     "눈송이는 사실 **투명한 얼음 결정**이 수없이 모인 덩어리입니다. 얼음 하나하나는 빛을 잘 통과시키지만, 눈송이 속에는 얼음과 공기가 맞닿는 경계가 셀 수 없이 많아요.",
+     "그 수많은 경계에서 빛이 사방으로 부딪혀 퍼지는데(산란), 이때 햇빛의 빨강부터 보라까지 **모든 색을 거의 똑같이 반사**합니다. 모든 색이 섞이면 우리 눈에는 하얀색으로 보이죠.",
+     "맑은 얼음덩어리도 망치로 곱게 부수면 하얗게 보이는 것과 같은 원리입니다. 갓 내린 눈은 햇빛의 **80~90%**를 반사해, 흙이나 먼지가 섞이면 회색빛으로 변합니다."
+    ],
+    "tip_title": "💡 알면 유익한 포인트",
+    "tip": "눈이 파랗게 보이는 사진이 있는 이유는, 그림자진 눈이 하늘의 푸른 빛만 받아 반사하기 때문입니다. 해 질 녘엔 노을빛을 받아 분홍빛으로 물들기도 해요.",
+    "summary_title": "📌 한 줄 요약",
+    "summary": "투명한 얼음 결정이 수없이 겹쳐 모든 색을 똑같이 튕겨내기 때문에 눈은 하얗다.",
+    "sources": [
+     {
+      "label": "Wikipedia · Snow",
+      "url": "https://en.wikipedia.org/wiki/Snow"
+     },
+     {
+      "label": "National Snow and Ice Data Center · Snow",
+      "url": "https://nsidc.org/learn/parts-cryosphere/snow"
+     }
+    ]
+   },
+   "issue": 2
+  },
   {
    "date": "2027-01-01",
    "issue": 1,
