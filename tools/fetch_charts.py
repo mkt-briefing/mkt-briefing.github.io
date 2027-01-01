@@ -518,6 +518,19 @@ def collect():
         suffix = "KS" if (st.get("market") or "KS") == "KS" else "KQ"
         add(code + "." + suffix, st.get("name") or code)
 
+    # 🌱 선제 워치 — 국내 픽(6자리 코드 → .KS/.KQ 자동 판별) · 미국 픽 티커도 차트 대상에 넣는다 (2027-01-02)
+    pw = (load_json(os.path.join(ROOT, "..", "stock-reviews", "preemptive-watch.json"))
+          or load_json(os.path.join(DATA_DIR, "preemptive-watch.json")) or {})
+    for it in pw.get("items") or []:
+        for kp in it.get("kr_picks") or []:
+            code = str(kp.get("code") or "").strip()
+            if re.fullmatch(r"[0-9A-Z]{6}", code):
+                add(code, kp.get("name") or code)
+        for up in it.get("us_picks") or []:
+            tk = str(up.get("ticker") or "").strip()
+            if re.fullmatch(r"[A-Z0-9.\-]{1,10}", tk):
+                add(tk, up.get("name") or tk)
+
     for display, info in targets.items():
         key = display.strip()
         up = key.upper()
