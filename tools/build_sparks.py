@@ -24,11 +24,20 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 
 
 def downsample(arr, m=SPARK_POINTS):
-    """최근 종가 배열을 m점으로 줄인다 — 첫 점·끝 점은 정확히 유지."""
-    if not isinstance(arr, list) or len(arr) <= m:
+    """최근 종가 배열을 m점으로 줄인다 — 첫 점·끝 점은 정확히 유지, 정수 종가는 int 로(2027-01-01)."""
+    if not isinstance(arr, list):
         return arr
-    n = len(arr)
-    return [arr[round(i * (n - 1) / (m - 1))] for i in range(m)]
+    if len(arr) > m:
+        n = len(arr)
+        arr = [arr[round(i * (n - 1) / (m - 1))] for i in range(m)]
+    out = []
+    for v in arr:
+        try:
+            f = float(v)
+            out.append(int(f) if f.is_integer() else f)
+        except Exception:
+            out.append(v)
+    return out
 UA = {"User-Agent": "Mozilla/5.0 (compatible; mkt-briefing.github.io spark builder)"}
 
 
