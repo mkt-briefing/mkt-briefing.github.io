@@ -19,7 +19,16 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHARTS = os.path.join(ROOT, "data", "charts")
 DAYS = 25
+SPARK_POINTS = 13  # 저장은 13점(첫·끝 점 유지) — 64KB 여유 확보(2027-01-01)
 KST = datetime.timezone(datetime.timedelta(hours=9))
+
+
+def downsample(arr, m=SPARK_POINTS):
+    """최근 종가 배열을 m점으로 줄인다 — 첫 점·끝 점은 정확히 유지."""
+    if not isinstance(arr, list) or len(arr) <= m:
+        return arr
+    n = len(arr)
+    return [arr[round(i * (n - 1) / (m - 1))] for i in range(m)]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; mkt-briefing.github.io spark builder)"}
 
 
@@ -106,7 +115,7 @@ def main(paths):
             if not cs:
                 cs = closes_from_yahoo(sym, cutoff)
             if cs:
-                st["spark"] = cs
+                st["spark"] = downsample(cs)
                 filled += 1
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)

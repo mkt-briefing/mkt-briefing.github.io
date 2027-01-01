@@ -202,9 +202,10 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
   border:1px solid var(--line); background:var(--chip); color:var(--ink);
   font:inherit; font-size:calc(15px * var(--fs,1)); font-weight:700; padding:6px 12px;
   border-radius:10px; cursor:pointer;
+  white-space:nowrap; flex:0 0 auto;
 }
 .wbtn:disabled{opacity:.35;cursor:default}
-.week-title{font-size:calc(18.5px * var(--fs,1));font-weight:700;text-align:center}
+.week-title{font-size:calc(18.5px * var(--fs,1));font-weight:700;text-align:center;min-width:0;flex:1 1 auto}
 .wday{border-top:1px solid var(--line); padding:10px 4px}
 .wday:first-of-type{border-top:0;padding-top:2px}
 .wday-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -259,3 +260,10 @@ header.cal-head h1{margin:2px 0 0;font-size:calc(25.5px * var(--fs,1));letter-sp
 .month-cur{font-size:calc(15px * var(--fs,1));font-weight:800;letter-spacing:-.02em}
 .month-nav .wbtn{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:calc(12.5px * var(--fs,1));font-weight:700;padding:6px 12px;border-radius:10px;cursor:pointer}
 .month-nav .wbtn:disabled{opacity:.35;cursor:default}
+
+/* 390px 등 작은 화면: 주간 이동 버튼 줄바꿈 방지 (2027-01-01) */
+@media (max-width:400px){
+  .week-nav{gap:6px}
+  .wbtn{font-size:calc(12px * var(--fs,1));padding:6px 9px}
+  .week-title{font-size:calc(12.5px * var(--fs,1));word-break:keep-all}
+}
