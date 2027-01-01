@@ -101,6 +101,13 @@
 }
 ```
 
+## 보관 규칙 — 최근 7일치 보관 (2027-01-02 적용)
+
+- `archive` 는 **최신 7일치만** 보관한다. 8일째부터는 가장 오래된 호의 JSON 항목과 그 호의 `culture/art-YYYY-MM-DD.jpg` · `culture/classic-YYYY-MM-DD.mp3` 파일을 `tools/culture_add.py` 가 자동 삭제한다(기본 `--keep-days 7`).
+- 보관 일수를 바꾸려면 `--keep-days` 숫자만 바꾼다(예: `14` · `30`일, `0` 이하면 무제한 보관 — 정리·삭제 안 함).
+- `README.md` 등 이름 패턴 밖 파일과 남은 호가 참조하는 자산은 절대 건드리지 않으며, 삭제·유지 건수를 실행 로그로 출력한다.
+- 호수(`issue`)는 남은 `archive` 기준으로 오래된 것 1호부터 다시 매긴다.
+
 ## 새 호 추가 (07:15 아침 브리핑 뒤)
 
 1. 위키미디어 공용에서 퍼블릭 도메인 명화 **1280px 썸네일**을 받아 `culture/art-YYYY-MM-DD.jpg` 로 저장
@@ -116,5 +123,5 @@
    ```bash
    python3 tools/culture_add.py --entry /경로/entry-YYYY-MM-DD.json
    ```
-   → 검증(이미지 폭·음원 길이·라이선스 표기·유튜브 링크) → `archive` 맨 앞에 추가 → `today`·`updated` 갱신 → `sync_fallbacks.py`
+   → 검증(이미지 폭·음원 길이·라이선스 표기·유튜브 링크) → `archive` 맨 앞에 추가 → 최신 7일치만 남기고 오래된 호·자산 자동 삭제 → `today`·`updated` 갱신 → `sync_fallbacks.py`
 4. `python3 /workspace/tools/verify_all.py --mode site` 통과를 확인하고 `bash tools/publish.sh "☕ 오늘의 교양 YYYY-MM-DD"` 로 배포.

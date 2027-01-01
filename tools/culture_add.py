@@ -5,13 +5,17 @@
 사용:
   python3 tools/culture_add.py --entry /workspace/.tmp_culture/entry-2027-01-02.json
   python3 tools/culture_add.py --entry entry.json --replace   # 같은 날짜 항목 교체
+  python3 tools/culture_add.py --entry entry.json --keep-days 14   # 보관 일수 변경(기본 7)
   python3 tools/culture_add.py --show                        # 오늘 호 요약만 보기
 
 하는 일:
   1) entry 검증 — 날짜 · 명화(이미지 존재, 폭 ≥1,200px, 퍼블릭 도메인 표기) ·
      클래식(음원 존재, 15~25초, 자유 라이선스 표기, 유튜브 링크) · 상식(body·tip·summary)
   2) data/culture.json archive 맨 앞에 추가(최신이 앞) · today = 가장 최신 날짜 · updated = 지금 KST
-  3) tools/sync_fallbacks.py 실행 → culture.html 내장 fallback(CULTURE_DATA) 동기화
+  3) 최근 keep_days일(기본 7일)만 보관 — 8일째부터는 오래된 archive 항목과 해당
+     culture/art-YYYY-MM-DD.jpg · culture/classic-YYYY-MM-DD.mp3 파일을 자동 삭제
+     (README.md 등 패턴 밖 파일은 건드리지 않음 · keep_days <= 0 이면 무제한 보관)
+  4) tools/sync_fallbacks.py 실행 → culture.html 내장 fallback(CULTURE_DATA) 동기화
 """
 import argparse
 import datetime
@@ -28,6 +32,11 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 YT_RE = re.compile(r"^https://www\.youtube\.com/watch\?v=[\w-]{11}")
 FREE_LIC = ("퍼블릭 도메인", "public domain", "cc0", "cc by", "cc-by")
+DEFAULT_KEEP_DAYS = 7
+ASSET_PATTERNS = (
+    re.compile(r"^art-(\d{4}-\d{2}-\d{2})\.jpg$"),
+    re.compile(r"^classic-(\d{4}-\d{2}-\d{2})\.mp3$"),
+)
 
 
 def err(problems, msg):
@@ -138,6 +147,54 @@ def validate(entry, root):
     return p
 
 
+def cleanup_assets(data, keep_days, root):
+    """남은 archive 날짜 집합에 없는 오래된 culture/ 자산만 삭제한다.
+
+    - 대상: culture/art-YYYY-MM-DD.jpg · culture/classic-YYYY-MM-DD.mp3 패턴 파일만.
+      README.md 등 패턴 밖 파일과 남은 archive 가 참조하는 파일은 절대 건드리지 않는다.
+    - keep_days <= 0 이면 무제한 보관이므로 아무것도 지우지 않는다.
+    반환: (deleted_names, kept_names)
+    """
+    arch = [e for e in (data.get("archive") or []) if isinstance(e, dict)]
+    cdir = root / "culture"
+    if keep_days <= 0:
+        kept = sorted(p.name for p in cdir.iterdir() if p.is_file()) if cdir.is_dir() else []
+        print(f"   보관 정리: 무제한 보관(keep_days={keep_days}) — 아카이브 {len(arch)}호 · culture/ 파일 {len(kept)}개 그대로 유지")
+        return [], kept
+
+    keep_dates = {str(e.get("date") or "") for e in arch}
+    cut = min(keep_dates) if keep_dates else None
+    referenced = set()
+    for e in arch:
+        for rel in ((e.get("art") or {}).get("image"), (e.get("classic") or {}).get("audio")):
+            if rel:
+                try:
+                    referenced.add((root / str(rel)).resolve())
+                except Exception:
+                    pass
+
+    deleted, kept = [], []
+    if cdir.is_dir():
+        for f in sorted(cdir.iterdir(), key=lambda p: p.name):
+            if not f.is_file() or f.is_symlink():
+                continue
+            m = next((rx.match(f.name) for rx in ASSET_PATTERNS if rx.match(f.name)), None)
+            if not m:
+                continue  # README.md 등 패턴 밖 파일 보존
+            fdate = m.group(1)
+            if fdate in keep_dates or f.resolve() in referenced:
+                kept.append(f.name)
+                continue
+            if cut and fdate >= cut:
+                kept.append(f.name)  # 보관 범위보다 최신이거나 미래 날짜인 파일은 보존
+                continue
+            f.unlink()
+            deleted.append(f.name)
+    print(f"   보관 정리: 최신 {keep_days}일 유지 · 아카이브 {len(arch)}호 · culture/ 자산 유지 {len(kept)}개 · 삭제 {len(deleted)}개"
+          + (f" ({', '.join(deleted)})" if deleted else ""))
+    return deleted, kept
+
+
 def show(data):
     today = data.get("today")
     arch = data.get("archive") or []
@@ -155,6 +212,8 @@ def main():
     ap.add_argument("--data", default=str(DATA), help="culture.json 경로 (기본 data/culture.json)")
     ap.add_argument("--root", default=str(ROOT), help="이미지·음원 상대경로 기준 폴더 (기본 사이트 루트)")
     ap.add_argument("--replace", action="store_true", help="같은 날짜 항목이 있으면 교체")
+    ap.add_argument("--keep-days", type=int, default=DEFAULT_KEEP_DAYS,
+                    help=f"보관 일수 (기본 {DEFAULT_KEEP_DAYS}, 숫자만 바꾸면 14/30일 등으로 변경 · 0 이하면 무제한 보관)")
     ap.add_argument("--no-sync", action="store_true", help="sync_fallbacks.py 실행 안 함")
     ap.add_argument("--show", action="store_true", help="현재 호 요약만 출력")
     args = ap.parse_args()
@@ -196,6 +255,12 @@ def main():
     arch = [e for e in arch if str(e.get("date")) != str(entry["date"])]
     arch.append(entry)
     arch.sort(key=lambda e: str(e.get("date") or ""), reverse=True)   # 최신이 앞
+    # 최신 keep_days 호만 보관 (기본 7일 · keep_days <= 0 이면 무제한)
+    if args.keep_days > 0 and len(arch) > args.keep_days:
+        dropped = arch[args.keep_days:]
+        arch = arch[:args.keep_days]
+    else:
+        dropped = []
     for i, e in enumerate(arch):                                       # 호수(issue): 오래된 것 1호
         e["issue"] = len(arch) - i
     data["archive"] = arch
@@ -208,6 +273,9 @@ def main():
 
     dpath.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"✅ {entry['date']} ({entry.get('issue') or len(arch)}호) 추가 · today={data['today']} · 아카이브 {len(arch)}호")
+    if dropped:
+        print(f"   오래된 호 제외 {len(dropped)}호: {', '.join(str(e.get('date')) for e in dropped)}")
+    cleanup_assets(data, args.keep_days, root)
 
     if not args.no_sync and dpath.resolve() == DATA.resolve():
         r = subprocess.run([sys.executable, str(ROOT / "tools" / "sync_fallbacks.py")], cwd=str(ROOT),
