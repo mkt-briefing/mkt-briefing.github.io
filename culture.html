@@ -12,6 +12,7 @@
     --line:#e5e3d8; --line-2:#d5d3c6; --chip:#f1f0e8;
     --accent:#2b3573; --accent-soft:#eceef8; --accent-line:#d8dcf0;
     --gold:#9c7015; --gold-bg:#fbf1d3; --gold-line:#ecdaa6;
+    --artist:#475569;
     --shadow:0 1px 2px rgba(20,22,29,.05), 0 6px 18px rgba(20,22,29,.05);
     --btn-ink:#ffffff;
   }
@@ -21,6 +22,7 @@
       --line:#242a36; --line-2:#333c4d; --chip:#1e2330;
       --accent:#a9b8ff; --accent-soft:#1a2030; --accent-line:#2b3550;
       --gold:#f0c96a; --gold-bg:#33290f; --gold-line:#5a4a1c;
+      --artist:#aeb7cc;
       --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
       --btn-ink:#0d1326;
     }
@@ -75,6 +77,13 @@
     margin:0 0 2px; font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400;
     font-size:calc(23px * var(--fs,1)); line-height:1.25; letter-spacing:-.01em;
     overflow-wrap:anywhere;
+  }
+  .c-titlerow{display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 10px; min-width:0; margin:0 0 2px}
+  .c-titlerow .c-title{margin:0; min-width:0}
+  .c-artist{
+    flex:0 1 auto; min-width:0; font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-size:calc(15.5px * var(--fs,1)); font-weight:700; line-height:1.5; letter-spacing:-.01em;
+    color:var(--artist); overflow-wrap:anywhere;
   }
   .c-sub{margin:0; font-size:calc(14.5px * var(--fs,1)); color:var(--muted); line-height:1.45; overflow-wrap:anywhere}
   .c-meta{margin:8px 0 0; font-size:calc(14px * var(--fs,1)); color:var(--muted); line-height:1.55; overflow-wrap:anywhere}
@@ -201,6 +210,7 @@
     .stamp b{font-size:42px}
     .c-card{padding:20px 22px 22px}
     .c-title{font-size:calc(28px * var(--fs,1))}
+    .c-artist{font-size:calc(16.5px * var(--fs,1))}
     .c-points,.c-body{font-size:calc(16.5px * var(--fs,1))}
     .btn{flex:0 1 auto; padding-left:18px; padding-right:18px}
   }
@@ -320,7 +330,8 @@
     if(!a) return "";
     var src = a.source || {};
     var pts = (a.points || []).map(function(p){ return "<li>" + md(p) + "</li>"; }).join("");
-    var meta = [esc(a.artist_full || a.artist || ""), esc([a.year, a.medium].filter(Boolean).join(" · ")), esc(a.museum || "")]
+    var artistLine = esc(a.artist_full || a.artist || "");   // 이름이 있던 줄 통째로(원어·생몰년 포함) 제목 옆에
+    var meta = [esc([a.year, a.medium].filter(Boolean).join(" · ")), esc(a.museum || "")]
                  .filter(function(x){ return x; }).join("<br>");
     return '' +
       '<article class="c-card" id="artCard">' +
@@ -332,7 +343,8 @@
             '<span class="art-zoom">🔍 눌러서 크게 보기</span>' +
           '</button>' +
         '</figure>' +
-        '<h2 class="c-title">《' + esc(a.title || "") + '》</h2>' +
+        '<div class="c-titlerow"><h2 class="c-title">《' + esc(a.title || "") + '》</h2>' +
+          (artistLine ? '<span class="c-artist">' + artistLine + '</span>' : '') + '</div>' +
         (a.title_en ? '<p class="c-sub">' + esc(a.title_en) + '</p>' : '') +
         '<p class="c-meta">' + meta + '</p>' +
         (a.points_title ? '<h3 class="h3">' + esc(a.points_title) + '</h3>' : '') +
@@ -354,13 +366,14 @@
     var subTitle = titleParts.slice(1).join(" — ");
     var lis = function(arr){ return (arr || []).map(function(t){ return "<li>" + md(t) + "</li>"; }).join(""); };
     var sec = Math.round(+c.audio_sec || 0);
-    var meta = [esc(c.composer_full || c.composer || ""), esc([c.year, c.era].filter(Boolean).join(" · "))].filter(function(x){ return x; }).join(" · ");
+    // 이름이 있던 줄 통째로(작곡가 원어·생몰년 + 연도·시대) 제목 옆에
+    var whoLine = [esc(c.composer_full || c.composer || ""), esc([c.year, c.era].filter(Boolean).join(" · "))].filter(function(x){ return x; }).join(" · ");
     return '' +
       '<article class="c-card" id="classicCard">' +
         '<div class="c-head"><span class="c-lbl">🎻 클래식 1곡</span><span class="c-tag">' + esc([c.year, c.era].filter(Boolean).join(" · ")) + '</span></div>' +
-        '<h2 class="c-title">' + esc(mainTitle) + '</h2>' +
+        '<div class="c-titlerow"><h2 class="c-title">' + esc(mainTitle) + '</h2>' +
+          (whoLine ? '<span class="c-artist">' + whoLine + '</span>' : '') + '</div>' +
         (subTitle ? '<p class="c-sub">' + esc(subTitle) + '</p>' : '') +
-        '<p class="c-meta">' + meta + '</p>' +
         '<div class="btns">' +
           '<button type="button" class="btn primary" id="audPlay" aria-pressed="false">▶ ' + esc(bt.play || c.play_label || "하이라이트 바로 재생") + '</button>' +
           (yt.url ? '<a class="btn ghost" id="ytLink" href="' + esc(yt.url) + '" target="_blank" rel="noopener">▶ ' + esc(bt.youtube || "유튜브에서 전곡 듣기") + '</a>' : '') +
